@@ -26,3 +26,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Analysis: extreme trans-Neptunian objects (Sednoids)](17-sednoids)
 - [Analysis: binary and multiple systems](18-binary-systems)
 - [Known planet types: working notes](16-planet-types-notes)
+- [Study: radiative transfer audit](19-radiative-transfer-audit)
