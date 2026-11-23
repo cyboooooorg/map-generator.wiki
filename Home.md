@@ -29,3 +29,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: radiative transfer audit](19-radiative-transfer-audit)
 - [Study: relief on the cube-sphere grid (W2)](20-relief-study)
 - [Study: escape, outgassing and core audit](21-escape-outgassing-audit)
+- [Study: the share of a planet's bulk water at its surface](22-surface-water)
