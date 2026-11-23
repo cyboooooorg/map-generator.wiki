@@ -208,6 +208,13 @@ the stagnant lid's lower share and the water cycle over time are
 T4. Implemented under
 [#663](https://github.com/cyboooooorg/map-generator/issues/663).
 
+The rewrite draws a dry planet's bulk water log-uniform from 1e-5 to
+1e-2 of its mass (since #618), not around Marty's value, which is only
+Earth's reference. With the share, a dry 1 M⊕ planet gets 0.004 to 3.6
+oceans, median about 0.12, and about 19 % of the draws reach one ocean
+(legacy: 0.43 to 8.5, median about 1.9); Earth gets 0.98. The user
+confirmed the share and the draw with these numbers.
+
 ## Open questions
 
 1. **The bulk estimate.** The share and the bulk draw must agree. Keeping
