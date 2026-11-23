@@ -30,3 +30,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: relief on the cube-sphere grid (W2)](20-relief-study)
 - [Study: escape, outgassing and core audit](21-escape-outgassing-audit)
 - [Study: the share of a planet's bulk water at its surface](22-surface-water)
+- [Study: the air's photochemistry, audit for planet PR 2d-1](23-air-chemistry-audit)
