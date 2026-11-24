@@ -85,8 +85,9 @@ against `science::xuv::history(1 M☉, [Fe/H] 0, 4.6 Gyr)`, not committed):
 | `scale` (ZAMS over present luminosity) | 0.708114 |
 | Present Lyman α share of the present light, `ratio · scale` | 4.6903e-6 (legacy 4.7020e-6, −0.25 %) |
 | Lyman α at 1 AU, `1361 W/m² × share / E_γ` | 3.907e11 photons cm⁻² s⁻¹ |
-| At 9.58 AU, over the sphere (`/ 9.58² / 4`) | 1.0642e9 photons cm⁻² s⁻¹ |
-| Yield, `1.5e10 / 1.0642e9` | **14.10** |
+| At Saturn's 9.57 AU, over the sphere (`/ 9.57² / 4`), the distance the code uses | 1.066e9 photons cm⁻² s⁻¹ |
+| Yield, `1.5e10 / 1.066e9` | **14.07** |
+| At legacy's 9.58 AU (1.0642e9 photons cm⁻² s⁻¹) | 14.10 |
 | Yield on legacy's 1.48e10 | 13.91 |
 | At 4.57 Gyr (`SUN_AGE_GYR` of legacy) | 14.00 |
 | At Yung's own distance (attenuation 0.011, 9.53 AU) | 13.96 |
@@ -97,7 +98,8 @@ history. The ZAMS anchor of #622 changes the Sun's present Lyman α by a
 quarter of a percent, because the Lyman α share was calibrated so that
 the model's Sun follows Ribas et al.'s fit at every age. The spread
 between the readings of age and distance (13.96 to 14.10) is within the
-two digits Yung et al. give the rate.
+two digits Yung et al. give the rate; the yield is kept as **14.1**, which
+holds at 9.57 AU (14.07) and at 9.58 AU (14.10).
 
 The alternative, fitting the 5.6e4 g cm⁻² over the whole history
 (`integrated_between(0, 4.6 Gyr)` = 5.806e-5 Gyr, 2.69 times the present
@@ -246,9 +248,16 @@ The "0.78 bar" in the 2c comments (`NITROGEN_RECYCLED_UNDER_PLATES`,
 `EARTH_N2` of `air_tests.rs`) is the volume share times 1 bar; at the
 fact sheet's 1.014 bar it is 0.79 bar, a mole-fraction partial pressure.
 The band the test keeps: **0.67 to 0.82 bar**, 0.746 within 10 %. It
-holds 0.78 too, so the 2c fit is not outside it by reading alone; Task 5
-checks the model's value and retunes `NITROGEN_RECYCLED_UNDER_PLATES`
-with its section if it misses.
+holds 0.78 too, so the 2c fit is not outside it by reading alone; The check
+was made (user's choice, 2026-11-24). Run on the reference Earth, the
+model gives **0.804 bar** at `NITROGEN_RECYCLED_UNDER_PLATES` = 0.8, 8 %
+over the weight target (inside the band, but fitted on the wrong
+number). The N₂ of the air is exactly proportional to `1 - x` (outgassed
+N₂ plus the N₂ of the photolysed NH₃, both scaled by the share kept), so
+the refit is linear: `x = 1 - 0.2 × 0.746 / 0.804128` = 0.81446, kept as
+**0.8145** (four digits), which gives **0.7458 bar** (0.746 to three
+digits, -0.02 %). The constant moves from 0.8 to 0.8145; it keeps its
+`Calibration:` prefix and a section in the page.
 
 ### 6. Titan and Callisto as planet trials
 
@@ -268,8 +277,9 @@ so as planets legacy's chain left them that loss too; nothing is lost
 by its absence. Titan's model equilibrium temperature (about 82 K) is
 the one the reducing test of Task 4 reads.
 
-Legacy's Titan sat at 9.58 AU; the Task 3 science tests keep legacy's
-cases at 9.58 AU (a test geometry, not a fixture).
+Legacy's Titan sat at 9.58 AU; the Task 3 science tests put Titan at
+Saturn's semi-major axis, **9.57 AU** (`TITAN_ORBIT`, `Source:` NASA
+Saturn fact sheet), the same as the system fixture.
 
 ### 7. The Lyman α photon and the methane molecule
 
@@ -296,16 +306,17 @@ holds the result.
 
 | Value | Final | Prefix | Source, reach |
 | --- | --- | --- | --- |
-| `CH4_PER_LYMAN_ALPHA_PHOTON` | 14.1 | `Calibration:` | Yung, Allen & Pinto 1984, Table 5B (1.5e10 cm⁻² s⁻¹, present rate), full text; fitted on the rewrite's history at 9.58 AU, 4.6 Gyr |
+| `CH4_PER_LYMAN_ALPHA_PHOTON` | 14.1 | `Calibration:` | Yung, Allen & Pinto 1984, Table 5B (1.5e10 cm⁻² s⁻¹, present rate), full text; fitted on the rewrite's history at Saturn's 9.57 AU (14.07, kept as 14.1; legacy's 9.58 AU gives 14.10), 4.6 Gyr |
 | Titan's present methane loss (test target) | 1.5e10 molecules cm⁻² s⁻¹ | `Source:` | Yung et al. 1984, Table 5B, full text |
-| `METHANE_SURVIVES` | 150 K | `Calibration:` | none found; between Titan (82 K) and Mars (207 K) |
+| `METHANE_SURVIVES` | 150 K | `Calibration:` | none found; between Titan (82 K) and Mars (207 K); kept from legacy and labelled |
+| `NITROGEN_RECYCLED_UNDER_PLATES` | 0.8145 (was 0.8) | `Calibration:` | refitted on Earth's N₂ by weight, 0.746 bar (part 5): 0.8 gave 0.804 bar, N₂ is exactly proportional to `1 - x`, 0.8145 gives 0.7458 bar |
 | NH₃ triple temperature | 195.49 K | `Source:` | Gao et al. 2023, abstract |
 | NH₃ triple pressure | 0.06060 bar | `Source:` | Fonseca & Lobo 1989 via NIST WebBook |
 | NH₃ sublimation enthalpy | 31.2 kJ/mol | `Source:` | Overstreet & Giauque 1937 via NIST WebBook; checked against Fray & Schmitt 2009 (secondary) and Blakley et al. 2024 (read) |
 | NH₃ test point | 1.27e-3 bar at 162.39 K, within 5 % | `Source:` | Karwat 1924 via Fray & Schmitt 2009, quoted by Blakley et al. 2024 |
 | `N2_PER_NH3` | 0.82244 (`N2_MOLAR_MASS / (2 NH3_MOLAR_MASS)`) | `Definition:` | stoichiometry; Atreya et al. 1978, abstract |
 | Earth's N₂ target | 0.746 bar, band 0.67 to 0.82 | `Source:` | Trenberth & Smith 2005 (abstract), NASA Earth fact sheet |
-| Titan fixture | 0.0225 M⊕, core 0.20, water 0.45, 9.57 AU, e 0.052 | `Source:` | JPL, Sohl et al. 2003 via Mosqueira 2026, Kuskov & Kronrod (core, by analogy), NASA fact sheet |
+| Titan fixture | 0.0225 M⊕, core 0.20, water 0.45, 9.57 AU, e 0.052 | `Source:` | JPL, Sohl et al. 2003 via Mosqueira 2026, Kuskov & Kronrod (see below), NASA fact sheet; the core fraction 0.20 is legacy's value kept by analogy as a test input (`Definition:`), not a sourced one |
 | Callisto fixture | 0.0180 M⊕, core 0.20, water 0.50, 5.20 AU, e 0.049 | `Source:` | JPL, Kuskov & Kronrod COSPAR 2006 abstract, NASA fact sheet |
 | Planck constant | 6.62607015e-34 J s | `Definition:` | CODATA, exact |
 | Lyman α wavelength | 121.567 nm | `Source:` | NIST ASD |
@@ -313,8 +324,10 @@ holds the result.
 | Methane molecule mass | 2.66400e-26 kg | `Definition:` | `CH4_MOLAR_MASS / AVOGADRO` |
 | Onset bisection steps | 60 | `Definition:` | bracket `age · 2⁻⁶⁰` |
 
-Two calibrations, both carried from legacy (the yield, `METHANE_SURVIVES`),
-each with its section in the page.
+Three calibrations, each with its section in the page: the yield, refitted
+from 13.9 to 14.1 (Table 5B and the #622 history); `METHANE_SURVIVES`,
+kept from legacy and now labelled; the nitrogen return under plates,
+refitted from 0.8 to 0.8145 on Earth's 0.746 bar.
 
 ## Open questions
 
@@ -328,8 +341,9 @@ each with its section in the page.
   extrapolations at 80-120 K; the constant enthalpy sits between. No
   model value depends on it at that precision (the cold trap removes
   all the NH₃ below 150 K either way).
-- Earth's N₂ target in weight (0.746 bar) is 4 % under the 0.78 bar the
-  2c calibration was fitted on; Task 5 checks it.
+- None left on Earth's N₂: the target in weight (0.746 bar) was 4 % under
+  the 0.78 bar the 2c calibration was fitted on; the constant was refitted
+  (part 5).
 
 ## Searched and not found
 
