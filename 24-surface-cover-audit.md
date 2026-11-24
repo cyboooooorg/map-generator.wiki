@@ -92,8 +92,8 @@ read off the values (derived):
 1979; 0.1252, Jacobsen, Stewart et al. 1986; NIST WebBook read) within
 3 %, `N2-1` misses it by a factor 2.5: `N2-2` is the warm (β) phase.
 Their slopes give 6.7 to 7.0 kJ/mol over 36 to 60 K (`N2-2`) and 7.6
-kJ/mol over 20 to 35 K (`N2-1`) (derived). The two meet within 2.8 % at
-35.61 K.
+kJ/mol over 20 to 35 K (`N2-1`) (derived). The two raw fits are 2.8 %
+apart at 35.61 K (4.83e-6 against 4.97e-6 bar, derived).
 
 The transition: Scott 1976 is closed. Tegler et al. 2019 (arXiv, read):
 "In pure N2, this α β transition occurs at 35.61 K (Scott 1976)". The
@@ -111,7 +111,11 @@ Thodos 1967), which `nitrogen_vapour_bar` uses: confirmed.
 Lisse et al. 2021, Table 2), β (`N2-2`) from the triple point (63.14 K,
 0.1253 bar, `Source:` NIST) down to 35.61 K, α (`N2-1`) below, each
 pinned to the curve above it, and under 10 K the α slope carried on
-(legacy's floor, a `Definition:` of the extrapolation). `NITROGEN_ALPHA_BETA_K`
+(legacy's floor, a `Definition:` of the extrapolation). The pinning
+moves each fit: β is scaled by about 3.1 % (0.1253 / 0.1215 bar), and
+α, pinned to that scaled β at 35.61 K (5.13e-6 bar), moves by about
+6.1 % from its raw 4.83e-6 bar (derived); the 2.8 % above is only the
+gap between the raw fits. `NITROGEN_ALPHA_BETA`
 35.61 K, `Source:` Scott 1976 as quoted by Tegler et al. 2019.
 
 ### 2. SO₂ frost curve
@@ -204,7 +208,18 @@ right one is 10.1016/j.icarus.2016.11.012.
 0.05, not the 0.75 legacy remembered. With the disc all frost, the
 model's Triton reflects 0.75; its temperature (37.2 to 37.6 K over the
 census, against the 14 µbar Voyager measured) rests on the pair 0.75
-and `N2_ICE_EMISSIVITY` 0.89, itself a calibration on Triton. Hillier
+and `N2_ICE_EMISSIVITY` 0.89, itself a calibration on Triton.
+
+**The 14 µbar.** Voyager 2's radio occultation of 25 August 1989 first
+gave "1.6 ± 0.3 pascals" at the surface, with an isothermal 48 ± 5 K
+and surface ices at 38 K (Tyler et al. 1989, abstract read through
+Crossref); Gurrola 1995 (Stanford PhD thesis, not reached) refined it
+to 14 ± 1 µbar, the value Sicardy et al. 2024 quote, citing both
+("The Radio Science Subsystem (RSS, Tyler et al. 1989; Gurrola 1995)
+occultation provided a surface pressure of psurf = 14 ±1 µbar"; read,
+arXiv:2402.02476). The test `TRITON_FROST_BAR` (1.4e-5 bar) cites
+that chain; the 37.2 K it is read at is where the β-N₂ curve puts it,
+not a measured temperature. Hillier
 et al. need 0.59 for the emissivity at 0.82. Raising the albedo to 0.82
 alone would cool the model's Triton; the pair can only be refitted with
 the climate, in 2d-3. Pluto (0.72 ± 0.07) holds 0.75.
@@ -316,7 +331,11 @@ the oceans), Manabe & Wetherald's value read through the two codes.
   appendix). 1400 K appears only as the low end of their vapour-pressure
   fit, "1400K < T < 2800K" (eq. 12), and of their figures. The paper
   gives no basalt solidus. **Final: 1673 K, `Source:` Kite et al.
-  2016** (a change of value: fewer bodies are lava worlds).
+  2016** (a change of value: fewer bodies are lava worlds). Kite et al.
+  set 1673 K on the substellar temperature `T_ss`; the model compares it
+  with the body's mean surface temperature, as legacy did, which is
+  colder than `T_ss` and so counts fewer lava worlds still. Comparing
+  with the substellar temperature is issue #675.
 - Water over magma: Hamano, Abe & Genda 2013 (abstract, PubMed): "on a
   type II planet, which is formed inside the critical distance, a magma
   ocean can be sustained for longer, even with a larger initial amount
@@ -498,13 +517,13 @@ planet gets its own.
   (full text read, arXiv) give the same term.
 - **Earth.** North's −0.482 is the same term at β = 23° (Nadeau &
   McGehee 2021, § 6.1); at 23.44° it is −0.477. At 288 K
-  (`x_s = 0.898`) the cap covers 10.2 % of the area and receives 6.06 %
+  (`x_s = 0.898`) the cap covers 10.2 % of the area and receives 6.07 %
   of the light (derived).
 - **Truncation at `P₂`.** No published error for a polar cap share was
   found; Nadeau & McGehee 2021 call the second degree "sufficient for
   Earth's obliquity" and note the slow convergence at the poles.
   Integrating their eq. (1) numerically (derived): Earth's cap receives
-  5.80 %, so `P₂` overstates it by 4.4 %; by 24 % at β = 0° (`P₂`
+  5.82 %, so `P₂` overstates it by 4.4 %; by 24 % at β = 0° (`P₂`
   keeps 0.375 at the pole, the exact value is 0), by 2 % at 90°.
 - **Limits, for 2d-3.** The distribution holds for a spin period much
   shorter than the year. Eccentricity scales the magnitude by
@@ -553,6 +572,10 @@ refits `SNOWBALL_WARM_BAR`. The two heat-pipe thresholds (1.0 and
 - Dai, A. 2006, Recent climatology, variability, and trends in global
   surface humidity, J. Climate 19, 3589, doi:10.1175/JCLI3816.1
   (abstract).
+- Edejer, M. P. & Thodos, G. 1967, Vapor pressures of liquid nitrogen
+  between the triple and critical points, J. Chem. Eng. Data 12(2),
+  206, doi:10.1021/je60033a014 (through the NIST Chemistry WebBook's
+  Antoine entry for nitrogen).
 - Fray, N. & Schmitt, B. 2009, Sublimation of ices of astrophysical
   interest: a bibliographic review, Planet. Space Sci. 57, 2053,
   doi:10.1016/j.pss.2009.09.011 (closed; through Lisse et al. 2021).
@@ -568,6 +591,8 @@ refits `SNOWBALL_WARM_BAR`. The two heat-pipe thresholds (1.0 and
   solutions in the methane–ethane–propane–nitrogen–acetylene system on
   Titan, Geochim. Cosmochim. Acta 115, 217,
   doi:10.1016/j.gca.2013.03.030 (read).
+- Gurrola, E. M. 1995, PhD thesis, Stanford University (not reached;
+  through Sicardy et al. 2024).
 - Hamano, K., Abe, Y. & Genda, H. 2013, Emergence of two types of
   terrestrial planet on solidification of magma ocean, Nature 497, 607,
   doi:10.1038/nature12163 (abstract, PubMed).
@@ -630,6 +655,9 @@ refits `SNOWBALL_WARM_BAR`. The two heat-pipe thresholds (1.0 and
   doi:10.1016/j.pss.2007.10.011, arXiv:1702.00653 (read).
 - Scott, T. A. 1976, Solid and liquid nitrogen, Phys. Rep. 27, 89,
   doi:10.1016/0370-1573(76)90032-6 (closed; through Tegler et al. 2019).
+- Sicardy, B. et al. 2024, Constraints on Triton atmospheric evolution
+  from occultations: 1989-2022, accepted by A&A, arXiv:2402.02476
+  (read).
 - Tan, S. P., Kargel, J. S. & Marion, G. M. 2013, Titan's atmosphere and
   surface liquid: new calculation using Statistical Associating Fluid
   Theory, Icarus 222, 53, doi:10.1016/j.icarus.2012.10.032 (closed;
@@ -637,5 +665,8 @@ refits `SNOWBALL_WARM_BAR`. The two heat-pipe thresholds (1.0 and
 - Tegler, S. C. et al. 2019, A new two-molecule combination band as
   diagnostic of carbon monoxide diluted in nitrogen ice on Triton,
   arXiv:1905.13250 (read).
+- Tyler, G. L. et al. 1989, Voyager radio science observations of
+  Neptune and Triton, Science 246, 1466,
+  doi:10.1126/science.246.4936.1466 (abstract).
 - Warren, S. G. 1982, Optical properties of snow, Rev. Geophys. 20, 67,
   doi:10.1029/RG020i001p00067 (abstract).
