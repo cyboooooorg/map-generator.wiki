@@ -270,8 +270,11 @@ transport not modelled).
   deposits sounded to "more than 3.7 kilometers", 1.6e6 km³, "a global
   water layer approximately 11 meters thick"; mean thickness and area
   not in the abstract. **Final: 1.94 km, `Source:` Bedmap2** (was a
-  value from memory). A nearly dry body whitens 1.5 / 1.94 = 0.77 of
-  the disc it did (derived).
+  value from memory). The thickness alone makes a
+  nearly dry body whiten 1.5 / 1.94 = 0.77 of the disc it did; the reach
+  also changes density, from legacy's 1000 kg/m³ of liquid to ice Ih's
+  917 kg/m³ (addendum on the 2d-2 fix wave), so it whitens
+  `1500 · 1000 / (1940 · 917) = 0.84` of it, about 16 % less (derived).
 - `EARTH_OCEAN_FRACTION` 0.71. Charette & Smith 2010 (full text, Table
   1, "This study"): 361.84e6 km² of ocean; Earth's area 510.06e6 km²
   (`4π` × 6371.000 km², NASA Earth fact sheet): 0.709 (derived).
@@ -441,8 +444,13 @@ values change: `ICE_SHEET_KM` 1.5 → 1.94 km and `LAVA_K` 1400 → 1673 K.
   SO₂: the paper stays closed.
 - Titan's ground: a broadband albedo would need the spectrum reaching
   the ground; #656 stays open.
-- The snowball's volcanism: option A or B, with the refit of
-  `SNOWBALL_WARM_BAR` in 2d-3.
+- The snowball's volcanism: decided, option B (addendum below); the
+  refit of `SNOWBALL_WARM_BAR` stays for 2d-3.
+- `FROST_LAYER` (0.02 bar, legacy's calibration on Io's old CO₂ frost):
+  not studied here. Neither this study nor the PR searched a measure of
+  a frost's coverage as a function of its amount; the legacy value is
+  kept, with its rationale on the science page ("Calibration of
+  `FROST_LAYER`"). An open gap.
 
 ## Searched and not found
 
@@ -461,6 +469,8 @@ values change: `ICE_SHEET_KM` 1.5 → 1.94 km and `LAVA_K` 1400 → 1673 K.
 - A broadband ground albedo of Titan.
 - The mean thickness and area of Mars's polar layered deposits (Plaut
   et al. 2007's full text).
+- A frost's coverage as a function of its amount (`FROST_LAYER`): not
+  searched.
 
 ## Addendum: ice weighted by sunlight (decision of 2026-11-24)
 
@@ -503,6 +513,29 @@ planet gets its own.
   annual mean. Between 47° and 63° of obliquity (117° to 133°) the
   insolation has a "W" shape that the degree two misses (the degree six
   is the first to catch it).
+
+## Addendum: volcanism for the snowball chance (decision of 2026-11-24)
+
+Part 11 left the choice to 2d-3. It was decided with the user on
+2026-11-24 while planning 2d-2, as "Volcanism, option B" of the plan:
+the bare chain records `volcanic_intensity(heat_flux)`, times
+`LID_SHARE / MOBILE_SHARE` (0.2 / 0.95) under a stagnant lid, with no
+special case for a heat pipe (legacy set it to 1). Earth reads 0.506 and
+Mars 0.079. 2d-3 divides the record by `EARTH_VOLCANIC_INTENSITY` and
+refits `SNOWBALL_WARM_BAR`. The two heat-pipe thresholds (1.0 and
+2.5 W/m²) disagree, so a heat pipe reads 0.83 to 1: issue #670.
+
+## Addendum: 2d-2 fix wave (2026-11-24)
+
+- The ice sheet's 1.94 km whitens about 16 % less of a nearly dry disc
+  than 1.5 km, not 23 %, once the density of ice Ih (917 kg/m³, from
+  1000 kg/m³ of liquid) is counted with the thickness (part 7).
+- Earth's ground albedo with the ice weighted by sunlight is 0.1445
+  (derived), 0.023 over CERES's 0.122; the 0.165 is the old, area
+  figure.
+- Dai 2006's DOI is 10.1175/JCLI3816.1 (Crossref: "Recent Climatology,
+  Variability, and Trends in Global Surface Humidity"); JCLI3815.1 is
+  another paper.
 
 ## Sources
 
