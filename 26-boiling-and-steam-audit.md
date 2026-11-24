@@ -378,7 +378,7 @@ gravity". In the rewrite this is less of a departure than in legacy:
 | Recondensed leftover | kept if its air has a wet balance | same | the criterion again; bistability a simplification | Goldblatt et al. 2013; Hamano et al. 2013 (abstract) |
 | `CRITICAL_PRESSURE` | 220.64 bar | 22.064 MPa, already in `science::water` | `Source:` | IAPWS SR1-86 § 2 (read) |
 | `CRITICAL_POINT_TEMPERATURE` | 647.096 K | already in `science::water` | `Source:` | IAPWS R6-95 |
-| `STEAM_WORLD_MIN_BAR` | 10 `p_c`, "Calibration, no source" | `p_c` (recommended) or 10 `p_c` | `Definition:` or `Calibration:` | user's decision |
+| `STEAM_WORLD_MIN_BAR` | 10 `p_c`, "Calibration, no source" | `p_c`, `CRITICAL_PRESSURE` (220.64 bar) | `Definition:` | user's decision, 2026-11-24 |
 | 647 K in `hides_surface` | condition | guard, holds by construction past `p_c` | `Definition:` | |
 | Eq. 2 | Appendix C form | same | `Source:` | Turbet et al. 2020 Eq. 2, C.8 (read) |
 | `P_surf` | `x/(1−x) g²/(4πG)` | same | `Source:` | C.9, C.10 |
@@ -426,7 +426,7 @@ No other number of 2d-3b is a calibration: every other one is a
 - The spec's "the steam loss and shoreline read that body" has a
   circular dependency legacy did not have (part 5).
 
-## Open questions for the user
+## Open questions for the user (answered below)
 
 1. **`STEAM_WORLD_MIN_BAR`**: the critical pressure (220.64 bar, a
    `Definition:`, recommended), or legacy's ten times it (a
@@ -448,6 +448,22 @@ No other number of 2d-3b is a calibration: every other one is a
    or file issues for later?
 5. **Aguichine et al. 2021** for hot water-rich planets (`T_irr` ≥ 400 K,
    `x` ≥ 0.1): an issue for later, as recommended?
+
+## Decisions (user, 2026-11-24)
+
+- `STEAM_WORLD_MIN_BAR` is water's critical pressure,
+  `science::water::CRITICAL_PRESSURE` (220.64 bar), a `Definition:`,
+  not ten times it. The PR has one calibration: the thickness cap.
+- Turbet et al.'s envelope and radius only for steam worlds
+  (`hides_surface`), as in legacy.
+- The steam loss and the cosmic shoreline read the inflated body in one
+  pass: the envelope is computed on the water handed to the loss, then
+  the loss reads that radius. No fixed point; documented as a
+  deliberate upper bound of the loss.
+- Both simplifications are kept as documented departures: the wet
+  branch when a stable steam state coexists, and no moist-greenhouse
+  water loss. Their issues, and Aguichine et al. 2021's, are filed
+  separately.
 
 ## Searched and not found
 
