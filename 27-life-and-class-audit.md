@@ -408,7 +408,7 @@ user before the code.
   (`Bare.surface` is `None`).
 - The docs said Venus has 90 bar; it has 92 (corrected).
 
-## Open questions for the user
+## Open questions for the user (answered below)
 
 1. **`LIFE_MIN_GYR`**: 1.17 Gyr (accepted evidence, recommended), 1.09
    Gyr (Dresser), or 0.37 Gyr (the molecular clock: more living
@@ -432,6 +432,36 @@ user before the code.
    Wright's 0.1 M_J for hot Jupiters (a second line)?
 7. **The oxygenated air**: O₂ as a ratio to N₂ (recommended) or a fixed
    0.21 bar; methane zero (recommended) or a trace?
+
+## Decisions (user, 2026-11-24)
+
+Every recommendation was taken:
+
+1. `LIFE_MIN_GYR` is 1.17 Gyr, a `Source:` (Javaux 2019's 3.4 Ga
+   against Connelly et al. 2012's 4.567 Ga).
+2. Oxygen comes in two steps, so a living planet's air has three
+   states: the air life found; from `OXYGEN_AFTER_GYR` (2.2 Gyr) an
+   oxidising air, no CH₄ and O₂ taken as none; from 4.0 Gyr modern O₂
+   (Lyons et al. 2014 p. 307). The third state changes `timeline::Life`,
+   agreed with the other sessions.
+3. The ocean world takes Cowan & Abbot 2014's basin capacity,
+   `3.7 (R/R⊕)² (g⊕/g)` Earth oceans, in every tectonic regime.
+4. The giants read the body kinds: a gas giant is a `Body::Giant`
+   (20 M⊕ and up), an ice giant a `Body::MiniNeptune` at or above
+   `MINI_NEPTUNE_MAX_MASS`. No legacy envelope line.
+5. The mini-Neptune radius rule is dropped: every `Body::MiniNeptune`
+   under `MINI_NEPTUNE_MAX_MASS` is a mini-Neptune.
+6. Hot giants: the one 20 M⊕ line, hot within 10 days (Wright et al.
+   2012); no 0.1 M_J line.
+7. The modern air holds `O2_PER_N2` × N₂, the ratio computed in
+   `science` from the CIPM-2007 shares (`Source:`), and no CH₄
+   (`Definition:`).
+
+The PR keeps two new calibrations: `DENSE_AIR_BAR` and
+`ICE_WORLD_MIN_OCEANS`. The spec's 2d-4 section and study table, and
+the pages `planet-atmospheres.md` and `planet-interiors.md`, record the
+decisions; the spec no longer credits Myhre et al. 1998 with the 286 to
+290 K window.
 
 ## Searched and not found
 
