@@ -85,9 +85,8 @@ b T⋆² + c T⋆³ + d T⋆⁴`, `T⋆ = T_eff − 5780 K`, 2600 to 7200 K:
   albedo at the maximum greenhouse only as a curve (Fig. 5b, against
   pCO₂, under a 273 K surface, 1 to 35 bar of CO₂, minimum "at ∼8
   bar"); no table or sentence gives a number. Legacy's 0.417 is a
-  digitisation of that figure (legacy #523, task 7.3). It stays a
-  `Source:` "Fig. 5b, digitised", with ± 0.04 the spread legacy gave
-  for the cover. The surface albedo of their outer-edge run is not
+  digitisation of that figure (legacy #523, task 7.3). It is not
+  ported as a bound (decision below). The surface albedo of their outer-edge run is not
   stated in the text (0.2 and 0.3 appear for other cases).
 - **The 1.535 ± 0.005 AU edge** is not Kopparapu's: it is what legacy's
   spectral column reached, frozen by the user's decision on #523, with
@@ -104,7 +103,14 @@ b T⋆² + c T⋆³ + d T⋆⁴`, `T⋆ = T_eff − 5780 K`, 2600 to 7200 K:
   The spec says Kopparapu's edges stay as bounds; the model misses them
   by 16 to 25 %, so a test from the source fails. The tests can only
   pin the departure (tier 2, a regression net) or move to the heavy
-  tier as a report: a decision for the user (open questions).
+  tier as a report.
+
+  **Decision (user, 2026-11-24):** a tier-3 heavy test against the
+  2014 fit, with the measured gap (+19 % in flux round the Sun on
+  legacy's column) documented as a departure, no bound frozen on the
+  code's output; legacy's pre-erratum bounds (0.42 albedo, 1.535 AU)
+  are not ported as bounds. The departure goes to an issue to file
+  (after #595).
 
 ### 2. `condense`
 
@@ -128,7 +134,8 @@ Fulchignoni et al. 2005, 0.49 ± 0.02). The rewrite has every curve
   (`volatiles::co2_saturation_pressure`) when the thermostat's or the
   maximum greenhouse's CO₂ would frost out. **NH₃** is frozen by the
   cold trap at the equilibrium temperature only (2d-1); no NH₃ liquid
-  curve is in `science`. The port keeps both as legacy had them.
+  curve is in `science`. The port keeps both as legacy had them (NH₃:
+  the user's decision of 2026-11-24).
 - **Titan's seas.** Titan's measured methane, 5.65 ± 0.18 % of 1.467
   bar, is 0.0829 ± 0.0026 bar; `methane_sea_vapour(93.65 K)` is 0.0845
   bar (derived, 0.5 × 0.1689 bar), 0.6 σ above. `condense` caps the air
@@ -206,7 +213,8 @@ season (e = 0.25) makes its orbit-mean temperature unobserved anyway.
 The alternatives keep Triton's albedo, (0.82, 0.57) or (0.85, 0.48),
 and put Pluto's albedo 1.4 to 1.9 σ out of its range. The numeric
 check in code: the model's Triton (its internal heat and thin air
-included) within 38 ± 1 K.
+included) within 38 ± 1 K. **Decision (user, 2026-11-24):** this pair,
+(0.75, 0.80).
 
 ### 4. The snowball calibration
 
@@ -242,7 +250,10 @@ model's Earth must draw. **Method.** With the rewrite's volcanism
 reference Earth at 1 AU needs to thaw, computed in code. With legacy's
 `d⊕` of 0.091 bar, `W` would be about 6.4 bar (derived), eight times
 0.8 bar: snowballs near Earth's orbit become about seven times rarer.
-A tier-1 test then checks Earth's chance within 0.013 to 0.016. As a
+A tier-1 test then checks Earth's chance within 0.013 to 0.016.
+**Decision (user, 2026-11-24):** the dated episodes only, `f⊕` =
+0.014, `W` about 6.4 bar by this method: snowballs become about seven
+times rarer near 1 AU than in legacy. As a
 cross-check, Walker's rate turns 6.4 bar into about 130 My of today's
 outgassing per temperate phase. `W` stays a `Calibration:`
 (Earth is the only planet whose snowballs are known); searched and not
@@ -428,8 +439,9 @@ goes that far is the builder's choice (no planet's surface is there).
   global one the 0-D model needs.
 - **The 210 ± 5 K bound**: no source found. The fact sheet gives
   ~214 K; 210 K is Mars's equilibrium temperature
-  (`habitable-zone.md`). Legacy's Mars reached 214.5 K. Proposed:
-  214 ± 5 K, `Source:` the fact sheet.
+  (`habitable-zone.md`). Legacy's Mars reached 214.5 K. **Decision
+  (user, 2026-11-24):** 214 ± 5 K, `Source:` the fact sheet, with the
+  test air above.
 - **Earth** 288 K ("Average temperature: 288 K (15 C)", fact sheet);
   **Titan** 93.65 ± 0.25 K (Fulchignoni et al. 2005, already in
   `test_points.rs`); **Venus** pinned at 577 ± 5 K as is (#594).
@@ -461,13 +473,13 @@ Updated: `planet-atmospheres.md`, `plate-tectonics.md`, `volcanoes.md`.
 | Item | Legacy | Value for 2d-3a | Tag | Source, reach |
 | --- | --- | --- | --- | --- |
 | Outer-edge fit | 2014 set in `habitable_fluxes`; 2013 v2 in tests | 0.356, 6.171e-5, 1.698e-9, −3.198e-12, −5.575e-16 | `Source:` | Kopparapu et al. 2014 (read) |
-| Albedo at the maximum greenhouse | 0.42 ± 0.04 | same | `Source:` (figure, digitised) | Kopparapu et al. 2013 Fig. 5b (read) |
-| Outer edge round the Sun | 1.535 ± 0.005 AU | the model's, +19.2 % over 2014 | regression net | user decision #523 |
+| Albedo at the maximum greenhouse | 0.42 ± 0.04 | not a bound | | Kopparapu et al. 2013 Fig. 5b only (read) |
+| Outer edge round the Sun | 1.535 ± 0.005 AU | tier-3 test against the 2014 fit, gap a departure | | user decision 2026-11-24 |
 | `condense` | N₂, CH₄ | same | `Definition:` | phase equilibrium; `SEA_METHANE_SHARE` study 24 |
 | `N2_ICE_EMISSIVITY` | 0.89, calibration | 0.80 | `Source:` | Lellouch et al. 2011 via Meza et al. 2019 (read) |
 | `FROST_ALBEDO` | 0.75, calibration on Pluto | 0.75 | `Calibration:` on Triton's 38 ± 1 K | Tryka et al. 1993, 1994 (records) |
 | Snowball target | "a tenth" | 0.014 (0.013-0.016) | target of a calibration | Hoffman et al. 2017 (read) |
-| `SNOWBALL_WARM_BAR` | 0.8 bar | refit, about 6.4 bar with legacy's `d⊕` | `Calibration:` | method above |
+| `SNOWBALL_WARM_BAR` | 0.8 bar | refit, about 6.4 bar with legacy's `d⊕` (about 7× rarer snowballs near 1 AU) | `Calibration:` | method above |
 | `A_rg` | | `1 − 4F/(S_rg S₀)` | `Definition:` | |
 | `REFERENCE_ALBEDO` | 0.3 | not ported; `SOLAR_IRRADIANCE` | `Definition:` | IAU 2015 B3 |
 | `RUNAWAY_ALBEDO` | (0, 0.9) | same | `Definition:` (guard) | |
@@ -481,7 +493,7 @@ Updated: `planet-atmospheres.md`, `plate-tectonics.md`, `volcanoes.md`.
 | Locked ice sunlit share | | `max(0, 2a − 1)²` | `Definition:` | geometry |
 | Rotation criterion | | none; flag "locked" only | | searched, not found |
 | Mars test air | `MARS_CO2_FACTOR` | 6.36 mbar, 95.1 % CO₂, 2.59 % N₂, 0.16 % O₂ | `Source:` | NASA Mars fact sheet (read) |
-| Mars bound | 210 ± 5 K | 214 ± 5 K proposed | `Source:` | NASA Mars fact sheet (read) |
+| Mars bound | 210 ± 5 K | 214 ± 5 K | `Source:` | NASA Mars fact sheet (read) |
 | Reducing-air fallback | `METHANE_TRIPLE_BAR` | methane saturation at its triple point | `Definition:` | Setzmann & Wagner 1991 |
 | Solver constants | unlabelled | 9 `Calibration:`, 8 `Definition:` | | rule of #648 |
 
@@ -508,18 +520,23 @@ over the design's limit of two: reported to the user before the code.
 - Legacy's Triton pair (0.75, 0.89) puts Triton at 37.0 K, not 38 K,
   without its internal heat (derived).
 
-## Open questions
+## Decisions (user, 2026-11-24)
 
-- Snowball target: the dated 1.4 % alone, or with an assumed
-  Paleoproterozoic episode (with one of the Sturtian's length, about
-  2.6 %)?
-- The edge tests: tier-2 regression net on the model's edges, or a
-  heavy report against Kopparapu 2014?
-- The Mars bound: move to 214 ± 5 K?
-- `SNOWBALL_WARM_BAR` about eight times larger makes snowballs about
-  seven times rarer near 1 AU: acceptable for the generated worlds?
-- NH₃ stays frozen by the cold trap at the equilibrium temperature
-  only; an NH₃ liquid needs its own curve and study.
+- Snowball target: the dated episodes only, `f⊕` = 0.014 (0.013 to
+  0.016); `SNOWBALL_WARM_BAR` about 6.4 bar by the method of part 4;
+  snowballs about seven times rarer near 1 AU than in legacy.
+- Outer edge: a tier-3 heavy test against Kopparapu et al. 2014, the
+  gap (+19 % in flux) a documented departure in an issue to file; no
+  frozen bound on the code's output; the 0.42 albedo and 1.535 AU are
+  not ported as bounds.
+- Mars: 214 ± 5 K (NASA fact sheet), test air 6.36 mbar, 95.1 % CO₂,
+  2.59 % N₂, 0.16 % O₂.
+- Triton: `FROST_ALBEDO` 0.75 (`Calibration:` on Triton's 38 K) and
+  `N2_ICE_EMISSIVITY` 0.80 (`Source:` Lellouch et al. 2011 via Meza et
+  al. 2019).
+- NH₃: frozen by the cold trap only, as in legacy.
+- The ten numerical `Calibration:` labels of part 6: reported, no
+  objection.
 
 ## Searched and not found
 
