@@ -551,6 +551,75 @@ over the design's limit of two: reported to the user before the code.
 - A source for the 210 K Mars bound.
 - The full texts of Hillier et al. 1990, 1991, Stansberry et al. 1996.
 
+## After execution (2026-11-24)
+
+What changed after this study was written, in the code and on the
+science page (`planet-atmospheres.md`, "The climate solver of the
+rewrite"). The page and the code agree; where this study disagrees with
+the list below, the list holds.
+
+- **`SNOWBALL_WARM_BAR`**: 12.4 bar, not "about 6.4 bar". The rewrite's
+  solver gives `d⊕` = 0.1788 bar (thaw 0.180748 bar at 13 steps, frozen
+  at 0.001986 bar), twice legacy's 0.091 bar; with volcanism 0.506064
+  (`rate⊕` 1.012128), `W` = 12.44, kept to three figures as 12.4 bar. An
+  earlier pass at 12 thaw steps gave 12.5 bar. Earth's chance is
+  0.01404, inside Hoffman et al. 2017's 0.013 to 0.016. By Walker et
+  al. 1981's rate (1 bar in 20 My) 12.4 bar is about 250 My of today's
+  outgassing per temperate phase, not "about 130 My".
+- **`THAW_STEPS`**: 13, not 12. At 16 steps Earth's thaw CO₂ moves by
+  +0.165 % from 12 steps and +0.063 % from 13 (0.180932, 0.180748 and
+  0.180634 bar), so 13 is the smallest count under the 0.1 % row.
+- **Number of `Calibration:` labels in part 6**: ten, as the table and
+  the decisions say, not nine; the summary line "9 Calibration, 8
+  Definition" is stale.
+- **`A_rg`** (part 5): about 0.23 round the Sun and 0.07 to 0.34 over
+  the fit (0.2302 at 5772 K, 0.0674 at 2600 K, 0.3432 at 7200 K), on the
+  rewrite's 289.7 W/m² plateau, not about 0.247 and 0.087 to 0.357 on
+  283.5 W/m².
+- **The outer-edge gap** (part 1 and the decisions): measured on the
+  rewrite's column, +22.9 % in flux round the Sun (1.513 AU), +24.0 % at
+  4500 K and +19.9 % at 3300 K, not +19 % on legacy's column. The tier-3
+  test is `outer_edge_against_kopparapu_2014`; the cause stays in #595.
+- **The N₂ vapour pressure** (part 2): the Antoine curve is gone. The
+  rewrite uses Span et al. 2000's ancillary (eq. 4,
+  `volatiles::nitrogen_saturation_pressure`), within 0.021 % of the
+  paper's table from 63.151 to 120 K. It leaves a 0.27 % step at 63.14 K
+  against the liquid curve (0.056 % from the two triple pressures, the
+  rest the curve's slope); Angus's switch is kept.
+- **`CH4_OPACITY`** (part 7): 15.1, which puts Titan's column at
+  93.60 K.
+- **Titan's validation** (parts 2 and 10): runs on the measured air plus
+  a 0.5 bar methane surplus. The reference Titan settles at 104.8 K
+  because its upstream nitrogen inventory is 2.876 bar against 1.384 bar
+  measured (#679).
+- **Earth's 280 ppm check**: runs on the measured air. Its O₂ comes from
+  life, so the O₂ re-solve of the reference air waits for 2d-4 (#659).
+- **The column's clear-sky OLR** on measured air is +7 W/m² over CERES
+  (274.9 against 267.9 W/m²): #680.
+- **The Frozen state's plates condition** (`branches.rs`, `solve_with`):
+  a body is Frozen only with plates; the study did not record it.
+- **The late-Archean absolute window** (270 to 290 K, legacy's) is
+  dropped: no source was found. The sourced warming is kept, band 3 to
+  6 K around Goldblatt et al. 2009's 4 to 5 K 1-D range.
+- **The nitrogen triple-point sweep** (part 2): the rewrite is bistable
+  there, 59.77 K (frost) against 63.15 K (liquid) at +0.24 % of flux,
+  not legacy's 1 K band; the test explains the jump by the phases'
+  albedo and emissivity instead of bounding it.
+- **#593 lever 2** (one maximum-greenhouse search per body): the off
+  path now reproduces legacy and the departure is measured at 0 K and
+  0.0000 AU on the outer edge, 4e-11 K at 9.57 AU, on Earth under
+  Titan's methane. No regulated body has a condensing air: 288 K is
+  above the critical points of methane and nitrogen.
+- **Venus's 577 K pin** moves from tier 1 to the tier-2 net in 2d-4: it
+  is the model's own output (#594), and tier 1 keeps the sourced Bond
+  albedo 0.76 ± 0.05 and the absence of liquid.
+- **`THERMOSTAT_TOLERANCE`** (part 6): the criterion is the temperature
+  under 0.01 K only; the 0.1 % on Earth's CO₂ is the tolerance's own
+  size (1e-3 in `ln CO₂`).
+- **Sources**: Lellouch et al. 2011 is *Icarus* 214, 701 (Pluto's and
+  Charon's thermal properties from Spitzer); Tryka et al. 1994 is
+  *Icarus* 112, 513 (nitrogen ice on Pluto).
+
 ## Sources
 
 - Buratti, B. J. et al. 2017, Global albedos of Pluto and Charon from
