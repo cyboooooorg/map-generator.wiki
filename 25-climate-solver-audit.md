@@ -109,8 +109,7 @@ b T⋆² + c T⋆³ + d T⋆⁴`, `T⋆ = T_eff − 5780 K`, 2600 to 7200 K:
   2014 fit, with the measured gap (+19 % in flux round the Sun on
   legacy's column) documented as a departure, no bound frozen on the
   code's output; legacy's pre-erratum bounds (0.42 albedo, 1.535 AU)
-  are not ported as bounds. The departure goes to an issue to file
-  (after #595).
+  are not ported as bounds. The departure is held by #595.
 
 ### 2. `condense`
 
@@ -526,7 +525,7 @@ over the design's limit of two: reported to the user before the code.
   0.016); `SNOWBALL_WARM_BAR` about 6.4 bar by the method of part 4;
   snowballs about seven times rarer near 1 AU than in legacy.
 - Outer edge: a tier-3 heavy test against Kopparapu et al. 2014, the
-  gap (+19 % in flux) a documented departure in an issue to file; no
+  gap (+19 % in flux) a documented departure held by #595; no
   frozen bound on the code's output; the 0.42 albedo and 1.535 AU are
   not ported as bounds.
 - Mars: 214 ± 5 K (NASA fact sheet), test air 6.36 mbar, 95.1 % CO₂,
