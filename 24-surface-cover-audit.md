@@ -462,6 +462,48 @@ values change: `ICE_SHEET_KM` 1.5 → 1.94 km and `LAVA_K` 1400 → 1673 K.
 - The mean thickness and area of Mars's polar layered deposits (Plaut
   et al. 2007's full text).
 
+## Addendum: ice weighted by sunlight (decision of 2026-11-24)
+
+Part 6 sets the share `1 − x_s` of the disc colder than the ice line,
+and the ground albedo counted that ice by area. A polar cap receives
+less light than its area: counted by area, Earth's ground came out at
+0.165 against the 0.122 of CERES under clear skies, and its Bond albedo
+at 0.314 against 0.29 to 0.31.
+
+**Decision, option A.** `Cover` keeps the area shares, which the map
+reads; the ground albedo counts the ice by the annual-mean insolation
+`S(x) = 1 + s₂ P₂(x)`, whose mean over the disc is 1. The ice's sunlit
+share is `∫_{x_s}^{1} S dx = (1 − x_s) + (s₂/2)(x_s − x_s³)` (a
+definition, the integral of `P₂`). Why: it fixes the bias where it
+comes from, the geometry, without refitting `ICE_LINE_K` or
+`ICE_ALBEDO`, which part 6 and part 4 source or calibrate on other
+data; and the coefficient has a closed form in the obliquity, so every
+planet gets its own.
+
+- **Coefficient.** Nadeau & McGehee 2021 (full text read, arXiv) write
+  the annual-mean insolation of a rapid rotator as
+  `Σ A₂ₙ P₂ₙ(cos β) P₂ₙ(x)` (Theorem 1.1), first terms
+  `1 − (5/8) P₂(cos β) P₂(x)` (eq. 39). So `s₂ = −(5/8) P₂(cos β)`:
+  −0.625 at 0°, −0.477 at 23.44°, +0.3125 at 90°. Nadeau & McGehee 2017
+  (full text read, arXiv) give the same term.
+- **Earth.** North's −0.482 is the same term at β = 23° (Nadeau &
+  McGehee 2021, § 6.1); at 23.44° it is −0.477. At 288 K
+  (`x_s = 0.898`) the cap covers 10.2 % of the area and receives 6.06 %
+  of the light (derived).
+- **Truncation at `P₂`.** No published error for a polar cap share was
+  found; Nadeau & McGehee 2021 call the second degree "sufficient for
+  Earth's obliquity" and note the slow convergence at the poles.
+  Integrating their eq. (1) numerically (derived): Earth's cap receives
+  5.80 %, so `P₂` overstates it by 4.4 %; by 24 % at β = 0° (`P₂`
+  keeps 0.375 at the pole, the exact value is 0), by 2 % at 90°.
+- **Limits, for 2d-3.** The distribution holds for a spin period much
+  shorter than the year. Eccentricity scales the magnitude by
+  `(1 − e²)^(−1/2)` and leaves the shape unchanged (Nadeau & McGehee
+  2017, eqs. 1 and 2). A slow or tidally locked rotator has no zonal
+  annual mean. Between 47° and 63° of obliquity (117° to 133°) the
+  insolation has a "W" shape that the degree two misses (the degree six
+  is the first to catch it).
+
 ## Sources
 
 - Bailey, J., Ahlsved, L. & Meadows, V. S. 2011, The near-IR spectrum of
@@ -523,6 +565,12 @@ values change: `ICE_SHEET_KM` 1.5 → 1.94 km and `LAVA_K` 1400 → 1673 K.
   (abstract).
 - Moore, W. B. & Webb, A. A. G. 2013, Heat-pipe Earth, Nature 501, 501,
   doi:10.1038/nature12473 (through `science::relief::volcanoes`).
+- Nadeau, A. & McGehee, R. 2017, A simple formula for a planet's mean
+  annual insolation by latitude, Icarus 291, 46,
+  doi:10.1016/j.icarus.2017.01.040, arXiv:1510.04542 (read).
+- Nadeau, A. & McGehee, R. 2021, Approximating annual mean incoming
+  solar radiation, J. Math. Anal. Appl., 125129,
+  doi:10.1016/j.jmaa.2021.125129, arXiv:1810.10081 (read).
 - NASA NSSDC fact sheets: Earth, Moon, Mercury, Mars (read).
 - Niemann, H. B. et al. 2010, Composition of Titan's lower atmosphere
   and simple surface volatiles as measured by the Cassini-Huygens probe
