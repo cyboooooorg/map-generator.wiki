@@ -38,8 +38,10 @@ What "reached" means here, per source:
 - **Data read**: Zeng's mass-radius tables (the MgSiO₃ and Earth-like
   tables of the site Turbet et al. point to, footnote 2).
 - **Not reached**: the A&A HTML of Turbet et al. 2020 (403 to scripts;
-  arXiv v3 says it is the "final version published in A&A");
-  Turbet et al. 2019 (the radius inflation's first paper, not needed).
+  arXiv v3 says it is the "final version published in A&A").
+- **Read later, Appendix A** (after the end-of-branch review, for the
+  stellar spectrum): Turbet et al. 2019 (arXiv:1906.03527), the radius
+  inflation's first paper, whose model Turbet et al. 2020 use.
 
 Numbers marked "derived" were computed here (a short Python script of
 Eqs. 2 and 3 with Table 2, kept out of the repository), not read.
@@ -208,14 +210,34 @@ G = 6.67e-11. The rewrite has `constants::MOLAR_GAS_CONSTANT` (exact),
 `constants::GRAVITATIONAL_CONSTANT` (6.67430e-11); they move `z` by under
 0.1 % (derived). Use the rewrite's.
 
+**The stellar spectrum** (added after the end-of-branch review). Turbet
+et al. 2020 compute their fits with the model of Turbet et al. 2019
+(§ 2.1: "For more details on the model, we refer the reader to Appendix
+A of Turbet et al. (2019)"); the 2020 paper itself names no spectrum.
+Turbet et al. 2019, Appendix A (read): "For the radiative transfer
+calculations, the Sun (assumed to be the host star) is assumed to
+remain fixed, at a zenith angle of 60°", and `S_eff = OLR / ((1 − A_p)
+F⊕)`, `A_p` the planetary albedo under that light. So Eq. 3's `S` is a
+flux of Sun-like light. The 2020 paper gives no correction for other
+stars: it applies its relations to TRAPPIST-1 (§ 3.2), an ultra-cool
+star, and says only that the runaway limit "depends on the type of host
+star" (Appendix D, step 3). The rewrite feeds Eq. 3 the plain sum of its
+sources' fluxes (`interior::steam_interior`, `sources.total_flux()`),
+whatever their spectra: a steam world round a cool star, such as the
+#492 body's 2400 K M9V, reads a fit made for the Sun's light. A
+documented departure (the reader's page, "The stellar spectrum").
+
 **The thickness cap.** `1/z` reaches 0 when `R T ln(P_surf/P_t)/(M g) =
 R_core`: the isothermal envelope is unbound, the "U-shape" of § 3.1
 where "the upper atmosphere becomes gravitationally unbounded" and
 "efficient atmospheric escape mechanisms should take place"; C.9 "does
 not hold for inflated atmospheres". Legacy caps `z` at `R_core`, which
 binds from half that depth. `Calibration:`, kept. It binds inside the
-paper's grid: a 0.3 M⊕ silicate core with 5 % water has `z` = 1.30
-R_core at 30 S⊕ (derived). Searched and not found: a published
+paper's grid: on the worked example's core below (0.3 M⊕, 0.750 R⊕,
+5 % water), Eq. 2 gives a bound `z` of 1.18 `R_core` at 10 S⊕ and 1.73
+`R_core` at 30 S⊕, the cap binding from about 5.7 S⊕ (derived, with
+the rewrite's constants; an earlier draft of this study gave 1.30
+`R_core` at 30 S⊕). Searched and not found: a published
 thickness, radius or Jeans-type criterion past which a steam envelope
 stops being bound, in Turbet et al. 2020, Aguichine et al. 2021 and
 Pierrehumbert 2023.
@@ -234,8 +256,10 @@ give (derived):
 | 0.05/1.05 | 1 | 889 K | 16 kbar | 0.471 R⊕ | 1.221 R⊕ |
 | 0.05 | 1.5 | 950 K | 17 kbar | 0.527 R⊕ | 1.277 R⊕ |
 
-and 1.95 m/s² at the transit radius. "Around 1.2 R⊕" and "∼2 m s⁻²"
-are met. Legacy's 1.17 R⊕ came from its own rock radius. This is a
+and 2.05 m/s² at the transit radius for the whole planet's mass,
+0.3/0.95 M⊕ (Appendix D: `M_planet = M_core/(1−x)`), 1.95 m/s² for the
+core's mass alone (derived). "Around 1.2 R⊕" and "∼2 m s⁻²" are
+met. Legacy's 1.17 R⊕ came from its own rock radius. This is a
 tier-1 test with a source that does not go through the model's
 interior: Zeng's 0.750 R⊕ core in, about 1.2 R⊕ out.
 
@@ -320,19 +344,21 @@ rewrite's interior. A later issue can add it for hot water-rich planets
 
 | Legacy test | Bound | Sourced? | Tier |
 | --- | --- | --- | --- |
-| `a_wet_surface_past_the_moist_limit_boils` (`climate.rs:3289`) | Earth's air and ocean: no boil at 1.0 AU, boil at 0.9 AU; a runaway does not boil; 1e-4 bar does not boil | yes: Earth keeps its oceans (observation); 0.9 AU is 1.23 S⊕, past Kopparapu et al. 2014's 1.107 S⊕ (`habitable::runaway_flux`); the runaway case is the definition; the trace is the property of part 1 | 1 |
+| `a_wet_surface_past_the_moist_limit_boils` (`climate.rs:3289`) | Earth's air and ocean: no boil at 1.0 AU, boil at Venus's orbit, 0.723 AU (1.91 S⊕; legacy's 0.9 AU); a runaway does not boil; 1e-4 bar does not boil | yes: Earth keeps its oceans (observation); Kasting 1988 § 3a, Fig. 7 (a wet Venus runs away), past Kopparapu et al. 2014's 1.107 S⊕ (`habitable::runaway_flux`). Not 0.9 AU (1.23 S⊕): the model's boil threshold is 1.268 S⊕ (absorbed 299.43 W/m²), about 15 % over Kopparapu's (#680), so the verdict there would read the gap; the runaway case is the definition; the trace is the property of part 1 | 1 |
 | `a_trace_of_water_does_not_boil_a_temperate_planet` (`classify.rs:504`) | not runaway, under 400 K | the "no boil" is the property; 400 K is a loose bound of the model | 1, as a property |
 | `a_cool_small_planet_does_not_boil` (`classify.rs:523`) | not boiled, all water kept | property (absorbed far under the plateau) | 1 |
-| `a_boil_that_escapes_all_its_water_ends_dry` (`classify.rs:568`, F0V at 1.28 S⊕) | boils under its star's insolation limit, ends dry | the boil is a property (absorbed light over the body's own plateau, which can be built in the test); "kept 0" is the model's escape | property 1; "kept 0" tier 2 |
+| `a_boil_that_escapes_all_its_water_ends_dry` (`classify.rs:568`, F0V at 1.28 S⊕ in legacy, 1.2963 S⊕ in the rewrite) | boils under its star's insolation limit (1.2964 S⊕), ends dry | the boil is a property (absorbed light, 300.785 W/m², over the saturated column's peak, 299.2 W/m²); legacy's 1.28 S⊕ lies under the model's threshold (#680); "kept 0" is the model's escape | property; tier 3 in the rewrite (a full boil loop), "kept 0" a regression net |
 | `a_boil_whose_leftover_recondenses_keeps_its_ocean` (`classify.rs:652`) | boiled, not runaway, 0 < kept < 1e-3 of the water | the rule of part 1; the numbers are the model's | property 1 |
 | `a_steam_runaway_weighs_only_the_water_it_kept` (`classify.rs:789`) | `before_steam` set | definition (mass balance) | 1 |
-| `the_492_super_earth_is_a_steam_world` (`classify.rs:921`) | steam world; h2o > 1e5 bar; T > 1000 K; T_eq 258-280 K; top layer Steam; condensed 1.6-1.7 R⊕; steam radius > condensed and > 1.61 | T > 1000 K is under every source's post-runaway temperature (Barnes et al. ~1400 K, Kasting ~1500 K, Goldblatt ~1600 K); "steam radius > condensed" is Turbet § 3.1; T_eq is a definition of the star and orbit; h2o > 1e5 bar follows from the water kept; 1.6-1.7 R⊕ and 1.61 R⊕ are the old code's output | properties 1; 1.61 and 1.6-1.7 tier 2 |
+| `the_492_super_earth_is_a_steam_world` (`classify.rs:921`) | steam world; h2o > 1e5 bar; T > 1000 K; T_eq 258-280 K; top layer Steam; condensed 1.6-1.7 R⊕; steam radius > condensed and > 1.61 (the rewrite: radius over the dry core's, 1.643 against its condensed twin's 1.655 R⊕ and its core's 1.454 R⊕, #684) | T > 1000 K is under every source's post-runaway temperature (Barnes et al. ~1400 K, Kasting ~1500 K, Goldblatt ~1600 K); "steam radius > condensed" is Turbet § 3.1; T_eq is a definition of the star and orbit; h2o > 1e5 bar follows from the water kept; 1.6-1.7 R⊕ and 1.61 R⊕ are the old code's output | properties 1; 1.61 and 1.6-1.7 tier 2 |
 | `a_thick_steam_runaway_settles_past_the_end_of_the_plateau` (`climate.rs:3978`, 30 % water, 0.7 AU) | h2o > 1e5 bar, 1500 to 2500 K, no liquid | yes, as an envelope: Kasting 1988 (over 1500 K for a full ocean), Goldblatt et al. 2013 (a stable steam state from about 1600 K), Boukrouche et al. 2021 § 4.3 (1835 to 1853 K under 311 W/m², 2364 to 2451 K under 1343 W/m², at 260 bar). The body absorbs about 520 W/m² (derived, 2.04 S⊕ under an albedo near 0.25), between the two. It extrapolates Boukrouche's 295 bar to 1.6e5 bar, which their Fig. 9 (constant past ~295 bar) allows | 1 |
 | `thin_steam_over_rock_stays_a_runaway_greenhouse` (`classify.rs:1037`) | no steam world, no Steam layer | property of the line (its steam is far under 220 bar whichever line) | 1 |
 | `a_hot_icy_moon_is_no_steam_world_without_a_deep_column` (`classify.rs:1060`) | Europa at 0.3-0.7 AU | property of the line | 1 |
 | `steam_inflates_the_radius_with_the_water_share` (`interior.rs:738`) | radius grows with the share; mass and gravity consistent | Eq. 2 (monotone in `x`); definition | 1 |
 | `steam_replaces_the_condensed_water_layer` (`interior.rs:762`) | layers Iron, Rock, Steam; masses sum to 4.78 | definition | 1 |
 | New: Turbet's worked example | 1.2 R⊕ ± 5 % on a 0.750 R⊕, 0.3 M⊕ core with 5 % water at 1 S⊕ | Turbet et al. 2020 § 3.1, Zeng's table | 1 |
+| New: a steam world larger than its condensed twin (`a_steam_world_is_larger_than_its_condensed_twin`) | 5 M⊕, 3 % water, 1 S⊕: the steam world's radius over the condensed twin's | Turbet et al. 2020 § 3.1 (property), inside the structures of § 2.1 (27 bar to 270 kbar), past § 2.2's 27 kbar | 1 |
+| New: the #492 body on its core (`the_492_steam_world_stands_on_its_core`) | radius over the dry core's outer radius | Turbet et al. 2020 § 3.1 (the envelope adds to the core); outside the grid the condensed twin is larger (#684) | 1 |
 
 Tier 1 cannot build the #492 system itself (no system generated
 outside the shared references); the properties above run on a body
@@ -353,6 +379,15 @@ gravity". In the rewrite this is less of a departure than in legacy:
   is the one the paper uses. Legacy ran the climate on the condensed
   planet instead (#492: 1.775 g⊕ condensed against 1.93 g⊕ at the core,
   derived).
+- **A steam world formed with a water layer is a departure.** The
+  above holds for a water world past the laws (formed at 355 K or more,
+  about 3.6 S⊕ and over). A steam world formed with a water layer
+  (under 355 K, as near the runaway limit) has the condensed water
+  world for its bulk, so its climate reads the condensed planet's
+  gravity, not the core's: for the #492 body about 1.78 g⊕ (4.78 M⊕ at
+  legacy's condensed 1.64 R⊕) against 1.93 g⊕ at its core (4.22 M⊕ at
+  Zeng's 1.48 R⊕), some 8 % lower (derived). A documented departure
+  (the reader's page, "The climate under the envelope").
 - What the climate does not see is the lower gravity at the radiating
   level: about 1.65 g⊕ at the #492 body's transit radius against 1.93 at
   its core (derived, 15 % lower). The limiting outgoing radiation "is
@@ -390,7 +425,7 @@ gravity". In the rewrite this is less of a departure than in legacy:
 | `R`, `M_H₂O`, `G` | own constants | the rewrite's | `Definition:` / `Source:` (existing) | |
 | Thickness cap | `R_core` | `R_core` | `Calibration:` | searched, not found |
 | Past ~10 % water, past 27 kbar | Turbet clamped | same | departure, documented | Turbet App. A; Aguichine et al. 2021 (read) |
-| Climate gravity | condensed body | the dry bulk (Turbet's `g_core`) | simplification at the radiating level, documented | Turbet Eqs. 1, 3, C.9; Pierrehumbert 2023 |
+| Climate gravity | condensed body | the dry bulk (Turbet's `g_core`) past the water laws; the condensed body for a steam world formed with a water layer (1.78 against 1.93 g⊕ for #492) | simplification at the radiating level; departure for a water layer; both documented | Turbet Eqs. 1, 3, C.9; Pierrehumbert 2023 |
 
 ## New calibrations
 
@@ -464,6 +499,17 @@ No other number of 2d-3b is a calibration: every other one is a
   branch when a stable steam state coexists, and no moist-greenhouse
   water loss. Their issues, and Aguichine et al. 2021's, are filed
   separately.
+- A regulated climate is judged too: legacy skipped a climate its
+  carbonate thermostat holds, taking the thermostat's balance (on the
+  climate's column at 288 K) for a wet one; `boils` now asks for a wet
+  balance on the saturated column whether the thermostat holds the
+  climate or not, so a regulated planet past the saturated column's
+  peak boils.
+- After the steam loss, the steam world line is read again on the
+  water kept: the envelope is built only if the kept steam still weighs
+  at least the critical pressure; otherwise the planet is a runaway
+  without an envelope. The climate is not solved again (its air holds
+  more water vapour than the water kept, a documented departure).
 
 ## Searched and not found
 
@@ -511,6 +557,10 @@ No other number of 2d-3b is a calibration: every other one is a
 - Pierrehumbert, R. T. 2023, The runaway greenhouse on subNeptune
   waterworlds, ApJ 944, 20, doi:10.3847/1538-4357/acafdf,
   arXiv:2212.02644 (read, § 1-2).
+- Turbet, M., Ehrenreich, D., Lovis, C., Bolmont, E. & Fauchez, T.
+  2019, The runaway greenhouse radius inflation effect, A&A 628, A12,
+  doi:10.1051/0004-6361/201935585, arXiv:1906.03527 (Appendix A read:
+  the climate model, run under the Sun's light).
 - Turbet, M., Bolmont, E., Ehrenreich, D., Gratier, P., Leconte, J.,
   Selsis, F., Hara, N. & Lovis, C. 2020, Revised mass-radius
   relationships for water-rich rocky planets more irradiated than the
