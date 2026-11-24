@@ -32,3 +32,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the share of a planet's bulk water at its surface](22-surface-water)
 - [Study: the air's photochemistry, audit for planet PR 2d-1](23-air-chemistry-audit)
 - [Study: the surface cover and the liquids, audit for planet PR 2d-2](24-surface-cover-audit)
+- [Study: the climate solver, audit for planet PR 2d-3a](25-climate-solver-audit)
