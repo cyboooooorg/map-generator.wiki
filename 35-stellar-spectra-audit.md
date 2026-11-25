@@ -348,8 +348,9 @@ pages' calibration sections say what was searched):
    the table's Sun gives Earth 0.2835, outside the Bond albedo test's
    0.0015 (`EARTH_BOND_TOLERANCE`). (0.2982 at the time of the study;
    0.29633 after the binning by overlap and main's #711.)
-2. `SNOWBALL_WARM_BAR` 10.3 bar (12.4 before): refitted on Earth's dated
-   snowball share, `d⊕` 0.1479 bar.
+2. `SNOWBALL_WARM_BAR` 10.2 bar (12.4 before): refitted on Earth's dated
+   snowball share, `d⊕` 0.1468 bar (with main's argon, #694), `W` 10.22,
+   Earth's chance 0.0140.
 3. `GAP_CLOSED` 0.80: the share of the black body's ultraviolet excess
    over TSIS-1 the table's Sun must remove (measured 82 % below 400 nm
    and 83 % below 300 nm).
