@@ -287,8 +287,10 @@ definitions.
   potassium 280 ppm, broadening counted as air, Mars and primordial
   argon left as departures); a full study of argon's frost before any
   code (this study).
-- To decide: the activity (recommended 1, the upper bound; Raoult's law
-  or the detailed balancing as the alternatives).
+- The user, 2026-11-25, after this study: the frost law is Xiao et
+  al. 2025's eq. 55, and argon condenses at activity 1 (the upper
+  bound; Raoult's law and the detailed balancing were the alternatives
+  not taken). Implemented in #694.
 
 ## Searched and not found
 

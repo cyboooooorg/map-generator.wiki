@@ -514,7 +514,10 @@ study 29b.
 - The frost: `science::volatiles::argon_saturation_pressure` and a third
   condensing gas in `science::surface::condense` (study 29b).
 
-**`timeline`**: `Gas::Ar` (`"ar"`), engine version bumped.
+**`timeline`**: `Gas::Ar` (`"ar"`). The engine version was meant to
+be bumped here; at implementation (#694) it stayed, since the chain is
+not wired to the stored outputs yet (#659) and the goldens did not
+move.
 
 **Tests** (expected values from the sources above):
 
@@ -526,7 +529,7 @@ study 29b.
 | 1 | the lid's share | 0.41 × 0.2 / 0.95 |
 | 1 | pure argon's dry slope | `R / c_p` = 0.400 within 1e-3 (NIST, `5/2 R`) |
 | 1 | Earth's dry air's molar heat capacity | 29.09 J/(mol·K) within 0.1 % (NIST at the fact sheet's shares) |
-| 1 | the column's Rayleigh depth of Earth's dry air with its argon | Bucholtz's 0.0972 within 0.5 % |
+| 1 | the column's Rayleigh depth of Earth's dry air with its argon | Bucholtz's 0.0972 within 0.6 % (the tolerance of the existing `earths_air_is_bucholtzs`, kept at implementation) |
 | 2 | reference Earth's argon | 0.0127 bar within 10 % |
 | 2 | reference Venus's argon | 4.03e17 mol within a factor of 2 |
 | 2 | reference Titan's argon | 1.121e16 mol within a factor of 3 |
