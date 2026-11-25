@@ -427,7 +427,8 @@ is where the model's valley is measured.
 - Mars (0.107 M⊕, 0.43 F⊕): ceiling 1.8e-4 (extrapolated with the
   bilinear cross term; 6.3e-5 with the rule implemented, see
   Decisions); the draw
-  already gives it at most 1e-4.
+  already gives it about 1.2e-4 (it interpolates to 1.19e-4 at
+  0.107 M⊕).
 
 **The reference planets** (derived; Tang's ceiling read at the mass
 without the envelope and the present flux; the GS19 reproduction run at

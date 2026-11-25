@@ -418,6 +418,10 @@ Derived values (numerical integration, `f_init` = 80 % columns):
 | 5 M⊕, 1 au, 1 M☉ | n/a | 0.78 |
 | 1 M⊕, 0.4 au, 0.5 M☉ | 0.95 | 0.48 |
 
+The table uses the 1.0 to 3.0 M☉ bin for a 1 M☉ host (the 0.2 to 1.0
+bin gives, for reading B, 0.978 for Earth, 0.34 at 0.4 au, 0.02 at 0.2
+au and 0.62 for 5 M⊕ at 1 au; derived).
+
 At 1 au round the Sun both readings say what Lammer et al. 2014 and 2021
 infer: an Earth almost always finishes after the gas. They differ close
 in and with the host. Reading A puts more late planets round low-mass
@@ -433,9 +437,11 @@ probability; the envelope draw stays the only place that draws:
 2. `envelope_fraction` takes the probability in its regime 0.1 to 5 M⊕.
    It draws its first uniform as today, then a second uniform from the
    same sub-seed, consumed in every regime (the stream stays
-   independent of the mass). If the second is under `p_late`, the
-   fraction is `0`; otherwise the log-uniform Lammer value from the first
-   uniform, bit-identical to today's.
+   independent of the mass), but compares it only for 0.1 to 5 M⊕ inside
+   the ice line (without that, an ice giant at 20 au would lose its
+   envelope). If the second is under `p_late`, the fraction is `0`;
+   otherwise the log-uniform Lammer value from the first uniform,
+   bit-identical to today's.
 3. The trace records `p_late` as a node caused by the mass, orbit and
    host, and the flag (formed after the gas) as a drawn leaf; the
    envelope fraction's cause is the flag. Nothing else recomputes it.
@@ -493,10 +499,10 @@ lands late depends on the second uniform; it was not run.
 | --- | --- | --- | --- |
 | Disc lifetime | Weibull by host bin: (2.03, 10.21 Myr) under 0.2 M☉, (2.55, 9.40) 0.2-1.0, (1.73, 6.10) 1.0-3.0 | `Source:` | Pfalzner et al. 2026, Table 2, `f_init` = 80 % (read) |
 | Hosts above 3 M☉ | the 1-3 M☉ bin | `Calibration:` | none found; Mamajek 2009, Ribas et al. 2015 only say shorter |
-| Completion time at 1 M⊕, 1 au, 1 M☉ | log-normal, median 51 Myr | `Source:` (derived) | Kokubo & Genda 2010, Table 1 (read); Raymond et al. 2007 Fig. 5, 2014 Table 1 agree |
+| Completion time at 1 M⊕, 1 au, 1 M☉ | log-normal, median 51 Myr | `Calibration:` | Kokubo & Genda 2010, Table 1 (read), for a whole system (largest planet 1.18 M⊕ at 0.79 au; moved with the scaling below to 1 M⊕ at 1 au it would be about 108 Myr); Raymond et al. 2007 Fig. 5 (50 Myr) and 2014 Table 1 (about 50 Myr) agree with 51 |
 | Its spread | σ_ln = 0.84 | `Source:` (derived) | Kokubo & Genda 2010, Table 1 |
-| Scaling, reading B | `(M_p/M⊕)^(−1) (a/1 au)^(5/2) (M⋆/M☉)^(−1/2)` | `Source:` (derived) | Raymond, Scalo & Meadows 2007, § 3.2 and abstract (read) |
-| Scaling, reading A | `(a/1 au)^(3/2) (M⋆/M☉)^(−3/2)` | `Source:` (derived) | same |
+| Scaling, reading B | `(M_p/M⊕)^(−1) (a/1 au)^(5/2) (M⋆/M☉)^(−1/2)` | `Calibration:` | Raymond, Scalo & Meadows 2007, § 3.2 and abstract (read); the form is theirs, its use off the habitable zone and with the annulus's mass is not |
+| Scaling, reading A | `(a/1 au)^(3/2) (M⋆/M☉)^(−3/2)` | `Calibration:` | same, with a disc profile `Σ ∝ a^(−1) M⋆` |
 | `p_late = P(T_G > T_d)` | independent times, giant-impact completion | `Calibration:` | no paper gives the probability |
 | Domain | 0.1 to 5 M⊕, inside the ice line | `Calibration:` | the sources are all inner-disc terrestrial planets |
 | Envelope of a late planet | `0` | `Definition:` | every published value is under `MIN_ENVELOPE` (Lammer et al. 2021; Lee & Connors 2021) |
@@ -519,6 +525,11 @@ it brings these:
    mass is proportional to its annulus's disc mass.
 3. **The domain**: 0.1 to 5 M⊕ and inside the ice line.
 4. **Hosts above 3 M☉** read with the 1-3 M☉ bin, and the bins as steps.
+5. **The anchor of 51 Myr.** Kokubo & Genda's time is for a whole system,
+   not for a 1 M⊕ planet at 1 au (derived: moved with the scaling of
+   reading B, their largest planet of 1.18 M⊕ at 0.79 au gives about
+   108 Myr). 51 Myr is kept because Raymond et al. 2007 (50 Myr, Fig. 5)
+   and 2014 (about 50 Myr, Table 1) give the same for Earth.
 
 ## Contradictions found
 
@@ -554,6 +565,12 @@ it brings these:
 - **Lammer's grid off its case.** The Lammer et al. 2014 range is for a
   core at 1 au round a Sun-like star; the draw uses it at any orbit and
   host. Already a limitation of the draw; not new here.
+
+## Decisions (user)
+
+The user, 2026-11-25: record the gap as a departure and adopt no law;
+the code does not change. The open questions below stay as the outline
+of what a future law would rest on, with the calibrations above.
 
 ## Open questions for the user
 
