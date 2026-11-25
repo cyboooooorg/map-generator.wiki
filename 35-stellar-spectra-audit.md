@@ -350,9 +350,31 @@ sourced data, the band edges a definition.
   PR 2d-4's state; on main the reference Earth gives 0.2953 at 288 K and
   287.11 K at 280 ppm.
 
-## Decisions
+## Decisions (user)
 
-Open for the user (the study's recommendations in the report).
+Decided by the user on 2026-11-25, on the study's recommendations:
+
+1. **Library**: PHOENIX-ACES-AGSS-COND-2011 below 12 000 K, ATLAS9
+   `ck04models` above.
+2. **The Sun** comes from the library (one code path for every star);
+   TSIS-1 HSRS is the test's reference.
+3. **Data**: the binned band shares are shipped with full citation; the
+   raw spectra never are.
+4. **Metallicity** is read now (T_eff and [M/H]).
+5. **Order**: study 33 (#654), then 35 (#655), then 34 (#653, the ozone
+   shortwave with the #705 refit), then 36 (#703).
+6. **The light outside 0.2-5 µm** of hot hosts gets its own issue, filed
+   by the main session.
+7. **`CLOUD_ALBEDO`**: #705 refits it on the climate's own ground
+   (0.1445). This change refits it only if its tests need it to stay
+   honest.
+8. **The TSIS-1 test's tolerance**: two assertions, each a
+   `Calibration:` on what was measured here. (a) The library Sun closes
+   at least 80 % of the black body's gap to TSIS-1 on the shares below
+   400 nm and below 300 nm (measured 82 %: (12.31 − 8.92) / (12.31 −
+   8.19) and (2.99 − 1.37) / (2.99 − 1.03)). (b) Earth's clear-sky
+   albedo under the library Sun lies within 0.003 of its value under
+   TSIS-1 (measured 0.0023).
 
 ## Searched and not found
 
