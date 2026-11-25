@@ -464,7 +464,7 @@ Searched on 2026-11-25:
 - France, K. et al. 2016, ApJ 820, 89, doi:10.3847/0004-637X/820/2/89
   (MUSCLES).
 - Freidenreich, S. M., Ramaswamy, V. 2005, J. Geophys. Res. 110,
-  D17105, doi:10.1029/2004JD005471.
+  doi:10.1029/2004JD005471.
 - Hogan, R. J., Matricardi, M. 2020, Geosci. Model Dev. 13, 6501,
   doi:10.5194/gmd-13-6501-2020 (CKDMIP).
 - Husser, T.-O. et al. 2013, A&A 553, A6, doi:10.1051/0004-6361/201219058
