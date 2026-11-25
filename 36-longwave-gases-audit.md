@@ -368,6 +368,51 @@ statement came through its abstract).
    `CH4_NEAR_IR_HALF_BAR`? *Recommendation:* a separate issue after
    #655; Byrne & Goldblatt 2014 is its reference.
 
+## Decisions (user)
+
+Decided on 2026-11-25, all the recommendations of the open questions:
+
+1. **Earth's methane and N₂O** get a study of their own first (a law of
+   the gases life makes). No imposed value.
+2. **The N₂ and O₂ pairs ship first, alone**, as the first pull request
+   of #703.
+3. **Titan's grey stand-in is replaced by the pairs**, accepting 92.30 K
+   against 93.65 ± 0.25 K: the test is widened and the missing terms are
+   named (N₂-H₂ pairs, methane's lines, the haze's infrared).
+   `CH4_OPACITY` and `CH4_SATURATION_BAR` go.
+4. **Methane's lines now, N₂O's later.** Ozone's longwave (#704, study
+   34) joins the lines work, so `opacity.bin` is rebuilt once.
+5. **Line-by-line test tolerance:** no worse than RRTMGP against the
+   same line-by-line references, gas by gas, on RFMIP's pre-industrial to
+   present-day step: methane −8.2 % (0.563 against 0.613 W/m²), N₂O
+   −11.8 % (0.180 against 0.204), tagged `Source:` (Pincus et al. 2016
+   and 2020, RFMIP data).
+6. **Methane's near infrared** in `shortwave.bin` is a separate issue
+   after #655.
+
+The main session files the six follow-up issues. Pull request order:
+33, 35, 34 (ozone's shortwave, with #705), then 36.
+
+**The CKDMIP check behind decision 5.** Before fixing the tolerance, the
+two CKDMIP papers were read for a published forcing error of a
+k-distribution that would apply directly:
+
+- Hogan & Matricardi 2020 (GMD, full PDF, SHA-256 `52ba5db9…86b1`,
+  its evaluation of RRTMG): RRTMG "captures the radiative forcings
+  accurately", but the forcing of reducing CH₄ to 350 ppb "is underestimated by around a
+  factor of 2" (fixed in RRTMGP, "not shown"); its shortwave forcing by
+  CO₂ and CH₄ is underestimated by 25 % to 45 %. No longwave figure per
+  gas.
+- Hogan & Matricardi 2022 (ecCKD, JAMES 14, e2022MS003033, Reading copy,
+  `d05867e0…8844`): the longwave forcing errors appear only in their
+  Fig. 6; the text says the 32-term models capture the forcing
+  "accurately" for CO₂ over a factor of 12 and CH₄ over a factor of 10,
+  and that the 16-term model overestimates N₂O's shortwave forcing by
+  about a factor of two.
+
+Neither gives a longwave forcing error per gas usable as a tolerance for
+the column, so the RRTMGP figures on RFMIP were chosen.
+
 ## Implementation outline
 
 Three PRs, in the order of the brief (33, 34, 35, then 36, then #705).
@@ -454,7 +499,10 @@ life; #705 refits the clouds after both.
   `CIA_References_2024.pdf` (read).
 - HITRAN isotopologue metadata, <https://hitran.org/docs/iso-meta/>.
 - Hogan, R. J., Matricardi, M. 2020, Geosci. Model Dev. 13, 6501,
-  doi:10.5194/gmd-13-6501-2020, Tables 2 and 4 (read).
+  doi:10.5194/gmd-13-6501-2020, Tables 2 and 4 and the evaluation of
+  RRTMG (read).
+- Hogan, R. J., Matricardi, M. 2022, J. Adv. Model. Earth Syst. 14,
+  e2022MS003033, doi:10.1029/2022MS003033 (read).
 - Höpfner, M., Milz, M., Buehler, S., Orphal, J., Stiller, G. 2012,
   Geophys. Res. Lett. 39, L10706, doi:10.1029/2012GL051409 (read).
 - Karman, T. et al. 2019, Icarus 328, 160,
