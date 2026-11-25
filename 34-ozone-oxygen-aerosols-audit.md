@@ -270,7 +270,9 @@ Proposed, none adopted:
    et al. 2022, §4.1, Fig. 4); no law for it was found. Needed only for
    #704.
 4. **`CLOUD_ALBEDO`** is refitted in the same change (#653, #705): the
-   ground it is fitted over is the open question below.
+   ground it is fitted over is the open question below. Study 35
+   refitted it first, to 0.296 with the measured Sun; it moves again
+   with #653 and #705 (ground 0.1445).
 
 ## Contradictions found
 
@@ -321,9 +323,11 @@ Proposed, none adopted:
   (`Source:`); the column 300 DU at 5772 K and $r$ at Rugheimer's
   temperatures (`Source:`); ozone's clear-sky absorption on Earth with
   TSIS-1 in 10 to 14 W/m² (the probe's 10.84, Kiehl & Trenberth's 13.9);
-  the clear-sky albedo window loses its ozone term (+0.0145); the
-  absorption window becomes H₂O + CO₂ + O₃, 72.1 − 4.8 − 2.8 = 64.5 ± 3
-  W/m² (Kim & Ramanathan, Hogan & Matricardi). Tier 2: the reference
+  the clear-sky albedo is tested against TSIS-1 computed in the test
+  (tolerance 0.003; ozone's +0.0145 is a sourced value); the total
+  absorption is tested against LBLRTM through #715 (study 35 retired
+  the fixed window; the sourced value was H₂O + CO₂ + O₃, 72.1 − 4.8 −
+  2.8 = 64.5 ± 3 W/m², Kim & Ramanathan, Hogan & Matricardi). Tier 2: the reference
   Earth's 286-290 K with its oxygen.
 
 **PR 2, ozone in the longwave** (#704), with study 36's gases (#703):

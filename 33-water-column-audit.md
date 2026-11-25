@@ -10,6 +10,14 @@
 > would do to Earth. No code was written beyond scratch probes. The
 > reader's article is `docs/science/radiative-transfer.md`,
 > sub-section *How much water one column holds*.
+>
+> Updated 2026-11-25 after study 35: the absorption window this study
+> planned against (48 to 54 W/m²) is retired. It rested on Kim &
+> Ramanathan's rounded "about 50" for water, and no line-by-line
+> H₂O + CO₂-only reference exists. Study 35 built the RFMIP data
+> (`crates/science/data/rfmip-profiles.tsv`) and sensitivity tests
+> instead; the measurements below stay as history, the plans are
+> corrected where they cite the window.
 
 ## Purpose and method
 
@@ -151,8 +159,9 @@ shortwave's grid), is the longwave's. On the shortwave it lacks about
 The field's 52.19 W/m² also checks the optics independently of any
 humidity choice: Kim & Ramanathan's water, about 50 of 341.8 W/m², plus
 CO₂'s 1.0 to 1.6 is 50.8 to 51.4 W/m² at 340.25 (the reference page's
-window, 48 to 54): the app's optics on the observed field are 0.8 to
-1.4 W/m² above it, with a black-body Sun (study 35 changes that).
+window, 48 to 54, retired by study 35): the app's optics on the
+observed field are 0.8 to 1.4 W/m² above it, with a black-body Sun
+(study 35 changes that).
 
 ### 3. The humidity profile
 
@@ -386,10 +395,10 @@ precipitable water for a one-column shortwave model.
    the scaled saturated column of `earths_clear_sky_air_absorbs_what_satellites_see`:
    RFMIP's 100 profiles (water, temperature, pressure, weights, zenith
    angles; a small data file with its SHA-256 and a generator in
-   `tools/`), sunlight-weighted, against the 48 to 54 W/m² window. It
-   tests the optics on real water, not on a column built to hold
-   2.5 cm. Recommended as its own issue, after study 35 (the measured
-   Sun moves the absorption by +2.65 W/m² at 77 %).
+   `tools/`), sunlight-weighted. Built by study 35 as
+   `rfmip-profiles.tsv` plus sensitivity tests against LBLRTM, with no
+   window; the total absorption test waits for #715, after ozone and
+   O₂ are in (#653).
 5. **The longwave twin** (study 32's RFMIP comparison as a tier-1 test)
    belongs to studies 32 and 36, not here.
 
@@ -419,17 +428,16 @@ climate's own ground (0.1445); the pull requests land in the order 33,
   trap); `albedo.rs` (`CLOUD_ALBEDO`: the water's share is 0.0025 of
   Bond albedo, study 33); `albedo_tests.rs` (`NVAP_WATER_CM`: the
   field's mean, not what a column needs; the RFMIP test replaces it).
-- **Data** (decision 4): `crates/science/data/rfmip-earth.tsv` from the
+- **Data** (decision 4, built by study 35 as
+  `crates/science/data/rfmip-profiles.tsv`, 51 sunlit profiles): from the
   RFMIP file (the present-day experiment): per site the weight, the
   zenith angle, the solar constant, and per level pressure, temperature
   and water; a generator in `tools/`, the source file's SHA-256 in the
   data's README, as `OPACITY.md` does for the k-tables.
-- **Test**, tier 1: the app's shortwave on each profile over a ground of
-  0.122, weighted by weight × sunlight, inside 48 to 54 W/m² (Kim &
-  Ramanathan 2008, §[51]; CO₂ from Kiehl & Trenberth 1997 and Hogan &
-  Matricardi 2020). Time: the probe's RFMIP shortwave test (100
-  profiles and five mean columns) ran in 4.8 s under nextest here;
-  tier 1's budget is 2 minutes in all, so `test-reviewer` should weigh it.
+- **Test**, tier 1: no 48 to 54 W/m² window (retired by study 35).
+  Study 35's sensitivity tests against LBLRTM stand in (CO₂, water);
+  their time is settled by the existing tests (about 4.3 s each in
+  tier 1). The probe's 4.8 s figure was a scratch measurement.
 - **Rebase** on #711: keep eq. 2 in the two files it touches.
 
 ## Interaction with studies 34, 35, 36 and the cloud refit
@@ -442,8 +450,8 @@ climate's own ground (0.1445); the pull requests land in the order 33,
   W/m² of absorption, Kim & Ramanathan) do not depend on it either.
 - **Study 35 (stellar spectra).** The measured Sun raises the water's
   absorption at 77 % from 48.41 to 51.06 W/m² (the PR 2b-2 study). The
-  field's 52.19 W/m² was measured with the black-body Sun: rerun it
-  with the measured Sun before decision 4's window is set. The
+  field's 52.19 W/m² was measured with the black-body Sun. The measured
+  Sun is now in (study 35) and no window is set. The
   effective shortwave water of one column (2.38 cm) may move a little
   with the spectrum; the longwave's does not.
 - **Study 36 (CH₄, N₂O, CFCs, CIA).** CH₄ and N₂O absorb at 1250 to
