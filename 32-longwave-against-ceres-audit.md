@@ -8,7 +8,11 @@
 > articles are `docs/science/radiative-transfer.md` (*Earth's outgoing
 > longwave against CERES (study 32, issue #680)*, under *Where it
 > departs from the science*) and `docs/science/planet-atmospheres.md`
-> (*Earth's longwave against CERES (study 32)*).
+> (*Earth's longwave against CERES (study 32)*). Updated the same day
+> after the user's decisions: the phase step is split at 273.16 K, the
+> climate's clear column is tested against CERES like for like, and
+> issue #681 was checked against the step (section *Follow-up: the
+> fix*).
 
 ## Purpose and method
 
@@ -272,8 +276,8 @@ troposphere above jumps colder by 0.25 to 0.41 K (measured).
 - A smooth latent heat removes the jump (measured, scratch hook): liquid
   everywhere 274.37 / 239.46; a mixed phase 250.16-273.16 K 274.53 /
   240.70.
-- The thermostat's 288 K target sits on the jump. Whether it explains
-  issue #681 was not checked.
+- The thermostat's 288 K target sits on the jump. It does not explain
+  issue #681 (section *Follow-up: the fix*).
 - The docs claimed 0.13 to 0.21 W/m² of grid error: true for the clear
   sky only (contradiction, below).
 
@@ -286,15 +290,17 @@ climate's own wet profile has no test against an observation, and the
 fixed profile's uniform 0.77 is 11.4 W/m² darker than the column's
 profile (finding 2).
 
-Proposed test (tier 1): `Profile::CLEAR` on Earth's measured air at
+The test (tier 1, `earths_clear_sky_column_is_ceres_like_for_like`,
+since the follow-up below): `Profile::CLEAR` on Earth's measured air at
 288 K and 280 ppm against the like-for-like level of finding 1,
 275.5 to 282.9 W/m², widened by CERES's uncertainty (2 W/m²
 calibration and 2.75 scene identification, combined in quadrature
-3.4, derived): about 272 to 286 W/m². The column's 274.69 passes. The
-window narrows when ozone and methane enter the column. A second
-test, OLR smooth in Ts (no step over 0.1 W/m² between 284 and 292 K by
-0.25 K), guards the phase step once fixed (finding 6); its bound is a
-`Definition:` (the smoothness of a continuous law), not a fit.
+3.4, derived): 272.1 to 286.3 W/m², the CO₂ step taken as Myhre et
+al. 1998's `5.35 ln(389/280)` = 1.76 W/m². The column's 274.72 passed
+before the follow-up's fix, 274.63 after. The window narrows when ozone
+and methane enter the column. A second test,
+`earths_column_is_smooth_in_its_surface`, guards the phase step
+(finding 6; follow-up below).
 
 ## Ranked causes
 
@@ -360,8 +366,9 @@ height to that end; searched: Rossow & Schiffer 1999 by type (finding
 
 ## Contradictions found
 
-- `column.rs` and `radiative-transfer.md` cite Manabe & Wetherald's
+- `column.rs` and `radiative-transfer.md` cited Manabe & Wetherald's
   "eq. 2"; Kluft et al. 2019 call it "Eq. (3)". The paper was not read.
+  Both now cite eq. 3 after Kluft et al. (follow-up).
 - The docs present `climlab` as confirming the profile; `climlab`
   refers it to liquid water at every temperature, the column to ice
   below 273.16 K (2.9 W/m² of clear sky).
@@ -375,7 +382,10 @@ height to that end; searched: Rossow & Schiffer 1999 by type (finding
 
 ## Decisions
 
-None yet: the questions below are for the user.
+The user decided on 2026-11-25: items 2 and 5 are done (follow-up
+below), and item 8 was allowed, but the session's permission check
+refused the Python runtime again, so it is still open. The others stay
+open.
 
 1. Do not tune the column's humidity toward 267.9 W/m² (it would hide
    the missing gases in the water). Recommended.
@@ -393,6 +403,65 @@ None yet: the questions below are for the user.
 8. An RRTMGP run with H₂O and CO₂ only on RFMIP would isolate the
    spectroscopic residual; it needs a Python runtime the session was
    not allowed to fetch.
+
+## Follow-up: the fix (2026-11-25)
+
+On `fix/climate-column-olr`, after the user's decisions:
+
+- **The split.** `column::saturated_step` takes a midpoint step over the
+  condensate stable where it starts. When the liquid step reaches below
+  273.16 K, the step is split there (`T` linear across the step, as the
+  first saturation's split): liquid, then ice. `water` reads either
+  branch with `vapour_saturation_bar_over` and
+  `vapour_latent_j_mol_over`. The triple point is a `Definition:`.
+- **The smoothness test** sweeps Earth's measured air at 280 ppm, 77 %
+  surface humidity and CERES's skin from 284 to 292 K by 0.25 K, clear
+  and cloudy. Every step must rise (Koll & Cronin 2018), and the rise
+  must not change by more than 10 % from one step to the next. A smooth
+  emission changes its rise by `3/T` per kelvin (0.26 % per step). A
+  step with the wrong phase over part of its span makes an error of
+  first order in the step. Before the split, the clear sky's rise
+  changed by 32 % (0.609 to 0.414 W/m²); after it, by 1.3 %.
+
+What moved (Earth's air, 280 ppm, skin 214.4 K, W/m²):
+
+| Surface | Clear before | Clear after | Cloudy before | Cloudy after |
+| --- | --- | --- | --- | --- |
+| 284 K | 265.04 | 265.11 | 233.23 | 233.63 |
+| 285.82 K | 269.42 | 269.43 | 236.89 | 236.95 |
+| 288 K | 274.72 | 274.63 | 241.81 | 241.25 |
+| 288.25 K | 275.13 | 275.22 | 241.17 | 241.76 |
+| 290 K | 279.36 | 279.38 | 245.37 | 245.52 |
+
+Against 320 levels per decade, the 20-level grid now errs smoothly:
++0.11 to +0.13 W/m² clear and +0.29 to +0.33 W/m² cloudy from 284 to
+290 K; 50 levels are within 0.05 W/m². The reference Earth at 285.82 K
+would cool by about 0.03 K (+0.07 W/m² at 2.0 W/m²/K).
+
+- **Issue #681 is not the step.** I rebuilt the probe (`solve_with` on
+  the reference Earth under Earth's air plus Titan's 2.1145 bar of CH₄,
+  then also with 2.876 or 1.4219 bar of N₂, at 1 to 9.5 AU). It gives
+  284.0103 K at 1, 1.3 and 1.6 AU, before and after the split. 284.0103 K
+  is the dew point of the 1.3007e-2 bar of vapour the thermostat sets at
+  288 K. That dew point is the floor of `surface_root` (`lowest`), which
+  returns it when the column already sends out more than the surface
+  absorbs there. The thermostat computes the absorbed light once, on the
+  air it is given, whose CO₂ is the inventory's (52 bar). That much CO₂
+  dilutes the methane, whose stratospheric anti-greenhouse then takes
+  little: 155.7 W/m² absorbed. The regulated air (0.31 bar of CO₂)
+  absorbs 126.8 W/m², and `surface_temperature` recomputes the absorbed
+  light on that air. In a scratch run where the thermostat's deficit
+  takes the absorbed light of each candidate air, every regulated case
+  settles at 288.0000 K (288.0004 to 288.0009 K at 1.3 AU), and Earth's
+  own air does not move. That run was not committed: the fix belongs in
+  `system` (`carbon::thermostat`), and #681 holds the comment.
+- **Regression.** The tier-2 golden digests do not move: the climate is
+  not reachable from the reference systems yet (`system::generate` is
+  still a stub), so `ENGINE_VERSION` stays at 3.
+- **The spectroscopic residual** (item 8) is still open. The Python
+  3.12 runtime was downloaded into the session's scratchpad and its
+  checksum matched, but unpacking it was refused by the session's
+  permission check.
 
 ## Searched and not found
 
