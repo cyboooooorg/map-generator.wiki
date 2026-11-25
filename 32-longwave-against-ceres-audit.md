@@ -317,16 +317,18 @@ and methane enter the column. A second test,
 
 ## Effect on the reference Earth and the other bodies
 
-At the column's all-sky slope, 2.0 W/m²/K (measured 284 to 290 K;
-Koll & Cronin 2018's clear-sky 2.2 W/m²/K within 10 % for Earth-like
-temperatures), estimated, not run:
+At the column's all-sky slope, 2.0 W/m²/K (measured 284 to 290 K,
+1.98 since the split; Koll & Cronin 2018's clear-sky 2.2 W/m²/K within
+10 % for Earth-like temperatures), estimated, not run. One slope for
+every row (revised 2026-11-25 after the fix pass; the first version
+mixed 2.0 and 2.2):
 
 | Change | All-sky W/m² | Temperature |
 | --- | --- | --- |
-| Add O₃, CH₄, N₂O, CFCs | −7.6 | about +3.5 K |
-| Clouds' longwave effect from 32.91 to 25.7 | +7.2 | about −3.3 K |
-| Bond albedo from 0.304-0.306 to 0.2915-0.293 (CERES) | +3.7 to +4.9 absorbed | about +1.7 to +2.2 K |
-| Split the phase step | −0.26 at 285.82 K | about +0.1 K |
+| Add O₃, CH₄, N₂O, CFCs | −7.6 (Schmidt et al. 2010, Table 1: 4.9 % of 155) | about +3.8 K |
+| Clouds' longwave effect from 32.48 (the column at 285.82 K, the state the table estimates from) to 25.7 | +6.8 | about −3.4 K |
+| Bond albedo from 0.304-0.306 to 0.2915-0.293 (CERES) | +3.7 to +4.9 absorbed | about +1.9 to +2.5 K |
+| Split the phase step (done) | +0.07 at 285.82 K | about −0.03 K |
 | RH over liquid below 0 °C | −2.56 | about +1.3 K |
 
 The reference Earth's cold bias (285.82 K) is mostly its shortwave:
@@ -462,6 +464,40 @@ would cool by about 0.03 K (+0.07 W/m² at 2.0 W/m²/K).
   3.12 runtime was downloaded into the session's scratchpad and its
   checksum matched, but unpacking it was refused by the session's
   permission check.
+
+## Revision after the review (2026-11-25)
+
+The end-of-branch reviews of `fix/climate-column-olr` corrected numbers
+of the diagnosis above, which stays as first written:
+
+- **Skin.** CERES's all-sky 240.1 W/m² is an effective 255.09 K, a skin
+  of 214.51 K (`(240.1/σ)^¼ / 2^¼`); the 254.9 K and 214.4 K above were
+  the albedo-based `T_eq` of the first runs, hence two slightly different
+  "before" values (274.69 and 274.72 W/m²).
+- **One before and after, skin 214.51 K, Earth's measured air, 280 ppm**
+  (W/m²): at 288 K clear 274.72 → 274.63, all-sky 241.81 → 241.25; at
+  285.82 K (planet PR 2d-4's Earth) clear 269.42 → 269.43, all-sky
+  236.89 → 236.95; at 389 ppm and 288 K all-sky 240.46 → 239.90.
+  274.63 W/m² is 0.9 under the nominal 275.5 to 282.9 range and inside
+  only the window widened by CERES's uncertainty (272.1 to 286.3).
+- **Clouds' longwave effect** at 288 K: 33.38 W/m² since the split (32.91
+  before, measured just under the old sawtooth's jump), so the excess
+  over CERES's 25.7 to 28.0 is +5.4 to +7.7 W/m². The 31.1 W/m² of #680
+  is likely the reference Earth's at 283.84 K (the column gives 31.5 to
+  31.8 at 284 K).
+- **RFMIP:** the residual against RRTMGP is 1.0 to 1.9 W/m² at the new
+  skin (1.1 to 2.0 before).
+- **Tier 3 with the split:** the runaway's moist plateau moves from
+  289.6920 to 289.7103 W/m²; the outer edges are unchanged to four
+  decimals (Sun 1.5132 AU); Earth's thermostat CO₂ at 1 AU rises from
+  1.986e-3 to 2.265e-3 bar (+14 %), which shows once 2d-4 wires the
+  climate.
+- **The smoothness test's 10 %** could not be derived (the change of the
+  rise also depends on the sweep's step): it is a `Calibration:`, the
+  branch's only one.
+- **#681** is fixed on its own branch (`fix/climate-thermostat-absorbed`):
+  the thermostat and the wet balance now take the absorbed light of each
+  air they try.
 
 ## Searched and not found
 
