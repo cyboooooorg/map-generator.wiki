@@ -219,7 +219,7 @@ The bands' weights sum to 1: the app puts all of a star's light in
 0.2-5 µm. The share actually there (black body): 94.5 % at 2400 K,
 99.3 % at 5772 K, 93.2 % at 10 000 K, 72.6 % at 15 000 K, 51.9 % at
 20 000 K, 32.0 % at 27 000 K; ATLAS9 at 27 000 K, 26.8 %; PHOENIX at
-2400 K, 99.2 % (the rest beyond 5 µm). Above about 12 000 K most of a
+2400 K, 99.2 % (the rest beyond 5 µm). Above about 20 000 K most of a
 B star's light is far ultraviolet, which an O₂ or CO₂ air absorbs high
 up and a bare rock or a thin N₂ air would partly reflect. Spreading it
 over 0.2-5 µm is a separate, larger departure for B hosts than the
@@ -339,10 +339,28 @@ does not touch the shortwave.
 
 ## New calibrations
 
-None adopted. One refit is required when #655 lands: `CLOUD_ALBEDO`,
-already a `Calibration:` (fitted on Earth's 0.293), refitted on the new
-Sun (0.2982 on today's air). No new calibrated constant: the spectra are
-sourced data, the band edges a definition.
+Seven values are fitted on study 35's measurements, each because no
+published value was found (the code's `Calibration:` comments and the
+pages' calibration sections say what was searched):
+
+1. `CLOUD_ALBEDO` 0.296 (it was 0.276 under the black body): refitted on
+   Earth's 0.293 under the table's Sun. The refit was forced: with 0.276
+   the table's Sun gives Earth 0.2835, outside the Bond albedo test's
+   0.0015 (`EARTH_BOND_TOLERANCE`). (0.2982 at the time of the study;
+   0.29633 after the binning by overlap and main's #711.)
+2. `SNOWBALL_WARM_BAR` 10.3 bar (12.4 before): refitted on Earth's dated
+   snowball share, `d⊕` 0.1479 bar.
+3. `GAP_CLOSED` 0.80: the share of the black body's ultraviolet excess
+   over TSIS-1 the table's Sun must remove (measured 82 % below 400 nm
+   and 83 % below 300 nm).
+4. `TSIS_CLEAR_SKY_TOLERANCE` 0.003: Earth's clear sky under the table's
+   Sun against TSIS-1 (measured 0.0023: 0.1579 against 0.1556).
+5. `INTERPOLATED_ALBEDO` 0.001, four times over two steps: a row rebuilt
+   from its neighbours (measured 0.0019 at most over two steps).
+6. `CO2_RANGE_TOLERANCE_W_M2` 0.14: the column's error against LBLRTM
+   from 0.5x to 8x CO₂ (0.0763) plus RRTMGP's (0.0622).
+7. `WATER_TOLERANCE_W_M2` 0.30: the column's error on +4 K at constant
+   relative humidity (0.2550) plus RRTMGP's (0.0445).
 
 ## Contradictions found
 
@@ -367,12 +385,14 @@ Decided by the user on 2026-11-25, on the study's recommendations:
    by the main session.
 7. **`CLOUD_ALBEDO`**: #705 refits it on the climate's own ground
    (0.1445). This change refits it only if its tests need it to stay
-   honest.
+   honest. They did: with the black body's 0.276, Earth's Bond albedo
+   under the table's Sun is 0.2835, outside `EARTH_BOND_TOLERANCE`
+   (0.0015), so the refit (0.296) was forced.
 8. **The TSIS-1 test's tolerance**: two assertions, each a
    `Calibration:` on what was measured here. (a) The library Sun closes
    at least 80 % of the black body's gap to TSIS-1 on the shares below
-   400 nm and below 300 nm (measured 82 %: (12.31 − 8.92) / (12.31 −
-   8.19) and (2.99 − 1.37) / (2.99 − 1.03)). (b) Earth's clear-sky
+   400 nm and below 300 nm (measured 82 % and 83 %: (12.31 − 8.92) /
+   (12.31 − 8.19) and (2.99 − 1.37) / (2.99 − 1.03)). (b) Earth's clear-sky
    albedo under the library Sun lies within 0.003 of its value under
    TSIS-1 (measured 0.0023).
 9. **The clear-sky absorption window** (48-54 W/m² at 2.5 cm, decided on
@@ -400,7 +420,7 @@ Searched on 2026-11-25:
 
   | Difference | Column | LBLRTM | RRTMGP |
   | --- | --- | --- | --- |
-  | Pre-industrial to present-day CO₂ | 0.2079 | 0.2009 | 0.1679 |
+  | Pre-industrial to present-day CO₂ | 0.2079 | 0.2008 | 0.1679 |
   | 0.5x to 8x CO₂ | 2.1535 | 2.0772 | 2.1394 |
   | +4 K to +4 K at constant RH (water) | 3.9548 | 4.2098 | 4.1653 |
 
@@ -430,17 +450,61 @@ Searched on 2026-11-25:
 
 ## Sources
 
+- Allard, F., Homeier, D., Freytag, B. 2012, Phil. Trans. R. Soc. A 370,
+  2765, doi:10.1098/rsta.2011.0269 (BT-Settl).
+- Bohlin, R. C., Gordon, K. D., Tremblay, P.-E. 2014, PASP 126, 711,
+  doi:10.1086/677655 (CALSPEC).
 - Castelli, F. & Kurucz, R. L. 2003, IAU Symp. 210, A20,
   arXiv:astro-ph/0405087 (`ck04models`, STScI reference atlases).
 - Coddington, O. M. et al. 2021, Geophys. Res. Lett. 48, e2020GL091709,
   doi:10.1029/2020GL091709 (TSIS-1 HSRS, LISIRD `tsis1_hsrs_1nm.csv`).
+- Fouquart, Y., Bonnel, B., Ramaswamy, V. 1991, J. Geophys. Res. 96,
+  8955, doi:10.1029/90JD00290 (ICRCCM shortwave, Tables 3-4).
 - Fraknoi, A. et al. 2022, Astronomy 2e, OpenStax, §17.3.
+- France, K. et al. 2016, ApJ 820, 89, doi:10.3847/0004-637X/820/2/89
+  (MUSCLES).
+- Freidenreich, S. M., Ramaswamy, V. 2005, J. Geophys. Res. 110,
+  D17105, doi:10.1029/2004JD005471.
+- Hogan, R. J., Matricardi, M. 2020, Geosci. Model Dev. 13, 6501,
+  doi:10.5194/gmd-13-6501-2020 (CKDMIP).
 - Husser, T.-O. et al. 2013, A&A 553, A6, doi:10.1051/0004-6361/201219058
   (PHOENIX-ACES-AGSS-COND-2011, HiRes FITS).
+- Kasting, J. F., Whitmire, D. P., Reynolds, R. T. 1993, Icarus 101,
+  108, doi:10.1006/icar.1993.1010 (as cited by Wordsworth et al. 2010;
+  not read).
 - Kopparapu, R. K. et al. 2013, ApJ 765, 131, §4.1 (arXiv:1301.6674v2).
+- Mlawer, E., Pernak, R. 2019, AER LBLRTM model output prepared for
+  CMIP6 RFMIP rad-irf, ESGF, doi:10.22033/ESGF/CMIP6.2528 (CC BY-NC-SA
+  4.0).
+- Pincus, R. 2019, RTE-RRTMGP-Consortium RTE+RRTMGP (2018-12-04
+  full-resolution) model output prepared for CMIP6 RFMIP rad-irf, ESGF,
+  doi:10.22033/ESGF/CMIP6.10173 (CC BY-NC-SA 4.0).
+- Pincus, R., Forster, P. M., Stevens, B. 2016, Geosci. Model Dev. 9,
+  3447, doi:10.5194/gmd-9-3447-2016 (RFMIP; input4MIPs
+  UColorado-RFMIP-1-2, CC BY-SA 4.0 by the stricter reading).
+- Pincus, R., Mlawer, E. J., Delamere, J. S. 2019, J. Adv. Model. Earth
+  Syst. 11, 3074, doi:10.1029/2019MS001621.
 - Rugheimer, S. et al. 2013, Astrobiology 13, 251, §3
   (arXiv:1212.2638).
 - Shields, A. L. et al. 2013, Astrobiology 13, 715, §2.4.1 and Table 2
   (arXiv:1305.6926).
+- Wilson, D. J. et al. 2025, ApJ 978, 85, doi:10.3847/1538-4357/ad9251
+  (Mega-MUSCLES).
 - Wordsworth, R. D. et al. 2010, A&A 522, A22, §3.1 (arXiv:1005.5098).
 - Study 32 (longwave against CERES): the 2.0 W/m²/K slope.
+
+## After the end-of-branch review (2026-11-25)
+
+- The table bins each sample's cell by overlap with the bands (ATLAS9's
+  coarse grid had a sawtooth); the albedos by host move by 0.001 at most
+  (15 000 to 27 000 K).
+- TSIS-1 is binned on the same bands and committed for the tests
+  (`tsis-sun.tsv`); both clear-sky albedos are computed in the test. The
+  clear-sky window test is retired (decision of the user), and Kim &
+  Ramanathan's water test keeps only its reflected half.
+- The RFMIP flux files (CC BY-NC-SA 4.0) leave no derived data in the
+  repository: the tests quote the six weighted differences above; the
+  profiles ship under CC BY-SA 4.0.
+- The reference Earth: Bond albedo 0.2956 at 288 K and 287.20 K at
+  280 ppm, against 0.2960 and 287.13 K under the black body on main
+  after #711.
