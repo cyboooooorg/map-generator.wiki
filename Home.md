@@ -38,3 +38,6 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: Titan's nitrogen, audit for issue #679](28-titan-nitrogen-audit)
 - [Study: argon in the planet's air and in the climate, audit for issue #694](29-argon-audit)
 - [Study: argon's frost on the cold bodies, companion to study 29 (issue #694)](29b-argon-frost)
+- [Study: boil-off and core-powered mass loss, audit for issue #697](30-core-powered-loss-audit)
+- [Study: rocky planets that finish forming after the gas disc, audit for issue #696](31-late-formation-audit)
+- [Study: Earth's outgoing longwave against CERES, audit for issue #680](32-longwave-against-ceres-audit)
