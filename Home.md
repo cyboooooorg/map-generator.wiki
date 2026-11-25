@@ -41,3 +41,6 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: boil-off and core-powered mass loss, audit for issue #697](30-core-powered-loss-audit)
 - [Study: rocky planets that finish forming after the gas disc, audit for issue #696](31-late-formation-audit)
 - [Study: Earth's outgoing longwave against CERES, audit for issue #680](32-longwave-against-ceres-audit)
+- [Study: Earth's water column against what one column needs, audit for issue #654](33-water-column-audit)
+- [Study: ozone, O₂ and aerosols in the climate column, audit for issues #653 and #704](34-ozone-oxygen-aerosols-audit)
+- [Study: the longwave's missing gases, audit for issue #703](36-longwave-gases-audit)
