@@ -364,6 +364,30 @@ system climate only.
 6. **Split**: three PRs (ozone SW, ozone LW with #703, O₂ bands).
    Recommended.
 
+## Decisions (user)
+
+The user decided on 2026-11-25, following every recommendation above:
+
+1. **Order.** The measured Sun (#655, study 35) lands before ozone's
+   shortwave. The radiation studies' pull requests go in the order 33,
+   35, 34, 36.
+2. **`CLOUD_ALBEDO`.** #705 refits it over the climate's own ground
+   (0.1445, the cover's sunlight-weighted albedo), not CERES's 0.122.
+3. **The column.** Calibration 1 is adopted: 300 DU times Rugheimer et
+   al. 2013's ratio to their Sun at the host's temperature (4250 to
+   7000 K), Segura et al. 2005's quiescent M-dwarf ratios below 4250 K,
+   held at the ends; none without O₂.
+4. **`Oxidising` airs.** Planet PR 2d-4 keeps them without O₂, so
+   without ozone; the main session files an issue.
+5. **Aerosols.** A documented departure (`docs/science/ozone.md`, "Where
+   it would depart"): no background aerosol, its effect on Earth left in
+   `CLOUD_ALBEDO`.
+6. **Split.** Three pull requests: ozone's shortwave with the #705
+   refit; ozone's longwave with study 36's #703, so that `opacity.bin`
+   is rebuilt once; O₂'s bands.
+
+Nothing is implemented yet: the first pull request waits for #655.
+
 ## Searched and not found
 
 - A formula for the ozone column against stellar ultraviolet.
