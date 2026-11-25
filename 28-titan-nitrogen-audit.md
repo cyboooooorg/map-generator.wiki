@@ -3,9 +3,11 @@
 > Written 2026-11-24 for issue #679 (branch
 > `fix/titan-nitrogen-inventory`, track #602, before planet PR 2d-4).
 > The reference Titan of the rewrite held 2.876 bar of N₂ against the
-> 1.384 bar measured, and its climate settled at 104.8 K instead of
-> 93.65 K. The reader's article is `docs/science/planet-atmospheres.md`,
-> sub-section *Titan's nitrogen (study 28)*.
+> 1.384 bar measured by volume (1.418 bar by weight), and its climate
+> settled at 104.8 K instead of 93.65 K. Updated 2026-11-25 after the
+> end-of-branch review: `ξ` refitted on the weight, the escape losses of
+> a later-outgassed air. The reader's article is
+> `docs/science/planet-atmospheres.md`, sub-section *Titan's nitrogen (study 28)*.
 
 ## Purpose and method
 
@@ -60,11 +62,12 @@ lid, equilibrium 82.4 K) on `main` (81844560):
 
 The mole basis is right (0.089 mole % × 28.014/18.015 = 1.384e-3). The
 reference trial's inputs are not the cause: the core fraction from 0.10
-to 0.40 moves N₂ from 2.80 to 3.04 bar; the water fraction from Fortes
-2012's 0.211 (as Erkaev et al. 2020, Table 2, tabulate it) to 0.50 moves
-it from 1.93 to 3.00 bar, and below 0.25 the methane is gone. Lowering
-`LID_SHARE` would halve the methane supply (14.4 bar against the 12.2
-bar the photolysis destroys) and move Mars.
+to 0.40 moves N₂ from 2.80 to 3.04 bar (−2.6 % to +5.6 %); the water
+fraction from Fortes 2012's 0.211 (as Erkaev et al. 2020, Table 2,
+tabulate it) to 0.50 moves it from 1.93 to 3.00 bar, and below 0.25
+the methane is gone. Lowering `LID_SHARE` would halve the methane
+supply (14.4 bar against the 12.2 bar the photolysis destroys) and move
+Mars.
 
 So the model's Titan held about twice Titan's nitrogen, and almost all
 of it through a carrier Titan did not have: N₂ ice.
@@ -149,7 +152,7 @@ Around another host, the radius is read in units of the host's ice
 line (`r = a × 2.7 au / ice_line`), so the disc scales with the host as
 the model's ice line does. Öberg et al. say only that "a more luminous
 star will heat the disk further". The scaling is a modelling choice
-that adds no number.
+with no source, and adds no number.
 
 ### 3. `ξ`: the share of the NH₃ that comes up as N₂
 
@@ -164,17 +167,29 @@ times the share under the ocean. The new law takes `ξ` of the NH₃ the
 interior brings up and sends it up as N₂ (`outgassing::decomposed`),
 the rest staying NH₃ for the cold trap and the photochemistry as before.
 
-**Calibration on Titan.** Titan's N₂ = its rock's 0.005 bar + `ξ` ×
-0.8224 × 14.356 bar of NH₃ kept, so `ξ` = 1.379 / 11.806 = 0.1168,
-kept as **0.117** (N₂ 1.386 bar, derived). The check against Glein:
-the model's `ε ξ` = 0.2 × 0.117 = 2.3 %, inside the 0.8 to 4.8 % his
-`ε` gives at `ξ` = 1. The check is a consistency, not a source.
+**The target is a weight.** The chain's partial pressures are weights
+(`column_pressure`, study 23 part 5), so Titan's N₂ target is the
+measured 1.467 bar times the mass share of N₂ in an air of 5.65 % CH₄ by
+volume, `0.9435 × 28.014 / (0.9435 × 28.014 + 0.0565 × 16.043)` =
+0.9669: **1.418 bar** (derived; 1.384 bar by volume). Its CH₄ weighs
+0.049 bar. The surface's composition stands for the column's.
 
-**Escape, left out of the fit.** Erkaev et al. 2020 find Titan lost 0.48
-to 0.62 times its present air for a slowly rotating young Sun, 0.48 to
-2.22 for a moderate one and up to 15.7 for a fast one (Table 3). The
-model's shoreline takes 0.4 % of Titan's air. With that loss modelled,
-`ξ` would be 0.17 to 0.38 (derived). This departure is documented;
+**Calibration on Titan.** Titan's N₂ = its rock's 0.005 bar + `ξ` ×
+0.8224 × 14.356 bar of NH₃ kept, so `ξ` = 1.413 / 11.807 = 0.1197,
+kept as **0.120** (N₂ 1.422 bar, derived). The fit absorbs the reference
+Titan's inputs, its 45 % water among them (Sohl et al. 2003 via
+Mosqueira 2026; Fortes 2012's interiors hold 21 to 36 %, Erkaev et al.
+2020, Table 2). The check against Glein: the model's `ε ξ` = 0.2 ×
+0.120 = 2.4 %, inside the 0.8 to 4.8 % his `ε` gives at `ξ` = 1. The
+check is a consistency, not a source.
+
+**Escape, left out of the fit.** For an atmosphere outgassed after Titan
+formed, Glein's case, Erkaev et al. 2020 (Table 3, "later origin") find
+Titan lost 0.48 to 0.62 times its present air for a slowly rotating
+young Sun and 0.48 to 2.02 for a moderate or fast one; 2.22 and 15.73
+are their losses for an air present from the start. The model's
+shoreline takes 0.4 % of Titan's air. With the later-origin loss
+modelled, `ξ` would be 0.18 to 0.36 (derived). This departure is documented;
 issue #658 holds the non-thermal loss.
 
 ### 4. Effects on the other reference bodies
@@ -184,12 +199,12 @@ chain run on the reference bodies):
 
 | Body | N₂ before (bar) | N₂ after (bar) | Why |
 | --- | --- | --- | --- |
-| Titan | 2.876 | 1.386 | gate (no ice N₂) and `ξ` |
+| Titan | 2.876 | 1.422 | gate (no ice N₂) and `ξ` |
 | Earth | 0.7458 | 0.6799, then 0.7458 after the refit | gate: its ocean carried 8.85 % of its N₂ |
 | Venus | 1.754 | 1.754 | no ice |
 | Mars | 3e-4 | 3e-4 | no ice |
-| Callisto | 0.060 | 0.029 | gate, `ξ` adds some back |
-| Triton-like (0.0036 M⊕ at 30 au) | 0.338 | 0.500 | keeps its ice N₂ (24 K), `ξ` adds its NH₃ |
+| Callisto | 0.060 | 0.030 | gate, `ξ` adds some back |
+| Triton-like (0.0036 M⊕ at 30 au) | 0.338 | 0.504 | keeps its ice N₂ (24 K), `ξ` adds its NH₃ |
 
 - **Earth.** Earth's ocean in the model is its surface water, and its
   nitrogen is chondritic (Marty 2012, as Scherf et al. § 1 cite it):
@@ -199,11 +214,19 @@ chain run on the reference bodies):
   proportional to `1 − x`): `x = 1 − 0.1855 × 0.746 / 0.6799` = 0.7965,
   which gives 0.7458 bar. The NH₃ path does not move Earth: above NH₃'s
   triple point all its NH₃ became N₂ already.
-- **Titan's climate on the chain's own air** (`settled`, derived): 93.89
-  K, 1.473 bar, 0.087 bar of CH₄, seas of hydrocarbons, against
-  104.84 K and 3.15 bar on `main`. Measured: 93.65 ± 0.25 K and
-  1.467 bar (Fulchignoni et al. 2005), 0.083 bar of CH₄ (Niemann et
-  al. 2010).
+- **Titan's climate on the chain's own air** (`settled`, derived): 94.24
+  K, 1.512 bar, seas of hydrocarbons, against 104.84 K and 3.15 bar on
+  `main`. Measured: 93.65 ± 0.25 K and 1.467 bar (Fulchignoni et al.
+  2005). Its air keeps 0.091 bar of CH₄: the climate caps the CH₄ at its
+  activity times its saturation pressure, a partial pressure, which
+  compares with the 0.083 bar measured by volume (Niemann et al. 2010),
+  while its N₂ is a weight (the measured air by weight: 1.418 bar of N₂
+  and 0.049 bar of CH₄).
+- **Migrated water worlds.** A water world that migrated in from beyond
+  the ice line (`Drawn::is_water_world`) has its ice gated at its
+  present orbit, warmer than where its ice formed, so it carries no N₂
+  ice: a departure, as the ice line itself places bodies at their
+  present orbit.
 - **Triton-like.** Its climate does not move (38.17 K, 2.5e-5 bar: the
   N₂ frost sets its air).
 - **CH₄** is untouched everywhere: the gate is N₂'s alone, and
@@ -216,15 +239,16 @@ chain run on the reference bodies):
 | `NITROGEN_TRAPPING_TEMPERATURE` | 30 K | `Source:` | Rubin et al. 2015 (abstract), Glein 2023 (read) |
 | `DISC_TEMPERATURE_AT_ONE_AU` | 200 K | `Source:` | Andrews & Williams 2007 via Öberg et al. 2011 eq. 1 (read) |
 | `DISC_TEMPERATURE_INDEX` | 0.62 | `Source:` | same |
-| Host scaling of the disc | `r = a × 2.7 au / ice_line` | modelling choice, no number | as `orbit::ice_line` |
-| `AMMONIA_DECOMPOSED` (`ξ`) | 0.117 | `Calibration:` | fitted on Titan's 1.384 bar; Glein 2015's form via Erkaev et al. 2020 (read) |
+| Host scaling of the disc | `r = a × 2.7 au / ice_line` | modelling choice, no source, no number | as `orbit::ice_line` |
+| `AMMONIA_DECOMPOSED` (`ξ`) | 0.120 | `Calibration:` | fitted on Titan's 1.418 bar of N₂ by weight; Glein 2015's form via Erkaev et al. 2020 (read) |
 | `NITROGEN_RECYCLED_UNDER_PLATES` | 0.8145 to 0.7965 | `Calibration:` (refit) | Earth's 0.746 bar, same method as study 23 |
-| Titan's N₂ test target | 1.384 bar within 10 % | `Source:`, the 10 % a `Definition:` | Fulchignoni et al. 2005 × (1 − 0.0565), Niemann et al. 2010 |
+| Titan's N₂ test target | 1.418 bar by weight within 10 % | `Source:` for the pressure and the CH₄ share, `Definition:` for the weight conversion and the 10 % tolerance round a fitted value | Fulchignoni et al. 2005, Niemann et al. 2010 |
 
 ## New calibrations
 
-1. **`ξ` = 0.117**, on Titan alone. No measured `ξ` exists. Glein's
-   model bounds it at 1, and the fit leaves Titan's escape out.
+1. **`ξ` = 0.120**, on Titan alone. No measured `ξ` exists. Glein's
+   model bounds it at 1; the fit leaves Titan's escape out and absorbs
+   the reference Titan's inputs (its 45 % water).
 2. **The refit of `NITROGEN_RECYCLED_UNDER_PLATES`**: not a new
    calibration, the same one on the same target after the gate took
    Earth's ice N₂.
@@ -247,6 +271,10 @@ chain run on the reference bodies):
   and `ξ`, with this study first. Not chosen: refitting `ICE_N2` on
   Titan (1.9σ under comet 67P, and the carrier the argon rules out),
   and making the escape take the excess.
+- After the end-of-branch review (2026-11-25): the Earth refit and the
+  maximum greenhouse test's 1 % tolerance are kept (the noisy search is
+  issue #689); `ξ` is refitted on Titan's N₂ by weight (0.120), and the
+  escape range uses Erkaev et al.'s later-origin losses.
 
 ## Searched and not found
 
@@ -272,6 +300,8 @@ chain run on the reference bodies):
   A. V., Ivanov, V. A. & Mandt, K. E. 2020, Escape and evolution of
   Titan's N₂ atmosphere constrained by 14N/15N isotope ratios, MNRAS,
   arXiv:2010.12342 (read).
+- Fortes, A. D. 2012, Titan's internal structure models (their water
+  shares as Erkaev et al. 2020, Table 2, tabulate them).
 - Fulchignoni, M. et al. 2005, Nature 438, 785, doi:10.1038/nature04314
   (93.65 ± 0.25 K, 1467 hPa; as study 19 checked it).
 - Glein, C. R. 2015, Noble gases, nitrogen, and methane from the deep
@@ -284,6 +314,9 @@ chain run on the reference bodies):
 - Mandt, K. E., Mousis, O., Lunine, J. & Gautier, D. 2014, Protosolar
   ammonia as the unique source of Titan's nitrogen, ApJL 788, L24,
   doi:10.1088/2041-8205/788/2/L24 (record; as Scherf et al. quote it).
+- Marty, B. 2012, Earth Planet. Sci. Lett. 313-314, 56,
+  doi:10.1016/j.epsl.2011.10.040 (Earth's nitrogen chondritic, as cited
+  by Scherf et al. 2020, § 1).
 - Mousis, O., Gautier, D. & Bockelée-Morvan, D. 2002, Icarus 156, 162,
   doi:10.1006/icar.2001.6782 (record).
 - Mousis, O., Lunine, J. I., Thomas, C. et al. 2009, Clathration of
@@ -305,3 +338,6 @@ chain run on the reference bodies):
   Marty, B. 2020, Nitrogen atmospheres of the icy bodies in the solar
   system, Space Sci. Rev. 216, 123, doi:10.1007/s11214-020-00752-0,
   arXiv:2011.00973 (read).
+- Sohl, F. et al. 2003, J. Geophys. Res. 108, doi:10.1029/2003JE002044
+  (Titan's 50 to 60 wt % of rock and iron, via Mosqueira 2026,
+  arXiv:2610.34081, Table A1, as study 23 read it).

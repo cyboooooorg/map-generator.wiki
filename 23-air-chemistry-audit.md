@@ -309,7 +309,7 @@ holds the result.
 | `CH4_PER_LYMAN_ALPHA_PHOTON` | 14.1 | `Calibration:` | Yung, Allen & Pinto 1984, Table 5B (1.5e10 cm⁻² s⁻¹, present rate), full text; fitted on the rewrite's history at Saturn's 9.57 AU (14.07, kept as 14.1; legacy's 9.58 AU gives 14.10), 4.6 Gyr |
 | Titan's present methane loss (test target) | 1.5e10 molecules cm⁻² s⁻¹ | `Source:` | Yung et al. 1984, Table 5B, full text |
 | `METHANE_SURVIVES` | 150 K | `Calibration:` | none found; between Titan (82 K) and Mars (207 K); kept from legacy and labelled |
-| `NITROGEN_RECYCLED_UNDER_PLATES` | 0.8145 (was 0.8) | `Calibration:` | refitted on Earth's N₂ by weight, 0.746 bar (part 5): 0.8 gave 0.804 bar, N₂ is exactly proportional to `1 - x`, 0.8145 gives 0.7458 bar |
+| `NITROGEN_RECYCLED_UNDER_PLATES` | 0.8145 (was 0.8) | `Calibration:` | refitted on Earth's N₂ by weight, 0.746 bar (part 5): 0.8 gave 0.804 bar, N₂ is exactly proportional to `1 - x`, 0.8145 gives 0.7458 bar; refitted to 0.7965 in [study 28](28-titan-nitrogen-audit) (#679), once Earth's ocean carried no N₂ ice |
 | NH₃ triple temperature | 195.49 K | `Source:` | Gao et al. 2023, abstract |
 | NH₃ triple pressure | 0.06060 bar | `Source:` | Fonseca & Lobo 1989 via NIST WebBook |
 | NH₃ sublimation enthalpy | 31.2 kJ/mol | `Source:` | Overstreet & Giauque 1937 via NIST WebBook; checked against Fray & Schmitt 2009 (secondary) and Blakley et al. 2024 (read) |
