@@ -162,8 +162,8 @@ So the clear-sky column is not too bright for what it holds; it lacks
   RH_s = 0.77, as `climlab` codes it; Kluft et al. 2019 (§2b) number it
   "Eq. (3)" and note it "differs from the observed mean state of
   humidity mostly through the lack of a secondary peak in the upper
-  troposphere". The column and the docs cite "eq. 2" (contradiction,
-  below).
+  troposphere". The column and the docs cite "eq. 2", which study 33
+  confirmed from the paper (contradiction, below).
 - **The convention below 0 °C.** `climlab` refers RH to liquid water at
   every temperature (Bolton's formula, `utils/thermo.py`); konrad
   (Kluft et al. 2019) to water above 0 °C, ice below −23 °C, a mix
@@ -370,8 +370,11 @@ height to that end; searched: Rossow & Schiffer 1999 by type (finding
 ## Contradictions found
 
 - `column.rs` and `radiative-transfer.md` cited Manabe & Wetherald's
-  "eq. 2"; Kluft et al. 2019 call it "Eq. (3)". The paper was not read.
-  Both now cite eq. 3 after Kluft et al. (follow-up).
+  "eq. 2"; Kluft et al. 2019 call it "Eq. (3)". The paper was not read
+  here, and both were first changed to eq. 3 after Kluft et al.
+  Corrected 2026-11-25: study 33 read the paper (GFDL's scan), where
+  the profile is eq. (2) and eq. (3) is the stratosphere's floor on
+  the mixing ratio; both cite eq. 2 again (decided by the user).
 - The docs present `climlab` as confirming the profile; `climlab`
   refers it to liquid water at every temperature, the column to ice
   below 273.16 K (2.9 W/m² of clear sky).
