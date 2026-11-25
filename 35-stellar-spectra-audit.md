@@ -375,6 +375,49 @@ Decided by the user on 2026-11-25, on the study's recommendations:
    8.19) and (2.99 − 1.37) / (2.99 − 1.03)). (b) Earth's clear-sky
    albedo under the library Sun lies within 0.003 of its value under
    TSIS-1 (measured 0.0023).
+9. **The clear-sky absorption window** (48-54 W/m² at 2.5 cm, decided on
+   2026-11-23) is retired, not widened (2026-11-25, option A). Under the
+   library Sun the column absorbs 55.63 W/m². The window rested on Kim &
+   Ramanathan's rounded "about 50" W/m² for water, and no line-by-line
+   reference on H₂O and CO₂ alone exists (below). The total is tested
+   with #715 on RFMIP's field once ozone and O₂ are in (#653). Earth's
+   Bond albedo test still guards the shortwave budget.
+10. **Sensitivity tests** on RFMIP-IRF's 51 sunlit profiles against
+    LBLRTM-12-8's rad-irf fluxes: differences of experiments that change
+    only CO₂ or only water, so that the gases the column lacks cancel.
+    The tolerance is RRTMGP's error on the same difference where the
+    column meets it (`Source:`), otherwise a `Calibration:` on what was
+    measured.
+
+## A line-by-line source for the clear-sky absorption
+
+Searched on 2026-11-25:
+
+- **RFMIP-IRF** (Pincus et al. 2016; LBLRTM-12-8 and RTE-RRTMGP-181204
+  fluxes on ESGF, SHA-256 checked): 18 experiments, none removing H₂O,
+  O₃ or O₂, so only differences compare like for like. Weighted over the
+  field, W/m²:
+
+  | Difference | Column | LBLRTM | RRTMGP |
+  | --- | --- | --- | --- |
+  | Pre-industrial to present-day CO₂ | 0.2079 | 0.2009 | 0.1679 |
+  | 0.5x to 8x CO₂ | 2.1535 | 2.0772 | 2.1394 |
+  | +4 K to +4 K at constant RH (water) | 3.9548 | 4.2098 | 4.1653 |
+
+  The column meets RRTMGP's error on the present-day CO₂ only; on the
+  16-fold CO₂ it is 0.077 off (RRTMGP 0.062), on the water 6 % short
+  (RRTMGP 1 %).
+- **CKDMIP** (Hogan & Matricardi 2020): per-gas spectral optical depths
+  (109 GB in the shortwave) and software to compute fluxes; no absorbed
+  flux per gas is tabulated.
+- **ICRCCM** (Fouquart, Bonnel & Ramaswamy 1991, doi:10.1029/90JD00290,
+  Tables 3-4): water-only line-by-line absorption on the AFGL
+  atmospheres, ground 0.2, no scattering: mid-latitude summer 172.4/178.2
+  W/m² at 30° and 67.1/69.6 at 75°; tropical 187.8/195.4 and 72.3/75.7;
+  sub-Arctic winter 94.5/99.7 and 39.3/41.1 (two line-by-line codes). 1982
+  lines; Freidenreich & Ramaswamy 2005 (doi:10.1029/2004JD005471) show the
+  later lines, continuum and solar spectrum move the absorptance by about
+  5 %. The column takes no zenith angle (fixed diffusivity 1.66).
 
 ## Searched and not found
 
