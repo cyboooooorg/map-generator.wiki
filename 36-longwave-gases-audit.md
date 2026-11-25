@@ -322,11 +322,15 @@ statement came through its abstract).
   in both line-by-line sources (O₂ 0.134 against 0.096 to 0.11). The
   excess sits in the roto-translational band (0.161 of it). Candidates,
   untested: the column's dry upper troposphere (study 32: relative
-  humidity over ice 0.30 at 405 hPa against about 0.56 in RFMIP), which
+  humidity over ice 0.30 at 405 hPa against about 0.56 in RFMIP's mean
+  profile, 0.44 as the mean of the profiles' humidity, study 33), which
   hides less of the band under water; HITRAN 2021's trajectory-based
   N₂-N₂ wing (larger beyond 110 cm⁻¹, Bézard & Vinatier 2019) against
-  MT_CKD's older one in both sources. Study 33's water column may close
-  part of it.
+  MT_CKD's older one in both sources. *Update (2026-11-25):* study 33
+  changed nothing in the water column (the user kept Manabe &
+  Wetherald's line and 77 %, decision 1 of study 33), so it closes none
+  of this; study 36 reruns the RFMIP comparison with its gases on the
+  unchanged column.
 - **PR #711's `MINOR_GASES_W_M2`** takes Hogan & Matricardi's 2020
   amounts (1921 ppb, 332 ppb) for CERES's 2005-2015; RFMIP's 2014
   amounts are closer. The difference is under 0.1 W/m² (derived from the
@@ -347,8 +351,9 @@ statement came through its abstract).
 2. **Ship the N₂ and O₂ pairs now**, alone? *Recommendation:* yes, as
    the first PR of #703: sourced, small, no format change, +0.1 to
    +0.2 K on Earth and a real term on thick nitrogen airs. The 0.1 W/m²
-   excess over the line-by-line sources gets its own issue, rechecked
-   after study 33.
+   excess over the line-by-line sources gets its own issue (study 33
+   left the water column unchanged, so there is nothing to recheck
+   after it).
 3. **Replace Titan's grey stand-in** by the N₂-N₂, N₂-CH₄ and CH₄-CH₄
    pairs, accepting 92.30 K against 93.65 ± 0.25 K? *Recommendation:*
    yes, with the test widened to what is missing and named (N₂-H₂,
@@ -417,7 +422,8 @@ the column, so the RRTMGP figures on RFMIP were chosen.
 
 Three PRs, in the order of the brief (33, 34, 35, then 36, then #705).
 Each rebases on #711 (its `EARTH_MEASURED_AIR`, `MINOR_GASES_W_M2` and
-CERES test) and on study 33's water column.
+CERES test) and on study 33's branch (comments and documentation only:
+the water column does not change).
 
 1. **The pairs** (`feat/climate-longwave-gases`).
    - Data: `tools/opacity-table --continua` bins the five CIA files into
@@ -451,8 +457,10 @@ CERES test) and on study 33's water column.
    PR #711's test carries them and `MINOR_GASES_W_M2` keeps only the
    halocarbons.
 
-What this needs from the others: study 33's water column first (it
-changes how much of the N₂ band water hides); study 34's ozone is
+What this needs from the others: nothing from study 33, which kept the
+water column as it is (its RFMIP comparison of the mean OLR, done with
+H₂O and CO₂ only, is to be rerun here with CH₄, N₂O and the pairs on the
+unchanged column); study 34's ozone is
 independent in the spectrum, but its O₂ shortwave and this study's O₂
 pairs share the O₂ amount of the reference Earth's air, which waits on
 life; #705 refits the clouds after both.

@@ -65,7 +65,7 @@ temperature, so the mean of the field is larger than the water of its
 mean state. On RFMIP's 100 profiles the mean water is 2.47 cm, the mean
 temperature with the mean relative humidity holds 2.00 cm. What a
 single column must hold depends on what it must reproduce: the field's
-mean outgoing longwave needs about 1.75 cm, the field's absorbed
+mean outgoing longwave needs about 1.76 cm, the field's absorbed
 sunlight about 2.4 cm. The model's column holds the longwave's value.
 
 ## Findings
@@ -170,7 +170,8 @@ window, 48 to 54): the app's optics on the observed field are 0.8 to
   word on ice. They print no precipitable water.
 - **Observed mean relative humidity** (RFMIP, weighted, on `p/p_s`,
   over liquid at or above 273.16 K and over ice below, Murphy & Koop
-  2005's curves; derived):
+  2005's eqs. 10 and 7; the weighted mean of each profile's relative
+  humidity, derived):
 
   | `p/p_s` | 1.00 | 0.95 | 0.90 | 0.85 | 0.80 | 0.75 | 0.70 | 0.60 | 0.50 | 0.40 | 0.30 | 0.25 | 0.20 | 0.15 |
   | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -321,7 +322,7 @@ albedo feedback included, the ground fixed) or study 32's 2.0 W/m²/K
 | Water of one column for the absorbed sunlight | about 2.38 cm | measured on data | RFMIP + the app's code |
 | The app's optics on the observed field | 52.19 W/m² clear-sky absorption | measured on data | RFMIP + the app's code |
 | Column water against warming | 7.5 %/K (models); the app 7.8 to 8.3 %/K | `Source:`; derived | Held & Soden 2006 |
-| Vapour scale height | 2.1 to 2.5 km (AFGL), 2.2 (RFMIP); the app 1.7 | derived | Anderson et al. 1986; Pincus et al. 2016 |
+| Vapour scale height | 2.1 to 2.5 km (AFGL, sub-arctic winter 3.51), 2.2 (RFMIP); the app 1.7 | derived | Anderson et al. 1986; Pincus et al. 2016 |
 
 ## New calibrations
 
@@ -350,13 +351,16 @@ precipitable water for a one-column shortwave model.
   conflict in `radiative-transfer.md` and `column.rs` resolves to eq. 2.
 - `radiative-transfer.md` said the 0.77 came "from their model": it is
   their reading of observed hemispheric means (fixed on this branch).
-- `column.rs` (`HUMIDITY_FLOOR_SHARE`) and `planet-atmospheres.md` say
-  the paper is not open: it is, as GFDL's scan (the page is fixed on
-  this branch; the code comment waits for an implementation).
-- `CLOUD_ALBEDO`'s doc comment (`albedo.rs`) lists "Earth's column at
+- `column.rs` (`HUMIDITY_FLOOR_SHARE`), `surface/cover.rs`
+  (`RELATIVE_HUMIDITY`) and `planet-atmospheres.md` (its text and its
+  Sources entry) said the paper is not open, or read it only through
+  konrad and climlab: it is, as GFDL's scan. All four are fixed on this
+  branch (comments only, after the user's decisions).
+- `CLOUD_ALBEDO`'s doc comment (`albedo.rs`) listed "Earth's column at
   77 % holds 1.735 cm of water against the 2.45 to 2.53 observed" among
   what the fit absorbs. What it absorbs of the water is about 0.0025 of
-  Bond albedo, the shortwave's share (finding 6).
+  Bond albedo, the shortwave's share (finding 6, interpolated between
+  measured runs). Fixed on this branch.
 - `radiative-transfer.md` said a field average of a concave function
   lies below its value at the mean water, "no source read for its
   size": measured here, and offset by the sunlight's weighting (fixed
@@ -504,3 +508,23 @@ climate's own ground (0.1445); the pull requests land in the order 33,
   doi:10.5194/acp-24-9667-2024, §§4-5 (read).
 - Wan, N. et al. 2024, Hydrol. Earth Syst. Sci. 28, 2123,
   doi:10.5194/hess-28-2123-2024 (read; no absolute mean).
+
+## Note on study 32's humidity aloft (2026-11-25)
+
+Study 32 gives the RFMIP mean relative humidity over ice as 0.52 at
+620 hPa and 0.56 at 390 and 250 hPa; this study's table gives 0.43 to
+0.45 there. Both come from the same profiles; they are two different
+averages. Recomputed here on the same file (numpy, Murphy & Koop
+2005's curves): the weighted **mean of each profile's relative
+humidity** is 0.431, 0.442 and 0.476 at 620, 390 and 250 hPa (0.429,
+0.441, 0.451 at 0.62, 0.39 and 0.25 of the surface pressure); the
+**relative humidity of the mean vapour at the mean temperature** is
+0.502, 0.537 and 0.571 (0.509, 0.559 and 0.564 on `p/p_s`). Study 32's
+numbers match the second kind on `p/p_s` within 0.01, the humidity of
+the mean profile study 32 radiated; this study's table is the first,
+the climatological mean humidity.
+Averaging on hPa or on `p/p_s`, and liquid or ice above 273.16 K, move
+them by under 0.03 at these levels. The humidity of the mean profile is
+higher by the same convexity as the water (finding 2): the mean-vapour
+column holds 2.43 cm, the mean-humidity column 2.00 cm. Neither figure
+is wrong; each states its method now.

@@ -56,9 +56,11 @@ What "reached" means here, per source:
   GML's global annual mean CO₂; `climlab`'s source (commit `fcbde377`).
 - **As quoted**: Kato et al. 2018 (Table 5, as the repository already
   cites it); Manabe & Wetherald 1967 (the profile and RH_s = 0.77, as
-  `climlab` and Kluft et al. 2019 give them); Murphy & Koop 2005 (the
-  curves, as Kluft et al. and Gettelman et al. use them).
-- **Not reached**: Manabe & Wetherald 1967 itself, Held & Soden 2000,
+  `climlab` and Kluft et al. 2019 give them; read since, in study 33);
+  Murphy & Koop 2005 (the curves, as Kluft et al. and Gettelman et al.
+  use them).
+- **Not reached**: Manabe & Wetherald 1967 itself (read since by study
+  33, in the scan GFDL hosts), Held & Soden 2000,
   Romps 2014, Ellingson et al. 1991 (ICRCCM), Clough & Iacono 1995, the
   Loeb et al. 2018 paper (its numbers came through the Ed4.0 summary).
 
@@ -182,6 +184,13 @@ So the clear-sky column is not too bright for what it holds; it lacks
   The U.S. Standard Atmosphere's vapour gives 0.53 to 0.67 between 808
   and 322 hPa. The column is drier aloft than the observed mean, and
   that is what a single column carrying the mean OLR needs (finding 1).
+  *Note (2026-11-25, study 33):* the RFMIP figures above are the
+  relative humidity of the mean profile (the weighted mean vapour at the
+  weighted mean temperature, on `p/p_s`, over ice), not the mean of the
+  profiles' relative humidity, which is 0.43 at 620 hPa, 0.44 at 390 and
+  0.48 at 250 (Murphy & Koop 2005's curves). The humidity of the mean
+  profile is higher by the convexity study 33 measures; the conclusion
+  (the column is drier aloft than the observations) holds for both.
 
 Measured, one change at a time (clear, all-sky, W/m²):
 
@@ -405,7 +414,10 @@ open.
 6. Treat the reference Earth's 285.82 K through the shortwave (Bond
    albedo; #653, #654, #655), not the longwave. Recommended.
 7. The humidity convention below 0 °C stays IAPWS ice until Manabe &
-   Wetherald 1967 is read.
+   Wetherald 1967 is read. *Update (2026-11-25):* study 33 read it; it
+   speaks only of "the saturation vapor pressure of water vapor", with
+   no word on ice. The condition is met but the paper does not settle
+   the question, which stays open; the column keeps IAPWS ice.
 8. An RRTMGP run with H₂O and CO₂ only on RFMIP would isolate the
    spectroscopic residual; it needs a Python runtime the session was
    not allowed to fetch.
@@ -518,8 +530,9 @@ of the diagnosis above, which stays as first written:
 - A global-mean, line-by-line clear-sky OLR with ozone removed: only
   Kiehl & Trenberth 1997 (one profile) and Schmidt et al. 2010 (all
   sky) were found.
-- Manabe & Wetherald 1967's saturation convention below 0 °C, and its
-  equation number (paper behind the publisher's wall).
+- Manabe & Wetherald 1967's saturation convention below 0 °C (the
+  paper, read since by study 33 in GFDL's scan, does not state it; its
+  equation number is 2).
 - Why ISCCP's clouds in a mean column give a larger longwave effect
   than CERES measures.
 - Held & Soden 2000, Romps 2014, Ellingson et al. 1991 and Clough &
@@ -556,8 +569,10 @@ of the diagnosis above, which stays as first written:
   doi:10.1073/pnas.1809868115 (read).
 - Loeb, N. G. et al. 2020, J. Climate 33, 61,
   doi:10.1175/JCLI-D-19-0381.1, Table 3 (read).
-- Manabe, S. & Wetherald, R. T. 1967, J. Atmos. Sci. 24, 241 (as
-  quoted by `climlab` and Kluft et al. 2019).
+- Manabe, S. & Wetherald, R. T. 1967, J. Atmos. Sci. 24, 241,
+  doi:10.1175/1520-0469(1967)024<0241:TEOTAW>2.0.CO;2 (quoted here by
+  `climlab` and Kluft et al. 2019; read since in study 33, GFDL's scan:
+  eqs. 2 and 3).
 - Murphy, D. M. & Koop, T. 2005, Q. J. R. Meteorol. Soc. 131, 1539,
   doi:10.1256/qj.04.94, eqs. 7 and 10 (as used by Kluft et al. and
   Gettelman et al.).
