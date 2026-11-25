@@ -124,7 +124,8 @@ of it through a carrier Titan did not have: N₂ ice.
 Glein 2023.
 
 **What the model reads.** It has no disc: the ice line is 2.7 au times
-the host's mass (`orbit::ice_line`, Ida & Lin 2005) and the equilibrium
+the host's mass (`orbit::ice_line`, Ida & Lin 2005 as Kennedy & Kenyon
+2008 quote it) and the equilibrium
 temperature is today's. Today's equilibrium temperature is not the
 disc's: with a 30 K line it would keep N₂ only beyond about 72 au
 (derived, 255 K × a^-½), so Pluto and Triton would lose theirs, against
@@ -148,11 +149,51 @@ sits close to the ~50 K Mousis et al. put its building blocks at.
 `DISC_TEMPERATURE_AT_ONE_AU` = 200 K and `DISC_TEMPERATURE_INDEX` = 0.62,
 `Source:` Andrews & Williams 2007 as Öberg et al. 2011 adopt them.
 
-Around another host, the radius is read in units of the host's ice
-line (`r = a × 2.7 au / ice_line`), so the disc scales with the host as
-the model's ice line does. Öberg et al. say only that "a more luminous
-star will heat the disk further". The scaling is a modelling choice
-with no source, and adds no number.
+**Around another host** (revised 2026-11-25, user's decision). Öberg et
+al. say only that "a more luminous star will heat the disk further".
+The first version read the radius in units of the host's ice line
+(`r = a × 2.7 au / ice_line`), a scaling with no source. It is replaced
+by Hayashi's: a thin disc lit by its star has `T⁴ ∝ L a⁻²` (Hayashi
+1981, eq. 2.3, not reached; as Ida & Lin 2005, eq. 4, and Kennedy &
+Kenyon 2008, p. 3, quote it, both read), so at a fixed distance
+`T ∝ L^¼`:
+
+`T = 200 K (L / L☉)^¼ (r / 1 au)^-0.62`
+
+`DISC_LUMINOSITY_INDEX` = 1/4, `Source:` Hayashi 1981. The N₂ line moves
+as `L^(1 / (4 × 0.62))`, derived: 3.33 au round a host of 0.01 L☉,
+21.3 au round the Sun, 33.2 au round a host of 3 L☉. Around the Sun
+nothing moves. The gate reads the host's present luminosity (the
+primary source, whose mass places the ice line): the timeline holds no
+other, and Hayashi too took the young Sun's at today's "for
+simplicity" (as `docs/science/giant-planet-placement.md` reads him). A
+young star is brighter and an evolved one far brighter: a departure.
+
+**Two discs, two epochs.** The model's ice line is where Hayashi's thin
+disc, lit at the main-sequence luminosity, reaches water's 170 K: Ida &
+Lin 2005 write `a_ice = 2.7 (L*/L☉)^½ au` (eq. 4) and `T = 170
+(a/a_ice)^-½ K` (text of eq. 12); Kennedy & Kenyon 2008 locate the snow
+line "where Tmid = 170 K" (p. 3, Fig. 1). The gate's disc is the
+observed average midplane, colder: 108 K at 2.7 au, water's 135 K
+snowline at 1.9 au. The two are not in conflict. A disc's snow line
+moves inward as it ages; Kennedy & Kenyon's "crosses the 'canonical'
+distance of 2.7 AU at 5 × 10⁵ yr" for the Sun, and differs from Ida &
+Lin's because theirs "is based on the main-sequence luminosity [...]
+and an optically thin disk" (p. 3). The ice line places where a
+giant's core gathers ice; the gate asks how cold the ice was when it
+formed.
+
+Anchoring the gate on the ice line instead (170 K at the ice line) was
+tried and rejected, derived:
+
+| Body (au) | 170 K at 2.7 au, q = 0.62 | 170 K at 2.7 au, q = 0.5 | The gate |
+| --- | --- | --- | --- |
+| Sun's N₂ line | 44.3 au | 86.7 au | 21.3 au |
+| Saturn, Titan (9.57) | 77.6 K | 90.3 K | 49.3 K |
+| Neptune, Triton-like (30) | 38.2 K, no N₂ ice | 51.0 K, no N₂ ice | 24.2 K |
+| Pluto (39.48) | 32.2 K, no N₂ ice | 44.5 K, no N₂ ice | 20.5 K |
+
+Pluto and Triton would lose the N₂ ice Glein 2023 needs.
 
 ### 3. `ξ`: the share of the NH₃ that comes up as N₂
 
@@ -239,7 +280,8 @@ chain run on the reference bodies):
 | `NITROGEN_TRAPPING_TEMPERATURE` | 30 K | `Source:` | Rubin et al. 2015 (abstract), Glein 2023 (read) |
 | `DISC_TEMPERATURE_AT_ONE_AU` | 200 K | `Source:` | Andrews & Williams 2007 via Öberg et al. 2011 eq. 1 (read) |
 | `DISC_TEMPERATURE_INDEX` | 0.62 | `Source:` | same |
-| Host scaling of the disc | `r = a × 2.7 au / ice_line` | modelling choice, no source, no number | as `orbit::ice_line` |
+| `DISC_LUMINOSITY_INDEX` | 1/4 | `Source:` | Hayashi 1981 eq. 2.3, as Ida & Lin 2005 and Kennedy & Kenyon 2008 quote it (read) |
+| The host's luminosity the gate reads | present, the primary's | `Definition:` | the only one the timeline holds; Hayashi's own simplification |
 | `AMMONIA_DECOMPOSED` (`ξ`) | 0.120 | `Calibration:` | fitted on Titan's 1.418 bar of N₂ by weight; Glein 2015's form via Erkaev et al. 2020 (read) |
 | `NITROGEN_RECYCLED_UNDER_PLATES` | 0.8145 to 0.7965 | `Calibration:` (refit) | Earth's 0.746 bar, same method as study 23 |
 | Titan's N₂ test target | 1.418 bar by weight within 10 % | `Source:` for the pressure and the CH₄ share, `Definition:` for the weight conversion and the 10 % tolerance round a fitted value | Fulchignoni et al. 2005, Niemann et al. 2010 |
@@ -260,10 +302,11 @@ chain run on the reference bodies):
   nitrogen". In the code the NH₃ gave 1.8e-13 bar and comet 67P's N₂
   ice gave everything. Corrected with the fix.
 - The disc profile's water snowline (135 K, Öberg et al. Table 1) is at
-  1.9 au; the model's ice line is 2.7 au (Ida & Lin 2005). The gate
-  reads the profile around the Sun as printed and keeps only the
-  ice line's scaling with the host. The two lines come from different
-  sources and are not reconciled here.
+  1.9 au; the model's ice line is 2.7 au (Ida & Lin 2005). Resolved as
+  two epochs (finding 2, *Two discs, two epochs*): the ice line is
+  Hayashi's main-sequence thin disc at 170 K, the gate's disc the
+  observed average midplane, and Kennedy & Kenyon 2008's snow line
+  moves between them as the disc ages.
 
 ## Decisions (user, 2026-11-24)
 
@@ -275,13 +318,20 @@ chain run on the reference bodies):
   maximum greenhouse test's 1 % tolerance are kept (the noisy search is
   issue #689); `ξ` is refitted on Titan's N₂ by weight (0.120), and the
   escape range uses Erkaev et al.'s later-origin losses.
+- Same day, after the self-audit: the disc keeps Öberg's profile and
+  scales with the host as Hayashi's, `T ∝ L^¼` at a fixed distance,
+  instead of the unsourced scaling through the ice line; anchoring it
+  on the ice line was rejected (Pluto and Triton flip).
 
 ## Searched and not found
 
 - A measured or bounded `ξ` for Titan or any icy body beyond Glein's
   `ξ ≤ 1` (Scherf et al. 2020, Erkaev et al. 2020, Glein 2023).
 - A disc temperature profile tied to the 2.7 au ice line of Ida & Lin
-  2005; Öberg et al. 2011's average profile is the one read.
+  2005 that keeps Pluto's N₂ ice: Hayashi's own (q = ½) and Öberg's
+  slope anchored at 170 K both lose it (finding 2).
+- Hayashi 1981 itself (behind the publisher's wall): eq. 2.3 is read as
+  Ida & Lin 2005 and Kennedy & Kenyon 2008 quote it.
 - Bar-Nun et al. 1988 and Owen & Bar-Nun 1995's trapping temperatures:
   only their records were reached; the 30 K rests on Rubin et al. 2015
   and Glein 2023.
@@ -311,6 +361,13 @@ chain run on the reference bodies):
 - Glein, C. R. 2023, N₂ accretion, metamorphism of organic nitrogen, or
   both processes likely contributed to the origin of Pluto's N₂, Icarus,
   arXiv:2306.06350 (read).
+- Hayashi, C. 1981, Prog. Theor. Phys. Suppl. 70, 35,
+  doi:10.1143/PTPS.70.35, eq. 2.3 (not reached; as Ida & Lin 2005 and
+  Kennedy & Kenyon 2008 quote it).
+- Ida, S. & Lin, D. N. C. 2005, ApJ 626, 1045, doi:10.1086/429953,
+  arXiv:astro-ph/0502566 (eq. 4 and the text of eq. 12 read).
+- Kennedy, G. M. & Kenyon, S. J. 2008, ApJ 673, doi:10.1086/524130,
+  arXiv:0710.1065 (p. 3 and Fig. 1 read).
 - Mandt, K. E., Mousis, O., Lunine, J. & Gautier, D. 2014, Protosolar
   ammonia as the unique source of Titan's nitrogen, ApJL 788, L24,
   doi:10.1088/2041-8205/788/2/L24 (record; as Scherf et al. quote it).
