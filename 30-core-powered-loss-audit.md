@@ -396,7 +396,8 @@ The ceiling's line rises as `R_c ∝ F^0.081` from 30 to 1 000 F⊕
 al.'s core-powered 0.08. Round one star (`F ∝ P^(−4/3)`) that is
 `d log R / d log P = −0.108` (derived): Van Eylen et al.'s −0.09
 (+0.02/−0.04), Petigura et al.'s −0.10 ± 0.03, GS19's −1/9. The line
-sits below the observed valley (1.3 to 1.4 R⊕ against the valley's
+sits below the observed valley (1.1 R⊕ at 10 F⊕ to 1.6 R⊕ at
+1 000 F⊕, about 1.3 to 1.4 R⊕ near 10 days, against the valley's
 1.9 R⊕ at 10 days): the boil-off "cannot by itself form a pronounced
 radius gap" (Tang et al. 2024), the XUV law adds to it round a Sun-like
 host, and the census of the drawn systems (end of T-track planet work)
@@ -423,7 +424,9 @@ is where the model's valley is measured.
   1.5e-3 M⊕ at 1.5 R⊕ (derived from `η π R³ F / (G M)` and
   `EARTH_XUV_FLUENCE`): the same order, so the outcome for a Venus
   depends on the radius the XUV reads.
-- Mars (0.107 M⊕, 0.43 F⊕): ceiling 1.8e-4 (extrapolated); the draw
+- Mars (0.107 M⊕, 0.43 F⊕): ceiling 1.8e-4 (extrapolated with the
+  bilinear cross term; 6.3e-5 with the rule implemented, see
+  Decisions); the draw
   already gives it at most 1e-4.
 
 **The reference planets** (derived; Tang's ceiling read at the mass
@@ -517,7 +520,7 @@ with age (GS20 § 5.3), which the ceiling does not give.
 | The ceiling falls with flux and rises with mass | 1 | Tang § 3.3: "Low-mass planets and highly irradiated planets tend to lose more mass" |
 | The stripping line rises with flux as the valley | 1 | `d log M_strip^(1/4) / d log F` from 30 to 1 000 F⊕ within Berger et al. 2023's `α` 0.046 to 0.088; round one star, `−(4/3) α` within Van Eylen et al.'s −0.13 to −0.07 |
 | A hot planet of an A star loses its envelope | 1 (`system`) | 1.92 M⊕ core with a 2.74 % envelope at 802 F⊕, no XUV: kept fraction 0 (was 2.74e-2) |
-| An Earth with Lammer's top envelope at 1 au keeps hydrogen | 1 (`system`) | 1 M⊕ at 1 F⊕ with 2.15 %: kept above `MIN_ENVELOPE` (Lammer et al. 2014, Table 5: the heavy cases keep it) |
+| An Earth with Lammer's top envelope at 1 au keeps hydrogen | 1 (`system`) | 1 M⊕ at 1 F⊕ with 2.5 % (Lammer et al. 2014's top at 1 M⊕, Tables 1 to 3): kept above `MIN_ENVELOPE` (Lammer et al. 2014, Table 5: the heavy cases keep it) |
 | The four reference placements are bare | 2 (regression net) | ref 6 c, d; ref 8 d, e: `planet.envelope.kept-fraction` 0 |
 
 ## Summary
@@ -595,7 +598,21 @@ stripping decision. Flagged for the user all the same.
 
 ## Decisions (user)
 
-None yet: the open questions below go to the user before any code.
+The user, 2026-11-25:
+
+- Option B: Tang et al. 2024's boil-off ceiling before the XUV escape,
+  no Gyr-long core-powered evolution on top (question 1).
+- Off the grid, extend (calibration 1), not clamp (question 2). At
+  implementation (#697) a point off both axes at once takes the sum of
+  the two axis extensions, without the bilinear cross term: with the
+  cross term a light core far above 1 000 F⊕ is given an envelope back
+  (3.6 % at 0.3 M⊕ and 3 000 F⊕). The user chose the sum; it is part of
+  calibration 1, not a new one. Inside the grid, and off one axis only,
+  the two readings agree, so every reference value of this study holds.
+- The present bolometric flux (question 3); #700 for the flux at the
+  disc's dispersal, #701 for the near-ultraviolet escape (question 4),
+  #702 for the energy-limited factor.
+- `MIN_ENVELOPE` kept at 1e-3 (question 6).
 
 ## Open questions
 
