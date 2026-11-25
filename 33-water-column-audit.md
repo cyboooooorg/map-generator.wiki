@@ -389,6 +389,23 @@ precipitable water for a one-column shortwave model.
 5. **The longwave twin** (study 32's RFMIP comparison as a tier-1 test)
    belongs to studies 32 and 36, not here.
 
+## Decisions (user)
+
+Decided by the user on 2026-11-25, all as recommended:
+
+1. Manabe & Wetherald's line (eq. 2) and the 77 % stay, for the one
+   column that carries both the longwave and the shortwave.
+2. No separate shortwave water.
+3. This branch's documentation pull request closes #654.
+4. A backlog issue for the RFMIP shortwave test, after study 35 (filed by
+   the main session).
+5. "Eq. 3" goes back to "eq. 2" in pull request #711 and in study 32's
+   page.
+
+Decided across the radiation studies: #705 refits `CLOUD_ALBEDO` on the
+climate's own ground (0.1445); the pull requests land in the order 33,
+35, 34, 36.
+
 ## Implementation outline (if decisions 1, 3 and 4 are taken)
 
 - **No change to the physics**: `ENGINE_VERSION` and `FORMAT` stay.
