@@ -217,9 +217,9 @@ which scales U, Th and K together), the silicate mass the heat reads
 weight (`column_pressure`), the ocean's share (`released_under_ocean`)
 and the shoreline (`shoreline_kept`). Argon is not recycled by
 subduction (`*_RECYCLED_UNDER_PLATES` are for what the crust binds;
-0.41 is already the share left in the air). Argon does not condense
-above its triple point, 83.8 K at 0.689 bar (Gosman, McCarty et al.
-1969, through the NIST WebBook, read), and no photochemistry touches it.
+0.41 is already the share left in the air). Argon condenses only as
+the frost of a body colder than its triple point, 83.806 K (study 29b,
+[29b-argon-frost](29b-argon-frost)), and no photochemistry touches it.
 
 ### 3. Primordial argon: left out of the first step
 
@@ -284,18 +284,20 @@ above its triple point, 83.8 K at 0.689 bar (Gosman, McCarty et al.
 
 A body under argon's triple point holds its argon as frost when the
 frost's vapour pressure is under the argon's weight. A Triton-sized
-body (0.0036 M⊕, about half of it silicate) makes about 1e16 mol of
-⁴⁰Ar; the lid's 0.0863 of it weighs about 1.4 Pa, of the order of its
-N₂ air (Triton's 14 µbar), where no argon was ever detected on Triton
-(order of magnitude, derived). Without a frost curve the law would put
-argon in the air of every cold body.
+body (0.0036 M⊕, half to 0.7 of it silicate) makes 1e15 mol or so of
+⁴⁰Ar into its air, 1.3 to 1.8 Pa, of the order of its N₂ air (Triton's
+14 µbar), where no argon was ever detected on Triton (derived).
+Without a frost curve the law would put argon in the air of every cold
+body.
 
-Searched and not found: argon's sublimation curve under 83.8 K. Fray &
-Schmitt 2009 list it but are closed (the model's copy of their Table 2
-is Lisse et al. 2021's, without argon); the NIST WebBook has only the
-triple point and the liquid's Antoine fits from 83.78 K (Drii &
-Rabinovich 1966); Chen, Aziz & Lim 1971 and Ziegler, Mullins et al.
-1962 were reached as records only.
+The first version of this study found no curve and wrote that Lisse et
+al. 2021's reprint of Fray & Schmitt's Table 2 had no argon; it has
+(`Ar-1`). The user asked for a full study of the frost before any code:
+it is study 29b, [29b-argon-frost](29b-argon-frost). In short: Xiao et
+al. 2025's sublimation pressure (26 to 83.806 K) with Fray & Schmitt's
+as the check, argon at activity 1 over its frost on `condense`'s path,
+and 1.5 to 2.8 % of argon in the air of Triton, Pluto and the
+Triton-like body, under every observed limit.
 
 ### 5. Checks on the reference bodies
 
@@ -409,7 +411,7 @@ timelines. mapgen2 and mapgen3 are to be asked before the change.
 | `ARGON_DEGASSED_UNDER_PLATES` | 0.41 (plates, heat pipe) | `Source:` | Marty 2012, p. 15 (read) |
 | Argon's share under a lid | 0.41 × `LID_SHARE` / `MOBILE_SHARE` = 0.0863 (stagnant and episodic) | `Definition:` (the outgassing's ratio) | `volcanism.rs`'s precedent |
 | Ocean, shoreline, weight | `released_under_ocean`, `shoreline_kept`, `column_pressure` | existing | the article's *Outgassing* |
-| Argon's triple point | 83.8 K, 0.689 bar | `Source:` | Gosman, McCarty et al. 1969 via NIST (read) |
+| Argon's triple point | 83.806 K, 68 891 Pa | `Source:` | Tegeler et al. 1999 via Xiao et al. 2025 and CoolProp (study 29b) |
 | Ice argon (phase 2) | 1.29e-5 kg per kg of ice, gated at 30 K | `Source:` | Rubin et al. 2018 (read), study 28's gate |
 | Argon's heat capacity | 20.786 J/(mol·K) | `Source:` | Chase 1998 via NIST (read) |
 | Argon's broadening | counted as air (measured 0.78 of N₂ for CO₂, 0.37 of air for water) | departure | Reichle 1969 (read), Claveau & Valentin 2009 (read) with HITRAN |
@@ -473,6 +475,15 @@ The law inherits the calibrations it multiplies: `LID_SHARE` and
    different source; it does not reach the model, which takes the DDEP
    evaluation.
 
+## Decisions (user, 2026-11-25)
+
+All the recommendations below were accepted: the lids' share 0.0863,
+`HALF_LIFE_K40` corrected to 1.2522 Gyr in the argon's branch,
+potassium 280 ppm, broadening counted as air (a departure), Mars as a
+departure, primordial and ice argon left for later. On the cold bodies
+the user asked for a full study of argon's frost before any code:
+study 29b.
+
 ## Implementation outline
 
 **`science`**
@@ -498,10 +509,10 @@ The law inherits the calibrations it multiplies: `LID_SHARE` and
   `radiogenic_argon(interior.mantle_mass, radiogenic_abundance, age)`
   times the regime's share, through `released_under_ocean`, the same
   `shoreline_kept` as the other gases; untouched by the photolysis,
-  the cold trap above 83.8 K and the photochemistry; recorded with a
-  new code in `AIR_GASES` and `CLIMATE_AIR_GASES`.
-- The cold trap on a body under 83.8 K: blocked on the frost curve
-  (open question 2).
+  the cold trap and the photochemistry; recorded with a new code in
+  `AIR_GASES` and `CLIMATE_AIR_GASES`.
+- The frost: `science::volatiles::argon_saturation_pressure` and a third
+  condensing gas in `science::surface::condense` (study 29b).
 
 **`timeline`**: `Gas::Ar` (`"ar"`), engine version bumped.
 
@@ -527,11 +538,9 @@ The law inherits the calibrations it multiplies: `LID_SHARE` and
 1. **The lids' share**: the outgassing's ratio (0.0863 for stagnant and
    episodic lids, no new number) or a share fitted on Venus (0.12)?
    Recommended: the ratio; Venus lands at 0.69, inside Kaula's 1σ.
-2. **Cold bodies**: argon's frost curve under 83.8 K was not found.
-   Recommended: before the code, one more search (Fray & Schmitt 2009's
-   argon entry, Chen et al. 1971); if none, the first step holds argon
-   out of the air of a body whose surface is under its triple point and
-   says so, rather than inventing a curve.
+2. **Cold bodies**: answered by study 29b (argon's frost, Xiao et al.
+   2025); its open question is the activity of argon over N₂ ice
+   (recommended 1).
 3. **Primordial and ice argon**: recommended for a later step, with the
    frost curve; climatically nothing, and Venus's cannot be predicted.
 4. **`HALF_LIFE_K40`**: recommended in the same branch, since the argon
@@ -556,7 +565,8 @@ The law inherits the calibrations it multiplies: `LID_SHARE` and
   et al. 2022), which the model lacks.
 - Venus's and Mars's K/U as measured (Venera, Vega, Mars Odyssey's GRS):
   not read; the law takes Earth's potassium for every body.
-- Argon's sublimation curve under its triple point (finding 4b).
+- Argon's sublimation curve under its triple point: found in study
+  29b.
 - Argon's foreign continuum of water: MT_CKD's foreign continuum is for
   air; no measurement for argon was looked up beyond the line widths.
 - A published effect of argon on Earth's surface temperature: none; the

@@ -37,3 +37,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: life, oxygenation and the class thresholds, audit for planet PR 2d-4](27-life-and-class-audit)
 - [Study: Titan's nitrogen, audit for issue #679](28-titan-nitrogen-audit)
 - [Study: argon in the planet's air and in the climate, audit for issue #694](29-argon-audit)
+- [Study: argon's frost on the cold bodies, companion to study 29 (issue #694)](29b-argon-frost)
