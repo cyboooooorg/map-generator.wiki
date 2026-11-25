@@ -505,6 +505,6 @@ Searched on 2026-11-25:
 - The RFMIP flux files (CC BY-NC-SA 4.0) leave no derived data in the
   repository: the tests quote the six weighted differences above; the
   profiles ship under CC BY-SA 4.0.
-- The reference Earth: Bond albedo 0.2956 at 288 K and 287.20 K at
-  280 ppm, against 0.2960 and 287.13 K under the black body on main
-  after #711.
+- The reference Earth: Bond albedo 0.2961 at 288 K and 287.27 K at
+  280 ppm, against 0.2965 and 287.20 K under the black body on main
+  with Earth's argon (#694).
