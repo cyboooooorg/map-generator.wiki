@@ -12,7 +12,8 @@
 > after the user's decisions: the phase step is split at 273.16 K, the
 > climate's clear column is tested against CERES like for like, and
 > issue #681 was checked against the step (section *Follow-up: the
-> fix*).
+> fix*). The thermostat defect behind #681 is fixed by pull request #712
+> (section *Revision after the review*).
 
 ## Purpose and method
 
@@ -495,9 +496,19 @@ of the diagnosis above, which stays as first written:
 - **The smoothness test's 10 %** could not be derived (the change of the
   rise also depends on the sweep's step): it is a `Calibration:`, the
   branch's only one.
-- **#681** is fixed on its own branch (`fix/climate-thermostat-absorbed`):
-  the thermostat and the wet balance now take the absorbed light of each
-  air they try.
+- **#681** is fixed by pull request #712 (branch
+  `fix/climate-thermostat-absorbed`): the thermostat and the wet balance
+  now take the absorbed light of each air they try, with
+  `science::balance::absorbed`, the function `surface_temperature`
+  reads. The reference Earth plus Titan's 2.1145 bar of CH₄ settles at
+  288.0000 K at 1 AU (CO₂ 3.954 bar, was 284.0103 K) and 288.0004 K at
+  1.3 AU; at 1.6 AU it now freezes (176.09 K). Methane Earth's outer
+  edge moves from 1.6465 to 1.4326 AU: the old edge came from comparing
+  against the light of the 52 bar inventory air, and the dew-point floor
+  hid the cold. Earth's own air does not move (288.000000 K, 1.986e-3 bar
+  of CO₂ at 1 AU). The reader's article is
+  `docs/science/planet-atmospheres.md`, sub-section *The absorbed light
+  of the thermostat and the wet balance (issue #681)*.
 
 ## Searched and not found
 
