@@ -230,6 +230,32 @@ light between 1 K and none (derived from the frost branch's slope).
    al.) needs latitudes the climate does not have. *Recommendation:* a
    departure noted on the page; no action.
 
+## Decisions (user, 2026-11-26)
+
+The user took every recommendation:
+
+1. **Bistability accepted, tristability not** (question 1): the frozen
+   and melted N₂ states are physics; the melting frost is an unstable
+   balance, never a stored climate.
+2. **The solver fix goes in study 36's PR 1** (question 2, issue #703):
+   `settle` rejects an unstable root and converges on the derived albedo
+   and emissivity, no new number; a tier-3 hysteresis test follows each
+   branch up and down the light (question 5); the sweep's test keeps one
+   jump, frost to liquid.
+3. **N₂ condensation in the column** gets its own PR right after PR 1
+   (question 3, issue #741).
+4. **N₂–N₂ pairs below 70 K**: issue #742, Borysow & Frommhold 1986
+   read first (question 4).
+5. **Partial N₂ cover held by polar cold traps** (Charnay et al. 2014)
+   is a departure recorded on `docs/science/nitrogen-phases.md`
+   (question 6).
+
+`docs/science/planet-atmospheres.md` is corrected where this study
+contradicted it: the 1 K band holds a solution at the triple point only
+when the emissivity outweighs the albedo, and the pre-pairs jump of
+0.24 % is the warm start's landing, not the 18 % width of the
+bistability.
+
 ## Implementation outline
 
 - `system::planet::climate::settle`: after the loop, check the sign of
