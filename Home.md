@@ -45,3 +45,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: ozone, O₂ and aerosols in the climate column, audit for issues #653 and #704](34-ozone-oxygen-aerosols-audit)
 - [Study: stellar spectra against the black body, audit for issue #655](35-stellar-spectra-audit)
 - [Study: the longwave's missing gases, audit for issue #703](36-longwave-gases-audit)
+- [Study: the methane and N₂O that life makes, audit for issue #719](37-life-gases-audit)
