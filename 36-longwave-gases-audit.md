@@ -504,11 +504,36 @@ with these measured results and departures:
   edge moves in from 1.4365 to 1.2588 AU, and the orbit of the tier-3
   test of a climate with no fixed point (#729) moves from 1.44 to
   1.272 AU (the cycling orbits now run from 1.268 to 1.276 AU).
-- **Left open.** The tier-3 nitrogen-world sweep across N₂'s triple
-  point fails: its 0.05 to 0.12 bar air now absorbs 6 to 12 % of the
-  surface's emission, so its jump no longer follows `ε T⁴`, and a second
-  1.73 K step appears inside the melting band. How that test should hold
-  a pair greenhouse is for the user to decide.
+- **The nitrogen sweep and the solver** (study 38,
+  [38-nitrogen-phases-audit](38-nitrogen-phases-audit)). The pairs made
+  the thin N₂ air absorb (6 to 12 % under `ε σ T⁴`), and the tier-3
+  sweep across N₂'s triple point first failed with two jumps. Study 38
+  found the frost and the liquid both stable over 0.005918 to 0.007041
+  Earth fluxes, and the melting frost between them the unstable middle
+  branch of an S curve, on which the bracket's Illinois steps (#729)
+  stopped. Fixed in this pull request, as the user decided:
+  - `settle` keeps a root only where it attracts: a root the bracket
+    reached is probed one `ALBEDO_TOLERANCE_K` colder in radiative
+    equilibrium, and the push must fall from there to the root (the
+    condition the bracket asks of its ends); a root the plain step
+    reached with its push falling needs no probe. An unstable root is
+    left from its cold side, the side #729 stores a jump on.
+  - It settles only once the albedo's and the emissivity's own
+    residuals are within the tolerance, so the stored pair is the
+    derived one (it stored 0.6552/0.9582 against 0.6690/0.9197 derived
+    on the unstable root).
+  - No new number. Earth, Mars, Titan and the Triton-like body settle
+    where they did, to the printed digit.
+  - The sweep's test compares the jump with the column's own `ε OLR`
+    rather than `ε T⁴` (×1.5520 against ×1.5518) and keeps one jump,
+    59.361 K (frost) at 0.006252 to 64.503 K (liquid) at 0.006269.
+  - A new tier-3 test follows each branch along the light: the frost
+    holds up to 0.0070506 and the liquid down to 0.0059258 Earth
+    fluxes, within three steps (the 0.1 K tolerance) of study 38's
+    folds, every climate converged, on its derived pair and attracting.
+    A tier-1 test checks the rule on a synthetic S curve.
+  - Left for #741 (N₂ condensing in the column) and #742 (N₂–N₂ pairs
+    below 70 K).
 - **Not changed.** `ENGINE_VERSION` stays 3: `planet::climate` is not
   called by the chain until planet PR 2d-4. `FORMAT` does not change.
 
