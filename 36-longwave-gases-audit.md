@@ -501,10 +501,15 @@ with these measured results and departures:
 - **Refit by its method:** `SNOWBALL_WARM_BAR` 10.1 to 9.80 bar (`d⊕`
   0.1458 to 0.1408 bar; Earth's chance 0.0140).
 - **A methane Earth** loses most of its methane greenhouse: its outer
-  edge moves in from 1.4365 to 1.2588 AU, and the orbit of the tier-3
-  test of a climate with no fixed point (#729) moves from 1.44 to
-  1.272 AU (the cycling orbits now run from 1.268 to 1.277 AU; 1.278
-  settles frozen).
+  edge moves in from 1.4351 AU (1.4365 before #746 split the CO₂
+  pseudo-adiabat at its triple point) to 1.2534 AU, and the orbit of the
+  tier-3 test of a climate with no fixed point (#729) moves from 1.44 to
+  1.264 AU (the cycling orbits now run from 1.261 to 1.267 AU; 1.268
+  converges frozen). Past the edge the collapse crawled on a flat gap
+  and hit its iteration cap, so the stored climate depended on the
+  collapse step; #747 raised the cap to 300 and flags a capped collapse
+  as not converged, and the full, half, quarter and plain steps now
+  agree within 0.11 K at 1.268 AU. Merged in #748.
 - **The nitrogen sweep and the solver** (study 38,
   [38-nitrogen-phases-audit](38-nitrogen-phases-audit)). The pairs made
   the thin N₂ air absorb (6 % on the frost to 16 % on the liquid under
