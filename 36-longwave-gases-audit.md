@@ -465,6 +465,53 @@ independent in the spectrum, but its O₂ shortwave and this study's O₂
 pairs share the O₂ amount of the reference Earth's air, which waits on
 life; #705 refits the clouds after both.
 
+## After the implementation
+
+The first pull request of the outline (the pairs, branch
+`feat/climate-longwave-gases`, issue #703) landed what the outline says,
+with these measured results and departures:
+
+- **Data.** `opacity-table --continua` writes `pairs-cia.tsv` (N₂–N₂,
+  O₂–O₂, O₂–N₂, N₂–CH₄, CH₄–CH₄; 344 cells of 20 cm⁻¹ up to 5000 cm⁻¹,
+  every 10 K from 70 to 400 K, 131 kB). The five files were downloaded
+  again on 2026-11-26 with the same SHA-256, and the Rust binning gives
+  the study's probe table to the last digit. HITRAN states a citation
+  policy and no licence; only cell means are committed.
+- **Law.** One list of pairs (CO₂–CO₂ first) in the fast path and the
+  reference, `k n_a n_b dz/d ln p`, interpolated linearly in
+  temperature and held at the grid's ends; the air above the column's
+  top takes half the top level's rate, as for the lines. The shortwave
+  table keeps the CO₂ pairs only, so the cloud albedo does not move.
+- **Titan.** `CH4_OPACITY` and `CH4_SATURATION_BAR` are gone. The
+  sourced column settles at 92.296 K (93.60 K with the grey stand-in;
+  measured 93.65 ± 0.25 K); the tier-1 test allows 1.4 K under the
+  measurement (`Calibration:`, the measured gap, for N₂–H₂ #720,
+  methane's lines and the haze). Titan on its measured air in the climate
+  solver: 93.86 to 92.64 K; the reference Titan: 94.24 to 92.97 K.
+- **Earth.** The clear column at 288 K and 280 ppm loses 0.408 W/m² to
+  its N₂ and O₂ pairs (study: 0.406); the CERES test reads 274.22 W/m²
+  (274.63 before) in a window of 271.83 to 286.08 W/m², the N₂ and O₂
+  terms out of `MINOR_GASES_W_M2`. The test of the pairs holds them
+  between the line-by-line sources' 0.246 W/m² and their 0.28 W/m² plus
+  #718's excess (0.15 W/m², a calibration). N₂ and O₂ alone lose
+  6.375 W/m² against Höpfner et al.'s 5.6, inside the 26 % their two
+  codes differ by on N₂. The reference Earth's thermostat holds 288 K
+  with 4.071e-3 bar of CO₂ (4.206e-3 before); Earth's measured air is
+  288.18 K at 280 ppm (288.02 K before).
+- **Refit by its method:** `SNOWBALL_WARM_BAR` 10.1 to 9.80 bar (`d⊕`
+  0.1458 to 0.1408 bar; Earth's chance 0.0140).
+- **A methane Earth** loses most of its methane greenhouse: its outer
+  edge moves in from 1.4365 to 1.2588 AU, and the orbit of the tier-3
+  test of a climate with no fixed point (#729) moves from 1.44 to
+  1.272 AU (the cycling orbits now run from 1.268 to 1.276 AU).
+- **Left open.** The tier-3 nitrogen-world sweep across N₂'s triple
+  point fails: its 0.05 to 0.12 bar air now absorbs 6 to 12 % of the
+  surface's emission, so its jump no longer follows `ε T⁴`, and a second
+  1.73 K step appears inside the melting band. How that test should hold
+  a pair greenhouse is for the user to decide.
+- **Not changed.** `ENGINE_VERSION` stays 3: `planet::climate` is not
+  called by the chain until planet PR 2d-4. `FORMAT` does not change.
+
 ## Searched and not found
 
 - A global-mean, line-by-line clear-sky removal of CH₄ and N₂O at
