@@ -501,7 +501,7 @@ with these measured results and departures:
 - **Refit by its method:** `SNOWBALL_WARM_BAR` 10.1 to 9.80 bar (`d⊕`
   0.1458 to 0.1408 bar; Earth's chance 0.0140).
 - **A methane Earth** loses most of its methane greenhouse: its outer
-  edge moves in from 1.4355 to 1.2588 AU, and the orbit of the tier-3
+  edge moves in from 1.4365 to 1.2588 AU, and the orbit of the tier-3
   test of a climate with no fixed point (#729) moves from 1.44 to
   1.272 AU (the cycling orbits now run from 1.268 to 1.277 AU; 1.278
   settles frozen).
