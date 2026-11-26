@@ -220,8 +220,8 @@ law's pre-industrial value into a present-day test would be wrong.
    another host. Faults: the 243-fold step between 5772 and 5500 K
    (τ Ceti's measured ultraviolet); F0V above the Sun for methane; the
    M8V value fixed by the authors.
-2. **Earth's flux per m² on every `Modern` planet** (if the user wants
-   it called a calibration rather than a scope, like `O2_PER_N2`).
+2. **Earth's flux per m² on every `Modern` planet**: decided a
+   `Definition:` of scope (2026-11-26), not a calibration.
    Searched and not found: any flux of CH₄ or N₂O from a planet's ocean,
    land, temperature or productivity.
 3. **Several hosts:** no source treats two stars; loss rates adding by
@@ -286,6 +286,26 @@ law's pre-industrial value into a present-day test would be wrong.
 7. **Several stars.** *Recommendation:* add the loss rates, each star
    weighted by its share of the planet's light; one star gives its own
    factor back.
+
+## Decisions (user)
+
+Taken on 2026-11-26; the user followed every recommendation:
+
+1. **`Modern`: option 3.** Partial pressure by weight = Earth's 1750
+   natural flux per m² × its 1750 lifetime × host factor × gravity
+   (Prather et al. 2012, `Source:`). No methane feedback for now.
+   Earth's flux per m² on every `Modern` planet is a `Definition:` of
+   scope, as `O2_PER_N2`.
+2. **Host factor:** Rugheimer & Kaltenegger 2018's ratios, interpolated
+   in the logarithm, held past the ends: a `Calibration:` with its cliff
+   (243× between 5772 and 5500 K) and its known faults written down.
+3. **Methane with its lines** (study 36's second pull request). N₂O
+   later, with its lines and the `FORMAT` change of a new gas.
+4. **`Oxidising`** stays at zero until #717, then a study. **`Anoxic`**
+   gets its own study and issue. **Several stars:** the loss rates add,
+   each star weighted by its share of the light. A "later" issue covers
+   fluxes derived from the planet and the methane feedback. The issues
+   are filed by the main session.
 
 ## Implementation outline
 
