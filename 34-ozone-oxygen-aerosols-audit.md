@@ -111,7 +111,7 @@ the planet given the Sun's total light):
 | $T_\text{eff}$ (K) | 7000 | 6750 | 6500 | 6250 | 6000 | 5800 | 5750 | 5500 | 5250 | 5000 | 4750 | 4500 | 4250 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DU | 447 | 409 | 357 | 309 | 272 | 197 | 190 | 119 | 153 | 123 | 97 | 97 | 130 |
-| Ratio to their Sun | 2.27 | 2.08 | 1.81 | 1.57 | 1.38 | 1 | 0.96 | 0.60 | 0.78 | 0.62 | 0.49 | 0.49 | 0.66 |
+| Ratio to their Sun | 2.26 | 2.08 | 1.81 | 1.57 | 1.38 | 1 | 0.96 | 0.60 | 0.77 | 0.62 | 0.49 | 0.49 | 0.66 |
 
 M dwarfs depend on activity more than temperature: Segura et al. 2005
 (Table 2) give 164 DU for AD Leo, 484 for GJ 643 and 45, 89 and 119 DU
@@ -236,7 +236,7 @@ the longwave and the host's spectrum matter more.**
 | Dobson unit | 2.687e16 cm⁻² | `Definition:` | Cooke et al. 2022, §3.1 |
 | Ozone above 100 hPa, temperature | 78-88 %, 225-232 K | `Source:` (derived) | AFGL profiles |
 | Column against O₂, Sun | 279, 169, 66, 18 DU at 1, 0.1, 0.01, 0.001 PAL | `Source:` | Cooke et al. 2022, §3.1 |
-| Column against host, present O₂ | ratio 0.49 to 2.27 for 4250-7000 K | `Source:` | Rugheimer et al. 2013, Table 2 |
+| Column against host, present O₂ | ratio 0.49 to 2.26 for 4250-7000 K | `Source:` | Rugheimer et al. 2013, Table 2 |
 | Quiescent M dwarfs | 45-119 of 313 DU | `Source:` | Segura et al. 2005, Table 2 |
 | O₃ cross-sections | 213-1100 nm, 193-293 K | `Source:` | Serdyuchenko et al. 2014 |
 | O₃ lines | ids 16-20 | `Source:` | HITRAN2024 |
@@ -390,7 +390,8 @@ The user decided on 2026-11-25, following every recommendation above:
    refit; ozone's longwave with study 36's #703, so that `opacity.bin`
    is rebuilt once; O₂'s bands.
 
-Nothing is implemented yet: the first pull request waits for #655.
+The first pull request, ozone's shortwave with the #705 refit, is
+implemented: see "After the implementation (2026-11-26)" below.
 
 ## Searched and not found
 
@@ -433,3 +434,45 @@ Nothing is implemented yet: the first pull request waits for #655.
 - WMO 2014, Scientific Assessment of Ozone Depletion, chapter 2.
 - Yu, H. et al. 2006, Atmos. Chem. Phys. 6, 613.
 - Zender, C. S. 1999, J. Geophys. Res. 104, 24471 (abstract).
+
+## After the implementation (2026-11-26)
+
+The first pull request (branch `feat/science-ozone`) shipped:
+
+- **Cross-sections.** `crates/science/data/ozone.tsv`: Serdyuchenko et
+  al. 2014's file, reduced by `tools/opacity-table --ozone` to the
+  k-tables' eight g-points on each of the 240 albedo bands, at 223 and
+  233 K, with its SHA-256 and terms in `OPACITY.md`. The layer is a pure
+  absorber above the air at 223 K (`OZONE_LAYER_K`, labelled a
+  calibration); 233 K absorbs 0.33 % more.
+- **The column.** `ozone_column(o2, star)` is calibration 1. Its ratios
+  are the table's cm⁻² columns over the Sun's 5.3e18, so the 7000 K
+  ratio is 2.26 and the 5250 K ratio 0.77 (the 2.27 and 0.78 above were
+  rounded from DU; corrected in the table). The Sun is placed at
+  5772 K. The climate computes the column once per star and records it
+  as a cause of the Bond albedo (`planet.climate.ozone-column`); without
+  air or with a column that is not finite it counts as none.
+- **Earth.** 300 DU take 10.83 W/m² of the measured Sun (TSIS-1) in
+  the clear sky, inside the test window of 10 to 14 W/m² (the lower end
+  the probe's value rounded down, decided with the user). The TSIS
+  clear-sky test keeps its 0.003 tolerance: 0.1403 under the table's
+  Sun against 0.1411.
+- **Refits.** `CLOUD_ALBEDO` 0.296 → 0.322, by its method over the
+  climate's own ground (0.1445) with ozone in (0.32233; 0.322 gives
+  0.29286). `SNOWBALL_WARM_BAR` 10.2 → 10.1 bar (d⊕ 0.1458 bar, Earth's
+  chance 0.0141). #705's longwave refit on CERES stays open.
+- **The reference Earth** still holds no O₂ until planet PR 2d-4, so no
+  ozone, and comes out brighter: Bond albedo 0.3070 (0.2961 before),
+  thermostat CO₂ 4.206e-3 bar (2.058e-3). On Earth's measured air with
+  its ozone the Bond albedo is 0.2913 and the climate at 280 ppm is
+  288.02 K (287.27 before).
+- **The boil fixture.** The F0V planet of the two boil tests left the
+  boil band at Earth's mass (Bond albedo 0.340 → 0.3515); the tests now
+  take half Earth's mass, a test input (0.7 Earth masses does not boil,
+  measured).
+- **Not changed.** `ENGINE_VERSION` stays 3 until 2d-4 wires
+  `planet::climate` into the chain. `ShortwaveCache`'s `AirKey` grew to
+  13 slots, the column being an argument of `shortwave_budget`. No
+  clear-sky absorption window came back (the total is #715), and no
+  tier-2 test holds the reference Earth's temperature (the 286-290 K
+  check is tier 3).
