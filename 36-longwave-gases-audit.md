@@ -501,12 +501,14 @@ with these measured results and departures:
 - **Refit by its method:** `SNOWBALL_WARM_BAR` 10.1 to 9.80 bar (`d⊕`
   0.1458 to 0.1408 bar; Earth's chance 0.0140).
 - **A methane Earth** loses most of its methane greenhouse: its outer
-  edge moves in from 1.4365 to 1.2588 AU, and the orbit of the tier-3
+  edge moves in from 1.4355 to 1.2588 AU, and the orbit of the tier-3
   test of a climate with no fixed point (#729) moves from 1.44 to
-  1.272 AU (the cycling orbits now run from 1.268 to 1.276 AU).
+  1.272 AU (the cycling orbits now run from 1.268 to 1.277 AU; 1.278
+  settles frozen).
 - **The nitrogen sweep and the solver** (study 38,
   [38-nitrogen-phases-audit](38-nitrogen-phases-audit)). The pairs made
-  the thin N₂ air absorb (6 to 12 % under `ε σ T⁴`), and the tier-3
+  the thin N₂ air absorb (6 % on the frost to 16 % on the liquid under
+  `σ T⁴`: 0.9432 and 0.8417 of it), and the tier-3
   sweep across N₂'s triple point first failed with two jumps. Study 38
   found the frost and the liquid both stable over 0.005918 to 0.007041
   Earth fluxes, and the melting frost between them the unstable middle
@@ -517,7 +519,10 @@ with these measured results and departures:
     equilibrium, and the push must fall from there to the root (the
     condition the bracket asks of its ends); a root the plain step
     reached with its push falling needs no probe. An unstable root is
-    left from its cold side, the side #729 stores a jump on.
+    left from its cold side, the side #729 stores a jump on. A root the
+    plain step returns to after a rejection is kept only outside the
+    bracket, and a root found stable is weighed again once the push
+    leaves the tolerance (review fixes).
   - It settles only once the albedo's and the emissivity's own
     residuals are within the tolerance, so the stored pair is the
     derived one (it stored 0.6552/0.9582 against 0.6690/0.9197 derived
@@ -529,8 +534,10 @@ with these measured results and departures:
     59.361 K (frost) at 0.006252 to 64.503 K (liquid) at 0.006269.
   - A new tier-3 test follows each branch along the light: the frost
     holds up to 0.0070506 and the liquid down to 0.0059258 Earth
-    fluxes, within three steps (the 0.1 K tolerance) of study 38's
-    folds, every climate converged, on its derived pair and attracting.
+    fluxes (study 38's folds were 0.0070411 and 0.0059183), the two
+    branches overlap, and every climate converges, on its derived pair
+    and attracting. The folds are printed, not asserted: their position
+    hangs on `PHASE_BAND`, a numerical smoothing (review).
     A tier-1 test checks the rule on a synthetic S curve.
   - Left for #741 (N₂ condensing in the column) and #742 (N₂–N₂ pairs
     below 70 K).

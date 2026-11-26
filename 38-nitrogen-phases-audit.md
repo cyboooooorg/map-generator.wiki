@@ -7,7 +7,8 @@
 > `the_fixed_point_converges_until_the_nitrogen_frost_melts` finds three
 > converged climates at one light on a cold body with 0.05 to 0.16 bar
 > of N₂: frost (59.3 K), melting frost (62.7 K) and liquid nitrogen
-> (64.4 K), with two jumps of 0.013 % of light each, where it found one
+> (64.4 K), with two jumps, each between neighbours of the sweep 0.26 %
+> of light apart (a finer scan put each within 0.013 %), where it found one
 > before the pairs. The question: is that tristability physically
 > expected? The reader's article is `docs/science/nitrogen-phases.md`
 > (*Can a nitrogen world be frozen or melted under the same light?*,
@@ -20,7 +21,8 @@
 Four questions, from the request:
 
 1. **Is multiple equilibrium or hysteresis expected** for an N₂ body
-   near N₂'s triple point (63.15 K)? Early Titan without methane,
+   near N₂'s triple point (63.14 K and 0.1253 bar, as the code takes
+   it from Angus et al. 1979; 63.151 K in Span et al. 2000)? Early Titan without methane,
    Triton and Pluto, volatile transport, the pressure-albedo-greenhouse
    feedback.
 2. **Are the model's ingredients right there:** N₂ frost albedo and
@@ -109,8 +111,10 @@ derived albedo and emissivity at `T` balance the column:
 Frost and liquid overlap from 0.005918 to 0.007041 (19 % of light); the
 melting band is the falling, unstable branch. Before the pairs
 (transparent air) the overlap was 0.006818 to 0.008028 (18 %). The
-pairs weaken the frost branch's slope (`d ln F*/dT` 0.068 to 0.052 per
-K) and make no new branch.
+pairs weaken the frost branch's slope (`d ln F*/dT` over the table's
+chord from 59.25 to 62.10 K: 0.069 to 0.044 per K, derived; first
+quoted here as 0.068 to 0.052, local slopes the table's points do not
+show) and make no new branch.
 
 ### 3. The third state is the solver stopping on the unstable root
 
@@ -129,7 +133,8 @@ K) and make no new branch.
   pairs), so the "melting frost" spreads its emissivity from 0.91 to
   1.00 at one temperature.
 
-The two 0.013 % jumps are where the warm start's path changes its
+The two jumps (0.26 % of light between the sweep's neighbours, within
+0.013 % on the finer scan) are where the warm start's path changes its
 landing; the one jump before the pairs was the warm start landing on
 the liquid branch just above its first point.
 
@@ -180,8 +185,10 @@ temperature.
 
 None. `FROST_ALBEDO` stays a calibration on Triton's 38 K (no albedo of
 N₂ ice near its triple point found); `PHASE_BAND` stays a numerical
-smoothing. Its width moves the top of the hysteresis by about 5 % of
-light between 1 K and none (derived from the frost branch's slope).
+smoothing. Its width moves the top of the hysteresis by about 4 to 5 %
+of light between 1 K and none (derived from the frost branch's slope:
+4.4 % at the table's chord, 0.044 per K; 5.2 % at the 0.052 first
+quoted).
 
 ## Contradictions found
 
