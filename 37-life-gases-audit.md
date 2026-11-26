@@ -35,8 +35,9 @@ digits):
   `7bd7519c…18462fa0`); Catling & Zahnle 2020 (PMC7043912 XML,
   `91108e61…67ac5ec3`); Olson, Reinhard & Lyons 2016 with its supporting
   text (PMC5068276 page, `f7d66937…465dce44`); Prather, Holmes & Hsu 2012
-  (eScholarship copy, `39b7b69a…fe6914d5`; Tables S1-S2 not reached).
-- **Read, the sections used:** IPCC AR6 WG1 chapters 2 (§2.2.3.2-3,
+  (eScholarship copy, `39b7b69a…fe6914d5`; its supplement not reached:
+  its Table A2 fill factors as the review of this study read them).
+- **Read, the sections used:** IPCC AR6 WG1 chapters 2 (§2.2.3.2.2 and §2.2.3.2.3,
   `1ed0ebc9…7b61710c`), 5 (§5.2.2-5.2.3, Tables 5.2-5.3,
   `0ba0d477…a09d4131`) and 6 (§6.3.1, Table 6.2, `0602a68d…22c59f6e`);
   Rugheimer et al. 2013 (arXiv:1212.2638, §2.4, §3, Table 2,
@@ -54,7 +55,10 @@ digits):
   al. 2001 and Ozaki et al. 2018 (through Catling & Zahnle 2020); Segura
   et al. 2003 (its fluxes, through Segura et al. 2005); Goldblatt et al.
   2006's methane oxidation fit (through Olson et al. 2016); Buick 2007
-  and Roberson et al. 2011 (through Schwieterman et al. 2018).
+  and Roberson et al. 2011 (through Schwieterman et al. 2018); Prather
+  et al. 2023 (through Tian et al. 2024); Wong et al. 2017 (through
+  Schwieterman et al. 2022); Etminan et al. 2016 (Table 1, as study 36
+  read it).
 - **Not reached:** Segura et al. 2003, Kharecha et al. 2005, Goldblatt
   et al. 2006, Claire et al. 2006, Gregory et al. 2021, Daines & Lenton
   2016, Prather et al. 2015 (publishers' copies only, refused);
@@ -74,8 +78,13 @@ Code read on `main` (4caeb4f2) and on planet PR 2d-4
   oxygenated air, and the model has no flux that would keep its steady
   state". `system::planet::life::oxygenated` records
   `planet.life.air.ch4` from the life node alone.
-- **No N₂O.** `PartialPressures` holds N₂, CO₂, H₂O, CH₄, NH₃, SO₂ and
-  O₂; `timeline::Gas` has no N₂O.
+- **No N₂O.** `PartialPressures` holds N₂, CO₂, H₂O, CH₄, NH₃, SO₂, O₂
+  and Ar; `timeline::Gas` has no N₂O (#737).
+- **A grey methane stand-in.** On `main`, `radiation::methane` (Titan's
+  pairs, `CH4_OPACITY` 15.1, a calibration) absorbs in any air holding
+  methane. Study 36's first pull request (not merged) replaces it by
+  the N₂-CH₄ and CH₄-CH₄ pairs; methane's lines pull request, which this
+  law joins, must not count methane twice.
 - **Abiotic methane gated at 150 K.** `photochemistry::METHANE_SURVIVES`
   (a calibration, Titan 82 K to Mars 207 K) removes outgassed methane
   from any body whose equilibrium temperature is 150 K or more, whatever
@@ -93,7 +102,7 @@ Code read on `main` (4caeb4f2) and on planet PR 2d-4
 
 | Quantity | CH₄ | N₂O | Source |
 | --- | --- | --- | --- |
-| Abundance, 1750 (ice cores, global mean) | 729.2 ± 9.4 ppb | 270.1 ± 6.0 ppb | AR6 WG1 §2.2.3.2.2-3 |
+| Abundance, 1750 (ice cores, global mean) | 729.2 ± 9.4 ppb | 270.1 ± 6.0 ppb | AR6 WG1 §2.2.3.2.2 and §2.2.3.2.3 |
 | Abundance, 1850 | 807.6 ± 13.8 ppb | 272.1 ± 5.7 ppb | same |
 | Range 0-1850 CE | 625 to 807 ppb | multi-centennial 5-10 ppb | same |
 | Abundance, 2019 | 1866.3 ± 3.3 ppb | 332.1 ± 0.4 ppb | same |
@@ -102,7 +111,9 @@ Code read on `main` (4caeb4f2) and on planet PR 2d-4
 | Natural emissions, 1750 | 202 ± 28 Tg CH₄/yr | 9.1 ± 1.0 Tg N/yr | same |
 | Lifetime, today | 9.1 ± 0.9 yr (chemistry 9.7 ± 1.1, soils 135 ± 44) | 116 ± 9 yr (Prather et al. 2015) | AR6 WG1 Table 6.2, §5.2.3.1 |
 | Burden per ppb | 2.75 Tg CH₄ | 4.79 Tg N | Prather et al. 2012, as AR6 Table 6.2 and Tian et al. 2024 cite it |
+| Fill factor (burden over a column uniformly at the tropospheric mean) | 0.971 | 0.969 | Prather et al. 2012, supplement Table A2, as the review read it |
 | Natural sources today | 215 (183-248) top-down, 371 (245-488) bottom-up Tg/yr, wetlands 180 / 149 | 9.7 (8.0-12.0) Tg N/yr: soils 5.6, ocean 3.4, rivers 0.3, chemistry 0.4 | AR6 WG1 Tables 5.2, 5.3 |
+| Natural soils, model baseline | | 6.4 (3.9-8.6) Tg N/yr, the 2010-2019 mean of runs with pre-industrial (1850) land cover; all natural sources 11.8 (7.3-15.9) | Tian et al. 2024 |
 | Sinks | troposphere OH 90 %, soils 5 %, stratosphere (OH, O(¹D), Cl) 5 % | stratospheric photolysis and O(¹D), 13.1 (12.4-13.6) Tg N/yr | AR6 WG1 §5.2.2, §5.2.3.1 |
 | Methane feedback factor | f = 1.30 ± 0.07 (perturbation lifetime 11.8 ± 1.8 yr) | small, negative | AR6 WG1 §6.3.1, §5.2.3.1 |
 
@@ -127,8 +138,9 @@ codes (Kasting's photochemistry: EXO-P, EXO-Prime, Atmos):
 
 Mechanism (Segura et al. 2005; Schwieterman et al. 2022): methane's
 sink is OH from O₃ + hν (λ < 310 nm) → O(¹D) and O(¹D) + H₂O; cool
-hosts send little 200-300 nm light, so OH falls by up to 10⁵ and
-methane lasts about 200 years. Methane itself consumes OH, so below some
+hosts send little 200-300 nm light, so OH falls "by a factor of 10⁵"
+(the paper's about 1 against 10⁶ cm⁻³ make 10⁶) and methane lasts about
+200 years. Methane itself consumes OH, so below some
 ultraviolet no steady state exists ("methane runaway"). N₂O is lost
 mostly to photolysis below 220 nm, which O₂ shields, and second to
 O(¹D) around F and G hosts; late K dwarfs give the least loss; around M
@@ -139,10 +151,10 @@ dwarfs the far-ultraviolet continuum, not Lyman α, sets it.
 | Stage | CH₄ | N₂O | Source |
 | --- | --- | --- | --- |
 | Archean, no O₂ | 10² to 10⁴ times today's; > 20 ppm (S-MIF); > about 5000 ppm near 3.5 Ga (xenon, preliminary); 10³-10⁴ ppm warm 10-15 K; haze past CH₄:CO₂ ≈ 0.1 | "a few ppbv" (lightning) | Catling & Zahnle 2020 |
-| Proterozoic, O₂ 10⁻⁵ to 10⁻¹ of today's | < about 10 ppm (sulfate-driven oxidation in the sea); 2.5-37.4 ppm in sensitivity runs; > 100 ppm only at O₂ 1-10 % and sulfate ≪ 1 mM | (not modelled) | Olson et al. 2016 |
+| Proterozoic, O₂ 10⁻⁵ to 10⁻¹ of today's | < about 10 ppm (sulfate-driven oxidation in the sea); 2.5-37.4 ppm in sensitivity runs; > 100 ppm only at O₂ 1-10 % and sulfate ≪ 1 mM; from 0.1 to 1 % O₂ the flux falls by more than 20 % and methane rises by more than 200 % | (not modelled) | Olson et al. 2016 |
 | 2.0 Ga (1 % O₂), 0.8 Ga (10 %) | 1650, 415 ppm (Sun) | 8.4, 92 ppb (Sun) | Rugheimer & Kaltenegger 2018 |
-| 1 % O₂, all denitrification as N₂O | | 1 to 100 ppb, every host | Schwieterman et al. 2022 |
 | Modern | as § 1 | as § 1 | |
+| No life (a false positive): Wong et al. 2017's largest lightning NOₓ, 6.5e8 cm⁻² s⁻¹ (about 0.2 Tmol/yr), all as N₂O | | 1 to 100 ppb, every host, even at 1 % O₂; less without O₂ | Schwieterman et al. 2022 |
 
 ### 3. Inputs, options and what must be calibrated
 
@@ -152,16 +164,26 @@ The options, with what each rests on:
 | --- | --- | --- | --- | --- |
 | 1. Status quo | none | 0 | 0 | Earth misses 2.0-2.8 W/m² |
 | 2. Earth's abundance × host ratio | x = 729.2 ppb (270.1) × R(T) | measured by construction | R from one grid | the abundance is imposed on every planet, whatever its gravity |
-| 3. Flux × lifetime (recommended) | p = Φ_A τ g by weight; Φ_A Earth's 1750 natural flux per m², τ Earth's 1750 lifetime × R(T) | 681 ppb CH₄, 263 ppb N₂O in the app's air (derived) | R from one grid (calibration 1) | flux of another biosphere |
-| 4. Option 3 + feedback | burden ∝ Φ^1.30 | same | same | needs a flux other than Earth's |
+| 3. Flux × lifetime (recommended) | p = Φ_A τ g by weight; Φ_A Earth's 1750 natural flux per m², τ Earth's 1750 lifetime × R(T) | 673 ppb CH₄, 259 ppb N₂O in the app's air (column means, derived) | R from one family of runs (calibration 1) | flux of another biosphere |
+| 4. Option 3 + feedback | burden ∝ Φ^1.30 (derived from f) | same | same | needs a flux other than Earth's |
 | 5. τ from the app's 200-310 nm light | fit R to the photospheric spectra | same | fitted | no published law; grids used observed spectra with chromospheres |
 
-Derived for option 3: 202 Tg/yr over 5.10e14 m² is 1.25e-11 kg m⁻²
-s⁻¹ (4.7e10 molecules cm⁻² s⁻¹); × 9.5 yr × 9.81 m/s² = 3.69e-7 bar by
-weight, 681 ppb in the app's reference air (0.746 bar N₂, 0.228 bar O₂)
-and 657 ppb in a 1.013 bar air. N₂O: 9.1 Tg N/yr × 142 yr gives
-3.90e-7 bar, 263 ppb. Both inside Prather et al.'s 1σ (700 ± 25,
-270 ± 7); the step from their tropospheric value is their fill factor.
+Derived for option 3, as the code will compute it: 202 Tg/yr over
+5.112e14 m² (4π R², R = `EARTH_EQUATORIAL_RADIUS`) is 1.25e-11 kg m⁻²
+s⁻¹; × 9.5 yr × 9.798 m/s² (`EARTH_MASS_PARAMETER` over R²) = 3.68e-7
+bar by weight, 673 ppb in the app's reference air (0.746 bar N₂,
+0.228 O₂, 0.01294 Ar). N₂O: 9.1 Tg N/yr × 142 yr gives 3.89e-7 bar,
+259 ppb. These are column means. Prather et al.'s 700 ± 25 and 270 ± 7
+are tropospheric means; like for like, times their fill factors,
+680 ± 24 and 262 ± 7 ppb (derived): the law is inside both.
+
+Which mean the uniform column should hold (the column's 673, the
+troposphere's 693, the surface's 729 ppb) was not tested radiatively.
+The future tier-1 test compares the law's column mean with Prather et
+al.'s tropospheric mean times its fill factor (680 ± 24, 262 ± 7 ppb):
+the same source as the flux and the lifetime, so a check of units and of
+the fill factor; AR6's 729.2 ppb is a surface value on a corrected
+scale.
 
 By stage (recommended): `Modern` option 3; `Oxidising` zero as now
 (the app's O₂ is none, #717; the literature differs by 100);
@@ -169,15 +191,19 @@ By stage (recommended): `Modern` option 3; `Oxidising` zero as now
 
 ### 4. Effect on Earth
 
-Estimated from study 36 (clear-sky removal at pre-industrial amounts,
-derived there; all-sky at the N₂ pairs' 0.83 ratio; 2.0 W/m²/K from
-study 32), on the 285.82 K of the reference Earth at 280 ppm:
+Derived from study 36's clear-sky removals (CH₄ 0.84 to 1.26 W/m²,
+N₂O 1.28 to 1.68, for RFMIP's 808 and 273 ppb), rescaled to the law's
+673 and 259 ppb with Etminan et al. 2016's square-root term alone
+(0.043 (√808 − √673) = 0.107 W/m², 0.117 (√273 − √259) = 0.049; overlap
+and mean-abundance terms left out); all-sky at the N₂ pairs' 0.83
+ratio; 2.0 W/m²/K from study 32; on the 285.82 K of the reference Earth
+at 280 ppm:
 
 | Change | Clear-sky OLR | All-sky OLR | Settled temperature | Kind |
 | --- | --- | --- | --- | --- |
-| CH₄ law + methane's lines (about 680-730 ppb) | −0.85 to −1.26 W/m² | −0.71 to −1.05 | +0.35 to +0.52 K | estimated |
-| N₂O law + N₂O's lines (about 260-270 ppb) | −1.3 to −1.68 | −1.08 to −1.39 | +0.54 to +0.70 K | estimated |
-| Both | −2.0 to −2.8 | about −1.7 to −2.3 | +0.8 to +1.2 K | estimated (study 36) |
+| CH₄ law + methane's lines (673 ppb) | −0.73 to −1.15 W/m² | −0.61 to −0.96 | +0.30 to +0.48 K | derived |
+| N₂O law + N₂O's lines (259 ppb) | −1.23 to −1.63 | −1.02 to −1.35 | +0.51 to +0.68 K | derived |
+| Both | a little under −1.96 to −2.78 (overlap) | a little under −1.63 to −2.31 | about +0.8 to +1.15 K | derived |
 | CH₄'s sunlight | | | under 0.0005 of Bond albedo | estimated (study 36) |
 
 With the thermostat on (the reference Earth's 906 ppm), the warming
@@ -200,32 +226,55 @@ law's pre-industrial value into a present-day test would be wrong.
 | CH₄ lifetime, 1750 | 9.5 ± 1.3 yr | `Source:` | same |
 | N₂O natural flux, 1750 | 9.1 ± 1.0 Tg N/yr | `Source:` | same |
 | N₂O lifetime, 1750 | 142 ± 14 yr | `Source:` | same |
-| Earth's surface area, to make the flux per m² | 4π R², R the app's nominal 6378.1 km (5.11e14 m²; the mean 6371 km gives 5.10e14, 0.2 % less) | `Definition:` | IAU 2015 B3, `EARTH_EQUATORIAL_RADIUS` |
+| Earth's surface area, to make the flux per m² | 4π R², R the app's nominal 6378.1 km (5.112e14 m²; the mean 6371 km gives 5.10e14, 0.2 % less) | `Definition:` | IAU 2015 B3, `EARTH_EQUATORIAL_RADIUS` |
+| CH₄ and N₂O natural flux per m², 1750 | 1.25e-11 and 8.86e-13 kg m⁻² s⁻¹ (derived) | `Source:` (a measured number) | Prather et al. 2012 |
 | Steady state by weight | p = Φ_A τ g | `Definition:` | burden = flux × lifetime |
-| Host factor R(T) | ratios of Table 2, log-interpolated, held at the ends | `Calibration:` | Rugheimer & Kaltenegger 2018 |
-| Flux per m² carried to every `Modern` planet | Earth's | `Definition:` (scope) or `Calibration:` | none (user's choice) |
+| Host factor R(T) | ratios to each model's Sun: F to K from RK2018 Table 2, M from 2015a's active models (Table 3); log-interpolated, held at the ends | `Calibration:` | Rugheimer & Kaltenegger 2018; Rugheimer et al. 2015a |
+| Flux per m² carried to every `Modern` planet | Earth's | a departure (#738) | none |
 | Several stars | loss rates add by light share | declared simplification | none |
 | Methane feedback (not used now) | f = 1.30 ± 0.07 | `Source:` | AR6 WG1 §6.3.1 |
-| Validation | Earth's 1750 abundances | test values | AR6 WG1 §2.2.3.2; Prather et al. 2012 |
+| Validation | the column mean against Prather et al.'s tropospheric mean × fill factor, 680 ± 24 and 262 ± 7 ppb | test values | Prather et al. 2012 |
 
 ## New calibrations
 
-1. **The host factor `R(T)`** (both gases). What: Rugheimer &
-   Kaltenegger 2018's Table 2 modern abundances over their Sun's at nine
-   hosts (7000, 6250, 5772, 5500, 5000, 4250, 3600, 3200, 2400 K; the M
-   temperatures from Rugheimer et al. 2015a's Table 1), interpolated in
-   the logarithm, held past the ends. Searched and not found: a law of
-   either lifetime against a star's ultraviolet; a grid from another
-   family of codes; runs at pre-industrial fluxes; a 3-D model around
-   another host. Faults: the 243-fold step between 5772 and 5500 K
-   (τ Ceti's measured ultraviolet); F0V above the Sun for methane; the
-   M8V value fixed by the authors.
-2. **Earth's flux per m² on every `Modern` planet**: decided a
-   `Definition:` of scope (2026-11-26), not a calibration.
-   Searched and not found: any flux of CH₄ or N₂O from a planet's ocean,
-   land, temperature or productivity.
-3. **Several hosts:** no source treats two stars; loss rates adding by
+1. **The host factor `R(T)`** (both gases). What: a model's surface
+   abundance around a host over the same model's around the Sun, at
+   Earth's fluxes. F to K hosts: Rugheimer & Kaltenegger 2018's Table 2
+   (F0V 7000, F7V 6250, Sun 5772, G8V 5500, K2V 5000, K7V 4250 K) over
+   their Sun's 1.73 and 0.303 ppm. M dwarfs: Rugheimer et al. 2015a's
+   active models (Table 3; M1 370, M3 570, M8 1000 ppm of CH₄; 0.70,
+   0.82, 3.1 ppm of N₂O; 3600, 3200, 2400 K from its Table 1) over the
+   1.6 and 0.30 ppm of their Sun. Ratios (derived): CH₄ 2.07, 1.42, 1,
+   243, 262, 72.3, 231, 356, 625; N₂O 0.538, 0.983, 1, 1.02, 1.02, 2.77,
+   2.33, 2.73, 10.3. Interpolated in the logarithm, held past the ends.
+   Searched and not found: a law of either lifetime against a star's
+   ultraviolet; a grid from another family of codes; runs at
+   pre-industrial fluxes; a 3-D model around another host. Faults:
+   - the 243-fold cliff between 5772 and 5500 K (τ Ceti's measured
+     ultraviolet);
+   - F0V above F7V and the Sun; K2V's 262 above K7V's 72.3, then 231 at
+     M1;
+   - M8's 1000 ppm is fixed by the authors (it needs 24 % of Earth's
+     flux; Earth's whole flux has no steady state): 625 is a lower bound;
+   - RK2018's own M column (214, 83.8, 578 over its Sun) zigzags, and its
+     M3V's 145 ppm disagrees with the 570 ppm of 2015a's active M3 that
+     it says it uses: not used, which avoids the zigzag;
+   - RK2018's GJ 581, GJ 832 and GJ 1214 (3498, 3620, 3250 K; 1350, 546
+     and 1630 ppm) are single observed stars with their own activity,
+     inside the grid's temperatures: not used, they would zigzag again;
+   - two Suns: over RK2018's Sun the M ratios would be 8 % lower (214,
+     329, 578);
+   - active M dwarfs here, quiescent ones (Segura et al. 2005) for the
+     ozone column (#739).
+2. **Several hosts:** no source treats two stars; loss rates adding by
    light share is a choice.
+
+Departures, not calibrations: Earth's flux per m² (`Source:`, Prather
+et al. 2012) applied to every `Modern` planet, and no methane feedback
+(#738); no CH₄ or N₂O for `Oxidising` (#736) and no biogenic methane for
+`Anoxic` (#735); no N₂O until its lines (#737). Searched and not found:
+any flux of CH₄ or N₂O from a planet's ocean, land, temperature or
+productivity.
 
 ## Contradictions found
 
@@ -251,6 +300,15 @@ law's pre-industrial value into a present-day test would be wrong.
   table: only ratios within one model carry over.
 - **`life.rs` doc.** "OH destroys it within about nine years" holds for
   today's air (9.1 yr); the 1750 air's lifetime is 9.5 ± 1.3 yr.
+- **Rugheimer & Kaltenegger 2018 against Rugheimer et al. 2015a.** The
+  former's M3V, called 2015a's active model, holds 145 ppm of methane;
+  2015a's Table 3 gives its active M3 570 ppm (M1 and M8 agree).
+- **Segura et al. 2005's OH.** "Lower by a factor of 10⁵", with about 1
+  against 10⁶ cm⁻³: a factor of 10⁶ as printed.
+- **Not denitrification.** Schwieterman et al. 2022's 0.2 Tmol/yr giving
+  1 to 100 ppb of N₂O is lightning NOₓ (Wong et al. 2017), an abiotic
+  false positive; this study's first version read it as a biological
+  flux.
 
 ## Open questions for the user
 
@@ -289,29 +347,35 @@ law's pre-industrial value into a present-day test would be wrong.
 
 ## Decisions (user)
 
-Taken on 2026-11-26; the user followed every recommendation:
+Taken on 2026-11-26; the user followed every recommendation, then ruled
+on two points after the review:
 
 1. **`Modern`: option 3.** Partial pressure by weight = Earth's 1750
-   natural flux per m² × its 1750 lifetime × host factor × gravity
-   (Prather et al. 2012, `Source:`). No methane feedback for now.
-   Earth's flux per m² on every `Modern` planet is a `Definition:` of
-   scope, as `O2_PER_N2`.
-2. **Host factor:** Rugheimer & Kaltenegger 2018's ratios, interpolated
-   in the logarithm, held past the ends: a `Calibration:` with its cliff
-   (243× between 5772 and 5500 K) and its known faults written down.
+   natural flux per m² × its 1750 lifetime × host factor × gravity. The
+   flux and the lifetime are `Source:` (Prather et al. 2012, measured
+   numbers). Applying Earth's flux per m² to every `Modern` planet is a
+   departure (#738), not a `Definition:`. No methane feedback for now
+   (#738).
+2. **Host factor:** Rugheimer & Kaltenegger 2018's ratios for F, G and
+   K hosts, Rugheimer et al. 2015a's active M models for M dwarfs (one
+   family of runs, monotonic among the M dwarfs), interpolated in the
+   logarithm, held past the ends: a `Calibration:` with its cliff (243×
+   between 5772 and 5500 K) and its known faults written down. The
+   activity mismatch with the ozone column is #739.
 3. **Methane with its lines** (study 36's second pull request). N₂O
-   later, with its lines and the `FORMAT` change of a new gas.
-4. **`Oxidising`** stays at zero until #717, then a study. **`Anoxic`**
-   gets its own study and issue. **Several stars:** the loss rates add,
-   each star weighted by its share of the light. A "later" issue covers
-   fluxes derived from the planet and the methane feedback. The issues
-   are filed by the main session.
+   later, with its lines and the `FORMAT` change of a new gas (#737).
+4. **`Oxidising`** stays at zero until #717, then a study (#736).
+   **`Anoxic`** gets its own study (#735). **Several stars**
+   (calibration 2): the loss rates add, each star weighted by its share
+   of the light. Fluxes derived from the planet and the methane feedback
+   come later (#738).
 
 ## Implementation outline
 
 - **Data:** none to download. The nine ratios (two gases) in
-  `science` as a table, each row `Calibration:` with its source; the
-  fluxes and lifetimes `Source:` (Prather et al. 2012, Table 1).
+  `science` as a table, each row `Calibration:` with its source (RK2018
+  for F to K, 2015a for M); the fluxes and lifetimes `Source:` (Prather
+  et al. 2012, Table 1).
 - **Law (`science`):** next to `life::oxygenate`, a function such as
   `biogenic_methane(stage, star_teff, gravity) -> Bar` (later
   `biogenic_n2o`), zero but for `Modern`; `host_factor(gas, teff)`.
@@ -324,11 +388,12 @@ Taken on 2026-11-26; the user followed every recommendation:
   `Oxidising` stage.
 - **Versions:** `ENGINE_VERSION` rises (the reference Earth's air and
   climate change); `FORMAT` rises only with N₂O (a new `Gas`).
-- **Tests (tier 1, sourced):** the law around the Sun on Earth (Earth's
-  gravity, 5.10e14 m²) gives 3.69e-7 bar of CH₄ by weight, within the
-  combined 1σ of Prather et al.'s flux and lifetime (about ±20 %)
-  around AR6's 729.2 ppb; `R` at each grid temperature equals the
-  table's ratio; zero for `Lifeless`, `Anoxic`, `Oxidising`. **Tier 2:**
+- **Tests (tier 1, sourced):** the law around the Sun on Earth (its
+  gravity, 5.112e14 m²) gives a column mean within Prather et al.'s 1σ
+  of their tropospheric mean times the fill factor (680 ± 24 ppb of CH₄
+  in the reference air); `R` at each grid temperature equals the
+  table's ratio; zero for `Lifeless`, `Anoxic`, `Oxidising`. The test
+  must not count methane twice with the grey stand-in. **Tier 2:**
   the reference Earth's air holds its methane (a regression net).
 - **Rebase:** study 36's lines branch (`feat/climate-longwave-gases`)
   and planet PR 2d-4 (`feat/planet-model-2d-4`, where `oxygenate` and
@@ -348,41 +413,60 @@ Taken on 2026-11-26; the user followed every recommendation:
 
 ## Sources
 
-1. Canadell, J. G. et al. 2021, IPCC AR6 WG1 chapter 5,
+1. Buick, R. 2007, *Geobiology* 5, 97,
+   doi:10.1111/j.1472-4669.2007.00110.x (through Schwieterman et al.
+   2018).
+2. Canadell, J. G. et al. 2021, IPCC AR6 WG1 chapter 5,
    doi:10.1017/9781009157896.007.
-2. Catling, D. C., Zahnle, K. J. 2020, *Sci. Adv.* 6, eaax1420,
+3. Catling, D. C., Zahnle, K. J., McKay, C. P. 2001, *Science* 293, 839,
+   doi:10.1126/science.1061976 (through Catling & Zahnle 2020).
+4. Catling, D. C., Zahnle, K. J. 2020, *Sci. Adv.* 6, eaax1420,
    doi:10.1126/sciadv.aax1420.
-3. Gulev, S. K. et al. 2021, IPCC AR6 WG1 chapter 2,
+5. Etminan, M., Myhre, G., Highwood, E. J., Shine, K. P. 2016,
+   *Geophys. Res. Lett.* 43, 12614, doi:10.1002/2016GL071930 (as study 36
+   read it).
+6. Gulev, S. K. et al. 2021, IPCC AR6 WG1 chapter 2,
    doi:10.1017/9781009157896.004.
-4. Kharecha, P., Kasting, J. F., Siefert, J. 2005, *Geobiology* 3, 53,
+7. Kharecha, P., Kasting, J. F., Siefert, J. 2005, *Geobiology* 3, 53,
    doi:10.1111/j.1472-4669.2005.00049.x (not reached).
-5. Olson, S. L., Reinhard, C. T., Lyons, T. W. 2016, *PNAS* 113, 11447,
+8. Olson, S. L., Reinhard, C. T., Lyons, T. W. 2016, *PNAS* 113, 11447,
    doi:10.1073/pnas.1608549113.
-6. Ozaki, K., Thompson, K. J., Simister, R. L., Crowe, S. A., Reinhard,
+9. Ozaki, K., Thompson, K. J., Simister, R. L., Crowe, S. A., Reinhard,
    C. T. 2019, *Nat. Commun.* 10, 3026, doi:10.1038/s41467-019-10872-z.
-7. Prather, M. J., Holmes, C. D., Hsu, J. 2012, *Geophys. Res. Lett.* 39,
-   L09803, doi:10.1029/2012GL051440.
-8. Prather, M. J. et al. 2015, *J. Geophys. Res. Atmos.* 120, 5693,
-   doi:10.1002/2015JD023267 (not reached).
-9. Rugheimer, S. et al. 2013, *Astrobiology* 13, 251,
-   doi:10.1089/ast.2012.0888.
-10. Rugheimer, S. et al. 2015a, *ApJ* 809, 57,
+10. Ozaki, K., Tajika, E., Hong, P. K., Nakagawa, Y., Reinhard, C. T.
+    2018, *Nat. Geosci.* 11, 55, doi:10.1038/s41561-017-0031-2 (through
+    Catling & Zahnle 2020).
+11. Prather, M. J., Holmes, C. D., Hsu, J. 2012, *Geophys. Res. Lett.* 39,
+    L09803, doi:10.1029/2012GL051440.
+12. Prather, M. J. et al. 2015, *J. Geophys. Res. Atmos.* 120, 5693,
+    doi:10.1002/2015JD023267 (not reached).
+13. Prather, M. J., Froidevaux, L., Livesey, N. J. 2023, *Atmos. Chem.
+    Phys.* 23, 843, doi:10.5194/acp-23-843-2023 (through Tian et al. 2024).
+14. Roberson, A. L., Roadt, J., Halevy, I., Kasting, J. F. 2011,
+    *Geobiology* 9, 313, doi:10.1111/j.1472-4669.2011.00286.x (through
+    Schwieterman et al. 2018).
+15. Rugheimer, S. et al. 2013, *Astrobiology* 13, 251,
+    doi:10.1089/ast.2012.0888.
+16. Rugheimer, S. et al. 2015a, *ApJ* 809, 57,
     doi:10.1088/0004-637X/809/1/57.
-11. Rugheimer, S., Kaltenegger, L. 2018, *ApJ* 854, 19,
+17. Rugheimer, S., Kaltenegger, L. 2018, *ApJ* 854, 19,
     doi:10.3847/1538-4357/aaa47a.
-12. Saunois, M. et al. 2020, *Earth Syst. Sci. Data* 12, 1561,
+18. Saunois, M. et al. 2020, *Earth Syst. Sci. Data* 12, 1561,
     doi:10.5194/essd-12-1561-2020.
-13. Schwieterman, E. W. et al. 2018, *Astrobiology* 18, 663,
+19. Schwieterman, E. W. et al. 2018, *Astrobiology* 18, 663,
     doi:10.1089/ast.2017.1729.
-14. Schwieterman, E. W. et al. 2022, *ApJ* 937, 109,
+20. Schwieterman, E. W. et al. 2022, *ApJ* 937, 109,
     doi:10.3847/1538-4357/ac8cfb.
-15. Segura, A. et al. 2003, *Astrobiology* 3, 689,
+21. Segura, A. et al. 2003, *Astrobiology* 3, 689,
     doi:10.1089/153110703322736024 (not reached).
-16. Segura, A. et al. 2005, *Astrobiology* 5, 706,
+22. Segura, A. et al. 2005, *Astrobiology* 5, 706,
     doi:10.1089/ast.2005.5.706.
-17. Szopa, S. et al. 2021, IPCC AR6 WG1 chapter 6,
+23. Szopa, S. et al. 2021, IPCC AR6 WG1 chapter 6,
     doi:10.1017/9781009157896.008.
-18. Tian, H. et al. 2020, *Nature* 586, 248,
+24. Tian, H. et al. 2020, *Nature* 586, 248,
     doi:10.1038/s41586-020-2780-0 (through AR6).
-19. Tian, H. et al. 2024, *Earth Syst. Sci. Data* 16, 2543,
+25. Tian, H. et al. 2024, *Earth Syst. Sci. Data* 16, 2543,
     doi:10.5194/essd-16-2543-2024.
+26. Wong, M. L., Charnay, B. D., Gao, P., Yung, Y. L., Russell, M. J.
+    2017, *Astrobiology* 17, 975, doi:10.1089/ast.2016.1473 (through
+    Schwieterman et al. 2022).
