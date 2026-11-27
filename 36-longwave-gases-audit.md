@@ -632,8 +632,10 @@ b6845f95) is merged in, and the bodies are measured after it.
   `STEP_ORBITS` 1.265, 1.272, 1.282). Since #749, which keeps the
   climate's air in weights, no methane Earth cycles there: the test of
   that orbit (`a_climate_with_no_fixed_point_stops_on_its_cold_side`)
-  and `CYCLING_AU` were deleted, and issue #767 records their intent and
-  history. N₂'s branches unchanged (frost to
+  and `CYCLING_AU` were deleted; #767 (PR #777) rebuilt the test in
+  tier 1 on a constructed climate
+  (`settle_tests::a_climate_with_no_fixed_point_stops_on_its_cold_side`:
+  it stops in 14 steps on the cold side). N₂'s branches unchanged (frost to
   0.0076953, liquid down to 0.0064470, one jump 0.006565 → 0.006581).
   The outer edges against Kopparapu, the runaway (0.9462 AU) and the
   snowball edge (1.533 AU) do not move.
@@ -654,6 +656,13 @@ b6845f95) is merged in, and the bodies are measured after it.
   after the climate condenses on the air it last solved with rather
   than on the inventory (the branch's review): that moves the methane
   Earth at Titan's orbit (81.45 → 80.38 K) and none of the above.
+  Since #767 (PR #777) `STEP_ORBITS` and `COOL_FROZEN` are gone:
+  `collapse_step_is_converged` places its orbits at run time from the
+  edges it bisects, and prints them. On main 85c92921 it places 1.3210,
+  1.3276 and 1.3336 AU round the Sun (the last the first ice-covered
+  orbit past the edge, 235.2033 K) and 1.3079, 1.3069 and 1.3059 AU at
+  33.64, 32.78 and 32.41 bar round a 3300 K star (247.2523, 247.9740
+  and 249.0429 K).
 - **Cost.** Tier 1 53.4 → 67.2 s: methane's lines double the columns of
   methane-bearing airs (`titan_has_its_seas` 6.4 → 12.7 s,
   `a_reducing_air_keeps_its_co2_only_when_titan_like` 7.5 → 14.1 s).
