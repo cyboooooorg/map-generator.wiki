@@ -379,7 +379,10 @@ code in the cause tree for the surfaces past 4300 K; C became issue
   70 bar steam cap and the imposed profile.
 - **A.** `science::balance::second_law_ceiling` (a `Definition:`): the
   surface search stops at the effective temperature of the hottest star
-  that lights the body.
+  that lights the body. It holds for the starlight alone; it holds in
+  the model because the internal heat (0.2 to 4.3 W/m² on these bodies)
+  is tiny against the light absorbed (10³ to 10⁶ W/m²): a strongly
+  tidally heated body under a cool star would be clipped.
 - **The code** `planet.climate.past-published-profiles`, from the
   surface temperature, true past `science::steam::PUBLISHED_SURFACE_TOP`
   (Turbet et al. 2020's 4300 K, `Source:`).
@@ -408,11 +411,16 @@ solver's reference planets only Venus moves, 579.58 to 579.28 K.
 Validation in tier 1: a transparent air sends out past 2 µm the black
 body's share of Incropera et al. 2007's Table 12.1 (within 5e-5) and
 `σT⁴` in all; past 0.7 µm 10 bar of N₂ lets the ground's light out by
-the conservative two-stream transmission; 260 bar of steam at 2300 and
-3000 K send out past 2 µm 6.26e3 and 6.73e4 W/m² against Boukrouche et
-al. 2021's escaping surface light (`SCFF`, 3.8e4 and 3.3e5 W/m², § 4.2
-and Appendix A), within a calibrated decade, where the copied tail sent
-1.5 and 53 W/m²; a 3000 K star holds a runaway at 3000 K.
+the conservative two-stream transmission; under 260 bar of steam at
+2300 and 3000 K the ground's own light that reaches space past 2 µm is
+6.13e3 and 6.45e4 W/m² (6.26e3 and 6.73e4 with the air's) against
+Boukrouche et al. 2021's escaping surface light (`SCFF`, 3.8e4 and
+3.3e5 W/m², § 4.2 and Appendix A), within a calibrated decade, where
+the copied tail sent 1.5 and 53 W/m² in all; a 3000 K star holds a
+runaway's balance at 3000 K. When the ceiling binds the balance is
+unmet and no node says so yet (#782). In the near infrared the k-table's
+lines are read at 900 K at most, while MT_CKD's continua take the
+level's own temperature, extrapolated.
 
 ## Sources
 
