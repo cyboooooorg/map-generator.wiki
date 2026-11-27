@@ -611,7 +611,7 @@ b6845f95) is merged in, and the bodies are measured after it.
   found the stratosphere's heat is not the cause, and the user decided:
   no stratosphere change here; the CERES test removed, its 3.41 W/m²
   gap left to track T11 (#757); the column held on RFMIP's field over
-  its grey grounds, 262.925 W/m² against the five line-by-line codes'
+  its grey grounds, 262.934 W/m² against the five line-by-line codes'
   263.429 without the halocarbons, within a calibrated 0.700. Over grey
   grounds methane's step is 0.6206 W/m² and N₂O's 0.2094.
 - **#705's refits.** The clouds' longwave effect on the air of CERES's

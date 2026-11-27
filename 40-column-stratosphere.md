@@ -221,12 +221,13 @@ pull request.
   grey ground (RFMIP's 0.98, reflecting the light of an air at the
   ground's temperature, an upper bound 0.0968 W/m² over the light the
   air sends down, measured by a tier-3 test) with the air at the
-  surface at RFMIP's lowest level: 262.925 W/m² (263.903 over black
+  surface at RFMIP's lowest level, each site's ozone column integrated
+linear in `ln p` (293.9 DU on average): 262.934 W/m² (263.903 over black
   grounds). The reference is RFMIP's "PI HCs" experiment, present day
   with the halocarbons at their pre-industrial amounts, by the five
   line-by-line codes of Pincus et al. 2020: 263.429 on average (ARTS
   262.450, GRTCODE 263.514, RFM-DISORT 263.799, LBLRTM 263.714, 4A/OP
-  263.671; LBLRTM's ESGF files give 263.7138). The column is 0.504
+  263.671; LBLRTM's ESGF files give 263.7138). The column is 0.495
   under their mean.
 - The tolerance is a calibration of what the inputs leave unknown, each
   measured on the field (the user's decision, amending study 36's "no
