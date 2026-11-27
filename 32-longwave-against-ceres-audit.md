@@ -376,6 +376,13 @@ the column, since no source sets the column's cloud emissivity or
 height to that end; searched: Rossow & Schiffer 1999 by type (finding
 5), which gives a larger effect, not a smaller one.
 
+*Update (2026-11-27, not merged):* done in study 36's second pull
+request (#704, #705), after ozone, methane and N₂O joined the column:
+on the air of CERES's years the clouds took 29.03 W/m²; the clouds'
+infrared emissivity is now a calibration, `CLOUD_EMISSIVITY` 0.848
+(ISCCP's mean depth gave 0.957), which gives 25.71 W/m². See study 36,
+"The second pull request".
+
 ## Contradictions found
 
 - `column.rs` and `radiative-transfer.md` cited Manabe & Wetherald's

@@ -399,6 +399,48 @@ on two points after the review:
   and planet PR 2d-4 (`feat/planet-model-2d-4`, where `oxygenate` and
   `Stage` live).
 
+## After the implementation (methane, 2026-11-27, not merged)
+
+The `Modern` methane law is the first commit (`89840514`) of study 36's
+second pull request (branch `feat/climate-methane-ozone-lines`, issue
+#704), in a module of its own so that planet PR 2d-4's `life.rs` does
+not conflict:
+
+- **Law.** `science::life_gases::modern_methane(stars: &[(Kelvin,
+  EarthFlux)], gravity: MetrePerSecondSquared) -> Bar`, bar by weight:
+  202 Tg/yr (`Source:` Prather et al. 2012, Table 1) over
+  `4π R²` of the IAU radius (5.112e14 m²), times
+  `methane_lifetime(stars)` (9.5 yr, `Source:`, times the host factor,
+  the stars' loss rates added by their share of the light), times the
+  gravity. None without gravity.
+- **Calibrations in the code.** `RK2018_CH4_PPM` (F0V, F7V, G8V, K2V,
+  K7V) and `RUGHEIMER_2015A_CH4_PPM` (M1, M3, M8) are `Calibration:`,
+  their Suns' 1.73 and 1.6 ppm `Source:`; `methane_host_factor`
+  interpolates the logarithm of the ratio linearly in temperature and
+  holds it past 2400 and 7000 K.
+- **Tests (tier 1, sourced).** Around the Sun on 9.798 m/s²: 3.6782e-7
+  bar, 672.8 ppb by moles in the reference air (0.746 N₂, 0.228 O₂,
+  0.01294 Ar by weight), inside Prather et al.'s 680 ± 24 like for
+  like; the factor at all nine grid points within 0.5 % of the ratios
+  above and held past both ends; log-linear between points; two equal
+  Suns give 9.5 yr, a Sun and a K2V of equal light `1/(0.5/9.5 +
+  0.5/(9.5 × 262))`; an unlit star counts for nothing. Six tests, under
+  a millisecond.
+- **Not wired.** No engine calls it: planet PR 2d-4 calls
+  `modern_methane` from its `Modern` stage (`life::oxygenate`) with each
+  star's effective temperature and flux and the planet's gravity, and
+  records its cause from the life, star and gravity nodes. The
+  reference bodies are unchanged.
+- **Found: weights read as moles.** The chain's partial pressures are
+  weights, but the infrared column reads `p_i / p` as a share of the
+  moles. The law's 3.678e-7 bar is 672.8 ppb by moles in Earth's air; the
+  column would read 373 ppb (16.04 / 28.96 of it), so methane's lines
+  would take about half their due once 2d-4 wires the law. The same
+  reading applies to argon (radiative-transfer.md) and every chain air.
+  Left for its own issue, #749 (filed 2026-11-27): it moves every air
+  the column reads. The tests build their airs from mole fractions, so
+  they are not affected.
+
 ## Searched and not found
 
 - A formula for methane's or N₂O's lifetime against a star's spectrum.

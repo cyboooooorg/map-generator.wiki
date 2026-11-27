@@ -549,6 +549,81 @@ with these measured results and departures:
 - **Not changed.** `ENGINE_VERSION` stays 3: `planet::climate` is not
   called by the chain until planet PR 2d-4. `FORMAT` does not change.
 
+### The second pull request: methane's, ozone's and N₂O's lines (2026-11-27, not merged)
+
+Branch `feat/climate-methane-ozone-lines` (issue #704). Its first
+commit (`89840514`) is study 37's methane law alone. The lines, the N₂O
+study below and #705's refits follow; `main` (#741's N₂ condensation,
+b6845f95) is merged in, and the bodies are measured after it.
+
+- **Data.** `opacity.bin` and `opacity-halved.bin` rebuilt once with
+  eight sets: CH₄ by air and by itself, O₃ by air and N₂O by air added
+  (7.68 and 2.40 MB), from HITRAN2024 as served on 2026-11-27: 324 314
+  methane, 446 231 ozone and 433 434 N₂O lines read. The four old sets
+  come back code for code in the halved table, and in the full one but
+  in its last two bins (4960-5000 cm⁻¹), which now take the lines of
+  5000-5025 cm⁻¹ the old download lacked. The day's seven-set build
+  comes back code for code in the eight-set one, and the scratch build
+  of the N₂O probe is the committed table byte for byte. Three water
+  pieces of the day's first fetch came back mixed with CO₂ and CO
+  records and were fetched again. The table holds HITRAN's ν₄ band
+  strengths of methane within 1.3 % at 300 K, 0.1 % at 200-250 K.
+- **Column.** Each gas with lines keeps its g-points; the gases
+  multiply (random overlap), `LineGas` over CO₂, water, CH₄, O₃ and N₂O.
+  Ozone's column (`outgoing_longwave`'s new `ozone` argument) is laid out
+  on the U.S. Standard AFGL shape against the pressure (study 34's
+  calibration 3, `ozone.md`'s calibration 5); around several stars the
+  climate takes their columns weighted by their light. No air holds N₂O
+  until its law (#737): only the tests' columns do (`with_n2o`).
+- **Methane's excess was N₂O's overlap** (the user's decision of
+  2026-11-27: study first, with an N₂O probe). Without N₂O, methane's
+  RFMIP step was 0.7479 W/m² against the line-by-line 0.613 (22 % over)
+  and its removal from Earth's clear column 2.436 against 1.377 to 2.023
+  (20 % over). The fits, read: Etminan et al. 2016 (Table 1, p. 12620,
+  `b₃` = −8.2e-6 W m⁻² ppb⁻¹; "for CH4 the effect of N2O overlap is at
+  less than the 10% level" over 200-525 ppb) and the IPCC TAR's Table
+  6.2 (p. 358, the MHSS98 expressions with the Hansen et al. overlap
+  function). On RFMIP's step N₂O takes 6.5 % of methane's (Etminan's
+  linear term carried to no N₂O, outside its range) to 13.9 % (TAR);
+  on Earth's removal 6.4 % to 11.0 %. A scratch table with N₂O's lines
+  (same tool and bins) gave 16.3 % and 18.8 %: methane's step 0.6262
+  W/m² (+2.2 %), its Earth removal 1.977 W/m², both inside; N₂O's own
+  RFMIP step 0.2117 against 0.204 ± 0.024 (+3.8 %). N₂O's lines went
+  into the same rebuild; a tier-3 test holds both steps.
+- **Earth's clear column** (CERES test air, 288 K, 280 ppm, 1803 ppb,
+  324.2 ppb of N₂O, 300 DU): ozone takes 8.366 W/m² (4.185 to 10:
+  inside); N₂O 2.179 W/m² (a probe; 1.5 and 1.88 line by line: 16 %
+  over the larger); the CERES test reads 261.24 W/m² against 264.64 to
+  273.08 (3.40 under; 274.22 before, when its window held the gases'
+  removals as estimates). On RFMIP's 100 profiles the column gives
+  263.90 W/m² with all their gases but the halocarbons, against
+  LBLRTM's 263.20 with them: the radiation code is right there, the
+  single column is dark (its stratosphere at the skin temperature, where
+  ozone takes 8.37 W/m² against 7.46 on RFMIP's temperatures). Open for
+  the user; no window was widened.
+- **#705's refits.** The clouds' longwave effect on the air of CERES's
+  years (389 ppm, CERES's methane and N₂O, 300 DU) was 29.03 W/m²
+  against CERES's 25.7: `CLOUD_EMISSIVITY`, a calibration, is 0.848
+  (fit 0.8475, linear; ISCCP's mean depth gave 0.957), 25.71 W/m². The
+  emissivity takes the fit rather than the cloud top, which the
+  shortwave shares; `CLOUD_ALBEDO`'s method gives the same 0.32233
+  (Bond albedo 0.29286). `SNOWBALL_WARM_BAR` 9.80 → 9.85 bar by its own
+  method (d⊕ 0.141623 bar; Earth's chance 0.01401).
+- **Bodies, `main` after #741 → the branch.** Reference Earth 288 K at
+  4.071e-3 → 6.910e-3 bar of CO₂ (Bond albedo 0.3071 → 0.3064). Earth's
+  measured air at 280 ppm 288.18 → 289.39 K (290.95 K with the lines
+  before the emissivity). Mars 214.131 K and the Triton-like body
+  37.975 K unchanged; the reference Titan 92.613 → 92.616 K, the sourced
+  column 91.809 → 91.813 K. The methane Earth's outer edge 1.2534 →
+  1.2720 AU, its cycling orbit 1.264 → 1.282 AU (`CYCLING_AU`,
+  `STEP_ORBITS` 1.265, 1.272, 1.282). N₂'s branches unchanged (frost to
+  0.0076953, liquid down to 0.0064470, one jump 0.006565 → 0.006581).
+  The outer edges against Kopparapu, the runaway (0.9462 AU) and the
+  snowball edge (1.533 AU) do not move.
+- **Cost.** Tier 1 53.4 → 67.2 s: methane's lines double the columns of
+  methane-bearing airs (`titan_has_its_seas` 6.4 → 12.7 s,
+  `a_reducing_air_keeps_its_co2_only_when_titan_like` 7.5 → 14.1 s).
+
 ## Searched and not found
 
 - A global-mean, line-by-line clear-sky removal of CH₄ and N₂O at
@@ -569,8 +644,12 @@ with these measured results and departures:
 - Collins, W. D. et al. 2006, J. Geophys. Res. 111, D14317,
   doi:10.1029/2005JD006713, Tables 2, 8, 9 (read).
 - Etminan, M., Myhre, G., Highwood, E. J., Shine, K. P. 2016, Geophys.
-  Res. Lett. 43, 12614, doi:10.1002/2016GL071930, §3.2 and Table 1
-  (read).
+  Res. Lett. 43, 12614, doi:10.1002/2016GL071930, §3.2-4, Table 1 and
+  Fig. 2 (read in the University of Reading's CentAUR copy, CC BY 4.0).
+- Ramaswamy, V. et al. 2001, Radiative forcing of climate change, IPCC
+  TAR WG1 chapter 6, Table 6.2 p. 358 and §6.3.5 (read).
+- Gulev, S. K. et al. 2021, IPCC AR6 WG1 chapter 2, Table 2.2 p. 302
+  (read: CH₄ 1803.1 and N₂O 324.2 ppb in 2011, NOAA).
 - Finenko, A. A. et al. 2022, ApJS 258, 33,
   doi:10.3847/1538-4365/ac36d3 (as HITRAN's references give it).
 - Fulchignoni, M. et al. 2005, Nature 438, 785 (as `test_points.rs`
