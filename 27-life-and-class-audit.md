@@ -463,6 +463,28 @@ the pages `planet-atmospheres.md` and `planet-interiors.md`, record the
 decisions; the spec no longer credits Myhre et al. 1998 with the 286 to
 290 K window.
 
+## After the decisions (2026-11-25 to 2026-11-27)
+
+Two of the decisions above changed while planet PR 2d-4 was built:
+
+- **Decision 7, the O₂ ratio, is by weight (user, 2026-11-25).** The
+  chain keeps its gases as weights (a gas's mass share times the
+  surface pressure), so the mole-fraction ratio 0.2682 would give the
+  reference Earth 0.200 bar of O₂ instead of 0.228. `O2_PER_N2` is the
+  CIPM shares times the molar masses,
+  (0.209390 × 31.998) / (0.780848 × 28.014) = 0.30629, a `Definition:`
+  computed from the `Source:` shares (`crates/science/src/life.rs`).
+- **Decision 7, the modern air's methane.** Study
+  [37](37-life-gases-audit) gave the `Modern` air a methane law,
+  `science::life_gases::modern_methane(stars, gravity)` (Prather et
+  al. 2012's natural emissions and lifetime, 3.678e-7 bar by weight
+  around the Sun on Earth's gravity). Planet PR 2d-4 wires it in
+  `life::oxygenate` instead of "no CH₄". An `Oxidising` air still holds
+  none (#717).
+- **§4, the class and the map.** The ocean world reads the basin
+  capacity, but the map's sea share reads `ocean_fraction`, and the two
+  laws disagree on a low-gravity planet: issue #774.
+
 ## Searched and not found
 
 - A pressure that parts a runaway greenhouse planet from a bare rock

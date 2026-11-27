@@ -477,6 +477,14 @@ The first pull request (branch `feat/science-ozone`) shipped:
   tier-2 test holds the reference Earth's temperature (the 286-290 K
   check is tier 3).
 
+## The modern O₂ (2026-11-27)
+
+The "0.268 × N₂" of the implementation outline, point 2, is the mole
+ratio. Planet PR 2d-4 gives a `Modern` air O₂ at 0.306 of its N₂ by
+weight, which is the same air: 0.2285 bar of O₂ beside 0.746 bar of N₂
+by weight on the reference Earth (study
+[27](27-life-and-class-audit), "After the decisions").
+
 ## Ozone's longwave (2026-11-27, issue #704)
 
 With methane's and N₂O's lines, on branch

@@ -620,6 +620,15 @@ the list below, the list holds.
   Charon's thermal properties from Spitzer); Tryka et al. 1994 is
   *Icarus* 112, 513 (nitrogen ice on Pluto).
 
+## Venus in planet PR 2d-4 (2026-11-27)
+
+Venus's 577 K did not move to the tier-2 net. Planet PR 2d-4 (decision
+D4 of its plan) keeps it a printed tier-3 number, not a pin: tier 2
+asserts only on the shared reference systems, and Venus is not one of
+them. `venus_prints_its_temperature` prints 579.578 K (release, with
+2d-4's chain), and tier 1 keeps the sourced Bond albedo and the absence
+of liquid (`docs/science/planet-atmospheres.md`, #594).
+
 ## Sources
 
 - Buratti, B. J. et al. 2017, Global albedos of Pluto and Charon from

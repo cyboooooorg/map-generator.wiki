@@ -399,7 +399,7 @@ on two points after the review:
   and planet PR 2d-4 (`feat/planet-model-2d-4`, where `oxygenate` and
   `Stage` live).
 
-## After the implementation (methane, 2026-11-27, not merged)
+## After the implementation (methane, 2026-11-27)
 
 The `Modern` methane law is the first commit (`89840514`) of study 36's
 second pull request (branch `feat/climate-methane-ozone-lines`, issue
@@ -444,6 +444,29 @@ not conflict:
   (`Weights::partial_pressures`), so the column reads the law's methane
   at 672.8 ppb of the moles (`docs/science/planet-atmospheres.md`,
   "Weights and partial pressures").
+
+## Wired by planet PR 2d-4 (2026-11-27)
+
+The law merged with #762, and planet PR 2d-4 wires it as the outline
+planned:
+
+- `science::life::oxygenate(air, stage, stars, gravity)` gives a
+  `Modern` air `modern_methane(stars, gravity)` of CH₄, bar by weight,
+  besides its O₂. `Oxidising` keeps none (#717), and `Anoxic` and
+  `Lifeless` pass through. The diagnosis above ("sets its CH₄ to
+  zero", "from the life node alone") describes the code before 2d-4.
+- `planet.life.air.ch4` is recorded from the life node, the gravity
+  and each source's orbit-mean flux and effective temperature.
+- The reference Earth's second solve stays at 288.000 K. Its
+  thermostat's CO₂ falls from 3.135e-4 to 2.406e-4 bar by weight, as
+  methane's lines take part of the warming.
+- **Not delivered: the tier-2 net.** The outline planned "the reference
+  Earth's air holds its methane" in tier 2. No reference planet is alive
+  today: reference 7's earth-like drew `lifeless`. The tier-1 tests
+  `life::tests::a_modern_air_keeps_the_methane_of_its_stars` (science)
+  and `planet::life_tests::a_modern_air_keeps_the_methane_of_its_stars`
+  (system, on the reference Earth's bare planet) cover the law and its
+  wiring instead.
 
 ## Searched and not found
 
