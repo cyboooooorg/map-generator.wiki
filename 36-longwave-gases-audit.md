@@ -637,6 +637,23 @@ b6845f95) is merged in, and the bodies are measured after it.
   0.0076953, liquid down to 0.0064470, one jump 0.006565 → 0.006581).
   The outer edges against Kopparapu, the runaway (0.9462 AU) and the
   snowball edge (1.533 AU) do not move.
+- **#749's refits** (the climate keeps its air in weights and each law
+  converts it to partial pressures, 2026-11-27). The reference Earth
+  thaws at 0.200121 bar of CO₂ by weight and freezes at 0.010605 bar
+  (d⊕ 0.189516 bar), so `SNOWBALL_WARM_BAR`, a calibration by its own
+  method, is 9.85 → 13.2 bar (Earth's chance 0.01401 → 0.01399). The
+  methane Earth's outer edge is 1.2720 → 1.3276 AU (its methane, 2.11
+  bar by weight, is 35 % of the moles of its air at the edge), and the
+  collapse's test inputs follow it: `STEP_ORBITS` 1.265, 1.272, 1.282 →
+  1.321, 1.3276, 1.333 AU, each unmoved at half the step (280.0386,
+  273.4592 and 235.2849 K). Round a 3300 K star its edge is 1.4147 →
+  1.3079 AU and it is bistable only within 0.5 % of it, so
+  `COOL_FROZEN` is 1.3298, 1.3581, 1.3864 AU → 1.3030, 1.3050,
+  1.3060 AU at 31.39, 32.24 and 32.50 bar by weight (251.8200,
+  250.1125 and 248.9588 K under the step rules). These values hold
+  after the climate condenses on the air it last solved with rather
+  than on the inventory (the branch's review): that moves the methane
+  Earth at Titan's orbit (81.45 → 80.38 K) and none of the above.
 - **Cost.** Tier 1 53.4 → 67.2 s: methane's lines double the columns of
   methane-bearing airs (`titan_has_its_seas` 6.4 → 12.7 s,
   `a_reducing_air_keeps_its_co2_only_when_titan_like` 7.5 → 14.1 s).
