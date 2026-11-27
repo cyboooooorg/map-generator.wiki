@@ -207,7 +207,29 @@ the test, or the RCE as its own track with #750) is the user's.
 
 ## Decision
 
-Pending (reported to the main session on 2026-11-27).
+The user's, 2026-11-27: no stratosphere change in study 36's second
+pull request.
+
+- The CERES test (`earths_clear_sky_column_is_ceres_like_for_like`)
+  becomes `earths_single_column_against_ceres`: it prints the single
+  column's gap (261.24 W/m² against 264.64 to 273.08, −3.41) and holds
+  nothing. The gap is a departure of `docs/science/radiative-transfer.md`.
+- The column's radiation is held instead on RFMIP's field
+  (`the_columns_clear_sky_is_lblrtms_on_rfmips_field`, tier 1, about
+  25 s in a debug build): 263.903 W/m² over the 100 present-day
+  profiles against LBLRTM-12-8's 263.2287 (its ESGF `rlu` weighted by
+  the sites; Pincus et al. 2019, Table 1: 263.197) plus Hogan &
+  Matricardi's 0.39 W/m² for the halocarbons the column lacks,
+  263.619: +0.284 W/m², within 0.4 % of LBLRTM's flux (1.053 W/m²), the
+  accuracy Pincus et al. (2019, §3.2) state for RTE+RRTMGP at the top.
+  RRTMGP's longwave alone is closer (0.033 W/m² in their Table 1;
+  RTE-RRTMGP-181204's ESGF fluxes 263.2301), closer than the test's own
+  inputs are known (the halocarbons from another air, a black ground
+  where RFMIP's emits 0.98).
+- The single column's upper atmosphere (its stratosphere, the lapse
+  rate aloft, the cold trap's water, Titan's radiative upper
+  troposphere of #750) goes to track T11, "the climate column's upper
+  atmosphere", issue #757 (with #750 and #752).
 
 ## Sources
 
@@ -223,8 +245,16 @@ Pending (reported to the main session on 2026-11-27).
 - Manabe, S., Wetherald, R. T. 1967, *J. Atmos. Sci.* 24, 241,
   doi:10.1175/1520-0469(1967)024<0241:TEOTAW>2.0.CO;2 (read for study
   32: eqs. 2 and 3, the stratospheric floor of 3e-6 g/g).
+- Mlawer, E., Pernak, R. 2019, AER LBLRTM model output prepared for
+  CMIP6 RFMIP rad-irf, ESGF, doi:10.22033/ESGF/CMIP6.2528
+  (`rlu_Efx_LBLRTM-12-8_rad-irf_r1i1p1f1_gn.nc`, v20190514), and
+  Pincus, R. 2019, RTE+RRTMGP (2018-12-04) output for RFMIP rad-irf,
+  ESGF, doi:10.22033/ESGF/CMIP6.10173 (`rlu_…`, v20191007).
 - Pincus, R., Forster, P. M., Stevens, B. 2016, *Geosci. Model Dev.* 9,
   3447, doi:10.5194/gmd-9-3447-2016 (RFMIP's profiles).
+- Pincus, R., Mlawer, E. J., Delamere, J. S. 2019, *J. Adv. Model.
+  Earth Syst.* 11, 3074, doi:10.1029/2019MS001621 (read: §3.2 and
+  Table 1).
 - Robinson, T. D., Catling, D. C. 2012, *ApJ* 757, 104,
   doi:10.1088/0004-637X/757/1/104, arXiv:1209.1833 (read: §2.4, eqs. 15
   to 18, §2.5).
