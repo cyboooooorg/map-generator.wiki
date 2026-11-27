@@ -496,8 +496,11 @@ request", and the decisions of
   from the whole file; the test's 1 % is a calibration. Around several
   stars the infrared takes the stars' columns weighted by their light
   (`ozone.md`'s calibration 7, as methane's loss, `life-gases.md`'s
-  calibration 2). Earth's moist plateau keeps no ozone (`ozone.md`'s
-  calibration 6; 300 DU would lower it by 0.354 W/m²).
+  calibration 2). The ozone-free moist plateau is
+  a definition (`EARTH_PLATEAU_OZONE`; `ozone.md`'s calibration 6 was
+  withdrawn in #765). A runaway's plateau floor is Earth's air's
+  plateau under the body's own ozone (#761, decided by the user on
+  2026-11-27): 300 DU lower it by 0.354 W/m².
 - **Earth.** 300 DU take 8.366 W/m² of the CERES test's clear column
   with N₂O (8.371 without), inside this study's 4.185 to 10 W/m². On
   RFMIP's 100 sites, with their own columns (294.6 DU on average) and
