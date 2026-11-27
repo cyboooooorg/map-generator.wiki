@@ -48,3 +48,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the methane and N₂O that life makes, audit for issue #719](37-life-gases-audit)
 - [Study: nitrogen's phases near its triple point, audit for #703's block](38-nitrogen-phases-audit)
 - [Study: Titan's column against Huygens, audit for issue #741](39-titan-column-against-huygens)
+- [Study: the column's stratosphere, audit for the CERES clear-sky test (issue #704)](40-column-stratosphere)
