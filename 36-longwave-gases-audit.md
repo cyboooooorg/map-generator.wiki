@@ -629,7 +629,11 @@ b6845f95) is merged in, and the bodies are measured after it.
   37.975 K unchanged; the reference Titan 92.613 → 92.616 K, the sourced
   column 91.809 → 91.813 K. The methane Earth's outer edge 1.2534 →
   1.2720 AU, its cycling orbit 1.264 → 1.282 AU (`CYCLING_AU`,
-  `STEP_ORBITS` 1.265, 1.272, 1.282). N₂'s branches unchanged (frost to
+  `STEP_ORBITS` 1.265, 1.272, 1.282). Since #749, which keeps the
+  climate's air in weights, no methane Earth cycles there: the test of
+  that orbit (`a_climate_with_no_fixed_point_stops_on_its_cold_side`)
+  and `CYCLING_AU` were deleted, and issue #767 records their intent and
+  history. N₂'s branches unchanged (frost to
   0.0076953, liquid down to 0.0064470, one jump 0.006565 → 0.006581).
   The outer edges against Kopparapu, the runaway (0.9462 AU) and the
   snowball edge (1.533 AU) do not move.
