@@ -311,6 +311,21 @@ branch (1.8599 on `main`), 0.054 W/m² per K (0.058 on `main`).
   about 1.2 to 2.3 K colder, so it lands with or after #720 (N₂–H₂) and
   #744 (methane low down), or the bound grows to about 4 K.
 
+## Decision (user, 2026-11-27)
+
+Option (a). N₂ condenses wherever the column's air saturates, Titan's
+upper troposphere included. `TITAN_MISSING_WARMING_K` goes from 1.4 to
+1.9 K by its rule (the gap 93.65 − 91.809 = 1.841 K rounded up; floor
+91.50 K, 0.31 K under the column), on the branch
+`fix/climate-nitrogen-pseudo-adiabat` (commit `dc1713da`, issue #741).
+Its `Calibration:` comment says that the column's too-cold troposphere
+hides 1.2 to 2.3 K of the missing warming and would cool the column once
+fixed, so the bound stays one-sided only for the missing absorbers
+(#720, #744, the haze). The third item is issue #750 (the column's
+troposphere: a radiative upper troposphere and methane's latent heat).
+The reader's account is `docs/science/nitrogen-phases.md`, "Decisions
+(user, 2026-11-27)".
+
 ## Searched and not found
 
 - **Lindal et al. 1983** (Voyager 1's radio occultation) and **Schinder

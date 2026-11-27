@@ -323,3 +323,58 @@ bistability.
     Sci.* 44, 945 (abstract excerpts).
 13. Watanabe, Y., Tajika, E., Kamada, A. 2026, *Icarus* 444, 116795,
     doi:10.1016/j.icarus.2025.116795 (arXiv:2411.06871, read).
+
+## After the implementation (2026-11-27)
+
+Decision 3 (issue #741) was implemented on the branch
+`fix/climate-nitrogen-pseudo-adiabat`; the reader's account is
+`docs/science/nitrogen-phases.md`, "What the code does since".
+
+- **The law.** `science::radiation::column::n2_lapse` is the CO₂
+  pseudo-adiabat's construction with N₂ the condensable, its curve the
+  model's (`nitrogen_saturation_pressure`: Fray & Schmitt's β fit below
+  63.14 K, Span et al. 2000 above) and its latent heat that curve's
+  ideal-vapour slope (`nitrogen_latent_j_mol_over`). The step that
+  crosses 63.14 K is split there from the start (`n2_step`, through
+  the `split_step` water and CO₂ now share). No `ENGINE_VERSION` bump.
+- **Finding 5's numbers hold.** The latent heat the code reads is
+  6.70 kJ/mol at 59.25 K and 6.64 kJ/mol at the triple point over the
+  frost, 6.10 over the liquid: the lapse is 4.8 K per e-fold at 62 K
+  (4.6 K above took 7.0 kJ/mol). The column over a saturated N₂ frost
+  stays within 5.5e-4 K of the saturation curve; one e-fold up it is at
+  55.21, 58.21 and 59.51 K (55.3 to 59.5 K above). Its outgoing
+  radiation is 0.9817, 0.9490 and 0.9278 of `σ T⁴` against the scratch
+  sum's 0.9818, 0.9503 and 0.9290 (within 0.14 %).
+- **The S curve.** The hysteresis test finds the frost up to 0.0076953
+  and the liquid down to 0.0064470 Earth fluxes, against the 0.007688
+  and 0.006449 estimated in finding 2's table (within 0.1 %). The
+  warm-start sweep jumps once, 59.470 K at 0.006565 to 63.526 K at
+  0.006581.
+- **Checked against Span et al. 2000's saturation table** (p. 1403 of
+  the NIST reprint, read for #741): the liquid curve's slope meets
+  Clapeyron's `Δh / (T Δv)` within 0.024 % at 63.151, 70 and 77 K; the
+  ideal-vapour heat is 1.0 % over the real enthalpy of vaporisation at
+  the triple point, 4.9 % at 77 K. The fusion the two fits imply at
+  63.14 K is 0.54 kJ/mol; a measured enthalpy of fusion was not read
+  (Giauque & Clayton 1933 is closed).
+- **Contradiction found: it reaches Titan.** The summary said the law
+  touches only bodies whose N₂ condenses at the ground. The sourced
+  Titan's column draws a dry adiabat to its 68.95 K skin whose N₂ passes
+  saturation at about 0.65 bar and 73.5 K (20 % over it at 0.58 bar);
+  it now condenses from there, up to 2.7 K warmer aloft. The tier-1
+  Titan column settles at 91.81 K against 92.30 K, 0.19 K under the
+  floor of `titans_pairs_hold_its_column_just_under_its_measured_surface`
+  (92.00 K, `TITAN_MISSING_WARMING_K` 1.4 K, accepted on 2026-11-25):
+  study 39 found the real Titan nowhere saturated in N₂ (at most 0.52
+  of saturation along Huygens's profile) and the column's troposphere
+  4 to 8 K too cold aloft (issue #750). The user kept the condensation
+  on 2026-11-27 (option a) and refitted the bound by its rule: 1.9 K, a
+  floor of 91.50 K, 0.31 K under the column (commit `dc1713da`). The
+  settled Titan moves from 92.64 to 92.33 K on its measured air and
+  from 92.97 to 92.61 K on the chain's own. Earth, Mars, the methane
+  Earth's edge (1.2534 AU) and cycling orbit (1.264 AU) do not move:
+  their columns stay over N₂'s critical point.
+- **New calibrations** (tests only, numerics):
+  `NITROGEN_PROFILE_TOLERANCE_K` 0.002 K, `NITROGEN_SMOOTH_RISE_CHANGE`
+  1 % (water's 10 % does not see N₂'s jump: 6.3 % unsplit, 0.26 %
+  split), `N2_STEP_TOLERANCE_K` 0.001 K.
