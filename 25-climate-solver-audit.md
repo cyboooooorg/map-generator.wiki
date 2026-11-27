@@ -625,8 +625,8 @@ the list below, the list holds.
 Venus's 577 K did not move to the tier-2 net. Planet PR 2d-4 (decision
 D4 of its plan) keeps it a printed tier-3 number, not a pin: tier 2
 asserts only on the shared reference systems, and Venus is not one of
-them. `venus_prints_its_temperature` prints 579.578 K (release, with
-2d-4's chain), and tier 1 keeps the sourced Bond albedo and the absence
+them. `venus_prints_its_temperature` prints 579.282 K (release, with
+2d-4's chain and #783's near infrared), and tier 1 keeps the sourced Bond albedo and the absence
 of liquid (`docs/science/planet-atmospheres.md`, #594).
 
 ## Sources
