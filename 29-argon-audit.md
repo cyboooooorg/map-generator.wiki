@@ -346,8 +346,12 @@ its 1.11e16 mol.
 
 - **Weight.** `PartialPressures` gains `ar`; `total()` and the surface
   pressure include it. Earth: 0.0127 bar, 1.29 % of the air by weight,
-  0.93 % by volume. The column takes the partials, weights, as shares of
-  the moles (an existing convention, listed as a departure).
+  0.93 % by volume. The column took the partials, weights, as shares of
+  the moles (an existing convention, listed as a departure). Since issue
+  #749 (2026-11-27) the climate keeps its air in weights and converts it
+  to partial pressures at each law it calls
+  (`Weights::partial_pressures`), so the column reads argon at its
+  0.93 % of the moles.
 - **Broadening of CO₂'s lines.** Band-averaged, argon broadens 0.78 as
   much as N₂ in the 15 µm band (Reichle 1969, § 6.7 and 7.6.2, read)
   and in the 4.3 µm band (Burch et al. 1962, as Reichle tabulates it);

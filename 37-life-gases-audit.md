@@ -439,7 +439,11 @@ not conflict:
   reading applies to argon (radiative-transfer.md) and every chain air.
   Left for its own issue, #749 (filed 2026-11-27): it moves every air
   the column reads. The tests build their airs from mole fractions, so
-  they are not affected.
+  they are not affected. Fixed by #749's pull request: the climate keeps
+  its air in weights and converts it at each law it calls
+  (`Weights::partial_pressures`), so the column reads the law's methane
+  at 672.8 ppb of the moles (`docs/science/planet-atmospheres.md`,
+  "Weights and partial pressures").
 
 ## Searched and not found
 
