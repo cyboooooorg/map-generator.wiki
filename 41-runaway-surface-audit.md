@@ -11,6 +11,7 @@
 > its own pull request. This study stops at the options; the reader's
 > account is the paragraph *Runaway surfaces past the published
 > profiles (study 41, #775)* of `docs/science/planet-atmospheres.md`.
+> The user chose A and B on 2026-11-27 (see Decision); C is #781.
 
 ## Purpose and method
 
@@ -357,13 +358,70 @@ water); E for the escape's owner. The tier-2 pins of the seven
 placements move by up to 6000 K under A and B: the fix updates them
 with a before-and-after table. The user decides.
 
+## Decision (2026-11-27)
+
+The user chose A and B, B's visible through Rayleigh scattering, with a
+code in the cause tree for the surfaces past 4300 K; C became issue
+#781, and E (the volatiles' retention) a comment on #685. Built on
+`fix/climate-runaway-surface` (after `main` 568ebfc1):
+
+- **B.** The longwave column's tail no longer copies its last bin
+  (`science::radiation::column`, module `beyond`): from 5000 to
+  14 364 cm⁻¹ the column emits and absorbs on `shortwave.bin`'s bins
+  (CO₂'s and water's lines, random overlap, MT_CKD 4.3's continua and
+  the CO₂–CO₂ pairs, log-mean depths, no scattering); past 0.7 µm each
+  of the star's 93 bands lets the ground's Planck flux out through
+  `1/(1 + 0.83 τ_R)`, `τ_R = τ_R(550) (550/λ)⁴` (the conservative
+  two-stream layer of Meador & Weaver 1980), the light past 0.2 µm with
+  the bluest band's. The parts split the black body exactly; water
+  clouds cover the tail as they cover the bins (a grey layer at their
+  top). The 900 K and 100 bar top of both tables stays, and so do the
+  70 bar steam cap and the imposed profile.
+- **A.** `science::balance::second_law_ceiling` (a `Definition:`): the
+  surface search stops at the effective temperature of the hottest star
+  that lights the body.
+- **The code** `planet.climate.past-published-profiles`, from the
+  surface temperature, true past `science::steam::PUBLISHED_SURFACE_TOP`
+  (Turbet et al. 2020's 4300 K, `Source:`).
+
+The eight bodies under the built column (this study's probe on 2d-4's
+inputs, its albedo held, K):
+
+| Planet | 2d-4 | B, as built | A and B |
+| --- | --- | --- | --- |
+| Reference 6 b | 8274.0 | 3560.5 | 3560.5 |
+| Reference 6 c | 10 333.8 | 4376.8 | 4376.8 |
+| Reference 6 d | 5316.6 | 2927.8 | 2927.8 |
+| Reference 6 e | 3517.4 | 2383.6 | 2383.6 |
+| Reference 6 f | 2297.2 | 1972.8 | 1972.8 |
+| Reference 8 d | 8760.5 | 3873.4 | 3873.4 |
+| Reference 8 e | 5502.6 | 3113.7 | 3113.7 |
+| Seed 25 b | 25 631.0 | 7935.6 | 7935.6 |
+
+B alone brings every surface under its star; A binds none of these and
+stays as the guard. Reference 6 c and seed 25 b lie past 4300 K and
+carry the code. The built numbers sit 22 to 98 K above the probe's
+Rayleigh column of section 3 and seed 25 b 189 K under it (the probe's
+near infrared was clear-sky with arithmetic-mean depths). On the
+solver's reference planets only Venus moves, 579.58 to 579.28 K.
+
+Validation in tier 1: a transparent air sends out past 2 µm the black
+body's share of Incropera et al. 2007's Table 12.1 (within 5e-5) and
+`σT⁴` in all; past 0.7 µm 10 bar of N₂ lets the ground's light out by
+the conservative two-stream transmission; 260 bar of steam at 2300 and
+3000 K send out past 2 µm 6.26e3 and 6.73e4 W/m² against Boukrouche et
+al. 2021's escaping surface light (`SCFF`, 3.8e4 and 3.3e5 W/m², § 4.2
+and Appendix A), within a calibrated decade, where the copied tail sent
+1.5 and 53 W/m²; a 3000 K star holds a runaway at 3000 K.
+
 ## Sources
 
 - Andrault, D. et al. 2018, *Nature Geosci.* 11, 139,
   doi:10.1038/s41561-017-0053-9 (as Selsis et al. 2023 quote it; not
   read).
 - Boukrouche, R., Lichtenberg, T., Pierrehumbert, R. T. 2021, *ApJ* 919,
-  130, doi:10.3847/1538-4357/ac1345, arXiv:2107.14150 (§ 2-3 read).
+  130, doi:10.3847/1538-4357/ac1345, arXiv:2107.14150 (§ 2-3, § 4.2 and
+  Appendix A read).
 - Bower, D. J. et al. 2019, *A&A* 631, A103,
   doi:10.1051/0004-6361/201935710, arXiv:1904.08300 (abstract read).
 - Davies, E. J. et al. 2020, *J. Geophys. Res. Planets* 125,
@@ -371,12 +429,16 @@ with a before-and-after table. The user decides.
   read).
 - Guillot, T. 2010, *A&A* 520, A27, doi:10.1051/0004-6361/200913396,
   arXiv:1006.4702 (§ 2, Eqs. 27, 29 and 49 read).
+- Incropera, F. P., DeWitt, D. P., Bergman, T. L., Lavine, A. S. 2007,
+  *Fundamentals of Heat and Mass Transfer*, 6th ed., Wiley, Table 12.1.
 - Kite, E. S., Fegley, B., Schaefer, L., Gaidos, E. 2016, *ApJ* 828, 80,
   doi:10.3847/0004-637X/828/2/80, arXiv:1606.06740 (abstract and § 1
   read).
 - Lichtenberg, T. et al. 2021, *J. Geophys. Res. Planets* 126,
   e2020JE006711, doi:10.1029/2020JE006711, arXiv:2101.10991 (§ 2-3
   read).
+- Meador, W. E., Weaver, W. R. 1980, *J. Atmos. Sci.* 37, 630,
+  doi:10.1175/1520-0469(1980)037<0630:TSATRT>2.0.CO;2.
 - Nicholls, H., Pierrehumbert, R. T., Lichtenberg, T., Soucasse, L.,
   Smeets, S. 2024, *MNRAS* 536, 2957, doi:10.1093/mnras/stae2772,
   arXiv:2412.11987 (§ 3 read).
