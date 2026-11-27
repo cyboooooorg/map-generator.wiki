@@ -2,7 +2,7 @@
 
 > Written 2026-11-27, on the user's request, before deciding how the
 > branch `fix/climate-nitrogen-pseudo-adiabat` (issue #741, commits
-> `fc906712` and `1c24d891`) treats Titan. #741 condenses N₂ wherever
+> merged in PR #754, main `b6845f95`) treats Titan. #741 condenses N₂ wherever
 > the column's air reaches N₂'s saturation, as the column does for CO₂
 > (Charnay et al. 2014). Titan's column draws a dry adiabat from about
 > 92 K at the ground toward its 68.95 K skin, reaches N₂'s saturation at
@@ -40,7 +40,7 @@ abstracts of Fulchignoni et al. 2005, Tokano et al. 2006 and McKay et
 al. 1991 through Europe PMC, Niemann et al. 2010's through OpenAlex,
 the full text of Hörst 2017 (arXiv:1702.08611) and of Charnay et al.
 2014 (arXiv:1407.1791). A scratch test, not committed, was run on the
-branch at `1c24d891` and on `main` at `a97c1ca1` (same test, in a
+branch's law commit (unchanged in PR #754) and on `main` at `a97c1ca1` (same test, in a
 scratch worktree): it solves the tier-1 Titan (`test_points`: 1.467 bar,
 5.65 % CH₄, effective 82 K, Titan's gravity, no heat, a black ground),
 prints the column's levels with `with_column`, the saturation ratios
