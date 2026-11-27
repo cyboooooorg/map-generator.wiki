@@ -257,9 +257,10 @@ branch (1.8599 on `main`), 0.054 W/m² per K (0.058 on `main`).
 
 - With Titan's real temperature structure, the column's absorbers
   (N₂–N₂, N₂–CH₄, CH₄–CH₄ pairs) hold it 2.9 to 4.0 K under HASI's
-  ground, against the branch's 1.84 K and `main`'s 1.35 K under the
-  measured 93.65 K. The column's too-cold troposphere hides 1.2 to
-  2.3 K of the missing warming on the branch (1.7 to 2.8 K on `main`).
+  ground (93.50 K), 3.1 to 4.2 K under the measured 93.65 K, against
+  the branch's 1.84 K and `main`'s 1.35 K under the measured 93.65 K.
+  The column's too-cold troposphere hides 1.2 to 2.3 K of the missing
+  warming on the branch (1.7 to 2.8 K on `main`).
 - The measured methane cuts the outgoing radiation by 0.11 W/m² at
   HASI's own temperatures, about 2 K of ground at the column's
   0.054 W/m² per K; at the shifted balance its saturation falls with
@@ -299,7 +300,8 @@ branch (1.8599 on `main`), 0.054 W/m² per K (0.058 on `main`).
   1.841 K; rounded up, `TITAN_MISSING_WARMING_K` = 1.9 K, a floor of
   93.65 − 0.25 − 1.9 = 91.50 K, 0.31 K under the column (the margin the
   bound keeps now, 0.30 K). The study supports it: the honest missing
-  warming is larger (2.9 to 4.0 K with the measured profile), so 1.9 K
+  warming is larger (3.1 to 4.2 K under the measured 93.65 K with the
+  measured profile), so 1.9 K
   hides no error of #741. The bound's comment should add that the
   column's troposphere is too cold aloft and hides 1.2 to 2.3 K of the
   missing warming; that term cools the column when fixed, so the bound
@@ -317,12 +319,14 @@ Option (a). N₂ condenses wherever the column's air saturates, Titan's
 upper troposphere included. `TITAN_MISSING_WARMING_K` goes from 1.4 to
 1.9 K by its rule (the gap 93.65 − 91.809 = 1.841 K rounded up; floor
 91.50 K, 0.31 K under the column), on the branch
-`fix/climate-nitrogen-pseudo-adiabat` (commit `dc1713da`, issue #741).
-Its `Calibration:` comment says that the column's too-cold troposphere
-hides 1.2 to 2.3 K of the missing warming and would cool the column once
-fixed, so the bound stays one-sided only for the missing absorbers
-(#720, #744, the haze). The third item is issue #750 (the column's
-troposphere: a radiative upper troposphere and methane's latent heat).
+`fix/climate-nitrogen-pseudo-adiabat` (issue #741, in the law's own
+commit). Its `Calibration:` comment says that the column's too-cold
+troposphere hides 1.2 to 2.3 K of the missing warming and would cool
+the column once fixed, so the bound stays one-sided only for the
+missing absorbers (#720, #744, the haze), and is re-fitted by the same
+rule, not only re-checked, when issue #750 lands. The third item is
+issue #750 (the column's troposphere: a radiative upper troposphere and
+methane's latent heat).
 The reader's account is `docs/science/nitrogen-phases.md`, "Decisions
 (user, 2026-11-27)".
 

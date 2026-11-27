@@ -162,8 +162,8 @@ and 0.8407 of `σ T⁴` against the model's 0.9432, 0.8705 and 0.8417.
 
 A saturated N₂ air cools 4.6 K per e-fold of pressure along its
 saturation curve (`R T² / L`, sublimation 6.7 to 7.0 kJ/mol) against
-17.6 K on the dry adiabat (derived, 62 K). One scale height up the
-model's air is at 44.6 to 48.4 K where saturation keeps it at 55.3 to
+17.7 K on the dry adiabat (derived, 62 K; `R / c_p` with
+29.12 J/(mol·K)). One scale height up the model's air is at 44.6 to 48.4 K where saturation keeps it at 55.3 to
 59.5 K. Along the saturation curve the sum gives 0.9818, 0.9503 and
 0.9290 of `σ T⁴`: a third to a half of the model's pairs' greenhouse.
 With it the S curve keeps its shape, overlapping from 0.006449 to
@@ -344,10 +344,12 @@ Decision 3 (issue #741) was implemented on the branch
   stays within 5.5e-4 K of the saturation curve; one e-fold up it is at
   55.21, 58.21 and 59.51 K (55.3 to 59.5 K above). Its outgoing
   radiation is 0.9817, 0.9490 and 0.9278 of `σ T⁴` against the scratch
-  sum's 0.9818, 0.9503 and 0.9290 (within 0.14 %).
+  sum's 0.9818, 0.9503 and 0.9290 (within 0.14 %; asserted within
+  1.5 %, a calibration over the 0.08 to 1.1 % by which the sum and the
+  model agreed on the dry adiabat).
 - **The S curve.** The hysteresis test finds the frost up to 0.0076953
   and the liquid down to 0.0064470 Earth fluxes, against the 0.007688
-  and 0.006449 estimated in finding 2's table (within 0.1 %). The
+  and 0.006449 estimated in finding 2's table (about 0.1 %). The
   warm-start sweep jumps once, 59.470 K at 0.006565 to 63.526 K at
   0.006581.
 - **Checked against Span et al. 2000's saturation table** (p. 1403 of
@@ -355,8 +357,17 @@ Decision 3 (issue #741) was implemented on the branch
   Clapeyron's `Δh / (T Δv)` within 0.024 % at 63.151, 70 and 77 K; the
   ideal-vapour heat is 1.0 % over the real enthalpy of vaporisation at
   the triple point, 4.9 % at 77 K. The fusion the two fits imply at
-  63.14 K is 0.54 kJ/mol; a measured enthalpy of fusion was not read
-  (Giauque & Clayton 1933 is closed).
+  63.14 K is 0.54 kJ/mol, 25 % short of the measured 0.172 kcal/mole
+  (0.7196 kJ/mol at 63.15 K, NBS Circular 500, Rossini et al. 1952,
+  Series II, Table 18-1, p. 561, read in the NIST scan; its references
+  include Giauque & Clayton 1933, closed). The frost's ideal-vapour
+  heat, 6.64 kJ/mol, is 1.75 % under the sublimation enthalpy Span's
+  vaporisation and that fusion add up to (6.76 kJ/mol), 2.8 % once the
+  ideal vapour's 1 % excess is removed: Fray & Schmitt's fit is that
+  much shallower near 63 K. Each heat stays its own curve's slope, a
+  declared simplification (the frost's lapse about 2.8 % steeper), and
+  a tier-1 test checks the frost's heat against that sublimation
+  enthalpy within 2 %.
 - **Contradiction found: it reaches Titan.** The summary said the law
   touches only bodies whose N₂ condenses at the ground. The sourced
   Titan's column draws a dry adiabat to its 68.95 K skin whose N₂ passes
@@ -369,7 +380,12 @@ Decision 3 (issue #741) was implemented on the branch
   of saturation along Huygens's profile) and the column's troposphere
   4 to 8 K too cold aloft (issue #750). The user kept the condensation
   on 2026-11-27 (option a) and refitted the bound by its rule: 1.9 K, a
-  floor of 91.50 K, 0.31 K under the column (commit `dc1713da`). The
+  floor of 91.50 K, 0.31 K under the column, re-fitted when #750 lands.
+  The shortwave column condenses N₂ too, up to its top with no skin,
+  but absorbs only with CO₂ and water: Titan's Bond albedo does not
+  move (0.2680 over a 93.65 K ground on `main` and on the branch;
+  0.28294 against 0.28293 settled), so the whole move below is the
+  longwave's. The
   settled Titan moves from 92.64 to 92.33 K on its measured air and
   from 92.97 to 92.61 K on the chain's own. Earth, Mars, the methane
   Earth's edge (1.2534 AU) and cycling orbit (1.264 AU) do not move:
