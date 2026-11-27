@@ -387,11 +387,17 @@ Decided on 2026-11-25, all the recommendations of the open questions:
    `CH4_OPACITY` and `CH4_SATURATION_BAR` go.
 4. **Methane's lines now, N₂O's later.** Ozone's longwave (#704, study
    34) joins the lines work, so `opacity.bin` is rebuilt once.
+   *Changed on 2026-11-27:* N₂O's lines joined the same rebuild, after
+   the N₂O probe below showed methane's excess was N₂O's overlap.
 5. **Line-by-line test tolerance:** no worse than RRTMGP against the
    same line-by-line references, gas by gas, on RFMIP's pre-industrial to
    present-day step: methane −8.2 % (0.563 against 0.613 W/m²), N₂O
    −11.8 % (0.180 against 0.204), tagged `Source:` (Pincus et al. 2016
-   and 2020, RFMIP data).
+   and 2020, RFMIP data). *Amended on 2026-11-27* for the RFMIP field's
+   absolute clear sky only (study 40's decision): its tolerance is a
+   calibration of what the test's inputs leave unknown, since RRTMGP's
+   0.033 W/m² there is closer than the five line-by-line codes agree
+   (1.35 W/m² apart).
 6. **Methane's near infrared** in `shortwave.bin` is a separate issue
    after #655.
 
@@ -549,7 +555,7 @@ with these measured results and departures:
 - **Not changed.** `ENGINE_VERSION` stays 3: `planet::climate` is not
   called by the chain until planet PR 2d-4. `FORMAT` does not change.
 
-### The second pull request: methane's, ozone's and N₂O's lines (2026-11-27, not merged)
+### The second pull request: methane's, ozone's and N₂O's lines (2026-11-27)
 
 Branch `feat/climate-methane-ozone-lines` (issue #704). Its first
 commit (`89840514`) is study 37's methane law alone. The lines, the N₂O
@@ -594,13 +600,20 @@ b6845f95) is merged in, and the bodies are measured after it.
   324.2 ppb of N₂O, 300 DU): ozone takes 8.366 W/m² (4.185 to 10:
   inside); N₂O 2.179 W/m² (a probe; 1.5 and 1.88 line by line: 16 %
   over the larger); the CERES test reads 261.24 W/m² against 264.64 to
-  273.08 (3.40 under; 274.22 before, when its window held the gases'
+  273.08 (3.41 under; 274.22 before, when its window held the gases'
   removals as estimates). On RFMIP's 100 profiles the column gives
   263.90 W/m² with all their gases but the halocarbons, against
   LBLRTM's 263.20 with them: the radiation code is right there, the
   single column is dark (its stratosphere at the skin temperature, where
-  ozone takes 8.37 W/m² against 7.46 on RFMIP's temperatures). Open for
-  the user; no window was widened.
+  ozone takes 8.37 W/m² against 7.46 on RFMIP's temperatures). No
+  window was widened. Study 40
+  ([40-column-stratosphere](40-column-stratosphere), "Decision") then
+  found the stratosphere's heat is not the cause, and the user decided:
+  no stratosphere change here; the CERES test removed, its 3.41 W/m²
+  gap left to track T11 (#757); the column held on RFMIP's field over
+  its grey grounds, 262.925 W/m² against the five line-by-line codes'
+  263.429 without the halocarbons, within a calibrated 0.700. Over grey
+  grounds methane's step is 0.6206 W/m² and N₂O's 0.2094.
 - **#705's refits.** The clouds' longwave effect on the air of CERES's
   years (389 ppm, CERES's methane and N₂O, 300 DU) was 29.03 W/m²
   against CERES's 25.7: `CLOUD_EMISSIVITY`, a calibration, is 0.848

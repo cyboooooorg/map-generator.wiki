@@ -142,8 +142,8 @@ N₂O 1.5 to 1.88, methane 1.377 to 2.023 (study 36). The test's window:
 
 **Earth (the Sun, 300 DU).** The RCE warms the upper stratosphere as
 observed (271.3 K at 1 hPa, the U.S. Standard 270.6) and cools the
-lower one to 202 to 208 K (0.03 to 0.2 bar), 6 to 13 K under the U.S.
-Standard and 3 to 10 K under RFMIP's mean except at 0.1 bar. It sends
+lower one to 202 to 208 K (0.03 to 0.2 bar), 9 to 14 K under the U.S.
+Standard and 7 to 12 K under RFMIP's mean except at 0.1 bar (3 K). It sends
 out 260.66 W/m², 0.58 less than the skin: its warm top is thin, and its
 cold lower layers are where CO₂'s and ozone's bands emit. Ozone then
 takes 8.00 W/m² (7.46 on RFMIP's temperatures), N₂O 2.23, methane
@@ -210,26 +210,35 @@ the test, or the RCE as its own track with #750) is the user's.
 The user's, 2026-11-27: no stratosphere change in study 36's second
 pull request.
 
-- The CERES test (`earths_clear_sky_column_is_ceres_like_for_like`)
-  becomes `earths_single_column_against_ceres`: it prints the single
-  column's gap (261.24 W/m² against 264.64 to 273.08, −3.41) and holds
-  nothing. The gap is a departure of `docs/science/radiative-transfer.md`.
-- The column's radiation is held instead on RFMIP's field
-  (`the_columns_clear_sky_is_lblrtms_on_rfmips_field`, tier 1, about
-  25 s in a debug build): 263.903 W/m² over the 100 present-day
-  profiles against LBLRTM-12-8's 263.2287 (its ESGF `rlu` weighted by
-  the sites; Pincus et al. 2019, Table 1: 263.197) plus Hogan &
-  Matricardi's 0.39 W/m² for the halocarbons the column lacks,
-  263.619: +0.284 W/m², within 0.4 % of LBLRTM's flux (1.053 W/m²), the
-  accuracy Pincus et al. (2019, §3.2) state for RTE+RRTMGP at the top.
-  RRTMGP's longwave alone is closer (0.033 W/m² in their Table 1;
-  RTE-RRTMGP-181204's ESGF fluxes 263.2301), closer than the test's own
-  inputs are known (the halocarbons from another air, a black ground
-  where RFMIP's emits 0.98).
+- The CERES test (`earths_clear_sky_column_is_ceres_like_for_like`) is
+  removed. The single column's gap (261.235 against 264.642 W/m², 3.41
+  under) is recorded in `docs/science/radiative-transfer.md`, and the
+  acceptance criteria of track T11, "the climate column's upper
+  atmosphere" (#757, with #750 and #752), hold it.
+- The column's radiation is held on RFMIP's field instead
+  (`column::rfmip_tests::the_columns_clear_sky_is_the_line_by_line_codes_on_rfmips_field`,
+  tier 1, about 25 s in a debug build). Each site runs over its own
+  grey ground (RFMIP's 0.98, reflecting the light of an air at the
+  ground's temperature, an upper bound 0.0968 W/m² over the light the
+  air sends down, measured by a tier-3 test) with the air at the
+  surface at RFMIP's lowest level: 262.925 W/m² (263.903 over black
+  grounds). The reference is RFMIP's "PI HCs" experiment, present day
+  with the halocarbons at their pre-industrial amounts, by the five
+  line-by-line codes of Pincus et al. 2020: 263.429 on average (ARTS
+  262.450, GRTCODE 263.514, RFM-DISORT 263.799, LBLRTM 263.714, 4A/OP
+  263.671; LBLRTM's ESGF files give 263.7138). The column is 0.504
+  under their mean.
+- The tolerance is a calibration of what the inputs leave unknown, each
+  measured on the field (the user's decision, amending study 36's "no
+  worse than RRTMGP" for this test only, since RRTMGP's 0.033 W/m² is
+  closer than the five codes agree): the codes' sample standard
+  deviation, 0.557; the reflection bound, 0.1; the pre-industrial
+  halocarbons "PI HCs" keeps, at most 0.043 (8.05 % of the codes' mean
+  0.530 W/m² of present day's). 0.700 in all.
 - The single column's upper atmosphere (its stratosphere, the lapse
   rate aloft, the cold trap's water, Titan's radiative upper
-  troposphere of #750) goes to track T11, "the climate column's upper
-  atmosphere", issue #757 (with #750 and #752).
+  troposphere of #750) goes to track T11. `CLOUD_EMISSIVITY`, fitted on
+  that column, is refitted then.
 
 ## Sources
 
@@ -245,6 +254,10 @@ pull request.
 - Manabe, S., Wetherald, R. T. 1967, *J. Atmos. Sci.* 24, 241,
   doi:10.1175/1520-0469(1967)024<0241:TEOTAW>2.0.CO;2 (read for study
   32: eqs. 2 and 3, the stratospheric floor of 3e-6 g/g).
+- Pincus, R. et al. 2020, *J. Geophys. Res. Atmos.* 125,
+  e2020JD033483, doi:10.1029/2020JD033483 (its published global-mean
+  fluxes, `lw-lbl-models.nc` of `RobertPincus/rfmip-benchmark-paper-figures`
+  at `76f2bff4`).
 - Mlawer, E., Pernak, R. 2019, AER LBLRTM model output prepared for
   CMIP6 RFMIP rad-irf, ESGF, doi:10.22033/ESGF/CMIP6.2528
   (`rlu_Efx_LBLRTM-12-8_rad-irf_r1i1p1f1_gn.nc`, v20190514), and

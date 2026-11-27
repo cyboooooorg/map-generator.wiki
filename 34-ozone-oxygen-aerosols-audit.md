@@ -477,29 +477,38 @@ The first pull request (branch `feat/science-ozone`) shipped:
   tier-2 test holds the reference Earth's temperature (the 286-290 K
   check is tier 3).
 
-## Ozone's longwave (2026-11-27, not merged)
+## Ozone's longwave (2026-11-27, issue #704)
 
-With methane's lines, on branch `feat/climate-methane-ozone-lines`
-(issue #704; details in
+With methane's and N₂O's lines, on branch
+`feat/climate-methane-ozone-lines` (issue #704; details in
 [36-longwave-gases-audit](36-longwave-gases-audit), "The second pull
-request"), measured before #741:
+request", and the decisions of
+[40-column-stratosphere](40-column-stratosphere)), measured after #741:
 
 - **Lines.** HITRAN2024's ozone lines (ids 16-20, 446 231 read), air
-  broadened, are `opacity.bin`'s seventh set.
+  broadened, are `opacity.bin`'s set 6 (`O3_SET`, counted from 0).
 - **Layout (this study's calibration 3, `ozone.md`'s calibration 5).**
   The column is laid on `afglus.dat`'s mixing ratio against the
-  pressure (42 rows, 0-80 km; their own column 344 DU against the 346
-  integrated here, within 1 %), scaled to the air's column from its
+  pressure (42 rows, 0-80 km), scaled to the air's column from its
   surface to space; each level holds `x(p) p`, at the column's own
-  temperatures. Around several stars the infrared takes the stars'
-  columns weighted by their light (a choice).
-- **Earth.** 300 DU take 8.371 W/m² of the CERES test's clear column,
-  inside this study's 4.185 to 10 W/m². On RFMIP's 100 sites, with their
-  own columns (294.6 DU on average) and temperatures, 7.46 W/m²: the
-  column's stratosphere at the skin temperature adds about 0.9 W/m²
-  ("No ozone heating").
+  temperatures. The 42 rows hold 342.9 DU on the standard gravity
+  (343.2 on 9.798 m/s²), 0.89 % under the 346 DU this study integrated
+  from the whole file; the test's 1 % is a calibration. Around several
+  stars the infrared takes the stars' columns weighted by their light
+  (`ozone.md`'s calibration 7, as methane's loss, `life-gases.md`'s
+  calibration 2). Earth's moist plateau keeps no ozone (`ozone.md`'s
+  calibration 6; 300 DU would lower it by 0.354 W/m²).
+- **Earth.** 300 DU take 8.366 W/m² of the CERES test's clear column
+  with N₂O (8.371 without), inside this study's 4.185 to 10 W/m². On
+  RFMIP's 100 sites, with their own columns (294.6 DU on average) and
+  temperatures, 7.46 W/m²: the column's stratosphere at the skin
+  temperature adds about 0.9 W/m² ("No ozone heating"; study 40 found
+  that an ozone-heated stratosphere does not close the CERES gap).
 - **Effect.** The reference bodies hold no O₂ until planet PR 2d-4, so
-  none moves; Earth's measured air at 280 ppm warms from 288.18 to
-  290.95 K and leaves its 286 to 290 K window; the CERES test reads
-  2.73 W/m² under its window with methane in too. Both wait for the
-  user (#705's longwave refit is the open question).
+  none moves. With all three gases and the clouds' infrared emissivity
+  refitted on CERES (`CLOUD_EMISSIVITY` 0.848, #705), Earth's measured
+  air at 280 ppm settles at 289.39 K, inside its 286 to 290 K window
+  (290.95 K before the refit), and `CLOUD_ALBEDO`'s fit stands at
+  0.322. The CERES clear-sky test, 3.41 W/m² under its window, was
+  removed by the user's decision after study 40; its gap goes to track
+  T11 (#757), and the column's radiation is held on RFMIP's field.
