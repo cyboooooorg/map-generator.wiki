@@ -227,18 +227,22 @@ the model that will run.
   derived), so co-albedos 0.720 ice-free and 0.473 under ice. The edge
   of a −28 °C `T₂` at 288 K and −5 °C is `x_s = 0.898`. Then
   `H₂ = −0.407` and `D_E = 0.495 W m⁻² K⁻¹` with two modes and the `P₂`
-  insolation; `H₂ = −0.404` and `D_E = 0.489` with modes 2 to 6 and the
-  exact annual insolation (derived).
-- *Against the published values.* 0.489 to 0.495 is 8 to 9 % below the
+  insolation. With modes 2 to 6 and the exact annual insolation the edge
+  moves with the fit, and fitting both together (the edge where the
+  profile crosses −5 °C at 288 K, and `T₂ = −28 °C`) gives `x_s = 0.893`,
+  `H₂ = −0.407` and `D_E = 0.494` (derived; #796, Task 3). An earlier
+  revision gave 0.489: it kept the two-mode edge 0.898 for modes 2 to 6,
+  so `T₂` was not −28 °C in the model that runs.
+- *Against the published values.* 0.494 to 0.495 is 8 % below the
   lowest published value (Spiegel et al.'s 0.539): our `B` is lower
   (1.98 against 2.09 for NCC81), and the step co-albedo carries less of
   the albedo's latitude shape than NCC81's observed `a₂` (section 6), so
   less transport is needed for the same `T₂`.
 - *A check it was not fitted on.* With modes 2 to 6 the model gives
-  `T₄ = −3.0 °C` at Earth's edge (derived), against the observed
+  `T₄ = −2.99 °C` at Earth's edge (derived), against the observed
   −3.5 °C (NCC81, p. 97; their smooth-albedo model gave +0.5 °C): the
   ice step produces the flat tropics of the observed profile. The
-  equator-to-pole contrast is then 44.3 K (42.0 K with two modes),
+  equator-to-pole contrast is then 44.5 K (42.0 K with two modes),
   between the two-mode 42 K and the 45.3 K of North & Coakley's fit
   (section 2).
 
@@ -266,15 +270,15 @@ for Earth (`D_E`, `B = 1.98`, `Q = 340.25`, the solver's co-albedos,
 | x_s | 0 | 0.1 | 0.2 | 0.25 | 0.3 | 0.5 | 0.7 | 0.9 | 0.95 | 0.98 | 1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T₀, 2 modes, K | 260.40 | 258.11 | 256.91 | 256.89 | 257.32 | 263.83 | 276.12 | 288.10 | 290.19 | 291.20 | 291.77 |
-| T₀, modes 2–6, K | 260.64 | 256.98 | 255.72 | 256.19 | 257.29 | 264.89 | 275.96 | 288.45 | 291.46 | 292.59 | 292.60 |
+| T₀, modes 2–6, K | 260.64 | 256.97 | 255.71 | 256.19 | 257.29 | 264.89 | 275.96 | 288.46 | 291.47 | 292.60 | 292.62 |
 
 `T₀` falls from `x_s = 0` to a minimum near `x_s ≈ 0.2` (256.85 K at
-0.228 with two modes, 255.62 K at 0.193 with modes 2–6), then rises.
+0.228 with two modes, 255.70 K at 0.192 with modes 2–6), then rises.
 Between that minimum and 260.4 K two edges solve the same mean: the
 large ice cap branch (`dT₀/dx_s < 0`), the unstable branch of every
 Budyko–Sellers model (NCC81 § 2), not an artefact of the step, so
 smoothing does not remove it. With modes 2 to 6 the maximum is
-292.87 K at `x_s = 0.990`, a little above `T₀(1)` (the cusp NCC81
+292.71 K at `x_s = 0.991`, 0.10 K above `T₀(1)` (the cusp NCC81
 describe). **Branch rule** (`Definition:`): the edge is the root on the
 branch where `dT₀/dx_s > 0`; below that branch's minimum the planet has
 no partial-ice state and is white, above its maximum it has no ice. A
@@ -306,7 +310,7 @@ annual mean (cost, design).
 own: the turning points of the branch rule above, the minimum and the
 maximum of `T₀` on the branch `dT₀/dx_s > 0` (`Definition:`), not the
 values at `x_s = 0` and 1. For Earth: 256.9 K and 291.8 K with two
-modes, 255.6 K and 292.9 K with modes 2–6 (derived), against 254 K and
+modes, 255.7 K and 292.7 K with modes 2–6 (derived), against 254 K and
 296 K today: Earth's snowball threshold rises by about 2 to 3 K and its
 ice-free threshold falls by about 3 to 4 K. They are functions of the
 body and of the air the solve uses, since `D` and `B` follow the air:
@@ -418,7 +422,7 @@ NCC81's 75 m layer plus the air, `3.20 × 10⁸ J m⁻² K⁻¹`: ν = 0 gives
 20.0 °C at 42 days, ν = 0.5 gives 15.8 °C, and the fit on 15.5 °C is
 **ν = 0.54 W m⁻² K⁻¹**. The checks: the lag is 36 days against the
 observed 32, and the southern hemisphere 7.2 °C against "about 8 °C"
-(derived; `D_E = 0.489` gives the same to 0.01). The lag check fails by
+(derived; `D_E = 0.494` with modes 2–6 gives the same to 0.01). The lag check fails by
 4 days, a departure: with the solver's co-albedos and its lower `D`
 and `B`, the `P₁` mode is less damped than NCC81's, and one coupling
 cannot fix both the amplitude and the phase. (mapgen1's 0.40 and
@@ -519,7 +523,7 @@ Earth's air: `p = 0.006 bar`, `c_p ≈ 0.84 J g⁻¹ K⁻¹`, `m = 44`,
 ## 10. What it gives
 
 - **Earth**: `T₂ = −28 °C` by construction of `D_E`, so 42.0 K with
-  two modes and 44.3 K with modes 2–6; `T₄` −3.0 against −3.5 °C as a
+  two modes and 44.5 K with modes 2–6; `T₄` −3.0 against −3.5 °C as a
   check (section 4). The seasonal mode 15.5 °C by construction of ν; the
   southern hemisphere 7.2 against about 8 °C passes, the lag 36 against
   32 days fails by 4 days (section 7). The ice thresholds 256.9 and
@@ -531,6 +535,17 @@ Earth's air: `p = 0.006 bar`, `c_p ≈ 0.84 J g⁻¹ K⁻¹`, `m = 44`,
   `s₂ = −(5/8) P₂(cos β)` changes sign at 54.7°: the ice forms at the
   equator (ice belts). The root of section 5 must then search an
   equatorial belt, not a polar cap: a case for the plan of #796.
+  In Rose et al.'s form (`δ = D/B = 0.31`) the model reproduces eq. 21
+  read as the existence of an ice-free state: `q = 1.208` at 23.5° and
+  1.061 at 90° (derived; #796, Task 3). The maximum of the stable
+  branch sits higher, at `q = 1.209` and 1.084: between the two an
+  ice-free state and a belt of 17 % or more both balance (at 90°, from
+  275.3 to 277.8 K at `δ = 0.31`, and from 276.4 to 279.2 K with Earth's
+  `D_E` and `B`), and smaller belts are unstable, Rose et al.'s small
+  ice-belt instability. Earth's cap has the same overlap at its cusp,
+  0.10 K wide. The engine keeps the ice there (the branch rule, user's
+  decision of 2026-11-30): a departure, since a planet that came from a
+  warmer past would stay ice-free.
 
 - **Mars**: the scaling gives `D ≈ 0.0011 W m⁻² K⁻¹` (section 9,
   with `D_E = 0.495`; derived). James & North 1982 (*JGR* 87, 10271, not
@@ -574,8 +589,8 @@ in the reader's page):
 
 1. `D_E`, against Earth's own air, fitted so Earth's `T₂` is −28.0 °C
    (NCC81's observation) with the solver's `Q`, `B` and co-albedos:
-   0.495 W m⁻² K⁻¹ with two modes, 0.489 with modes 2–6 and the exact
-   insolation; #796 fits it in the truncation it runs (section 4).
+   0.495 W m⁻² K⁻¹ with two modes, 0.494 with modes 2–6 and the exact
+   insolation, the edge fitted with it; #796 runs modes 2–6 (section 4).
 2. ν, fitted on the northern hemisphere's seasonal amplitude, 15.5 °C,
    in the model that runs: 0.54 W m⁻² K⁻¹ (section 7).
 3. The mixed layer, 75 m (NCC81, North et al. 1983), with which ν was
@@ -591,7 +606,7 @@ in the reader's page):
 - The seasonal lag on Earth: 36 days against the observed 32
   (section 7).
 - No Hadley cell: the tropics are flattened only by the ice step. On
-  Earth that is enough (modes 2–6 give `T₄` = −3.0 °C against the
+  Earth that is enough (modes 2–6 give `T₄` = −2.99 °C against the
   observed −3.5 °C, section 4), but a planet with no ice keeps the
   rounder tropics of NCC81's smooth model (`T₄` = 0.5 °C, section 2).
 - No seasonal snow in the albedo (ν absorbs it on Earth).
@@ -600,14 +615,17 @@ in the reader's page):
 - No latitude shape of the clouds' and low sun's albedo (section 6;
   follow-up issue).
 - Mars's CO₂ caps are not part of the profile.
+- Hysteresis near the turning points: where an ice-free state and a
+  small cap or belt both balance (section 10), the engine keeps the ice
+  (the branch rule), whatever the planet's history.
 
 **Left to the plan of #796**: the number of modes and bands (and `D_E`
 fitted in that truncation), the branch rule's test and the ice-belt
 search at high obliquity, the internal step count against `e`, the
 mean at which `B` is taken for the thresholds; what the albedo fixed
 point does where the branch rule has no root: at the minimum the ice
-share jumps from about 78 % (`x_s` ≈ 0.22 with two modes, 0.20 with
-modes 2–6, derived) to 100 %, so a planet whose mean sits near 256.9 K
+share jumps from about 78 % with two modes (`x_s` ≈ 0.22) or 80.8 %
+with modes 2–6 (`x_s` = 0.192, derived) to 100 %, so a planet whose mean sits near 256.9 K
 may have no fixed point between the two branches; the plan says which
 branch it falls to and tests a case near the threshold (mapgen1's
 re-review, #796). From mapgen1's review of
