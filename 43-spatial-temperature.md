@@ -340,6 +340,11 @@ different quantity; it is not used.
   distances; a band with one small island has `⟨w⟩` near 0 and the
   column's swing as is.
 
+**Relied on from #796:** equal land and sea annual means in each band
+(one co-albedo per band, no per-column non-linear term, equal-time
+steps); mapgen1 confirmed it holds by construction and proposed a
+tier-2 assertion on #796's side (comment on #796).
+
 **Left to the plan of #797:** making the dry adiabat public in
 `science` (one code path with `radiation::column`); the interpolation
 between bands; the names and codes of the fields.
