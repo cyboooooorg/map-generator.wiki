@@ -590,7 +590,10 @@ in the reader's page):
 - `D` outside 1/3–3 bar and 1 d, and with no radius (section 4).
 - The seasonal lag on Earth: 36 days against the observed 32
   (section 7).
-- The tropics are not flatter than the modes (NCC81's `T₄`).
+- No Hadley cell: the tropics are flattened only by the ice step. On
+  Earth that is enough (modes 2–6 give `T₄` = −3.0 °C against the
+  observed −3.5 °C, section 4), but a planet with no ice keeps the
+  rounder tropics of NCC81's smooth model (`T₄` = 0.5 °C, section 2).
 - No seasonal snow in the albedo (ν absorbs it on Earth).
 - One co-albedo for land and sea; ice-covered sea as land.
 - Slow unlocked rotators keep the zonal form (no published guard).
@@ -601,7 +604,13 @@ in the reader's page):
 **Left to the plan of #796**: the number of modes and bands (and `D_E`
 fitted in that truncation), the branch rule's test and the ice-belt
 search at high obliquity, the internal step count against `e`, the
-mean at which `B` is taken for the thresholds. From mapgen1's review of
+mean at which `B` is taken for the thresholds; what the albedo fixed
+point does where the branch rule has no root: at the minimum the ice
+share jumps from about 78 % (`x_s` ≈ 0.22 with two modes, 0.20 with
+modes 2–6, derived) to 100 %, so a planet whose mean sits near 256.9 K
+may have no fixed point between the two branches; the plan says which
+branch it falls to and tests a case near the threshold (mapgen1's
+re-review, #796). From mapgen1's review of
 the contract against engine 5 (same comment): the rotation period
 drawn in the chain and reused by `spin()`; the ocean share recorded in
 the chain and reused by `state_of`; only the published climate solve
