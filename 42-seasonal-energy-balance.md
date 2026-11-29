@@ -13,6 +13,15 @@
 > `docs/science/planet-atmospheres.md`, *How it computes them* of
 > `axial-tilt-climate.md` and *No seasons from the orbit* of
 > `eccentric-orbits.md` change with it.
+>
+> **Revised 2026-11-29**, after mapgen1's review of #796
+> ([comment](https://github.com/cyboooooorg/map-generator/issues/796#issuecomment-7261571472))
+> and the reviews of the reader's page. The first version fitted `D₀`
+> and ν on NCC81's parameters instead of the model that will run, gave
+> Earth's two derived temperatures as today's 254 K and 296 K, and took
+> the ice-edge root as unique. Sections 1 to 5, 7, 8, 10 and 12 are
+> corrected; the scripts are `refit.py` and `nu2.py` (session
+> scratchpad, not committed).
 
 ## Purpose and method
 
@@ -23,7 +32,8 @@ ice line is where the profile crosses the ice-edge temperature; the
 seasonal profile is solved once after convergence and published by band
 and season step, over sea and over land. The user decided on 2026-11-29
 that the diffusion coefficient `D` is the physical quantity held by the
-scaling law, with `D₀` fitted on Earth with the solver's own `B` (not
+scaling law, with its Earth value (`D_E`, section 4) fitted on Earth
+with the solver's own `B` (not
 `D/B` fixed).
 
 Questions: (1) the model and why mean and shape separate; (2) Earth's
@@ -96,8 +106,9 @@ the one that matters: "B₁ = dI₀/dT₀ is the only parameter … that would
 affect the sensitivity" (p. 103).
 
 The anomaly of mode `n` is damped by `n(n + 1) D + B`: diffusion weighs
-six times more on `P₂` than on `P₁`, which is why the seasons (mostly
-`P₁`, section 7) feel the heat capacity more than the transport.
+three times more on `P₂` (`6D`) than on `P₁` (`2D`), which is why the
+seasons (mostly `P₁`, section 7) feel the heat capacity more than the
+transport.
 
 ## 2. Earth's numbers and the 42 K
 
@@ -112,8 +123,9 @@ in dimensionless form, D/B = 0.310" (p. 96–97).
 Derived from these: `Q H₂ / (6D + B) = 335 × (−0.500) / 5.98 = −28.0 °C`;
 the equator-to-pole contrast of the two modes is
 `T(0) − T(1) = −1.5 T₂ = 42.0 K`. The 42 K of `ICE_LINE_CONTRAST` is
-therefore exactly the two-mode EBM's Earth, not a separate observation;
-the model reproduces it by construction once `D` is fitted to `T₂`.
+therefore the observed `T₂` times −1.5: the two-mode contrast of Earth's
+observed profile, which the model reproduces by construction once `D` is
+fitted to `T₂`.
 Adding the modes 4 and 6 with the same albedo gives 41.2 K (derived).
 NCC81 note the limit: "the model gives T₄ = 0.5 °C; the observed value
 is T₄ = −3.5 °C": the real tropics are flatter, "probably due to mean
@@ -134,13 +146,21 @@ The two are not the same quantity: NCC81's `B` is the slope of the
 outgoing longwave *across latitudes* at today's climate, the solver's is
 the slope of the *global* longwave as the whole planet warms (with its
 water vapour). Both are what the EBM linearisation needs at its own
-scale; the gap is 5 %. The calibration of `D₀`
+scale; the gap is 5 %. The calibration of `D_E`
 (section 4) is made with the solver's 1.98, so Earth's `T₂` holds
-whichever is used.
+with the slope the model runs.
 
 For an airless body the solver's slope is `4 ε σ T³` (its longwave is
 the surface's), and `D = 0` (section 9), so the profile is the local
 linearised radiative equilibrium, `Tₙ = Q Hₙ / B`.
+
+**How the solver gives it.** No function returns `dOLR/dT` today (none
+in `science` or `system`). The 1.98 is the column's cloudy-sky slope
+with the vapour at the solver's relative humidity, so it carries the
+water-vapour feedback. #796 takes `B` the same way: a finite difference
+of `outgoing_longwave` about the mean, relative humidity held, on the
+air the solve uses (for the frozen branch, its own CO₂: section 5). A
+test pins Earth's 1.98.
 
 ## 4. The diffusion coefficient
 
@@ -189,13 +209,38 @@ comfortably reproduce Earth's present latitudinal temperature gradient
 the 72° ice line), 0.5394 (Spiegel et al. 2008, "93 % of that used by
 WK97"), 0.600 (Vladilo et al. 2013, after Pierrehumbert 2010). Each
 depends on that model's `B` and albedo. Ours is fitted the same way, in
-our own model: `D₀` such that Earth's `T₂` is NCC81's observed
-−28.0 °C, with the solver's `B` and the co-albedo of section 6. With a
-co-albedo that only steps at the ice edge (0.70 ice-free, 0.38 under ice,
-NCC81's values, `x_s = 0.898`) `H₂ = −0.416` and `D₀ = 0.496 W m⁻²
-K⁻¹` at `B = 1.98` (derived), inside the published range, below
-NCC81's because the step alone carries less of the albedo's latitude
-shape than the observed `a₂` (section 6).
+the model that will run.
+
+- *Reference state: Earth's own air.* WK97's `p₀ = 1 bar`,
+  `c_p₀ = 1.0`, `m₀ = 28.0`, `Ω₀ = 7.27 × 10⁻⁵` are not Earth's air
+  (1.013 bar, 1.004, 28.97, 7.292 × 10⁻⁵): through eq. 9 Earth would get
+  `0.945 D₀` (derived, mapgen1). The law is a ratio, so the model writes
+  it against Earth's own air, `D = D_E (p/p_E)(c_p/c_pE)(m/m_E)⁻²(Ω/Ω_E)⁻²`,
+  and fits `D_E` on Earth: Earth then gets `D_E` exactly.
+- *The fit.* `D_E` such that Earth's `T₂` is NCC81's observed
+  −28.0 °C at its 288 K mean, with `Q = 1361/4 = 340.25 W m⁻²` (the
+  solar irradiance of the NASA Earth fact sheet, the solver's), the
+  solver's `B = 1.98` and the solver's own co-albedos: Earth's Bond
+  albedo at 288 K under its clouds is 0.2796 with no ground ice and
+  0.5271 with ice everywhere (the climate's cover and
+  `shortwave_budget`, the helpers of `earth_keeps_its_bond_albedo`;
+  derived), so co-albedos 0.720 ice-free and 0.473 under ice. The edge
+  of a −28 °C `T₂` at 288 K and −5 °C is `x_s = 0.898`. Then
+  `H₂ = −0.407` and `D_E = 0.495 W m⁻² K⁻¹` with two modes and the `P₂`
+  insolation; `H₂ = −0.404` and `D_E = 0.489` with modes 2 to 6 and the
+  exact annual insolation (derived).
+- *Against the published values.* 0.489 to 0.495 is 8 to 9 % below the
+  lowest published value (Spiegel et al.'s 0.539): our `B` is lower
+  (1.98 against 2.09 for NCC81), and the step co-albedo carries less of
+  the albedo's latitude shape than NCC81's observed `a₂` (section 6), so
+  less transport is needed for the same `T₂`.
+- *A check it was not fitted on.* With modes 2 to 6 the model gives
+  `T₄ = −3.0 °C` at Earth's edge (derived), against the observed
+  −3.5 °C (NCC81, p. 97; their smooth-albedo model gave +0.5 °C): the
+  ice step produces the flat tropics of the observed profile. The
+  equator-to-pole contrast is then 44.3 K (42.0 K with two modes),
+  between the two-mode 42 K and the 45.3 K of North & Coakley's fit
+  (section 2).
 
 ## 5. The ice edge and the two derived temperatures
 
@@ -212,19 +257,44 @@ appearance of the twig or cusp near x_s = 1 in the simple models is
 probably unphysical and merely an artifact of the mathematically
 convenient but physically unrealistic step function albedo" (p. 99);
 Spiegel et al. 2008 smooth the albedo "over the range 263–273 K with a
-hyperbolic tangent" for the same reason. The fixed point needs a
-monotone ice share against `T₀`; the plan of #796 must check it on the
-step (the solver already iterates the albedo) and smooth over NCC81's
-width `w` (eq. 38) only if the root is not unique.
+hyperbolic tangent" for the same reason.
+
+**The root is not unique.** The mean at which the edge sits at `x_s`,
+for Earth (`D_E`, `B = 1.98`, `Q = 340.25`, the solver's co-albedos,
+`T_ice = 268.15 K`; derived):
+
+| x_s | 0 | 0.1 | 0.2 | 0.25 | 0.3 | 0.5 | 0.7 | 0.9 | 0.95 | 0.98 | 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T₀, 2 modes, K | 260.40 | 258.11 | 256.91 | 256.89 | 257.32 | 263.83 | 276.12 | 288.10 | 290.19 | 291.20 | 291.77 |
+| T₀, modes 2–6, K | 260.64 | 256.98 | 255.72 | 256.19 | 257.29 | 264.89 | 275.96 | 288.45 | 291.46 | 292.59 | 292.60 |
+
+`T₀` falls from `x_s = 0` to a minimum near `x_s ≈ 0.2` (256.85 K at
+0.228 with two modes, 255.62 K at 0.193 with modes 2–6), then rises.
+Between that minimum and 260.4 K two edges solve the same mean: the
+large ice cap branch (`dT₀/dx_s < 0`), the unstable branch of every
+Budyko–Sellers model (NCC81 § 2), not an artefact of the step, so
+smoothing does not remove it. With modes 2 to 6 the maximum is
+292.87 K at `x_s = 0.990`, a little above `T₀(1)` (the cusp NCC81
+describe). **Branch rule** (`Definition:`): the edge is the root on the
+branch where `dT₀/dx_s > 0`; below that branch's minimum the planet has
+no partial-ice state and is white, above its maximum it has no ice. A
+test pins Earth's root and the turning points.
 
 **The ice-edge temperature.** `ICE_LINE_TEMPERATURE` (−5 °C) is a
 calibration made with the 42 K so that Earth keeps about a tenth of its
 disc under ice, permanent and seasonal together (*Calibration of the ice
 line*, `planet-atmospheres.md`); NCC81's −10 °C gives the permanent ice
 only (3.8 % with 42 K). With the profile the calibration is redone on the
-same target, not kept by habit: the system PR prints Earth's ice share at
-−5 °C with the new profile and refits only if it leaves 10.2 % ± the
-target's spread (2.7 % to 9.4 %, the same page's sources). The seasonal
+same target, not kept by habit. With the profile, Earth at 288 K puts
+the edge at `x_s = 0.900` with two modes and 0.893 with modes 2–6
+(derived), 10.0 % and 10.7 % of the disc under ice, against 10.2 %
+today. The page's sources give no single target (Antarctica 2.7 %, the
+ocean that has sea ice at some time of the year 6.7 %, the seasonal
+snow on land not found), so the target is today's calibration itself:
+#796 prints Earth's share and keeps −5 °C while it stays within one
+point of 10.2 % (9.2 % to 11.2 %, a `Calibration:` band, since no
+source sets one); outside, it refits `ICE_LINE_TEMPERATURE` on 10.2 %.
+The seasonal
 profile (section 7) could instead carry the seasonal ice explicitly (NCC81
 p. 102: an ice cap at the annual −10 °C isotherm and "a seasonally moving
 snow line on land whose edge is at the instantaneous 0 °C isotherm"); that
@@ -233,9 +303,16 @@ annual mean (cost, design).
 
 **The two derived temperatures** (user's decision of 2026-11-29).
 `ICE_COVERED_TEMPERATURE` and `ICE_FREE_TEMPERATURE` become the planet's
-own: the means `T₀` at which the root above is `x_s = 0` and `x_s = 1`,
-`T_ice − Σ Q Hₙ(0) Pₙ(0)/Lₙ` and `T_ice − Σ Q Hₙ(1)/Lₙ` (`Definition:`;
-for Earth's two modes, 254 K and 296 K as today). The frozen branch and
+own: the turning points of the branch rule above, the minimum and the
+maximum of `T₀` on the branch `dT₀/dx_s > 0` (`Definition:`), not the
+values at `x_s = 0` and 1. For Earth: 256.9 K and 291.8 K with two
+modes, 255.6 K and 292.9 K with modes 2–6 (derived), against 254 K and
+296 K today: Earth's snowball threshold rises by about 2 to 3 K and its
+ice-free threshold falls by about 3 to 4 K. They are functions of the
+body and of the air the solve uses, since `D` and `B` follow the air:
+the frozen branch (`frozen_at`, `settle.rs`) swaps the CO₂, so its
+threshold is computed with that air, `B` taken at the threshold itself
+(a small root) or at `T_ice` (left to the plan). The frozen branch and
 the ice line then agree on every planet.
 
 ## 6. The albedo's shape in latitude
@@ -256,12 +333,13 @@ Glaciol.* 23, 174, Table I and eq. 7, read), an ice-free co-albedo
 "a smooth function of latitude", `a₀ = 0.679, a₁ = −0.012, a₂ = −0.241`,
 "derived from present-day satellite observations": another Earth fit,
 not a law. Not found, then. The model takes the step at the ice edge
-alone, with the solver's own co-albedos, and `D₀` absorbs the shape of
-Earth's clouds and low sun (section 4). Consequence, a departure: an
-ice-free planet's contrast comes from the insolation alone
-(`H₂ = a_f S₂`, −0.334 for Earth's tilt at `a_f = 0.70`, against
-−0.416 with Earth's cap; derived), so a warm planet is somewhat flatter
-than it would be with its clouds. A follow-up issue carries the search.
+alone, with the solver's own co-albedos (0.720 and 0.473 for Earth,
+section 4), and `D_E` absorbs the shape of Earth's clouds and low sun.
+Consequence, a departure: an ice-free planet's contrast comes from the
+insolation alone (`H₂ = a_f S₂`, −0.343 for Earth's tilt at
+`a_f = 0.720`, against −0.407 with Earth's cap; derived), so a warm
+planet is somewhat flatter than it would be with its clouds. Follow-up
+issue #801 carries the search.
 
 ## 7. The seasons
 
@@ -313,7 +391,12 @@ means are equal and the solver's mean holds for any land share.
   takes the same.
 
 **The land–sea coupling ν** (`Calibration:`). NCC81 give no number
-("ν very nearly zero"; North et al. 1983 not reached). With ν = 0 our
+("ν very nearly zero"; North et al. 1983 not reached). Searched further:
+Paul 1996, Table I (read), lists every parameter of its seasonal model
+and has no land–sea exchange, since it resolves longitude; North &
+Kim 2017 (*Energy Balance Climate Models*, Wiley, chapter "Two
+horizontal dimensions and seasonality", pp. 203–227) was not reached
+(no open copy). *First fit, on NCC81's parameters.* With ν = 0 our
 closed form (below) gives the northern hemisphere's `P₁` seasonal mode
 at 19.6 °C lagging the sun by 37 days (`f_L = 0.40`, `D = 0.649`,
 `B = 2.09`, co-albedo 0.681, `Q = 340`, NCC81's capacities; derived),
@@ -324,10 +407,26 @@ correct phase and amplitude for the seasonal mode"). ν = 0.5 W m⁻² K⁻¹
 (in NCC81's form `(ν / f)(T₁L − T₁W)`) gives 15.5 °C; the phase then
 comes out at 33 days and the southern hemisphere (`f_L = 0.20`) at
 7.4 °C, against NCC81's "about 8 °C, in rough agreement with the
-symmetrized southern hemisphere data" (derived). One value fitted on
-the amplitude, two checks that it was not built for. NCC81 also keep a
-seasonal co-albedo term `a₁(t)` (snow, eq. 61) that the model omits; ν
-absorbs it.
+symmetrized southern hemisphere data" (derived).
+
+*The fit in the model that will run* (the one that counts). With
+`D_E = 0.495`, `B = 1.98`, `Q = 340.25`, the step co-albedo at
+`x_s = 0.898` (`H₁ = 0.796 (a_f x_s³ + a_i (1 − x_s³)) = 0.519`, with
+NCC81's seasonal `P₁` insolation 0.796, which the daily-mean formula
+reproduces: derived), land `c_p p/g + C_solid = 1.14 × 10⁷` and sea
+NCC81's 75 m layer plus the air, `3.20 × 10⁸ J m⁻² K⁻¹`: ν = 0 gives
+20.0 °C at 42 days, ν = 0.5 gives 15.8 °C, and the fit on 15.5 °C is
+**ν = 0.54 W m⁻² K⁻¹**. The checks: the lag is 36 days against the
+observed 32, and the southern hemisphere 7.2 °C against "about 8 °C"
+(derived; `D_E = 0.489` gives the same to 0.01). The lag check fails by
+4 days, a departure: with the solver's co-albedos and its lower `D`
+and `B`, the `P₁` mode is less damped than NCC81's, and one coupling
+cannot fix both the amplitude and the phase. (mapgen1's 0.40 and
+37 days kept NCC81's 0.70/0.38 co-albedos; a 50 m sea, WK97's, gives
+ν = 0.64 and 39 days, worse.) NCC81's "ν very nearly zero" suggests
+that ν absorbs the model's simplifications: one land share for the
+whole hemisphere, and no seasonal co-albedo term `a₁(t)` (snow,
+NCC81 eq. 61), which the model omits.
 
 **The solution: closed form, no time stepping.** With the albedo held at
 the annual ice edge the seasonal problem is linear, and NCC81 solve it
@@ -343,8 +442,9 @@ T̂ₙₖ = Q Ĥₙₖ / ( n(n + 1) D + B + i k ω C )
 lag `arctan(Cω / B)`, with NCC81's damping per mode, eq. 58). With `K`
 equal-time season steps a discrete Fourier transform over the steps is
 exact for the discrete periodic problem: no spin-up (the EBMs that step
-in time spin up 100 to 800 years: Spiegel 2008 "at least 130 years",
-Vladilo "fewer than 100 orbits", Gen-EBM "at least 200 model years"),
+in time spin up for tens to hundreds of model years: Spiegel 2008 "at
+least 130 years", Vladilo "fewer than 100 orbits", Gen-EBM "at least
+200 model years"),
 and no stability condition. With the coupling ν the two columns of a
 band form a 2 × 2 complex system per mode and harmonic.
 
@@ -372,7 +472,8 @@ of perihelion from the northern spring equinox), and the daily mean
 
 So the number of steps follows the eccentricity: the design's test
 (the steps' mean equals the solver's flux) passes to 2 × 10⁻⁵ with 12
-steps up to `e = 0.3`, 24 to `e = 0.5`, 96 at `e = 0.7`. The published
+steps up to `e = 0.3`, 48 to `e = 0.5` (24 give 2.3 × 10⁻⁵), 96 at
+`e = 0.7`. The published
 profile keeps a fixed number (12, the calendar's months, for `world`),
 computed from more internal steps when `e` asks for them.
 
@@ -411,15 +512,18 @@ and `D ∝ Ω⁻²` flattens a slow one (departure: no guard).
 **Thin air.** `D ∝ p` goes to 0 with the air, and the profile tends to
 local radiative equilibrium (sections 1 and 3, derived from WK97's form;
 no source states the limit). Below 1/3 bar the scaling is untested
-(section 4). Mars at 6 mbar: `D ≈ 0.002 D₀` (derived: `p/p₀ = 0.006`,
-`c_p ≈ 0.84 J g⁻¹ K⁻¹`, `m = 44`, `Ω ≈ 0.97 Ω₀`).
+(section 4). Mars at 6 mbar: `D ≈ 0.0023 D_E` (derived, against
+Earth's air: `p = 0.006 bar`, `c_p ≈ 0.84 J g⁻¹ K⁻¹`, `m = 44`,
+`Ω ≈ 0.97 Ω_E`).
 
 ## 10. What it gives
 
-- **Earth**: 42 K by construction of `D₀` (section 4); the seasonal
-  mode 15.5 °C by construction of ν, the phase (33 against 32 days)
-  and the southern hemisphere (7.4 against about 8 °C) as checks
-  (section 7).
+- **Earth**: `T₂ = −28 °C` by construction of `D_E`, so 42.0 K with
+  two modes and 44.3 K with modes 2–6; `T₄` −3.0 against −3.5 °C as a
+  check (section 4). The seasonal mode 15.5 °C by construction of ν; the
+  southern hemisphere 7.2 against about 8 °C passes, the lag 36 against
+  32 days fails by 4 days (section 7). The ice thresholds 256.9 and
+  291.8 K (two modes) instead of 254 and 296 K (section 5).
 - **High obliquity**: Rose et al. 2017 (eq. 21) with `δ = 0.31`, "an
   ice-free climate is possible for q ≥ 1.2 for β = 23.5° … for β = 90°
   the condition is q ≥ 1.06" (p. 8); at 54° and above the poles receive
@@ -428,8 +532,8 @@ no source states the limit). Below 1/3 bar the scaling is untested
   equator (ice belts). The root of section 5 must then search an
   equatorial belt, not a polar cap: a case for the plan of #796.
 
-- **Mars**: the scaling gives `D ≈ 0.001 W m⁻² K⁻¹` (section 9,
-  with `D₀ = 0.496`; derived). James & North 1982 (*JGR* 87, 10271, not
+- **Mars**: the scaling gives `D ≈ 0.0011 W m⁻² K⁻¹` (section 9,
+  with `D_E = 0.495`; derived). James & North 1982 (*JGR* 87, 10271, not
   reached), as quoted by Hoffert 1984 (NASA grant NAGW-573 final report,
   NTRS 19870002240, read), used a "'clear sky' diffusion coefficient
   D = 0.004 W m⁻² K⁻¹", raised during dust storms; Hoffert took a
@@ -468,21 +572,24 @@ Battisti eq. 34–36).
 **Calibrations** (each gets its `Calibration:` doc comment and a section
 in the reader's page):
 
-1. `D₀`, fitted so Earth's `T₂` is −28.0 °C (NCC81's observation) with
-   the solver's `B` and the model's own co-albedo; 0.496 W m⁻² K⁻¹ on
-   the step co-albedo (section 4).
-2. ν = 0.5 W m⁻² K⁻¹, fitted on the northern hemisphere's seasonal
-   amplitude, 15.5 °C (section 7).
+1. `D_E`, against Earth's own air, fitted so Earth's `T₂` is −28.0 °C
+   (NCC81's observation) with the solver's `Q`, `B` and co-albedos:
+   0.495 W m⁻² K⁻¹ with two modes, 0.489 with modes 2–6 and the exact
+   insolation; #796 fits it in the truncation it runs (section 4).
+2. ν, fitted on the northern hemisphere's seasonal amplitude, 15.5 °C,
+   in the model that runs: 0.54 W m⁻² K⁻¹ (section 7).
 3. The mixed layer, 75 m (NCC81, North et al. 1983), with which ν was
    fitted.
 4. `C_solid`, Vladilo's 0.5 m of rock or ice (their order of magnitude,
    `≈ 1 × 10⁶`).
-5. `ICE_LINE_TEMPERATURE`, refitted only if Earth's ice share leaves its
-   target (section 5).
+5. `ICE_LINE_TEMPERATURE`, refitted on 10.2 % only if Earth's ice share
+   leaves 9.2 % to 11.2 %, itself a calibration band (section 5).
 
 **Departures** (the reader's page lists them):
 
 - `D` outside 1/3–3 bar and 1 d, and with no radius (section 4).
+- The seasonal lag on Earth: 36 days against the observed 32
+  (section 7).
 - The tropics are not flatter than the modes (NCC81's `T₄`).
 - No seasonal snow in the albedo (ν absorbs it on Earth).
 - One co-albedo for land and sea; ice-covered sea as land.
@@ -491,9 +598,17 @@ in the reader's page):
   follow-up issue).
 - Mars's CO₂ caps are not part of the profile.
 
-**Left to the plan of #796**: the number of modes and bands, the
-smoothing of the step only if the root is not unique, the ice-belt
-search at high obliquity, the internal step count against `e`.
+**Left to the plan of #796**: the number of modes and bands (and `D_E`
+fitted in that truncation), the branch rule's test and the ice-belt
+search at high obliquity, the internal step count against `e`, the
+mean at which `B` is taken for the thresholds. From mapgen1's review of
+the contract against engine 5 (same comment): the rotation period
+drawn in the chain and reused by `spin()`; the ocean share recorded in
+the chain and reused by `state_of`; only the published climate solve
+computing the seasonal profile, and none in the compact slope's probes;
+the thresholds as functions of the body and the air; the co-albedos
+from the body's own albedo model, pinned by a test; the step-mean test
+summed over several stars.
 
 ## Sources
 
@@ -552,3 +667,8 @@ search at high obliquity, the internal step count against `e`.
     Read, full text.
 21. Graves, C. E., Lee, W.-H. & North, G. R. 1993, *JGR* 98, 5025. Not
     reached; known through source 17.
+22. North, G. R. & Kim, K.-Y. 2017, *Energy Balance Climate Models*,
+    Wiley-VCH, doi:10.1002/9783527698844. Not reached (no open copy);
+    searched for a land–sea coupling value.
+23. NASA Space Science Data Coordinated Archive, Earth fact sheet: solar
+    irradiance 1361.0 W m⁻².
