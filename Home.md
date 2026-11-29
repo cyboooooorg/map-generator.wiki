@@ -51,3 +51,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the column's stratosphere, audit for the CERES clear-sky test (issue #704)](40-column-stratosphere)
 - [Study: runaway surfaces past the published profiles, audit for issue #775](41-runaway-surface-audit)
 - [Study: a seasonal energy balance profile for the climate solver (W3, issue #795)](42-seasonal-energy-balance)
+- [Study: laying the zonal climate out on the map (W3a, issue #795)](43-spatial-temperature)
