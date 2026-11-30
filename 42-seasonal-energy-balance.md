@@ -230,7 +230,8 @@ the model that will run.
   insolation. With modes 2 to 6 and the exact annual insolation the edge
   moves with the fit, and fitting both together (the edge where the
   profile crosses −5 °C at 288 K, and `T₂ = −28 °C`) gives `x_s = 0.893`,
-  `H₂ = −0.407` and `D_E = 0.494` (derived; #796, Task 3). An earlier
+  `H₂ = −0.407` and `D_E = 0.494` (0.4937 before rounding to three
+  decimals; derived; #796, Task 3). An earlier
   revision gave 0.489: it kept the two-mode edge 0.898 for modes 2 to 6,
   so `T₂` was not −28 °C in the model that runs.
 - *Against the published values.* 0.494 to 0.495 is 8 % below the
@@ -664,6 +665,46 @@ computing the seasonal profile, and none in the compact slope's probes;
 the thresholds as functions of the body and the air; the co-albedos
 from the body's own albedo model, pinned by a test; the step-mean test
 summed over several stars.
+
+## 13. What #796 built (2026-11-30)
+
+The engine differs from this study's numbers where it takes its own
+inputs; the science page (`energy-balance-climate.md`) holds the values.
+
+- *Earth's thresholds.* The engine's climate tests give
+  `T_cov` = 255.082 K and `T_free` = 291.876 K, against § 5's 255.7 and
+  292.7 K. Two causes. The engine takes `B` and the co-albedos at each
+  threshold rather than at 288 K: at 255.082 K, `B` = 1.64 W m⁻² K⁻¹ and
+  the co-albedos 0.692 and 0.418, against 1.98, 0.720 and 0.473. And the
+  test fixture turns in 86 400 s rather than the sidereal day, so its `D`
+  is 1.0055 `D_E`. Against the fixed 42 K profile (254.15 and 296.15 K)
+  the snowball threshold rises by 0.93 K and the ice-free one falls by
+  4.27 K, not by § 12's "2 to 3 K" and "3 to 4 K".
+- *The cap at the branch's coldest end.* 80.13 % of the disc at the
+  engine's `T_cov` (`x_s` = 0.1987), against § 12's 80.8 % at fixed law
+  inputs.
+- *The snowball's icy start.* The frozen branch starts from global ice
+  at its own `T_cov`, 248.924 K for Earth's snowball (a 79.34 % cap at
+  that mean, `x_s` = 0.2066). Its inventory air holds no vapour: with the
+  288 K vapour the same air gives 253.309 K, so the vapour's clouds
+  account for 4.4 K (ice-free co-albedo 0.677 wet, 0.838 dry) and the
+  different air (more CO₂, no ozone, argon) for the remaining 1.8 K.
+  `SNOWBALL_WARM_BAR` is refitted on it (study 25, "Seasonal profile in
+  #796").
+- *Thresholds as a bracketed root.* `T_cov` and `T_free` are solved by
+  regula falsi (Illinois rule) to 0.1 K in at most 60 probes. A search
+  that brackets nothing keeps its last finite probe, not converged; only
+  a search with no finite probe fails, with
+  `system.interior.threshold-unbracketed`.
+- *Where the poles overtake the equator.* 53.896° (derived: where the
+  pole's sin β / π equals the equator's (2/π²) E(sin β)); Nadeau &
+  McGehee print "about the same" at 54°. 54.7° is only where `s₂` changes
+  sign; the engine picks caps or a belt from the full profile.
+- *The published ice.* `Surface.zonal` publishes the ice the albedo
+  used: none on a body that keeps no water, and the extent's share
+  times the water's reach.
+- *Earth's rotation.* `D_E` holds for 2π / ω with IERS 2010's
+  ω = 7.292115 × 10⁻⁵ rad/s (about 86 164.10 s).
 
 ## Sources
 
