@@ -30,6 +30,10 @@ used below their range down to 200 K). Three uses read the dry value:
 - the energy balance model's atmospheric heat capacity `c_p p / g`
   (`energy_balance::seasonal::Columns::of`) and its diffusion scaling
   by the ratio of `c_p` to Earth's (`energy_balance::diffusion`);
+- the condensing pseudo-adiabats of the column (`column.rs`,
+  `co2_lapse` and `n2_lapse`), which take the condensable's constant
+  (`CO2_HEAT_CAPACITY`, `N2_HEAT_CAPACITY`) and the rest of the air's
+  (`cp_without_co2`, `cp_without_n2`);
 - W3a's surface lapse `Γ_s = γ(p_s) g / c_p` (study 43).
 
 Sources were read in two passes: the NIST-JANAF tables as text from
@@ -77,8 +81,10 @@ gas, the values those of the source.
 - **Water too** *(my call)*: `steam_cp` moves from the WebBook's Shomate
   fit (a fit of the same tables from 500 K) to the H-064 column, so the
   vapour has one method with the rest and a sourced value below 500 K,
-  where the fit was used outside its range. The two agree to 0.02 J mol⁻¹
-  K⁻¹ at 300 K (33.6 in the fit, 33.596 in the table).
+  where the fit was used outside its range. The two agree from 298 to
+  500 K (33.597 against 33.596 at 300 K), but below, where the fit was
+  extrapolated and then held under 200 K, it is 1.2 % high at 200 K
+  (33.763 against 33.349) and 1.4 % at 100 K (against 33.299, derived).
 - **Below 100 K**, the first row, the value at 100 K is held. Above
   about 100 K a molecule's rotations are fully excited and its heat
   capacity is the classical `7/2 R` = 29.10 J mol⁻¹ K⁻¹ of a linear
@@ -136,25 +142,44 @@ its own share in the column, as today.
   Lebonnois et al. (2010) integrate the same relation for Venus with a
   `c_p(T)`. This changes every climate with a CO₂ troposphere that is
   far from 298 K: a hot dense CO₂ air gets a flatter adiabat.
+- **The condensing pseudo-adiabats** (found by mapgen1's review): the
+  condensable's `c_p` and the rest of the air's, both at the step's local
+  temperature, like the dry term. CO₂ condenses at about 150 to 195 K,
+  where its table value (30.8 to 32.2 J mol⁻¹ K⁻¹, interpolated) is 13 to
+  17 % under the 37.13 used today, so cold CO₂ worlds move more through
+  this term than through the dry adiabat. N₂ condenses near 60–80 K,
+  where its value is held at 29.104, 0.07 % under today's. No check value
+  was found: the sources read tabulate no condensing lapse of a CO₂ air
+  (Kasting 1991, which the column follows, was not read).
 - **W3a's `Γ_s`**: `c_p` at the planet's global mean surface
   temperature, one lapse rate per planet. Forget et al.'s single `c_p`
   is its value at Mars's surface temperature, and `γ` is a ratio to
   their `g / c_p`; study 43 already keeps one lapse rate for the whole
   year and everywhere. A `c_p` per cell and step was not found in any
   source, and would make the mean check of W3a depend on the map.
-- **The energy balance**: the atmospheric heat capacity and the
-  diffusion's ratio to Earth's take `c_p` at the global mean surface
-  temperature, the temperature the solver already settles; Earth's
-  reference in the ratio at Earth's own, so its calibration stays
-  (§ 3).
+- **The energy balance**: the atmospheric heat capacity
+  (`Columns::of`) and the diffusion (`diffusion`) take no temperature
+  today. They get the global mean surface temperature their caller
+  already holds (`ClimateBody::annual(t, air)` and `zonal(t, air)` in
+  `system`): the `t` of the column's balance, not a result of the energy
+  balance itself, so no new fixed point appears. Earth's reference in
+  the diffusion's ratio stays at 298.15 K (`EARTH_AIR`'s `c_p` there):
+  at Earth's mean it would differ by 0.03 % (§ 3), not worth a sourced
+  Earth temperature (mapgen1's review).
 
 ## 5. What it changes, and what is left
 
 - The system engine's output moves wherever a CO₂-rich air is far from
-  298 K: the column's adiabats (Venus, cold CO₂ worlds, CO₂ steam
-  airs), and the energy balance's capacity. `system::ENGINE_VERSION`
-  bumps; the science PR measures the change with `mise run test:heavy`
-  and the census of the reference planets.
+  298 K: the column's dry adiabats (Venus, CO₂ steam airs), its CO₂
+  pseudo-adiabat (cold CO₂ worlds, the larger change there), and the
+  energy balance's capacity. `system::ENGINE_VERSION` bumps: mapgen3
+  reserved 7 for #793, which changes the same climate solver, so the
+  science PR takes 8 and is built on #793 once it is merged. It
+  measures the change with `mise run test:heavy` and the census of the
+  reference planets.
+- **Cost.** `DryAir::of` computes `c_p` once per column today; with
+  `c_p(T)` it is read at every step of the integration, inside the
+  solver #793 made cheaper. The PR measures tier 1 against its budget.
 - **Expected on Venus**: a flatter near-surface adiabat lowers the
   surface temperature reached from the same emission level. The column's
   Venus is already short (577 K against 737 K, issue #594): the PR
