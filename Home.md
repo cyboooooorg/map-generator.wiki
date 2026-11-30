@@ -53,3 +53,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: a seasonal energy balance profile for the climate solver (W3, issue #795)](42-seasonal-energy-balance)
 - [Study: laying the zonal climate out on the map (W3a, issue #795)](43-spatial-temperature)
 - [Study: precipitation, from the zonal water cycle to the map (W3b, issue #798)](44-precipitation)
+- [Study: the heat capacity of the air's gases with temperature (issue #828)](45-gas-heat-capacity)
