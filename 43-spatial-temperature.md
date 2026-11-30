@@ -145,7 +145,10 @@ are a `Calibration:` (Fig. 7's points are not tabulated; Fan et al.'s
 γ = 0.40 (derived, halfway between 0.5 and 2 bar in `log p`), so
 `Γ_s` = 0.40 × 9.77 = 3.9 K/km with `c_p` = 1004 J kg⁻¹ K⁻¹, at the
 lower end of Minder et al.'s annual windward means (3.9–5.2) and inside
-the −3 to −6.5 K/km Forget et al. quote for Earth.
+the −3 to −6.5 K/km Forget et al. quote for Earth. With the `c_p` the
+map will use, the science crate's for Earth's dry air (about 1011,
+`radiation::gases`, `balance::EARTH_DRY_AIR`), `g / c_p` = 9.70 K/km
+and `Γ_s` = 3.88 K/km (derived), at the lower edge of the same range.
 
 **Why not the moist adiabat.** The design asked whether moist or dry.
 The pseudo-adiabat of saturated air falls more slowly than the dry one
@@ -367,10 +370,13 @@ between bands; the names and codes of the fields.
   centre value by `h² T'' / 24`). The tolerance of section 3 adds that
   term; it stays derived.
 - *`c_p` is not published.* The timeline publishes the surface pressure
-  and the gases' partial pressures (`Atmosphere`); `world` computes the
-  air's `c_p` from them through `science` (decision 1 reads "from the
-  timeline" in that sense). A body without air has no `Atmosphere`, so
-  no `p_s`, and γ = 0.
+  and each gas as a weight, `m_i g / (4 π R²)` in bar, not a partial
+  pressure (`Atmosphere`, issue #749); `world` converts the whole air
+  (`science::radiation::gases::Weights::partial_pressures`) and takes
+  its dry `c_p` from that (decision 1 reads "from the timeline" in that
+  sense). A body without air still publishes an `Atmosphere`, with
+  `p_s` = 0 (`system::planet::chain`): it falls in the first row,
+  γ = 0, and the map clamps `p_s` before taking `log p_s`.
 - *Tidally locked planets.* `Surface.zonal` is `None` for them (#604):
   what the map shows there is left to the plan of #797.
 - *`radiation::column::lapse`* gives `dT / d ln p` with the molar `c_p`;
