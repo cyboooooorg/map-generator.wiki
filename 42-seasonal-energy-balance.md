@@ -419,12 +419,26 @@ symmetrized southern hemisphere data" (derived).
 `x_s = 0.898` (`H₁ = 0.796 (a_f x_s³ + a_i (1 − x_s³)) = 0.519`, with
 NCC81's seasonal `P₁` insolation 0.796, which the daily-mean formula
 reproduces: derived), land `c_p p/g + C_solid = 1.14 × 10⁷` and sea
-NCC81's 75 m layer plus the air, `3.20 × 10⁸ J m⁻² K⁻¹`: ν = 0 gives
-20.0 °C at 42 days, ν = 0.5 gives 15.8 °C, and the fit on 15.5 °C is
-**ν = 0.54 W m⁻² K⁻¹**. The checks: the lag is 36 days against the
-observed 32, and the southern hemisphere 7.2 °C against "about 8 °C"
-(derived; `D_E = 0.494` with modes 2–6 gives the same to 0.01). The lag check fails by
-4 days, a departure: with the solver's co-albedos and its lower `D`
+NCC81's 75 m layer plus the air, `3.20 × 10⁸ J m⁻² K⁻¹`, one uniform sea
+capacity: ν = 0 gives 20.0 °C at 42 days, ν = 0.5 gives 15.8 °C, and
+the fit on 15.5 °C is ν = 0.54 W m⁻² K⁻¹, with a lag of 36 days and
+7.2 °C south. *That fit left out the sea-ice step below* (found by
+#796, Task 4): with the ice-covered sea as land, the polar sea loses
+its inertia and ν = 0.54 gives 17.65 °C at 38.5 days and 9.9 °C south.
+
+*Refit with the sea-ice step* (the model that runs; `D_E = 0.494`,
+modes 2–6, edge `x_s = 0.893`, 36 bands with a Galerkin capacity
+matrix, land `1.12 × 10⁷` with the model's 0.99 bar of dry air, sea
+`ρ₀ c_p0 h` plus the air, `3.20 × 10⁸`, TEOS-10; derived): ν = 0 gives
+21.75 °C at 42.0 days, ν = 0.80 gives 16.26 °C, and the fit on 15.5 °C
+is **ν = 0.97 W m⁻² K⁻¹** (0.972; re-derived independently by mapgen1,
+same values). The capacity steps at the ice edge `x_s` itself, where the
+co-albedo steps, so that ν is not tied to the band grid: a step on the
+band edge below, `8/9`, would give 1.019, and on the one above, `17/18`,
+0.612. The checks: the southern hemisphere 8.7 °C
+against "about 8 °C", and the lag 38.1 days against the observed 32. No
+ν brings the lag below 38 days (38.1 to 38.5 from 0.54 to 1.2): it
+fails by 6 days, a departure: with the solver's co-albedos and its lower `D`
 and `B`, the `P₁` mode is less damped than NCC81's, and one coupling
 cannot fix both the amplitude and the phase. (mapgen1's 0.40 and
 37 days kept NCC81's 0.70/0.38 co-albedos; a 50 m sea, WK97's, gives
@@ -526,8 +540,8 @@ Earth's air: `p = 0.006 bar`, `c_p ≈ 0.84 J g⁻¹ K⁻¹`, `m = 44`,
 - **Earth**: `T₂ = −28 °C` by construction of `D_E`, so 42.0 K with
   two modes and 44.5 K with modes 2–6; `T₄` −3.0 against −3.5 °C as a
   check (section 4). The seasonal mode 15.5 °C by construction of ν; the
-  southern hemisphere 7.2 against about 8 °C passes, the lag 36 against
-  32 days fails by 4 days (section 7). The ice thresholds 256.9 and
+  southern hemisphere 8.7 against about 8 °C passes, the lag 38 against
+  32 days fails by 6 days (section 7). The ice thresholds 256.9 and
   291.8 K (two modes) instead of 254 and 296 K (section 5).
 - **High obliquity**: Rose et al. 2017 (eq. 21) with `δ = 0.31`, "an
   ice-free climate is possible for q ≥ 1.2 for β = 23.5° … for β = 90°
@@ -593,7 +607,8 @@ in the reader's page):
    0.495 W m⁻² K⁻¹ with two modes, 0.494 with modes 2–6 and the exact
    insolation, the edge fitted with it; #796 runs modes 2–6 (section 4).
 2. ν, fitted on the northern hemisphere's seasonal amplitude, 15.5 °C,
-   in the model that runs: 0.54 W m⁻² K⁻¹ (section 7).
+   in the model that runs, ice-covered sea as land: 0.97 W m⁻² K⁻¹
+   (section 7; 0.54 without the sea-ice step).
 3. The mixed layer, 75 m (NCC81, North et al. 1983), with which ν was
    fitted.
 4. `C_solid`, Vladilo's 0.5 m of rock or ice (their order of magnitude,
@@ -604,7 +619,7 @@ in the reader's page):
 **Departures** (the reader's page lists them):
 
 - `D` outside 1/3–3 bar and 1 d, and with no radius (section 4).
-- The seasonal lag on Earth: 36 days against the observed 32
+- The seasonal lag on Earth: 38 days against the observed 32
   (section 7).
 - No Hadley cell: the tropics are flattened only by the ice step. On
   Earth that is enough (modes 2–6 give `T₄` = −2.99 °C against the
