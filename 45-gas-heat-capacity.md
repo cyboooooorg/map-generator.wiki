@@ -138,7 +138,7 @@ its own share in the column, as today.
   ideal gas (Dutt & Limaye 2018, who do not give this figure), already
   a departure of `surface-temperature.md`.
 - **Earth.** Earth's air (0.78 N₂, 0.21 O₂, 400 ppm CO₂) at 288 K has
-  29.17 J mol⁻¹ K⁻¹ against 29.18 at 298.15 K (derived, 0.03 %): the
+  29.17 J mol⁻¹ K⁻¹ against 29.18 at 298.15 K (derived, 0.035 %): the
   calibrations made on Earth do not move.
 
 ## 4. Which temperature each use reads (user, 2026-11-30)
@@ -171,7 +171,7 @@ its own share in the column, as today.
   `system`): the `t` of the column's balance, not a result of the energy
   balance itself, so no new fixed point appears. Earth's reference in
   the diffusion's ratio stays at 298.15 K (`EARTH_AIR`'s `c_p` there):
-  at Earth's mean it would differ by 0.03 % (§ 3), not worth a sourced
+  at Earth's mean it would differ by 0.035 % (§ 3), not worth a sourced
   Earth temperature (mapgen1's review).
 
 ## 5. What it changes, and what is left
