@@ -308,7 +308,8 @@ different quantity; it is not used.
 **Decided:**
 
 1. `Γ_s = γ(p_s) · g / c_p`, γ from the table of section 1, `p_s` and
-   `c_p` the datum's (read from the timeline).
+   `c_p` the datum's (read from the timeline; its temperature, the
+   planet's global mean surface temperature, is study 45, § 4).
 2. The cell's annual and seasonal temperature falls by `Γ_s` times its
    height above the datum; under the sea the mask gives the sea's value
    at the sea's surface, not cooled with the sea floor's depth.
