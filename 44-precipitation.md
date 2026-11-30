@@ -599,7 +599,8 @@ mean.
   drying ratio, over the western slopes as `P = P₀ + γ h`, `P₀` "the
   background precipitation at sea level" and `h` "the terrain height"
   (Eq. 1), and finds "a vertical precipitation gradient of ~0.056 %
-  m⁻¹" (p. 2007), close to Schaefer et al.'s 0.05 % m⁻¹. Daly et al.
+  m⁻¹" (p. 2007), close to Schaefer et al.'s 0.05 % m⁻¹
+  (cited there). Daly et al.
   2008 (PRISM, Table V) find "about 70–75% of the estimated cell value
   per kilometre elevation in the western and central United States,
   and about 50% in the eastern" over "3D terrain" (75.45, 71.02 and
@@ -740,8 +741,8 @@ the observed maximum lies "approximately 20 km upwind of the divide".
   held, the Olympics' lee about four times too dry) was set aside.
 - **No single `k` satisfies the three**: the Olympics fix `k` = 0.578,
   the Andes need `k ≤` 0.337. The fit removes the Olympics' and the
-  Southern Alps' mismatch (the uncalibrated `k` = 1 gave 0.438 and
-  0.178 against them), not the Andes': the southern Andes' lee is
+  Southern Alps' mismatch (the uncalibrated `k` = 1 gave 0.313 and
+  0.124 against them, with `H_m` at the crest's temperature), not the Andes': the southern Andes' lee is
   3.5 times too wet (derived, 0.175 against 0.050), with a 2.0 km crest
   that is lower than the other two, while its shadow is the deepest.
   The width of the range, the wind's strength and its constancy
@@ -961,7 +962,8 @@ land evaporation (O1).
   on Earth (O7); no source sets how much.
 - The inland decay is one weak fit, the same in every direction (no
   wind), with no forest effect.
-- Mars-like and Venus-like planets sit at or past every clamp.
+- The Venus-like planet sits at or past every clamp; the Mars-like
+  one reaches only the pressure clamp.
 
 ## 9. Relied on from #796 and #819
 
