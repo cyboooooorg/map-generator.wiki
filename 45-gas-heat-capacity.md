@@ -14,12 +14,14 @@
 > The user chose on 2026-11-30 to handle it before W3a, and the form of
 > the law: the NIST-JANAF tables interpolated (option A, against Shomate
 > fits per range or a power law). The temperatures each use reads `c_p`
-> at (§ 4) are my call, put to the user with that choice.
+> at (§ 4) and water's move to its table (§ 2) were my proposals; the
+> user validated both on 2026-11-30, after the branch review.
 
 ## Purpose and method
 
 Today (`crates/science/src/radiation/gases.rs:348-372`) each dry gas has
-one molar heat capacity, its value at 298.15 K: N₂ 29.12, CO₂ 37.13,
+one molar heat capacity, its value at 298.15 K (CH₄'s 35.69 is a
+WebBook value, 0.14 % above JANAF's 35.639): N₂ 29.12, CO₂ 37.13,
 CH₄ 35.69, NH₃ 35.65, SO₂ 39.87, O₂ 29.38, Ar 20.786 J mol⁻¹ K⁻¹. Only
 water vapour varies (`steam_cp`, the WebBook's Shomate fits from 500 K,
 used below their range down to 200 K). Four uses read the constants:
@@ -31,9 +33,10 @@ used below their range down to 200 K). Four uses read the constants:
   (`energy_balance::seasonal::Columns::of`) and its diffusion scaling
   by the ratio of `c_p` to Earth's (`energy_balance::diffusion`);
 - the condensing pseudo-adiabats of the column (`column.rs`,
-  `co2_lapse` and `n2_lapse`), which take the condensable's constant
-  (`CO2_HEAT_CAPACITY`, `N2_HEAT_CAPACITY`) and the rest of the air's
-  (`cp_without_co2`, `cp_without_n2`);
+  `water_lapse`, `co2_lapse` and `n2_lapse`), which take the
+  condensable's heat capacity (`steam_cp(T)`, `CO2_HEAT_CAPACITY`,
+  `N2_HEAT_CAPACITY`) and the rest of the air's (`air.cp`,
+  `cp_without_co2`, `cp_without_n2`);
 - W3a's surface lapse `Γ_s = γ(p_s) g / c_p` (study 43).
 
 Sources were read in two passes: the NIST-JANAF tables as text from
@@ -46,7 +49,8 @@ Sources.
 The NIST-JANAF Thermochemical Tables (Chase 1998) give the ideal-gas
 `C_p°` of each gas from 100 to 6000 K, every 100 K above 300 K, with
 rows at 100, 200, 298.15 and 300 K (and 250 K, 350 K, 450 K for some).
-Their values at 298.15 K are the code's constants.
+Their values at 298.15 K are the code's constants, CH₄ aside (35.639
+against the code's 35.69).
 
 | Gas (table) | 100 K | 200 K | 298.15 K | 500 K | 1000 K | 2000 K |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,8 +65,8 @@ Their values at 298.15 K are the code's constants.
 
 In J mol⁻¹ K⁻¹. CO₂'s heat capacity at 200 K is 0.871 of its 298 K
 value, at 100 K 0.787; at Venus's 737 K it is 1.35 times it (derived,
-the 700 and 800 K rows interpolated). N₂ and O₂ move by under 0.3 %
-between 200 and 300 K: Earth's and Titan's airs barely change, CO₂
+the 700 and 800 K rows interpolated). N₂ moves by 0.06 % and O₂ by
+0.9 % between 200 and 300 K (derived): Earth's and Titan's airs barely change, CO₂
 airs, cold or hot, do.
 
 The rise above about 100 K is the vibrations. The tables are computed
@@ -114,8 +118,9 @@ its own share in the column, as today.
 
 - **Mars.** Forget et al. (2013) take `c_p` = 735.9 J kg⁻¹ K⁻¹ for CO₂
   (their eq. 3) and quote a "theoretical dry atmospheric lapse rate
-  equal to −5.05 K/km in our model". CO₂'s table value at 200 K over its
-  molar mass is 735.3 (derived); with Mars's 3.73 m s⁻² the law gives
+  equal to −5.05 K/km in our model". They give no temperature for it;
+  CO₂'s table value at 200 K over its molar mass is 735.3 (derived), so
+  theirs is CO₂'s near 200 K, an inference; with Mars's 3.73 m s⁻² the law gives
   5.07 K/km, today's constant 4.42. Leovy (2001, Table 1) gives 4.3 K/km
   for Mars, but with a round `c_p` of 860, close to the 298 K value: it
   is not a check of the temperature dependence.
@@ -129,26 +134,28 @@ its own share in the column, as today.
   100 km altitude to 1181 J/kg/K near the surface". The law gives
   1142 J kg⁻¹ K⁻¹ at 737 K for pure CO₂ (derived), 3 % under VIRA's real
   air, so `g / c_p` = 7.8 K/km near the surface where the constant gave
-  10.5. The 3 % is Venus's non-ideal gas (Dutta & Limaye 2018), already a
-  departure of `surface-temperature.md`.
-- **Earth.** Earth's air (0.78 N₂, 0.21 O₂) at 288 K has 29.18 J mol⁻¹
-  K⁻¹ against 29.19 at 298.15 K (derived): the calibrations made on
+  10.5. The 3 % is derived (1181 against 1142); Venus's air is not an
+  ideal gas (Dutt & Limaye 2018, who do not give this figure), already
+  a departure of `surface-temperature.md`.
+- **Earth.** Earth's air (0.78 N₂, 0.21 O₂, 400 ppm CO₂) at 288 K has
+  29.17 J mol⁻¹ K⁻¹ against 29.18 at 298.15 K (derived, 0.03 %): the calibrations made on
   Earth do not move.
 
-## 4. Which temperature each use reads (my call)
+## 4. Which temperature each use reads (user, 2026-11-30)
 
 - **The column's dry adiabat**: the local temperature of each step,
   `d ln T / d ln p = R / c_p(T)`, as the vapour's term already does.
   Lebonnois et al. (2010) integrate the same relation for Venus with a
   `c_p(T)`. This changes every climate with a CO₂ troposphere that is
   far from 298 K: a hot dense CO₂ air gets a flatter adiabat.
-- **The condensing pseudo-adiabats** (found by mapgen1's review): the
+- **The condensing pseudo-adiabats** (CO₂ and N₂ found by mapgen1's
+  review, water by the coherence check of the docs PR): the
   condensable's `c_p` and the rest of the air's, both at the step's local
   temperature, like the dry term. CO₂ condenses at about 150 to 195 K,
   where its table value (30.8 to 32.2 J mol⁻¹ K⁻¹, interpolated) is 13 to
   17 % under the 37.13 used today, so cold CO₂ worlds move more through
   this term than through the dry adiabat. N₂ condenses near 60–80 K,
-  where its value is held at 29.104, 0.07 % under today's. No check value
+  where its value is held at 29.104, 0.05 % under the code's 29.12. No check value
   was found: the sources read tabulate no condensing lapse of a CO₂ air
   (Kasting 1991, which the column follows, was not read).
 - **W3a's `Γ_s`**: `c_p` at the planet's global mean surface
@@ -222,7 +229,7 @@ its own share in the column, as today.
 8. Díaz, B., García-Ariza, M. Á. & Ramírez, J. E. 2022, "Adiabatic
    lapse rate of real gases" (arXiv 2203.12040). Read, in part
    (Titan's ideal-gas and observed lapse).
-9. Dutta, A. & Limaye, S. S. 2018, "Adiabatic lapse rate and static
+9. Dutt, A. & Limaye, S. S. 2018, "Adiabatic lapse rate and static
    stability in the Venus atmosphere calculated from real gas mixture
    models" (arXiv 1806.06835). Read, in part (introduction,
    Fig. 6).
