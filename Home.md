@@ -52,3 +52,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: runaway surfaces past the published profiles, audit for issue #775](41-runaway-surface-audit)
 - [Study: a seasonal energy balance profile for the climate solver (W3, issue #795)](42-seasonal-energy-balance)
 - [Study: laying the zonal climate out on the map (W3a, issue #795)](43-spatial-temperature)
+- [Study: precipitation, from the zonal water cycle to the map (W3b, issue #798)](44-precipitation)
