@@ -22,7 +22,7 @@ Today (`crates/science/src/radiation/gases.rs:348-372`) each dry gas has
 one molar heat capacity, its value at 298.15 K: N₂ 29.12, CO₂ 37.13,
 CH₄ 35.69, NH₃ 35.65, SO₂ 39.87, O₂ 29.38, Ar 20.786 J mol⁻¹ K⁻¹. Only
 water vapour varies (`steam_cp`, the WebBook's Shomate fits from 500 K,
-used below their range down to 200 K). Three uses read the dry value:
+used below their range down to 200 K). Four uses read the constants:
 
 - the column's dry adiabat, `d ln T / d ln p = R / c_p`, integrated
   step by step (`column.rs`, the lapse of a step mixes the dry air's
