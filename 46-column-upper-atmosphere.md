@@ -10,7 +10,11 @@
 > `docs/science/radiative-transfer.md`, rewritten when the code lands.
 >
 > The user's decisions are dated in place (2026-11-30): option A for
-> the coupling (§ 3), the cold trap's water (§ 5), the scope (§ 7).
+> the coupling (§ 3), the cold trap's water (§ 5), the tests (§ 6),
+> the scope (§ 7). mapgen2 reviewed the first version (wiki 1c744b6);
+> its findings were measured by re-running two probes, and the study
+> corrected: the cause of § 1's excess, § 3's "bistable" planet, § 5's
+> floor, § 6's tier 1.
 
 ## Purpose and method
 
@@ -89,12 +93,35 @@ energy). CKDMIP's line-by-line bands (Hogan & Matricardi 2020, present
 day, μ₀ = 0.5) put 90 % of the heating at 1 hPa in the ultraviolet
 bands of ozone, the same split.
 
-**Why the upper stratosphere runs 12 to 15 % hot.** The model's Sun
-carries 0.0259 of its light between 0.20 and 0.32 µm, TSIS-1 0.0198
-(Coddington et al. 2021): +31 % in ozone's Hartley band. It is the
-known departure of `crates/science/data/SPECTRA.md` (the 5772 K model
-Sun puts 1.37 % of its light below 300 nm, TSIS-1 1.03 %), until now
-felt only in the albedo. It was not fitted.
+**The Sun's share of the excess, measured.** The model's Sun carries
+0.0259 of its light between 0.20 and 0.32 µm, TSIS-1 0.0198
+(Coddington et al. 2021): +31 % in ozone's Hartley band, the known
+departure of `crates/science/data/SPECTRA.md` (the 5772 K model Sun
+puts 1.37 % of its light below 300 nm, TSIS-1 1.03 %), until now felt
+only in the albedo. With ~90 % of the heating at 1 hPa in ozone's
+ultraviolet, +31 % of light alone would give about +28 %, not +15 %:
+the review's point, so the probe was run again with the Sun's shares
+from `tsis-sun.tsv`, nothing else changed (K/day):
+
+| Layer (hPa) | LBLRTM | Zenith, model Sun | Zenith, TSIS-1 | Diffuse, TSIS-1 |
+| --- | --- | --- | --- | --- |
+| 0.956–1.345 | 9.107 | 10.498 | 8.219 | 8.127 |
+| 1.806–2.348 | 7.215 | 8.449 | 6.721 | 6.630 |
+| 4.646–5.757 | 3.673 | 4.328 | 3.600 | 3.376 |
+| 8.84–10.95 | 2.419 | 2.709 | 2.377 | 2.165 |
+| 20.8–25.8 | 1.227 | 1.290 | 1.203 | 1.061 |
+| 87.7–104.2 | 0.210 | 0.181 | 0.178 | 0.154 |
+
+Above 200 hPa, the top layer left out, the mean absolute error against
+LBLRTM falls from 0.448 to 0.203 K/day (zenith; RFM-DISORT is 0.066
+from LBLRTM). Under TSIS-1 the 1 hPa layer is 9.8 % under LBLRTM, 10
+hPa 1.7 % under, 100 hPa 15 % under with either Sun. So the model Sun
+makes about half of the excess, and another error of the opposite sign
+remains at 1 hPa, not identified: ozone's cross-sections at 233 instead
+of 223 K (the only two temperatures of `ozone.tsv`) raise the 1 hPa
+heating by 0.07 K/day only, and the line-by-line codes' own solar
+spectrum is stated neither in `sw-lbl-models.nc` nor in its
+repository. Nothing was fitted.
 
 **Totals.** The probe absorbs 66.3 to 68.5 W/m² in the air against 72.05
 (LBLRTM) and 72.23 (RFM-DISORT); `Paths::budget` on the same columns
@@ -203,13 +230,29 @@ and the same Earth round a 3300 K star at the same flux (71 DU).
 | Titan | 92.421 → 96.097 | 6 / 8 | 0.999 bar, 87.4 K | top level, 44.7 K | 53.8 / 46.7 | 1.76 |
 
 The Earths sit on the carbonate thermostat, so their surface does not
-move: their CO₂ does. The ozone Earth's rises from 3.39e-4 to 4.54e-4
-bar (+34 %): a warmer stratosphere emits more, and the thermostat
-answers with more CO₂. Titan's passes shrink the error by about 0.4 per
-pass and oscillate; the probe stopped at 8. An unregulated hot Earth
-(plates off, 52 bar of CO₂) flipped between two balances, 440 and 240 K,
-at every pass: the loop needs a guard against a bistable balance. The
-steam runaways were skipped (a first try moved one from 3345 to 1509 K):
+move: their CO₂ does. The ozone Earth's rises from 3.39e-4 to 4.47e-4
+bar (+32 %, with § 5's water): a warmer stratosphere emits more, and
+the thermostat answers with more CO₂. The ozone-free Earth's falls from
+1.32e-2 to 2.30e-3 bar and the M-dwarf Earth's from 1.39e-5 to 7.5e-6:
+their stratospheres, colder than the skin, emit less. Mars's surface
+warms by 1.5 K under a middle atmosphere still about 40 K too cold
+(§ 4).
+
+Titan's passes shrink the error by about 0.4 per pass and oscillate.
+Relaxing the profile between passes, `T ← T + w (T_RCE − T)`, settles it
+to 0.1 / 0.01 K in 3 / 4 passes at `w` = 0.7 (6 / 8 at 1, 4 / 6 at 0.5,
+6 / 10 at 0.3), all to 96.098 K.
+
+An unregulated hot Earth (plates off, 52 bar of CO₂) flipped between
+440.4 and 239.75 K at every pass. It is not two balances: under the
+profile of either state the balance returns the other one at every
+repeat, and 239.75 K is the grey body under its skin (201.58 × 2^¼), the
+same for every profile, which reads as the balance finding no root and
+falling back (not traced to the root finder). Relaxing does not settle
+it. The loop therefore stops when the balance fails or the passes
+oscillate, and keeps the skin column's climate for that planet (§ 8);
+why the balance fails under that profile is left to an issue. The steam
+runaways were skipped (a first try moved one from 3345 to 1509 K):
 their column is study 41's and issue #781's, not this loop's.
 
 ## 4. Checks it was not fitted on
@@ -250,12 +293,16 @@ their column is study 41's and issue #781's, not this loop's.
 The RCE moves the trap from the skin to the profile's cold point. The
 water left above it depends on the humidity read there:
 
-| Convention | Ozone Earth |
+| Convention | Ozone Earth (cold point 206.4 K, 0.098 bar) |
 | --- | --- |
 | Today's: the first radiative level's water share carried up | 10.1 ppmv |
 | The column's humidity law at the cold point (Manabe & Wetherald's eq. 2, `relative_humidity`) | 2.7 ppmv |
-| Saturation at the cold point, no humidity factor | 23 to 26 ppmv (the RCE probe) |
+| Saturation over ice at the cold point, no humidity factor | 42.9 ppmv |
 | Observed, MLS, 18 to 28 km | 4.5 ± 0.3 ppmv (Schoeberl & Dessler 2011) |
+
+(The saturation is the third probe's, on § 3's profile; the second
+probe's colder profile of § 2, 202.5 K near 0.1 bar, gives 23.8 to
+26.4 ppmv.)
 
 The humidity law, `h* (Q − 0.02) / 0.98`, is zero above 2 % of the
 surface pressure, so a cold point higher up (the M-dwarf and ozone-free
@@ -269,12 +316,35 @@ trap, the tropical cold point (Schoeberl & Dessler 2011: from 194 to
 global-mean column's cold point (202.5 to 206.4 K) is far warmer than
 the tropical one.
 
-**The user's decision, 2026-11-30:** the column's humidity law at the
-cold point, floored at Manabe & Wetherald's `r_min` = 3 × 10⁻⁶ g/g
-(the floor converted to a volume mixing ratio by the air's own molar
-mass), above the cold point the minimum kept. Changing the convention
-moves the ozone Earth's stratosphere by 0.6 K at 0.01 bar and its CO₂
-by 5 % (the third probe).
+**The user's decision, 2026-11-30, as corrected by the review:** the
+water above the cold point is
+
+```text
+min(saturation over ice at the cold point, max(humidity law at the cold point, r_min))
+```
+
+with `r_min` = 3 × 10⁻⁶ g/g, Manabe & Wetherald's floor, converted to
+a volume mixing ratio by the air's own molar mass (4.82 ppmv in Earth's
+air), the minimum kept above the cold point. The first version floored
+the law without the saturation cap (the review): at a 146 K cold point
+the ice saturates near 0.005 ppmv, so a bare floor would have put a
+thousand times more water than the air can hold. On Earth-like airs the
+floor binds (the law gives less), so the rule amounts to 4.8 ppmv
+wherever the cold point is warm enough to hold it:
+
+| Planet | Cold point | Saturation there | Rule |
+| --- | --- | --- | --- |
+| Earth, 300 DU | 0.0982 bar, 206.4 K | 42.90 ppmv | 4.82 ppmv |
+| Earth, M dwarf | 0.0028 bar, 188.4 K | 88.85 ppmv | 4.81 ppmv |
+| Earth, no O₂ | 0.0044 bar, 146.1 K | under 0.005 ppmv | under 0.005 ppmv |
+| Mars | 0.0002 bar, 139.0 K | 0.02 ppmv | 0.02 ppmv at most |
+| Titan | 0.0006 bar, 44.7 K | under 0.005 ppmv | none |
+
+The floor is Earth's measurement (Mastenbrook 1963 and Houghton 1963
+through Manabe & Wetherald), applied to every air: a departure, bounded
+by the saturation, which keeps it from making water a cold trap cannot
+hold. Changing the convention moves the ozone Earth's stratosphere by
+0.6 K at 0.01 bar and its CO₂ by 5 % (the third probe).
 
 ## 6. Cost and tests
 
@@ -287,20 +357,42 @@ by 5 % (the third probe).
 | Titan | 0.285 → 1.239 s | 0.674 → 2.528 s | 0.059 s |
 
 The test build is the dev profile, `science` at opt-level 1 (#829).
-Tier 2 (`nextest` profile `tier2`, three test threads): 27.9 and 28.5 s
-in two runs without the loop, 32.8 and 29.6 s with it, against its
-8 min budget; only its one temperate planet pays. Its pinned values
+One RCE there takes 0.049 (Mars) to 0.140 s (Earth with ozone, first
+pass), 0.07 to 0.10 s warm.
+
+**Tier 2** (`nextest` profile `tier2`, three test threads): 27.9 and
+28.5 s in two runs without the loop, 32.8 and 29.6 s with it, against
+its 8 min budget; only its one temperate planet pays. Its pinned values
 (`the_reference_planets`) move and are re-pinned in the code's pull
 request.
 
-**Layout (the user's concern: tests, not planets).** The RCE and the
-per-level sunlight live in `science`, tested in tier 1 on constructed
-columns (one RCE on Earth with its reference runs under 1 s in
-release, within the 10 s cap of #829); the outer loop lives in the
-system engine, so `science`'s balance tests never run it. Earth's moist
-plateau constant (`EARTH_MOIST_PLATEAU`, #840) is solved in `science`
-on the skin column and does not move unless `with_column`'s own
-skin path changes.
+**Tier 1** pays too (the review): the system engine's own tier-1 tests
+settle climates (`settled_tests.rs`, `chain_tests.rs`,
+`life_tests.rs`), so the loop runs inside them. Measured with the third
+probe's loop: 25.9 s of wall time without it, 45.0 s with it (the sum
+of test times 77.0 to 134.1 s); 16 tests grow by more than 1 s, the
+slowest `class_read_is_classified_without_its_chain` from 0.89 to 9.13
+s, under the 10 s cap of #829. That loop ran a fixed five passes on
+every settled climate, Venus and the chains' trial climates included,
+with no stop when the surface settles: most of the growth is passes
+that changed nothing.
+
+**The user's decision, 2026-11-30 (tests, not planets, are the
+constraint):** the loop adds at most 5 s to tier 1, measured in the
+code's pull request, by: stopping when the surface moves under 0.01 K;
+stopping when the passes oscillate or the balance fails, the planet
+keeping its skin-column climate; relaxing the profile between passes
+(`w` = 0.7, § 3); and running the RCE on the settled climate only,
+never on trial climates. No existing test is removed. If the target is
+missed, the slowest tests move to tier 2, with the user's agreement.
+
+**Layout.** The RCE and the per-level sunlight live in `science`,
+tested in tier 1 on constructed columns; the outer loop lives in the
+system engine, so `science`'s balance tests never run it; the stop on
+oscillation gets one small tier-1 test on a constructed case. Earth's
+moist plateau constant (`EARTH_MOIST_PLATEAU`, #840) is solved in
+`science` on the skin column and does not move unless `with_column`'s
+own skin path changes.
 
 ## 7. Scope and departures
 
@@ -311,16 +403,27 @@ skin path changes.
   optical-depth scale height, "from large values below 80 km to a value
   of 65 km at 120 km and an asymptotic value of 45 km at very high
   altitudes" (Bézard et al., read; Doose et al. through them). The
-  layer's absorbed share, today calibrated (`HAZE_ABSORPTION`), is
-  spread by that profile; its refit on Titan's albedo is #656.
+  haze enters each layer as its own extinction depth (absorbing and
+  scattering, from today's calibrated `HAZE_ALBEDO` and
+  `HAZE_ABSORPTION`), not as a fixed share of the absorbed light: the
+  two-stream fluxes then put the absorption where the light still
+  reaches, about `e^(−τ above) dτ` once the haze is a few optical
+  depths thick (the review). Below 80 km the scale height is only
+  "large" in Bézard et al.: Doose et al.'s own profile must be read
+  before the code (a study item of #750). Its refit on Titan's albedo
+  is #656.
 - **Methane's near infrared** keeps today's scalar share, spread over
   the layers by methane's mass: a departure until its lines enter
-  `shortwave.bin` (#721), before #752.
+  `shortwave.bin` (#721), before #752. It biases the stratosphere cold:
+  most of the mass is low, while the saturated bands of a real methane
+  air take their light high up (the review).
 - **Mars's dust** is out of T11: the model carries no airborne dust.
   Issue #845, a study first.
 - **The model Sun's ultraviolet** (+31 % at 0.20 to 0.32 µm against
-  TSIS-1) stays the documented departure of `SPECTRA.md`; it makes the
-  upper stratosphere 12 to 15 % too warmly heated on Earth.
+  TSIS-1) stays the documented departure of `SPECTRA.md`. It makes about
+  half of the heating's error above 200 hPa (§ 1: 0.448 against 0.203
+  K/day under TSIS-1); at 1 hPa it turns a 9.8 % deficit into a 15 %
+  excess, the deficit's own cause not identified.
 
 **Departures kept.**
 
@@ -352,10 +455,12 @@ skin path changes.
    flux; tier-1 tests on constructed columns.
 4. **`with_column`** takes the RCE profile above the first radiative
    level in place of the skin hold, with the cold traps on it (§ 5).
-5. **The outer loop** (`system`, after the settled climate): the
-   balance re-solved under the settled albedo and emissivity, passes
-   until the surface moves under 0.01 K, a cap, a guard against a
-   bistable balance, runaways and airless bodies skipped.
+5. **The outer loop** (`system`, on the settled climate only): the
+   balance re-solved under the settled albedo and emissivity, the
+   profile relaxed between passes (`w` = 0.7), passes until the surface
+   moves under 0.01 K, a cap, a stop when the passes oscillate or the
+   balance fails (the planet keeps its skin-column climate), runaways
+   and airless bodies skipped; at most 5 s more on tier 1 (§ 6).
    `system::ENGINE_VERSION` bumps; the pull request pastes `mise run
    test:heavy`.
 
@@ -431,7 +536,12 @@ and cold trap, after #721).
     in summer at mid-latitudes", *J. Geophys. Res.* 82, 4364. Read:
     Tables I–III as published by NMSU's Planetary Atmospheres node
     (atmos.nmsu.edu, `marstemppres.txt`).
-22. Wordsworth, R. & Pierrehumbert, R. T. 2013, *ApJ* 778, 154
+22. Serdyuchenko, A., Gorshelev, V., Weber, M., Chehade, W. & Burrows,
+    J. P. 2014, *Atmos. Meas. Tech.* 7, 625,
+    doi:10.5194/amt-7-625-2014: ozone's cross-sections at 223 and
+    233 K, as `ozone.tsv` (`serdyuchenkogorshelev5digits.dat`, IUP
+    Bremen).
+23. Wordsworth, R. & Pierrehumbert, R. T. 2013, *ApJ* 778, 154
     (arXiv:1306.3266). Read: introduction, §§ 2–3.
 
 Not read: Manabe & Strickler 1964 (AMS refused the download); Tomasko
