@@ -343,11 +343,39 @@ different quantity; it is not used.
 **Relied on from #796:** equal land and sea annual means in each band
 (one co-albedo per band, no per-column non-linear term, equal-time
 steps); mapgen1 confirmed it holds by construction and proposed a
-tier-2 assertion on #796's side (comment on #796).
+tier-2 assertion on #796's side (comment on #796); #819 added it
+(`land_and_sea_annual_means_are_equal`, `crates/regression/tests/planets.rs`).
 
 **Left to the plan of #797:** making the dry adiabat public in
 `science` (one code path with `radiation::column`); the interpolation
 between bands; the names and codes of the fields.
+
+## 5. Checked against what #819 publishes (2026-11-30)
+
+#796 merged as #819 (`ec5d3346`, engine 6). Against its timeline
+(`crates/timeline/src/planet.rs`, `Surface.zonal`):
+
+- *As assumed.* `SeasonalProfile` holds a land row and a sea row for 36
+  bands equal in `x = sin φ` and 12 equal-time steps from the northern
+  spring equinox; the published ice is the one the albedo used; the
+  equal annual means are tested in tier 2 (above).
+- *The profile holds band means.* Each value is "the band's mean over
+  `x` and the step's mean over time", not a value at the band's centre.
+  A scheme that places the means at the centres adds the gap between a
+  band's mean and its centre value, at most `h² max|T''| / 24` (derived:
+  the mean of a quadratic over an interval of width `h` exceeds its
+  centre value by `h² T'' / 24`). The tolerance of section 3 adds that
+  term; it stays derived.
+- *`c_p` is not published.* The timeline publishes the surface pressure
+  and the gases' partial pressures (`Atmosphere`); `world` computes the
+  air's `c_p` from them through `science` (decision 1 reads "from the
+  timeline" in that sense). A body without air has no `Atmosphere`, so
+  no `p_s`, and γ = 0.
+- *Tidally locked planets.* `Surface.zonal` is `None` for them (#604):
+  what the map shows there is left to the plan of #797.
+- *`radiation::column::lapse`* gives `dT / d ln p` with the molar `c_p`;
+  with the hydrostatic `d ln p / dz = −g M / (R T)` it is `g / c_p` per
+  metre, so the one code path holds.
 
 ## Sources
 
