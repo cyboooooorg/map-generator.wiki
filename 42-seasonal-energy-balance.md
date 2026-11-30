@@ -437,12 +437,14 @@ co-albedo steps, so that ν is not tied to the band grid: a step on the
 band edge below, `8/9`, would give 1.019, and on the one above, `17/18`,
 0.612. The checks: the southern hemisphere 8.7 °C
 against "about 8 °C", and the lag 38.1 days against the observed 32. No
-ν brings the lag below 38 days (38.1 to 38.5 from 0.54 to 1.2): it
+ν brings the lag below 38 days (mapgen1's scan: 42.0 days at ν = 0,
+38.6 at 0.5, 38.1 at 1.0, 38.9 at 1.5, 40.1 at 2.0, 43.0 at 3.0): it
 fails by 6 days, a departure: with the solver's co-albedos and its lower `D`
 and `B`, the `P₁` mode is less damped than NCC81's, and one coupling
 cannot fix both the amplitude and the phase. (mapgen1's 0.40 and
-37 days kept NCC81's 0.70/0.38 co-albedos; a 50 m sea, WK97's, gives
-ν = 0.64 and 39 days, worse.) NCC81's "ν very nearly zero" suggests
+37 days kept NCC81's 0.70/0.38 co-albedos; in the first fit, with a
+uniform sea, a 50 m sea, WK97's, gave ν = 0.64 and 39 days, worse; not
+recomputed with the sea-ice step.) NCC81's "ν very nearly zero" suggests
 that ν absorbs the model's simplifications: one land share for the
 whole hemisphere, and no seasonal co-albedo term `a₁(t)` (snow,
 NCC81 eq. 61), which the model omits.
