@@ -290,9 +290,9 @@ disc under ice, permanent and seasonal together (*Calibration of the ice
 line*, `planet-atmospheres.md`); NCC81's −10 °C gives the permanent ice
 only (3.8 % with 42 K). With the profile the calibration is redone on the
 same target, not kept by habit. With the profile, Earth at 288 K puts
-the edge at `x_s = 0.900` with two modes and 0.893 with modes 2–6
-(derived), 10.0 % and 10.7 % of the disc under ice, against 10.2 %
-today. The page's sources give no single target (Antarctica 2.7 %, the
+the edge at `x_s = 0.898` with two modes (by construction of `D_E`,
+section 4) and 0.893 with modes 2–6 (derived), 10.2 % and 10.7 % of the
+disc under ice, against 10.2 % today. The page's sources give no single target (Antarctica 2.7 %, the
 ocean that has sea ice at some time of the year 6.7 %, the seasonal
 snow on land not found), so the target is today's calibration itself:
 #796 prints Earth's share and keeps −5 °C while it stays within one
@@ -311,8 +311,9 @@ own: the turning points of the branch rule above, the minimum and the
 maximum of `T₀` on the branch `dT₀/dx_s > 0` (`Definition:`), not the
 values at `x_s = 0` and 1. For Earth: 256.9 K and 291.8 K with two
 modes, 255.7 K and 292.7 K with modes 2–6 (derived), against 254 K and
-296 K today: Earth's snowball threshold rises by about 2 to 3 K and its
-ice-free threshold falls by about 3 to 4 K. They are functions of the
+296 K today (254.15 K and 296.15 K): with modes 2–6, the truncation #796
+runs, Earth's snowball threshold rises by 1.6 K and its ice-free
+threshold falls by 3.4 K (2.8 K and 4.4 K with two modes). They are functions of the
 body and of the air the solve uses, since `D` and `B` follow the air:
 the frozen branch (`frozen_at`, `settle.rs`) swaps the CO₂, so its
 threshold is computed with that air, `B` taken at the threshold itself
@@ -615,12 +616,15 @@ in the reader's page):
 - No latitude shape of the clouds' and low sun's albedo (section 6;
   follow-up issue).
 - Mars's CO₂ caps are not part of the profile.
-- Hysteresis near the turning points: where an ice-free state and a
-  small cap or belt both balance (section 10), the engine keeps the ice
-  (the branch rule), whatever the planet's history.
+- Hysteresis near the turning points: where an ice-free state and a cap
+  or belt at the stable branch's end both balance (a belt of 17 % or
+  more at 90°, over 2.5 to 2.9 K; Earth's cusp, 0.1 K; section 10), the
+  engine keeps the ice (the branch rule), whatever the planet's
+  history.
 
-**Left to the plan of #796**: the number of modes and bands (and `D_E`
-fitted in that truncation), the branch rule's test and the ice-belt
+**Left to the plan of #796** (its plan has since chosen modes 2–6 and
+`D_E = 0.494`): the number of modes and bands (and `D_E` fitted in that
+truncation), the branch rule's test and the ice-belt
 search at high obliquity, the internal step count against `e`, the
 mean at which `B` is taken for the thresholds; what the albedo fixed
 point does where the branch rule has no root: at the minimum the ice
