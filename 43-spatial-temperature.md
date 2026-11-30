@@ -146,9 +146,11 @@ are a `Calibration:` (Fig. 7's points are not tabulated; Fan et al.'s
 `Γ_s` = 0.40 × 9.77 = 3.9 K/km with `c_p` = 1004 J kg⁻¹ K⁻¹, at the
 lower end of Minder et al.'s annual windward means (3.9–5.2) and inside
 the −3 to −6.5 K/km Forget et al. quote for Earth. With the `c_p` the
-map will use, the science crate's for Earth's dry air (about 1011,
-`radiation::gases`, `balance::EARTH_DRY_AIR`), `g / c_p` = 9.70 K/km
-and `Γ_s` = 3.88 K/km (derived), at the lower edge of the same range.
+map will use, the reference Earth's air (study 37's gases, argon
+included, through `Weights::partial_pressures`): about 1004.7, so
+`g / c_p` = 9.76 K/km and `Γ_s` = 3.90 K/km (derived, mapgen1), the
+lower edge of the same range. (`balance::EARTH_DRY_AIR`, 1011, has no
+argon: a test air, not the reference planet's.)
 
 **Why not the moist adiabat.** The design asked whether moist or dry.
 The pseudo-adiabat of saturated air falls more slowly than the dry one
@@ -375,8 +377,19 @@ between bands; the names and codes of the fields.
   (`science::radiation::gases::Weights::partial_pressures`) and takes
   its dry `c_p` from that (decision 1 reads "from the timeline" in that
   sense). A body without air still publishes an `Atmosphere`, with
-  `p_s` = 0 (`system::planet::chain`): it falls in the first row,
-  γ = 0, and the map clamps `p_s` before taking `log p_s`.
+  `p_s` = 0 (`system::planet::chain`): the map sets γ = 0 for any
+  `p_s` ≤ 0.01 bar before taking `log p_s`. A test of #797 should use a
+  CO₂-rich air mixed with N₂: on Earth, reading the weights as partial
+  pressures moves `c_p` by only 0.5 % (1004.7 against 999.3, mapgen1).
+- *The tolerance's variable.* `h = 1/18` in `x = sin φ` and
+  `T'' = d²T/dx²`; `max|T''|` is estimated by second differences of the
+  band means over `h²`, an estimate near a kink (the ice edge, the
+  sea-ice step), not a bound. The `h²/8` bound is the error theorem of
+  polynomial interpolation (Burden, Faires & Burden 2016, § 3.1), not a
+  definition. Interpolating in φ makes the bands unequal (about 3.2° at
+  the equator, 19.2° for the polar band); poleward of the outermost band
+  centres (`|x| > 1 − 1/36`) the scheme extrapolates and the bound does
+  not hold: the plan of #797 needs a term or a scheme there.
 - *Tidally locked planets.* `Surface.zonal` is `None` for them (#604):
   what the map shows there is left to the plan of #797.
 - *`radiation::column::lapse`* gives `dT / d ln p` with the molar `c_p`;
@@ -401,9 +414,11 @@ between bands; the names and codes of the fields.
 4. Wordsworth, R. D. 2016, "The climate of early Mars", *Annu. Rev.
    Earth Planet. Sci.* 44 (arXiv 1606.02813). Read, full text
    (section on surface temperature).
-5. Spiga, A. et al., AMS Boundary Layers and Turbulence conference,
-   paper 4A.6 (the Martian boundary layer over plains and plateaus). Read, full
-   text (short).
+5. Spiga, A., Forget, F., Lewis, S. R. & Hinson, D. P. 2010, the
+   structure and dynamics of the Martian boundary layer, 19th AMS
+   Symposium on Boundary Layers and Turbulence, Keystone, paper 4A.6
+   (<https://ams.confex.com/ams/pdfpapers/173485.pdf>). Read, full text
+   (short).
 6. Leovy, C. 2001, "Weather and climate on Mars", *Nature* 412, 245.
    Read, in part (introduction box, Table 1).
 7. Seiff, A. & Kirk, D. B. 1977, "Structure of the atmosphere of Mars
@@ -421,8 +436,9 @@ between bands; the names and codes of the fields.
     (the spatial structure of the annual cycle). Read, full text (searched; no distance scale).
 12. Stonevicius, E. et al. 2018, *Adv. Meteorol.* 5746191 (continentality
     indices). Read, full text.
-13. Mikolaskova, K. 2009, *Geografie* 114(4), 350 (continentality
-    indices). Read, full text.
+13. Mikolášková, K. 2009, "A regression evaluation of thermal
+    continentality", *Geografie* 114(4), 350–362,
+    doi:10.37040/geografie2009114040350. Read, full text.
 14. Hijmans, R. J., Cameron, S. E., Parra, J. L., Jones, P. G. & Jarvis,
     A. 2005, "Very high resolution interpolated climate surfaces for
     global land areas", *Int. J. Climatol.* 25, 1965. Read, full text.
