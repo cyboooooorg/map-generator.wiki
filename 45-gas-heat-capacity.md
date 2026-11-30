@@ -195,7 +195,8 @@ its own share in the column, as today.
    doi:10.1038/ngeo1374. Read, introduction (Voyager 1's dry adiabatic
    value).
 8. Díaz, B., García-Ariza, M. Á. & Ramírez, J. E. 2022, "Adiabatic
-   lapse rate of real gases" (arXiv 2203.12040). Read, in part (Titan's ideal-gas and observed lapse).
+   lapse rate of real gases" (arXiv 2203.12040). Read, in part
+   (Titan's ideal-gas and observed lapse).
 9. Dutta, A. & Limaye, S. S. 2018, "Adiabatic lapse rate and static
    stability in the Venus atmosphere calculated from real gas mixture
    models" (arXiv 1806.06835). Read, in part (introduction,
