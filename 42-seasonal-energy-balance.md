@@ -467,7 +467,12 @@ in time spin up for tens to hundreds of model years: Spiegel 2008 "at
 least 130 years", Vladilo "fewer than 100 orbits", Gen-EBM "at least
 200 model years"),
 and no stability condition. With the coupling ν the two columns of a
-band form a 2 × 2 complex system per mode and harmonic.
+band form a 2 × 2 complex system per mode and harmonic while the
+capacity is uniform. With the sea-ice step the capacity varies with
+`x`, so it becomes a Galerkin matrix per column,
+`Cₙₘ = (2n+1)/2 ∫ Pₙ C(x) Pₘ dx`, split at `x_s`: the modes couple for
+`k ≥ 1`, and each harmonic is one complex solve over both columns and
+all modes (14 × 14 with modes 0–6).
 
 ## 8. Eccentric seasons
 
@@ -590,7 +595,8 @@ series (25) converges rapidly"; their `T₄` is 0.5 °C), the projections
 `x_s`. Inside the fixed point only the annual mean is solved, re-solved
 when the ice edge moved past a tolerance (design). After convergence the
 seasonal profile is solved once: per band count and step count a
-complex 2 × 2 solve per mode and harmonic, then the inverse transform.
+complex Galerkin solve per harmonic (both columns, modes 0–6), then
+the inverse transform.
 No time stepping, no spin-up.
 
 ## 12. Decisions for #796, calibrations and departures
@@ -599,7 +605,8 @@ No time stepping, no spin-up.
 37); `D` scaling (WK97 eq. 9); two columns per band (NCC81 eqs. 54–56);
 land capacity `c_p p / g + C_solid` (Vladilo eqs. A1–A2); Kepler and
 declination (Vladilo A19–A29); the slab response per mode (NCC81 eq. 58,
-Battisti eq. 34–36).
+Battisti eq. 34–36), coupled through the Galerkin capacity matrix where
+the capacity steps at the ice edge (section 7).
 
 **Calibrations** (each gets its `Calibration:` doc comment and a section
 in the reader's page):
