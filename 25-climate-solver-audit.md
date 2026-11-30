@@ -629,6 +629,24 @@ them. `venus_prints_its_temperature` prints 579.282 K (release, with
 2d-4's chain and #783's near infrared), and tier 1 keeps the sourced Bond albedo and the absence
 of liquid (`docs/science/planet-atmospheres.md`, #594).
 
+## Seasonal profile in #796 (2026-11-30)
+
+The annual energy balance profile of #796 (study 42) refits
+`SNOWBALL_WARM_BAR` again, from 13.2 to **7.76 bar** by weight. The
+reference Earth now freezes with 0.013241 bar of CO₂ by weight (it was
+0.010605) and thaws at 0.124819 bar (it was 0.200121), so `d⊕` =
+0.1116 bar (0.111578, against 0.1895) and, with `rate⊕` 1.012128, `W`
+= 7.764. Earth's chance is 0.01401 under 7.76 bar, inside Hoffman et
+al. 2017's 0.013 to 0.016; it was 0.00828 under 13.2 bar. Two causes:
+the profile makes the 288 K Earth brighter, so its thermostat holds
+more CO₂; and the snowball leaves global ice at its own `T_cov` (about
+249 K) rather than the fixed `ICE_COVERED_TEMPERATURE` (about 254 K),
+so it thaws with less. By Walker et al. 1981's rate, 7.76 bar is about
+155 My of today's outgassing per temperate phase (a partial pressure
+of 7.39 bar in the chain Earth's air). The science page,
+`planet-atmospheres.md` ("Calibration of `SNOWBALL_WARM_BAR`"), holds
+the values.
+
 ## Sources
 
 - Buratti, B. J. et al. 2017, Global albedos of Pluto and Charon from
