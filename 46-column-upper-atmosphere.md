@@ -143,8 +143,11 @@ ranges from 0.550 to 0.686 in his Table 1 (0.576 for RRTM's clear U.S.
 Standard Atmosphere), and the daytime-weighted 1/2 biases the albedo
 high. "To our knowledge, no studies of global-mean climate with
 radiative–convective equilibrium models have used an
-insolation-weighted cosine zenith angle of 2/3." The RCE's heating
-takes that beam (§ 3).
+insolation-weighted cosine zenith angle of 2/3." The probes' heating
+takes that beam (§ 3); #852's code lights it by diffuse light instead,
+as the albedo (its design's decision 1, 2026-12-01: μ₀ dμ₀ over the
+hemisphere is diffuse light, 1/1.66 = 0.60 inside Cronin's
+0.550-0.686), which adds 3.6 % above 0.22 bar.
 
 ## 2. A cheap radiative-convective equilibrium
 
@@ -187,6 +190,16 @@ al. 2017); petitCODE lets at most two layers turn convective per
 iteration (Mollière et al. 2015). The two-layer limit never bound here.
 None of these papers gives an iteration count to compare with.
 
+The probe's numerical settings (`column_rce.rs`, uncommitted; the code
+ports them): each step capped at 15 K, at most 60 iterations, the
+tolerance 1e-4 of the outgoing flux, the mixing restarted from the plain
+step when the largest gain grows past 1.5 times the last one, a ridge of
+1e-10 K² on the mixing's normal equations, `lambda` floored at 1e-9
+W/m²/K, a level radiative when over its adiabat by more than 1e-6 K, the
+cold point the first local minimum walking up from the tropopause.
+Earth, the M-dwarf Earth, the Earth without O₂, Mars and Titan all
+converged under them (§ 9's table).
+
 The probe's Earth profile matches study 40's RCE within 0.3 K from 0.29
 to 0.001 bar (271.4 K at 1 hPa, 202.5 K at the cold point near 0.1
 bar), its outgoing flux 260.645 W/m² (study 40: 260.66). Titan without
@@ -214,7 +227,8 @@ the system engine's settled climate, and re-solved only the balance
 under the settled albedo and emissivity (`under_light`): re-running the
 whole climate agrees within 0.01 K and costs 3.7 times as much on Earth,
 10 times on Titan. Heating: ozone per level, CO₂ and water near
-infrared, through Cronin's beam (cosine 2/3), the ground reflecting at
+infrared, through Cronin's beam (cosine 2/3; diffuse light in #852's
+code, § 1), the ground reflecting at
 the Bond albedo; no haze, methane or dust.
 
 The shared reference planets of `crates/regression` hold one temperate
@@ -434,6 +448,9 @@ own skin path changes.
   the observed mean, the cold point far warmer than the tropical one
   (hence the floor of § 5).
 - Ozone's cross-sections held at 223 K (`ozone.rs`), as today.
+  Superseded by #852's design (decision 2, 2026-12-01): eleven
+  temperatures, 193 to 293 K, linear between them, held outside; each
+  layer of the upper profile at its own temperature.
 - The shortwave's slant: the direct beam scaled, the reflected light
   approximate, until a direct-beam source term (§ 8).
 - The heating computed on the skin column's temperatures in the probe;
@@ -526,9 +543,11 @@ heating (`shortwave_layers`) left the clouds out of the sunlight;
 the code's `upper_shortwave` reflects `cover × CLOUD_ALBEDO` of it at
 the cloud tops, as the climate's albedo does. Under the screen that
 cuts the heating by 21 to 23 % (1.4 to 1.8 W/m² per layer from 0.65 to
-1.03 bar, Earth, 300 DU), more than the screen's back-radiation adds
-(+7.6 to 9.7 W/m² of infrared gain, against a loss of 0.39 W/m² short
-of a pocket at 0.816 bar): **the mean Earth has no pocket** (single
+1.03 bar, Earth, 300 DU). The screen's back-radiation still adds 7.6 to
+9.7 W/m² of infrared gain to those layers against a clear sky, but
+with the shade they stay net losers on the adiabat: at 0.816 bar the
+balance is 0.39 W/m² short of a surplus, less than the 1.4 to 1.8 the
+shade takes away. **The mean Earth has no pocket** (single
 solve from the skin column at 288 K, diffuse light). With the clouds
 taken out of the code's sunlight the pocket comes back (+0.75 K at
 0.816 bar), and the probe's own heating on the code's column gives
@@ -656,7 +675,8 @@ under 0.05 K at 0.01 p_s).
 22. Serdyuchenko, A., Gorshelev, V., Weber, M., Chehade, W. & Burrows,
     J. P. 2014, *Atmos. Meas. Tech.* 7, 625,
     doi:10.5194/amt-7-625-2014: ozone's cross-sections at 223 and
-    233 K, as `ozone.tsv` (`serdyuchenkogorshelev5digits.dat`, IUP
+    233 K, as `ozone.tsv` then (eleven temperatures, 193 to 293 K,
+    since #852) (`serdyuchenkogorshelev5digits.dat`, IUP
     Bremen).
 23. Wordsworth, R. & Pierrehumbert, R. T. 2013, *ApJ* 778, 154
     (arXiv:1306.3266). Read: introduction, §§ 2–3.
