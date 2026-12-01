@@ -603,6 +603,224 @@ rose on the Earth without O₂ (6 to 8) and fell on the ozone Earth (9 to
 5) under the stop of § 6 (the surface under 0.01 K and the profile
 under 0.05 K at 0.01 p_s).
 
+## 10. The stratopause (added 2026-12-01, #852)
+
+**Why.** Settled with its own stratospheric water, the code's RCE gives
+the global-mean Earth 277.60 K at 1 hPa, 7.0 K over the U.S. Standard
+Atmosphere's 270.6 K (§ 4), outside the 5 K window of its test. The
+fix wave's attribution (diffuse light +2.90 K, the § 5 water +2.28 K,
+the clouds' reflection +0.42 K) says what moved from the probes of
+§§ 3-9, not what the stratopause's balance gets wrong. This section
+measures that balance term by term, against a line-by-line reference
+and the literature. Nothing on the branch was changed.
+
+**Method.** Throwaway `#[ignore]` probes in a detached worktree at the
+branch's `a1207bf9`, debug build, nothing committed. The settled Earth
+is the fix wave's: heating from `upper_shortwave` on the skin column
+(diffuse light, the model Sun, Earth's ground and cloud cover), then
+`solve_rce_with` from the skin and again from each last profile until
+a pass takes no step (passes of 6, 5, 1, 0 iterations); it reproduces
+277.60 K. The column reaches 0.1 hPa (81 levels); the level nearest
+1 hPa is level 60, 1.027 hPa, 277.75 K, holding 11.85 Pa of air (half
+of each layer around it). Heating rates are `g ΔF / (c_p Δp)` with
+`g` 9.80665 m s⁻² and `c_p` 1004 J kg⁻¹ K⁻¹, as in § 1. The shortwave was
+split by switching ozone off (`DobsonUnit(0)`) and by keeping only the
+Sun's bands in a wavelength range; the infrared by switching one gas's
+lines off in the sweep, and by keeping it alone (both ways agree within
+0.02 K/day: the three gases barely overlap at 1 hPa). Each variant
+below changes one input and settles the loop again.
+
+**The reference.** RFMIP's 100 present-day sites (Pincus et al. 2016),
+weighted by `profile_weight`, are a sample of the global mean. From
+the input file: 262.18 K, 2.90 ppmv of ozone and 6.27 ppmv of water at
+1.00 hPa (interpolated linearly in `ln p` per site, then weighted;
+254.39 K at 2 hPa). LBLRTM-12-8's clear-sky fluxes of the rad-irf
+experiment (ESGF, `rld` and `rlu`; `sw-lbl-models.nc` for the
+shortwave, § 1) give, in the layer from 0.956 to 1.345 hPa (mean
+261.18 K, 3.17 ppmv of ozone):
+
+| LBLRTM, 0.956-1.345 hPa, global mean | K/day |
+| --- | --- |
+| Shortwave | +9.11 |
+| Longwave | −9.83 |
+| Net | −0.72 |
+
+### The code's budget at 1 hPa
+
+Level 60 (1.027 hPa, 277.75 K) of the settled Earth, K/day (W/m² for the
+level's 11.85 Pa in brackets):
+
+| Process | Code | Line-by-line or literature |
+| --- | --- | --- |
+| Ozone, Hartley, 242-310 nm | +11.75 (0.165) | — |
+| Ozone, 200-242 nm (Hartley's short side) | +1.02 (0.014) | — |
+| Ozone, Huggins, 310-360 nm | +0.17 (0.002) | — |
+| Ozone, Chappuis, 410-850 nm | +0.38 (0.005) | — |
+| CO₂ and water, near infrared (> 850 nm) | +0.35 (0.005) | CO₂ 0.32 and water 0.10 (§ 1, RFMIP probe) |
+| O₂, Herzberg (200-242 nm) and Schumann-Runge | none: no O₂ cross-section, no light below 200 nm | not read (Strobel 1978) |
+| **Shortwave, on the settled profile** | **+13.68 (0.192)** | LBLRTM +9.11 (261 K, 3.17 ppmv) |
+| Shortwave the RCE takes (skin column) | +13.55 (0.190) | — |
+| CO₂, 15 µm | −9.10 (−0.128) | — |
+| Ozone, 9.6 µm | −3.26 (−0.046) | — |
+| Water | −1.20 (−0.017) | — |
+| Continua | 0.00 | — |
+| **Longwave** | **−13.55 (−0.190)** | LBLRTM −9.83 (261 K) |
+
+Ozone takes 97 % of the code's heating at 1 hPa, the Hartley band 86 %.
+Below about 50 km all the energy the Hartley band takes becomes local
+heat: "Below about 50 km, the efficiency is equal to one"
+(Mlynczak & Solomon, NASA CP, Fig. 1), so no efficiency is missing at
+1 hPa.
+
+**The infrared is right.** The same sweep on RFMIP's 100 columns (the
+column of `column::rfmip_tests`, each site's temperature and water,
+its ozone column laid out by the AFGL shape) gives −10.16 K/day in the
+0.956-1.345 hPa layer, against LBLRTM's −9.83: 3.3 % more cooling,
+with 14 % more ozone than the sites hold there (3.65 against 3.19 ppmv
+at 1.134 hPa). Split: CO₂ −6.82, ozone −2.16, water −0.86. The
+opacity table resolves the line cores: its lines are Voigt profiles
+with each isotopologue's Doppler width, sampled at half the narrowest
+half width in a bin, on pressures every half decade from 1e-5 bar, so
+1e-3 bar is a node (`crates/science/data/OPACITY.md`, "How the
+coefficients are made", "Grid"). The literature agrees that the
+stratopause is the easy place for the infrared: "The calculation of
+long wave cooling is relatively straightforward near the stratopause";
+"Just below the stratopause, longwave transfer is dominated by
+cooling-to-space from the wings of nonoverlapping strong Lorentz
+lines" of CO₂'s fundamental, Voigt shapes mattering above it (WMO
+1985, ch. 7, pp. 385 and 388-389). CO₂'s cooling is not underestimated.
+
+**The shortwave is not.** On RFMIP's sites, under its own beams, the
+code heats the same layer by 10.60 K/day, 16 % over LBLRTM (fix wave
+A4, `rfmip_tests.rs`), and by 8.22 under the measured Sun, 10 % under
+(§ 1). On the Earth column it heats level 60 by 13.68 K/day: the model
+Sun and more ozone than the global mean (below) on top of that.
+
+**How much a kelvin costs.** Swapping the model Sun for TSIS-1 lowers
+level 60's heating by 3.09 K/day (13.68 → 10.59, settled profile) and
+the settled 1 hPa by 12.90 K: about 4.2 K per K/day, a relaxation time
+of about 4 days. The conversions of K/day into K below use it only
+where said; the other sizes are measured by settling again.
+
+### Each cause, settled again
+
+| Variant (one change from the committed set-up) | 1 hPa | 2 hPa | 0.01 bar | 0.1 bar |
+| --- | --- | --- | --- | --- |
+| Committed | 277.60 K | 267.95 K | 226.32 K | 206.79 K |
+| The Sun's shares from TSIS-1 (`tsis-sun.tsv`) | 264.70 | 256.59 | 220.66 | 205.52 |
+| Ozone shape: RFMIP's weighted mean, not AFGL `afglus`, 300 DU | 275.59 | 268.25 | 230.30 | 204.48 |
+| Water above the cold point 6.27 ppmv (RFMIP at 1 hPa), not 4.82 | 276.90 | 267.18 | 225.25 | 205.48 |
+| Heating recomputed on each pass's profile | 278.02 | 268.39 | 225.93 | 206.03 |
+| Global-mean beam, `2 ∫ μ a(μ) dμ` over the sunlit hemisphere (24 cosines) | 277.69 | 268.13 | 227.72 | 207.55 |
+| Beam at cosine 2/3 (§ 3's probes) | 274.70 | 266.52 | 225.16 | 206.09 |
+| Ozone column 342.9 DU (`afglus` unscaled) | 280.15 | 268.64 | 227.58 | 208.12 |
+| TSIS-1, RFMIP's ozone shape and water together | 262.24 | 256.11 | 223.71 | 202.03 |
+| The same, heating recomputed each pass | 262.57 | 256.34 | 223.32 | 201.29 |
+| The same, hemisphere beam, recomputed | 262.93 | 256.58 | 225.18 | 202.23 |
+
+Reading:
+
+- **The model Sun's ultraviolet is the cause: +12.9 K at 1 hPa.** It
+  puts 0.0259 of its light below 320 nm, TSIS-1 0.0198 (measured in
+  the probe; `SPECTRA.md`'s known departure). § 4's "upper stratosphere
+  right" (270.65 K) was this excess cancelled by the beam at cosine
+  2/3 (−2.9 K), a clear sky and the skin's wetter stratosphere.
+- **The ozone at 1 hPa: +2.0 K.** The column lays out the U.S.
+  Standard's ozone (`afglus`, 45° N) scaled to 300 DU: 3.35 ppmv at
+  1.00 hPa (3.82 unscaled, as `afglus`), against RFMIP's global 2.90.
+  RFMIP's weighted mean shape instead gives 2.94 ppmv there (300 DU)
+  and −2.0 K (−1.8 K under TSIS-1). The insolation-weighted ozone of
+  RFMIP's sites in the 1 hPa layer is 0.97 of the plain mean: a single
+  column loses only 3 % to the ozone's covariance with the sunlight.
+- **The water: +0.7 K.** RFMIP's upper stratosphere holds 6.27 ppmv at
+  1 hPa, 5.63 at 3 hPa, 4.86 at 10 hPa, 4.25 at 100 hPa (weighted mean):
+  the cold point's water plus what methane's oxidation adds higher up.
+  § 5 holds 4.82 ppmv to the top. 6.27 ppmv everywhere above the cold
+  point (a bound: it also wets the lower stratosphere) cools 1 hPa by
+  0.70 K.
+- **Diffuse light is right at 1 hPa.** The global-mean beam, integrated
+  over the sunlit hemisphere, heats level 60 by 13.41 K/day against the
+  diffuse 13.55 and the beam at 2/3's 12.89, and settles 0.09 K from
+  the diffuse light. Cronin's 2/3 (2014) is the least biased single
+  angle for the albedo, not for an optically thin top, where the
+  daytime-weighted 1/2 is exact (beam at 1/2: 15.14 K/day): 1 hPa,
+  under about one optical depth of the Hartley band, lies between.
+- **The fixed heating: −0.4 K.** The RCE takes its heating from the
+  skin column; on its own profile the ozone is warmer and takes 1 %
+  more (13.68 against 13.55 K/day): +0.42 K once recomputed each pass.
+- **What remains.** With the measured Sun, RFMIP's ozone and water, the
+  settled 1 hPa is 262.24 K, against RFMIP's 262.18 (2 hPa: 256.11
+  against 254.39). Two errors of opposite sign remain inside this
+  agreement, neither measured on the Earth column: the code's shortwave
+  is 10 % under LBLRTM at 1 hPa under TSIS-1 (§ 1, about −0.9 K/day,
+  about −4 K at the 4.2 K per K/day above, an estimate), its cause not
+  identified (no O₂ absorption is one candidate: LBLRTM's spectral
+  range and gases in RFMIP were not checked); and LBLRTM's net −0.72
+  K/day on ERA-Interim's temperatures (about −3 K by the same
+  estimate), the real stratopause being held over its radiative
+  equilibrium by that much, or the reanalysis being warm.
+
+### Is the global-mean stratopause in radiative equilibrium?
+
+Nearly. "Since the global mean net heating at any level is expected to
+be very close to zero", Kiehl and Solomon (1986) computed it from LIMS:
+"Except in the region between 55 and 65 km, they find global mean net
+cooling rate magnitudes are only a few tenths degrees Kelvin per day or
+less" (WMO 1985, ch. 7, p. 390, read through it). Fueglistaler et al.
+(2011, § 4.1) give the reason: the residual circulation's vertical
+velocity integrates to zero over the globe, so, with a uniform
+relaxation rate, the global-mean temperature on a pressure level
+relaxes to the global-mean radiative equilibrium; a stratification
+varying with latitude breaks this, their caveat. A few tenths of a
+K/day is about 1 K at 1 hPa (the 4.2 K per K/day above); RFMIP's
+LBLRTM imbalance, −0.72 K/day, is about 3 K. Locally the departures are
+large: the summer stratopause is near equilibrium (Fels 1985, net
+heating under 2 K/day, through WMO 1985, p. 391), the winter one far
+over it (WMO 1985, ch. 7). Non-LTE and chemical heating do not reach
+1 hPa: CO₂'s 15 µm bands leave LTE above about 70 km (López-Puertas
+et al., GMD preprint 2023), the Hartley band heats at unit efficiency
+below 50 km (above). A single column taking the global-mean heating
+is a further step: heating varies with latitude and season (London
+1980: up to 18 K/day near 50 km in the high-latitude summer, through
+WMO 1985, p. 378) and the emission is not linear in temperature; that
+error was not measured.
+
+**The target.** The U.S. Standard Atmosphere is a 45° N annual profile,
+not a global mean: 270.65 K from 47 to 51 km. RFMIP's weighted sites
+are 8.4 K colder at 1 hPa (262.18 K). The 5 K window of the
+stratopause test reads the U.S. Standard (§ 4): the global value would
+be RFMIP's, or a cited climatology (none was read for this section).
+
+**Earlier radiative-convective models.** Manabe and Wetherald (1967)
+stop at 2.3 mb (their level 1, σ = 0.0277, 42.9 km, Table 10, p. 258);
+at 300 ppm of CO₂ their equilibrium reads about 270 K there (Fig. 16,
+p. 250, read off the figure, a few kelvin either way), where the U.S.
+Standard's lapse rate of 2.8 K/km below 47 km gives about 259 K. Their
+sunlight is absorbed by water, CO₂ and ozone (the ozone curve of
+Manabe & Strickler 1964, Fig. A6, not read), with ozone at 35° N in
+April (Fig. 4) and no O₂. They too sit warm in the upper stratosphere,
+by about 10 K at their top; why was not traced. Manabe and Strickler
+(1964) and Ramanathan and Coakley (1978) were not read (AMS and Wiley
+refused the downloads).
+
+### Options
+
+| Cause | Fix and source | Size at 1 hPa | Where |
+| --- | --- | --- | --- |
+| The model Sun's ultraviolet (+31 % at 0.20-0.32 µm) | The Sun's shares from TSIS-1 (Coddington et al. 2021) wherever the star is the Sun, or the model spectra corrected below 320 nm for every star; moves the albedo, ozone and the climate too | +12.9 K | Its own issue and PR, before part 2 (`SPECTRA.md`'s departure; the RCE's test cannot hold without it) |
+| Ozone shaped as the U.S. Standard (45° N) | A global-mean shape (RFMIP's weighted sites, Pincus et al. 2016, or a cited climatology), calibration 5 of `ozone.md` | +2.0 K | A later issue (ozone layout) |
+| Water held at the cold point's to the top | Methane's oxidation above the cold point (a study first) | +0.7 K (a bound) | A later issue, low priority |
+| Heating fixed on the skin column | The heating recomputed on each pass's profile, as § 7 already plans | −0.4 K (recomputing warms) | Part 2's loop |
+| Diffuse light at the top | None: within 0.1 K of the hemisphere's mean | +0.1 K | — |
+| Infrared | None: within 3.3 % of LBLRTM at 1 hPa | — | — |
+| Shortwave 10 % under LBLRTM under TSIS-1 (cause unknown; O₂ a candidate) | A study: LBLRTM's absorbers in RFMIP, O₂'s Herzberg continuum (#653) | about −4 K (estimated, not settled) | A later issue, with the Sun's fix |
+| The test's target is the U.S. Standard (45° N) | RFMIP's global 262.2 K at 1 hPa, or a cited climatology; the 5 K window kept | 8.4 K between the two targets | This branch, the user's decision |
+
+With the first three fixes the settled Earth gives 262.24 K at 1 hPa
+against RFMIP's 262.18 K, and 256.11 K at 2 hPa against 254.39 K; under
+the U.S. Standard's 270.6 K it would fail the window by 3.4 K the other
+way.
+
 ## Sources
 
 1. Anderson, G. P., Clough, S. A., Kneizys, F. X., Chetwynd, J. H. &
@@ -681,6 +899,36 @@ under 0.05 K at 0.01 p_s).
 23. Wordsworth, R. & Pierrehumbert, R. T. 2013, *ApJ* 778, 154
     (arXiv:1306.3266). Read: introduction, §§ 2–3.
 
+24. Fueglistaler, S., Haynes, P. H. & Forster, P. M. 2011, "The annual
+    cycle in lower stratospheric temperatures revisited", *Atmos. Chem.
+    Phys.* 11, 3701, doi:10.5194/acp-11-3701-2011. Read: § 1, § 4.1–4.2
+    (the global-mean dynamical heating, after Yulaeva, Holton & Wallace
+    1994, not read).
+25. LBLRTM-12-8, RFMIP rad-irf clear-sky longwave fluxes `rld` and `rlu`,
+    experiment 0, ESGF (esgf-node.ornl.gov, CMIP6.RFMIP.AER.LBLRTM-12-8,
+    v20190514), read through OPeNDAP; derived numbers only, the files'
+    licence (CC BY-NC-SA 4.0) keeping them out of the repository.
+26. López-Puertas, M. et al. 2023, a parameterization of CO₂ 15 µm
+    cooling, *Geosci. Model Dev. Discuss.*, egusphere-2023-2424. Read:
+    the introduction's non-LTE height only (through a search excerpt; the
+    paper itself not read).
+27. Mlynczak, M. G. & Solomon, S., "A detailed evaluation of heating
+    processes in the middle atmosphere", NASA Conference Publication
+    (NTRS 19950004264, N95-10676), p. 359 ff. Read: §§ 1-2, Fig. 1 (by
+    optical character recognition). The full paper is Mlynczak & Solomon
+    1993, *J. Geophys. Res.* 98, 10517 (not read).
+28. Pincus, R., Forster, P. M. & Stevens, B. 2016, "The Radiative Forcing
+    Model Intercomparison Project (RFMIP)", *Geosci. Model Dev.* 9, 3447,
+    doi:10.5194/gmd-9-3447-2016: the input file (UColorado-RFMIP-1-2,
+    v20190401), its weights, temperatures, ozone and water at 1 hPa.
+29. WMO 1985, *Atmospheric Ozone 1985*, Global Ozone Research and
+    Monitoring Project Report 16, vol. I, ch. 7 "Radiative processes"
+    (csl.noaa.gov/assessments/ozone/1985). Read: p. 378 (London
+    1980's heating), 385-391 (longwave at the stratopause, the
+    line-strength errors, Kiehl & Solomon 1986's global-mean net
+    heating, Fels 1985's summer stratopause). London 1980, Kiehl &
+    Solomon 1986 and Fels 1985 were read only through it.
+
 Not read: Manabe & Strickler 1964 (AMS refused the download); Tomasko
 et al. 2008 (*Planet. Space Sci.* 56, 648 and 669; no open copy, only
 through Bézard et al. 2018); Doose et al. 2016 (through Bézard et al.);
@@ -688,3 +936,12 @@ Toon et al. 1989; Forget et al. 1999 and González-Galindo et al. 2009
 (Mars's near-infrared heating); Haqq-Misra et al. 2008; Anderson's
 mixing (1965), used in the probe as a numerical method only. Nothing is
 quoted from them.
+
+Not read for § 10: Manabe & Strickler 1964 (GFDL's server unreachable
+from the probe's machine, AMS refused); Ramanathan & Coakley 1978
+(Wiley refused); Strobel 1978 (O₂'s heating, *J. Geophys. Res.* 83,
+6225); Kiehl & Solomon 1986, London 1980, Fels 1985, Shine 1987 and
+Brasseur & Solomon's *Aeronomy of the Middle Atmosphere* in the
+original; a global temperature climatology (CIRA-86, SPARC). No
+published per-process global-mean budget at 1 hPa was found in an open
+copy: the line-by-line totals above stand for it.
