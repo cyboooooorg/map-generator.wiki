@@ -521,6 +521,24 @@ excess over its own adiabat (zero where convective), the humidity law
 read at that temperature. Manabe & Wetherald's requirement 4 is kept,
 and the troposphere still moves with the surface.
 
+**Correction (2026-12-01, #852, the code's port).** The probe's
+heating (`shortwave_layers`) left the clouds out of the sunlight;
+the code's `upper_shortwave` reflects `cover × CLOUD_ALBEDO` of it at
+the cloud tops, as the climate's albedo does. Under the screen that
+cuts the heating by 21 to 23 % (1.4 to 1.8 W/m² per layer from 0.65 to
+1.03 bar, Earth, 300 DU), more than the screen's back-radiation adds
+(+7.6 to 9.7 W/m² of infrared gain, against a loss of 0.39 W/m² short
+of a pocket at 0.816 bar): **the mean Earth has no pocket** (single
+solve from the skin column at 288 K, diffuse light). With the clouds
+taken out of the code's sunlight the pocket comes back (+0.75 K at
+0.816 bar), and the probe's own heating on the code's column gives
++0.89 K, so the cause is that input alone. The pockets in the table
+below are the probe's and are to be measured again with the outer loop
+(#852 part 2); rule C stays, for the cases where a pocket remains. The
+same solve gives 275.3 K at 1 hPa, 203.5 K at 0.1 bar (13.2 K under the
+U.S. Standard Atmosphere), a tropopause at 0.258 bar, 213.1 K, and a
+cold point at 0.103 bar, 203.4 K.
+
 Rule C also moves Titan: without haze heating its RCE sits on the
 adiabat from 0.36 bar to 0.6 hPa (convective there, a radiative layer
 up to 3.0 K over its adiabat from 1.01 to 0.51 bar under it), so its tropopause is at
@@ -529,7 +547,8 @@ up to 3.0 K over its adiabat from 1.01 to 0.51 bar under it), so its tropopause 
 a stratosphere.
 
 **Results** (third probe off 1eae8e90 with the cloud and rule C, the
-heating still Cronin's beam of § 3, `w` = 0.7, the stop of § 6, the
+heating still Cronin's beam of § 3 with no cloud in the sunlight, see
+the correction above, `w` = 0.7, the stop of § 6, the
 cold trap of § 5):
 
 | Planet | Surface (K) | Passes | Tropopause | Cold point | T at 0.01 / 0.001 p_s | CO₂ (bar), skin column → loop | Largest pocket |
