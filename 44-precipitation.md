@@ -32,8 +32,17 @@
 > equator's seasonal swing is a departure (#854); the clamp can
 > evaporate in a dry band-step; the width law's pressure is clamped
 > to the paper's 0.5-30 bar before the ratio to 1 atm (Mars-like and
-> Venus-like rows 0.17 % wider); `H_m` and `k` are marked for
-> recomputation in W3b PR 2 (#798).
+> Venus-like rows 0.17 % wider).
+>
+> Revised 2026-12-01 after W3b PR 2 (#798, the map; #869, the windward
+> rise): `H_m` follows from the formula with sublimation's `L` at 273 K
+> and the engine's `Γ_m` (2.155, 2.727, 2.977, 3.450 and 4.843 km at
+> 273, 280, 283, 288 and 300 K; the earlier "about 2.45 km" took `L_v`
+> and was wrong); `k` is refit on them, 0.570 (was 0.578); the windward
+> rise `h_w` is measured from a local base, the lowest height within
+> 40 km, not from the upwind low within 600 km (section 5); the census
+> asserts the land to sea ratio at equal latitude, with Earth's values
+> derived from GPCP v2.3 (section 11); section 10 is settled.
 
 ## Purpose and method
 
@@ -705,15 +714,19 @@ proposed in a second review and the user adopted on 2026-11-30):
 
 ```text
 W   = (1 + g · h_w) · exp(−h_r / (k · H_m(T_c)))
-h_w = h − (lowest cell upwind within 600 km)      g = 0.56 km⁻¹
-h_r = (highest cell upwind within 600 km) − h      k = 0.578
+h_w = h − (lowest cell within 40 km)               g = 0.56 km⁻¹
+h_r = (highest cell upwind within 600 km) − h      k = 0.570
 ```
 
-"Upwind" is along the band's wind; the window includes the cell
-itself, so `h_w ≥ 0` and `h_r ≥ 0` (`h_r` = 0 when nothing upwind is
-higher).
+"Upwind" is along the band's wind; the window and the disc include
+the cell itself, so `h_w ≥ 0` and `h_r ≥ 0` (`h_r` = 0 when nothing
+upwind is higher). The first draft measured `h_w` from the lowest
+cell upwind within 600 km (user's choice of 2026-11-30); #869
+replaced it with the local base (below).
 
-- **The rise from the upwind low, `1 + g h_w`.** `g` = 0.56 per km is
+- **The rise from the local base, `1 + g h_w`** (#869, settled
+  2026-12-01; the first draft measured it from the lowest cell upwind
+  within 600 km). `g` = 0.56 per km is
   Sauter 2020's 0.056 % m⁻¹, a gradient relative to the precipitation
   at the base (`P = P₀ + γ h`, Eq. 1): the law follows that linear form.
   Daly et al. 2008's 51–75 % km⁻¹ over "3D terrain" is relative to each
@@ -721,7 +734,8 @@ higher).
   is quoted only as a comparison (at 2.5 km the linear form gives 2.40,
   Daly's rates compounded 2.80 to 4.08, derived). On a slope rising
   from the sea `h_w` is the height above sea level, Sauter's `h`; on a
-  plateau the absolute height no longer counts. `Calibration:` only in
+  plateau the absolute height no longer counts: `h_w` is 0 in the
+  interior of a plateau wider than 40 km. `Calibration:` only in
   that it is applied off the regions where it was measured.
 - **The fall behind the crest, `exp(−h_r / (k H_m))`.** It borrows the
   shape of Smith 2020's drying ratio, `DR = 1 − exp(−h / H)` (abstract
@@ -729,7 +743,7 @@ higher).
   after the crossing. It is not Smith's law: `k` converts that remaining
   vapour into a ratio of lee rain to windward rain, absorbing the
   difference in efficiency between the two flanks; it is not a
-  correction to the scale height. With `k` = 0.578 the factor at the
+  correction to the scale height. With `k` = 0.570 (0.578 in the first draft) the factor at the
   Olympics would read as a drying ratio of 0.87, against the measured
   0.43–0.50 on large ranges; with `k` = 1 it reads 0.69 at the crest's
   temperature, and 0.56 with `H_m` at an illustrative 283 K base
@@ -750,11 +764,51 @@ higher).
     with the engine's own `L`, `e_s` and dry `c_p`, gives 4.785 K km⁻¹
     at 288 K, near the column's (no source gives a tolerance). `H_m`
     2.15, 2.70, 2.94, 3.40 and 4.71 km at 273, 280, 283, 288 and 300 K
-    came with an earlier `Γ_m` from a script that is lost; recomputed
-    in W3b PR 2 (#798): the 2.15 km at 273 K does not follow from the
-    formula (about 2.45 km).
+    came with an earlier `Γ_m` from a script that is lost. They follow
+    from the formula with sublimation's `L` at 273 K (the ice curve,
+    as the study's `Γ_m` there) within 0.006 km; the "about 2.45 km"
+    found in PR 1 took `L_v` and was wrong. With the engine's `Γ_m`
+    the values are **2.155, 2.727, 2.977, 3.450 and 4.843 km**
+    (W3b PR 2, #798).
   - *The factor* `k` is a `Calibration:` against data, fitted on the
     Olympics' rain shadow (below), as study 43 fits its coastal reach.
+- **Why the base is local** (#869). Measured from the upwind low
+  within 600 km, a plateau counted as one long slope: on the first
+  generated Earth-like planet the land's mean windward gain was 1.52,
+  its mean rise 922 m and its land wetter than its sea at the same
+  latitude. The sources that measure the enhancement tie it to local
+  relief or slope, not to the height above the sea: PRISM fits the
+  precipitation-elevation slope locally from an effective terrain
+  height above the lowest height within about 40 km, and switches it
+  off where the terrain does not rise above it (Daly et al. 2002; Daly
+  2002's white paper; Daly et al. 2008); on the eastern Andes the
+  rainfall peak's elevation "is controlled by base-level conditions (or
+  minimum elevation)" (Bookhagen & Strecker 2008), and on the Himalaya
+  the rain tracks the relief within a few kilometres (Bookhagen &
+  Burbank 2006); the upslope and linear models put the rain on the
+  slope, with less vapour higher up (Roe 2005; Smith & Barstad 2004;
+  Anders et al. 2006). High plateaus are dry: the Tibetan Plateau gets
+  about 20 mm (northwest) to about 1900 mm (southeast), the Altiplano
+  100 to 400 mm (Ding et al. 2021; Garreaud et al. 2010), the
+  Ethiopian highlands' rain is "almost independent from elevation"
+  (Nyssen et al. 2005), and PRISM's gradient over the central plains
+  is 7 % per kilometre (Daly et al. 2008). This answers Houze 2012's
+  warning against a weight proportional to the height. The lee's
+  shadow and crest keep the 600 km upwind window: the lee is what the
+  air has crossed. PRISM's gating of the slope by the effective height
+  (75 m and 250 m) is not taken: its thresholds are empirical for a
+  2.5 arc-minute grid, and the base alone already removes the
+  plateau's gain.
+- **The 40 km radius** (`BASE_RADIUS`) is a `Calibration:`: Daly et
+  al. 2002's "within about 40 km", which PRISM calls "subjectively
+  chosen" and "might not be transferable" (Daly et al. 2008 use 22, 11
+  and 15 km on an 800 m grid; at 15 km cells those are about one cell,
+  too close to the grid scale, and 40 km is 2.7 cells). *Searched and
+  not found:* a radius independent of the resolution, a threshold at
+  which a range counts as a barrier, and the coast-to-crest distance
+  in Sauter's domain. A long gentle ramp (the eastern Andean flank,
+  150 km) now gets only the gain of its last 40 km, which matches the
+  observed lower or middle slope maximum.
 - **The 600 km window** is a `Calibration:`: Makarieva & Gorshkov's
   inland decay length (section 6), reused here as the radius of the
   upwind search, a use no source makes.
@@ -783,13 +837,17 @@ Each observed ratio is computed the same way in the model:
 
 | Range | Observed | Crest | Base `T` | `T_c` | `H_m(T_c)` | Windward weight |
 | --- | --- | --- | --- | --- | --- | --- |
-| Olympics | 0.133 | 2.43 km | 283 K | 269.2 K | 2.09 km | 1 |
-| Southern Alps | < 0.091 | 2.5 km | 283 K | 268.7 K | 2.06 km | 2.40 |
-| Southern Andes | < 0.050 | 2.0 km | 280 K | 268.2 K | 1.98 km | 1 |
+| Olympics | 0.133 | 2.43 km | 283 K | 269.3 K | 2.11 km | 1 |
+| Southern Alps | < 0.091 | 2.5 km | 283 K | 268.9 K | 2.09 km | 2.40 |
+| Southern Andes | < 0.050 | 2.0 km | 280 K | 268.3 K | 2.00 km | 1 |
 
-The table's `H_m(T_c)`, and the `k` fitted on them below, came with
-the earlier `Γ_m`: recomputed in W3b PR 2 (#798), with the refit of
-`k` on the engine's `H_m`.
+The table is the engine's (W3b PR 2): `T_c` is the base's saturated
+air lifted to the crest up the column's moist adiabat
+(`radiation::column::moist_ascent`, Earth's air at 1 atm), and
+`H_m(T_c)` the engine's scale height there, at the crest's pressure
+(0.752 bar over the Olympics). The first draft had 269.2, 268.7 and
+268.2 K and 2.09, 2.06 and 1.98 km, with its own `Γ_m`; the fit
+below was `k` = 0.578 on those.
 
 The observed ratios: the Olympics', Sequim's 0.4 m over Forks' 3.0 m,
 lee lowland over windward lowland; the Southern Alps', the eastern
@@ -809,22 +867,28 @@ have `h_w` = 0, the lee lowlands `h_r` equal to the crest), though
 the observed maximum lies "approximately 20 km upwind of the divide".
 
 - **The fit.** The Olympics' ratio is a measurement, an equality:
-  `exp(−2.43 / (k · 2.09)) = 0.133` gives **`k` = 0.578**, so
-  `H` = 1.21 km there (derived).
-- **The Southern Alps.** The model gives 0.051 with that `k`, under
-  the bound 0.091: it holds. It holds for any `k ≤ 0.796` (derived).
-  With the eastern plains at an illustrative 0.3 km: 0.066, still
-  under.
-- **The southern Andes.** The model gives 0.175, above the bound
-  0.050: **it does not hold**. It would need `k ≤ 0.337` (derived),
-  below the Olympics' 0.578. With the Argentine lee at an illustrative
-  0.5 km the model gives 0.270, further off.
-- **The user's choice of 2026-11-30:** `k` = 0.578, fitted on the only
+  `exp(−2.43 / (k · 2.112)) = 0.133` gives, on the engine's `H_m`,
+  **`k` = 0.570** (fitted 0.5704), so `k H_m` = 1.20 km there (the
+  first draft's 0.578 on 2.09 km gave 1.21 by its rounding; the reach
+  the fit sets does not depend on `H_m`). The first draft's value was
+  `k` = 0.578.
+- **The Southern Alps.** The model gives 0.051 with that `k`
+  (`exp(−2.5 / (0.570 · 2.09)) / 2.40`), under the bound 0.091: it
+  holds. It holds for any `k ≤ 0.787` (derived; 0.796 in the first
+  draft). With the eastern plains at an illustrative 0.3 km: 0.066,
+  still under.
+- **The southern Andes.** The model gives 0.173 (0.175 in the first
+  draft), above the bound 0.050: **it does not hold**. It would need
+  `k ≤ 0.333` (derived; 0.337 in the first draft), below the
+  Olympics' 0.570. With the Argentine lee at an illustrative 0.5 km
+  the model gives 0.269, further off.
+- **The user's choice of 2026-11-30:** `k` = 0.578 (0.570 on the
+  engine's `H_m`), fitted on the only
   measured equality (the Olympics), the Andes' failed bound kept as a
-  departure and checked in the tier-3 census; `k` = 0.337 (every bound
+  departure (the census asserts the ratios of section 11, not it); `k` = 0.337 (every bound
   held, the Olympics' lee about four times too dry) was set aside.
-- **No single `k` satisfies the three**: the Olympics fix `k` = 0.578,
-  the Andes need `k ≤` 0.337. The fit removes the Olympics' and the
+- **No single `k` satisfies the three**: the Olympics fix `k` = 0.578
+  (0.570 on the engine's `H_m`), the Andes need `k ≤` 0.337 (0.333). The fit removes the Olympics' and the
   Southern Alps' mismatch (the uncalibrated `k` = 1 gave 0.313 and
   0.124 against them, with `H_m` at the crest's temperature), not the Andes': the southern Andes' lee is
   3.5 times too wet (derived, 0.175 against 0.050), with a 2.0 km crest
@@ -904,9 +968,10 @@ values per latitude band, so the ratios are of means over different
 latitude mixes.
 
 The use (decision 5): a check of the generated Earth-like worlds, not
-a fit. It is a tier-3 census (it needs a world); what
-counts as passing is not set by any source and goes to the plan, for
-the user.
+a fit. It is a tier-3 census (it needs a world). What counts as
+passing was settled in W3b PR 2 (section 11): the land to sea ratio
+at equal latitude under 1, globally and between 40° S and 40° N; the
+raw ratios are printed beside Adler et al.'s, not asserted.
 
 **Evaporation over land** (user's choice of 2026-11-30, O1): the
 Penman form of section 1, as over the sea, a departure, checked (not
@@ -978,11 +1043,13 @@ put to the user as open items of the first draft):**
 - **O10.** Withdrawn: `τ` = 1000 s, for the same reason.
 - **O11.** One continuous orographic weight on every cell (section 5):
   `W = (1 + g h_w) exp(−h_r / (k H_m(T_c)))`, `h_w` the height above
-  the lowest cell upwind within 600 km, `h_r` the highest cell upwind
+  the lowest cell within 40 km (#869), `h_r` the highest cell upwind
   within 600 km above the cell; `g` = 0.56 km⁻¹ (Sauter 2020's linear
   gradient; Daly et al. 2008's exponential rates only a comparison),
-  `k` = 0.578 fitted on the Olympics (refit in W3b PR 2 on the
-  engine's `H_m`); renormalised so that the band
+  `k` = 0.570 fitted on the Olympics (0.578 on the first draft's
+  `H_m`; refit in W3b PR 2 on the engine's); `h_w` the height above
+  the lowest cell within 40 km (#869; the first draft took the lowest
+  cell upwind within 600 km); renormalised so that the band
   keeps the engine's `P`. The lee factor borrows the shape of Smith
   2020's drying ratio; `k` makes it a ratio of lee to windward rain
   (it would read as a drying ratio of 0.87, against the measured
@@ -1011,9 +1078,10 @@ engine's `F` and needs no diffusion coefficient of its own
 et al. 2009; refit in the engine's own model as an available share of
 0.500); `σ_x = 0.3` and its 30°
 anchor; `h_T = 1.06 h`; the windward gradient `g` = 0.56 km⁻¹ (off
-the regions measured); the lee factor `k` = 0.578 (fitted on the
-Olympics' shadow; the southern Andes' bound fails; refit in W3b PR 2
-on the engine's `H_m`); the 600 km decay
+the regions measured); the lee factor `k` = 0.570 (fitted on the
+Olympics' shadow on the engine's `H_m`, 0.578 on the first draft's;
+the southern Andes' bound fails); the 40 km base of the windward rise
+(#869); the 600 km decay
 (weak), reused as the 600 km window of the orographic weight (a
 second calibration of the same number). RH 80 % is a model
 assumption of the sources, not a fit.
@@ -1089,21 +1157,20 @@ relies on:
 - *Constants.* `science::water`'s IAPWS curves and latent heat (for
   `q*`, `α`, `L`); `radiation::column`'s moist adiabat (for `H_m`).
 
-## 10. Left to the plan
+## 10. Left to the plan (settled by W3b PR 2, 2026-12-01)
 
-The names, units and codes of the published fields (decision 1),
-and the bump of `ENGINE_VERSION` and of the format; which of
-`E`, `P`, `P − E` is stored and which derived; the numerical
-derivative of `F_q` at the band edges (analytic in the modes or by
-differences); the refit of `A_E` on 80 W m⁻² in the model that runs (its
-profile and seasons, as #796 refit `D_E`); the tier-2 prints and
-assertions (the reference Earth's `η`, `A`, the surface shortwave share
-against 0.235, the energy-flux equator by step against Donohoe et al.'s
-5.3°S–7.2°N, `x₀` as the exact global argmax of `T̄`); the tier-3
-census against Adler et al.'s ratios (what counts as passing is for
-the user); the interpolation of the band values on the map (study 43's
-scheme); the world's wind direction from `Φ_w` per cell; the reader's
-page and the update of `rain-shadows.md`.
+All settled. PR 1 (#858) settled the names, units and codes of the
+published fields, the bump of `ENGINE_VERSION`, which of `E`, `P`,
+`P − E` is stored (`P` is derived), the numerical derivative of `F_q`
+at the band edges, the refit of `A_E` on 80 W m⁻² in the model that
+runs and the tier-2 prints. PR 2 settled the interpolation of the band
+values on the map (study 43's scheme), the world's wind direction from
+`Φ_w` per cell, the weights of the decay and of the relief (with the
+local base of #869), the stored fields (mean, wettest and driest step),
+the refit of `k` on the engine's `H_m` (0.570), and the tier-3 census
+and what counts as passing (section 11). The energy-flux equator by
+step against Donohoe et al.'s 5.3°S–7.2°N stays a departure of the
+transport: issue #854.
 
 What `world` must not do: publish or use a per-cell `E` or `P − E`.
 The engine's `E` and `P − E` are band values; land evaporates as its
@@ -1112,6 +1179,115 @@ per-cell `P − E` would be negative inland, which is not a water budget
 of the cell. `world` publishes `P` per cell only. Note also that `E`
 jumps to 0 where `e_s` reaches `p_s` (O6): a band or step that crosses
 it is discontinuous by design.
+
+## 11. The census at equal latitude (W3b PR 2, #869)
+
+The raw land to sea ratio mixes the model with the geography: a
+planet whose land lies in the wet latitudes passes or fails for that
+reason alone (the first generated planet's raw ratio was 1.165, 1.186
+with no weight at all). The census asserts instead the ratio **at
+equal latitude**: per band with both land and sea, the land mean over
+the sea mean, weighted by the band's land area, globally and between
+40° S and 40° N. Criterion B of the user: both under 1. The raw ratios
+are printed beside Adler et al.'s (0.779 and 0.937), not asserted. No
+source sets a tolerance.
+
+**Earth's values, derived here** from GPCP v2.3 (monthly long-term
+mean 1991–2020, 2.5°, NOAA PSL `precip.mon.ltm.1991-2020.nc`) and the
+land share of each 2.5° cell from the NOAA OISST 0.25° land mask
+(`lsmask.oisst.nc`). With this mask the global land share is 0.286,
+land 2.16 and ocean 2.90 mm a day, near Adler et al. "Equal latitude"
+is the land mean over the ocean mean sampled at the land's own
+latitudes: per 2.5° row, the ocean row mean weighted by the row's land
+area; rows without ocean are excluded.
+
+| Band | Land/ocean, plain | Land/ocean, equal latitude |
+| --- | --- | --- |
+| 90° S–90° N | 0.745 | 0.783 |
+| 60° S–60° N | — | 0.803 |
+| 40° S–40° N | 0.893 | 0.916 |
+| 30° S–30° N | 0.989 | 1.038 |
+| 25° S–25° N | 1.049 | 1.090 |
+
+Per 10° band, plain: 0.66 at 40–30° S, 0.84 at 30–20° S, 1.39 at
+20–10° S, 1.57 at 10–0° S, 0.90 at 0–10° N, 0.75 at 10–20° N, 0.81 at
+20–30° N, 0.49 at 30–40° N, 0.47 at 40–50° N and 0.60 at 50–60° N.
+Published, for comparison: Adler et al. 2012, Table 1, 25° S–25° N,
+1998–2007 (GPCP): land 3.28, ocean 3.13 (1.048); Table 2, global: 2.12
+and 2.87 (0.739); Adler, Gu & Wang 2018 (2017 review), global
+1979–2016: 2.24 and 2.90 (0.772). No published per-band table was
+found; Adler et al. 2017 (Surv. Geophys.) shows zonal profiles in
+figures only. Criterion B agrees with Earth poleward of about 30°; in
+the deep tropics Earth's land gets more than its ocean (1.04 to 1.09
+within 30°), where the census does not ask for it. Earth's ratio also
+embeds its continents' sizes, coasts, deserts and monsoons.
+
+**The census result** (W3b PR 2, 15 km, MGS 20230 b, the only reference
+with a water cycle, with the windward rise from the local base):
+
+| Ratio | Planet | Reference |
+| --- | --- | --- |
+| Equal latitude, global | 0.802 | Earth 0.783 |
+| Equal latitude, 40° S–40° N | 0.805 | Earth 0.916 |
+| Raw, global | 0.964 | Adler 0.779 |
+| Raw, 40° S–40° N | 0.841 | Adler 0.937 |
+
+Nothing was tuned to pass. With the rise from the upwind low within
+600 km, the diagnostic of the same planet gave a raw global ratio of
+1.149 (decay and relief together; the decay alone 0.829, the relief
+alone 1.647, the band rain alone 1.186), the land's mean windward gain
+1.52 and mean rise 922 m.
+
+**The script** (`gpcp_zonal.py`; arguments: the GPCP file, then the
+land mask file; needs `numpy` and `netCDF4`), kept here so that it
+survives:
+
+```python
+import sys, numpy as np, netCDF4 as nc
+P = nc.Dataset(sys.argv[1]); M = nc.Dataset(sys.argv[2])
+pr = P['precip'][:].astype(float).filled(np.nan) if np.ma.isMA(P['precip'][:]) else P['precip'][:].astype(float)
+lat = P['lat'][:]; lon = P['lon'][:]
+print('precip shape', pr.shape, 'lat', lat[0], lat[-1], 'lon', lon[0], lon[-1], 'units', getattr(P['precip'],'units',''))
+ann = np.nanmean(pr, axis=0)
+mk = M['lsmask'][0].astype(float); mlat = M['lat'][:]; mlon = M['lon'][:]
+print('mask', mk.shape, mlat[0], mlat[-1], mlon[0], mlon[-1], 'mean', mk.mean())
+# land fraction per 2.5 deg cell: mask 1=ocean 0=land
+land = np.zeros_like(ann)
+for i,la in enumerate(lat):
+    si = np.where(np.abs(mlat-la) < 1.25)[0]
+    for j,lo in enumerate(lon):
+        d = (mlon - lo + 180) % 360 - 180
+        sj = np.where(np.abs(d) < 1.25)[0]
+        land[i,j] = 1 - mk[np.ix_(si,sj)].mean()
+w = np.cos(np.deg2rad(lat))[:,None]*np.ones_like(ann)
+def stats(lo,hi):
+    s = (lat>=lo)&(lat<=hi)
+    a = ann[s]; f = land[s]; ww = w[s]
+    L = np.nansum(a*f*ww)/np.nansum(f*ww); O = np.nansum(a*(1-f)*ww)/np.nansum((1-f)*ww)
+    T = np.nansum(a*ww)/np.nansum(ww)
+    return T,L,O,L/O, np.nansum(f*ww)/np.nansum(ww)
+print('global land frac check', stats(-90,90))
+print('band  all  land  ocean  land/ocean  landfrac')
+for b in [(-90,90),(-40,40),(-25,25),(-30,30)]:
+    print(b, ' '.join(f'{x:.3f}' for x in stats(*b)))
+for lo in range(-90,90,10):
+    print(f'{lo:4d}..{lo+10:4d}', ' '.join(f'{x:.3f}' for x in stats(lo+0.01,lo+9.99)))
+# equal-latitude ratio: land mean / ocean zonal mean sampled at land's latitudes (per 2.5 deg row)
+def eqlat(lo,hi, exclude_no_ocean=True):
+    num=den=0.0; numl=0.0
+    for i,la in enumerate(lat):
+        if not (lo<=la<=hi): continue
+        f=land[i]; a=ann[i]; ww=np.cos(np.deg2rad(la))
+        lw=np.nansum(f)*ww; ow=np.nansum(1-f)
+        if lw==0: continue
+        if ow < 1e-6:
+            if exclude_no_ocean: continue
+        Lrow=np.nansum(a*f)/np.nansum(f); Orow=np.nansum(a*(1-f))/ow
+        num+=Lrow*lw; den+=Orow*lw
+    return num/den
+for b in [(-90,90),(-60,60),(-40,40),(-30,30),(-25,25)]:
+    print('equal-latitude land/ocean', b, f'{eqlat(*b):.3f}')
+```
 
 ## Sources
 
@@ -1306,3 +1482,43 @@ parts named), *abstract* (abstract or snippet only).
     "Saturation-adiabatic lapse rate" and "moist static energy". The
     closed form of `Γ_m` (section 5), and `h` with the latent heat of
     vaporisation (section 4).
+
+Added 2026-12-01 (W3b PR 2, #869). Read levels as in the study's
+notes: reached unless stated.
+
+- Daly, C., Gibson, W. P., Taylor, G. H., Johnson, G. L. & Pasteris, P.
+  2002, "A knowledge-based approach to the statistical mapping of
+  climate", *Clim. Res.* 22, 99–113. The effective terrain height above
+  the lowest height within about 40 km.
+- Daly, C. 2002 (written 1998), "Variable influence of terrain on
+  precipitation patterns: delineation and use of effective terrain
+  height in PRISM", Oregon State University white paper.
+- Bookhagen, B. & Strecker, M. R. 2008, "Orographic barriers,
+  high-resolution TRMM rainfall, and relief variations along the
+  eastern Andes", *Geophys. Res. Lett.* 35, L06403,
+  doi:10.1029/2007GL032011.
+- Bookhagen, B. & Burbank, D. W. 2006, "Topography, relief, and
+  TRMM-derived rainfall variations along the Himalaya", *Geophys. Res.
+  Lett.* 33, L08405, doi:10.1029/2006GL026037.
+- Anders, A. M., Roe, G. H., Hallet, B., Montgomery, D. R., Finnegan,
+  N. J. & Putkonen, J. 2006, "Spatial patterns of precipitation and
+  topography in the Himalaya", *GSA Special Paper* 398, 39–53,
+  doi:10.1130/2006.2398(03).
+- Ding, Z. et al. 2021, "Annual and seasonal precipitation and their
+  extremes over the Tibetan Plateau and its surroundings in
+  1963–2015", *Atmosphere* 12, 620.
+- Garreaud, R. D., Molina, A. & Farias, M. 2010, "Andean uplift, ocean
+  cooling and Atacama hyperaridity: a climate modeling perspective",
+  *Earth Planet. Sci. Lett.* 292, 39–50.
+- Nyssen, J. et al. 2005, "Rainfall erosivity and variability in the
+  Northern Ethiopian Highlands", *J. Hydrol.* 311, 172–187.
+- Adler, R. F., Gu, G. & Huffman, G. J. 2012, "Estimating
+  climatological bias errors for the Global Precipitation Climatology
+  Project (GPCP)", *J. Appl. Meteor. Climatol.* 51, 84–99,
+  doi:10.1175/JAMC-D-11-052.1 (Tables 1–2).
+- Adler, R., Gu, G. & Wang, J.-J. 2018, "Review of Global Precipitation
+  for 2017", University of Maryland note, Table 1.
+- Data: GPCP v2.3 monthly long-term mean 1991–2020 and the NOAA OISST
+  v2 0.25° land mask, NOAA PSL (downloads.psl.noaa.gov).
+- Not reached: Alpert 1986, Frei & Schär 1998, Schaefer et al.
+  2013/2015 (through Sauter), Adler et al. 2017 (Surv. Geophys.).
