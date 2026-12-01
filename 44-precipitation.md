@@ -745,7 +745,7 @@ replaced it with the local base (below).
   difference in efficiency between the two flanks; it is not a
   correction to the scale height. With `k` = 0.570 (0.578 in the first draft) the factor at the
   Olympics would read as a drying ratio of 0.87, against the measured
-  0.43–0.50 on large ranges; with `k` = 1 it reads 0.69 at the crest's
+  0.43–0.50 on large ranges; with `k` = 1 it reads 0.68 at the crest's
   temperature, and 0.56 with `H_m` at an illustrative 283 K base
   (derived, `precip_check.py` § 13).
   - *The range crossed and its height* (O13, O14): the highest cell
@@ -807,8 +807,9 @@ replaced it with the local base (below).
   not found:* a radius independent of the resolution, a threshold at
   which a range counts as a barrier, and the coast-to-crest distance
   in Sauter's domain. A long gentle ramp (the eastern Andean flank,
-  150 km) now gets only the gain of its last 40 km, which matches the
-  observed lower or middle slope maximum.
+  150 km) is a departure: every cell more than 40 km up gets the same
+  rise (the slope times 40 km), a flat gain, not the lower or middle
+  slope maximum observed.
 - **The 600 km window** is a `Calibration:`: Makarieva & Gorshkov's
   inland decay length (section 6), reused here as the radius of the
   upwind search, a use no source makes.
@@ -817,7 +818,7 @@ replaced it with the local base (below).
   a lee weight elsewhere, and O15's rules for cells in both cases)
   turned a plateau into a checkerboard: on noisy 15 km relief the sign
   of the micro-slope flips from cell to cell, and a cell at 4.5 km got
-  3.5 while its neighbour got at most 1. The upwind minimum and maximum
+  3.5 while its neighbour got at most 1. The local minimum and the upwind maximum
   vary continuously with the relief. Behind a higher range the lee
   factor dominates (a Tibet-like plateau behind a 3.5 km higher range
   gets `exp(−3.5 / 1.2)` ≈ 0.05, derived with the Olympics' `H` of
@@ -889,9 +890,9 @@ the observed maximum lies "approximately 20 km upwind of the divide".
   held, the Olympics' lee about four times too dry) was set aside.
 - **No single `k` satisfies the three**: the Olympics fix `k` = 0.578
   (0.570 on the engine's `H_m`), the Andes need `k ≤` 0.337 (0.333). The fit removes the Olympics' and the
-  Southern Alps' mismatch (the uncalibrated `k` = 1 gave 0.313 and
-  0.124 against them, with `H_m` at the crest's temperature), not the Andes': the southern Andes' lee is
-  3.5 times too wet (derived, 0.175 against 0.050), with a 2.0 km crest
+  Southern Alps' mismatch (the uncalibrated `k` = 1 gave 0.316 and
+  0.126 against them, with `H_m` at the crest's temperature), not the Andes': the southern Andes' lee is
+  3.5 times too wet (derived, 0.173 against 0.050), with a 2.0 km crest
   that is lower than the other two, while its shadow is the deepest.
   The width of the range, the wind's strength and its constancy
   (Smith & Evans: "Sixty percent of the time the wind direction fell
@@ -912,8 +913,9 @@ the observed maximum lies "approximately 20 km upwind of the divide".
   rain.
 - No spillover: the rain falls off past the crest by the upwind
   maximum alone, with no explicit lee-slope maximum.
-- An isolated high plateau rising straight from the sea, with nothing
-  higher upwind, stays wet across its whole width.
+- An isolated high plateau rising straight from the sea gets the
+  windward gain only within 40 km of its edge (the local base), and
+  none in its interior.
 - The 600 km window is the inland decay's length, reused (a
   calibration).
 - One wind direction per belt, no storms, no seasons of the wind; the
@@ -1043,12 +1045,11 @@ put to the user as open items of the first draft):**
 - **O10.** Withdrawn: `τ` = 1000 s, for the same reason.
 - **O11.** One continuous orographic weight on every cell (section 5):
   `W = (1 + g h_w) exp(−h_r / (k H_m(T_c)))`, `h_w` the height above
-  the lowest cell within 40 km (#869), `h_r` the highest cell upwind
+  the lowest cell within 40 km, `h_r` the highest cell upwind
   within 600 km above the cell; `g` = 0.56 km⁻¹ (Sauter 2020's linear
   gradient; Daly et al. 2008's exponential rates only a comparison),
   `k` = 0.570 fitted on the Olympics (0.578 on the first draft's
-  `H_m`; refit in W3b PR 2 on the engine's); `h_w` the height above
-  the lowest cell within 40 km (#869; the first draft took the lowest
+  `H_m`; refit in W3b PR 2 on the engine's); `h_w` taken from the local base (#869; the first draft took the lowest
   cell upwind within 600 km); renormalised so that the band
   keeps the engine's `P`. The lee factor borrows the shape of Smith
   2020's drying ratio; `k` makes it a ratio of lee to windward rain
@@ -1214,7 +1215,7 @@ Per 10° band, plain: 0.66 at 40–30° S, 0.84 at 30–20° S, 1.39 at
 20–30° N, 0.49 at 30–40° N, 0.47 at 40–50° N and 0.60 at 50–60° N.
 Published, for comparison: Adler et al. 2012, Table 1, 25° S–25° N,
 1998–2007 (GPCP): land 3.28, ocean 3.13 (1.048); Table 2, global: 2.12
-and 2.87 (0.739); Adler, Gu & Wang 2018 (2017 review), global
+and 2.87 (0.739); Adler et al. 2018 (Atmosphere 9, 138), Table 7, global
 1979–2016: 2.24 and 2.90 (0.772). No published per-band table was
 found; Adler et al. 2017 (Surv. Geophys.) shows zonal profiles in
 figures only. Criterion B agrees with Earth poleward of about 30°; in
@@ -1516,8 +1517,6 @@ notes: reached unless stated.
   climatological bias errors for the Global Precipitation Climatology
   Project (GPCP)", *J. Appl. Meteor. Climatol.* 51, 84–99,
   doi:10.1175/JAMC-D-11-052.1 (Tables 1–2).
-- Adler, R., Gu, G. & Wang, J.-J. 2018, "Review of Global Precipitation
-  for 2017", University of Maryland note, Table 1.
 - Data: GPCP v2.3 monthly long-term mean 1991–2020 and the NOAA OISST
   v2 0.25° land mask, NOAA PSL (downloads.psl.noaa.gov).
 - Not reached: Alpert 1986, Frei & Schär 1998, Schaefer et al.
