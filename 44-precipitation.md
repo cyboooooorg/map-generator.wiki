@@ -19,6 +19,21 @@
 > the options set aside). After mapgen1's two reviews and a second
 > search on orographic rain, the user chose the orographic law (O11,
 > one continuous weight, O13, O14; O15 superseded) the same day.
+>
+> Revised 2026-12-01 after the implementation (#858, #856): the moist
+> lapse rate `Γ_m` is the engine's column's (5.889, 5.629, 5.285, 4.750
+> and 3.724 K km⁻¹ at 273, 280, 283, 288 and 300 K, for 5.92, 5.69,
+> 5.35, 4.82 and 3.83 from a lost script); the available share is
+> 0.500, refit in the model that runs (was 0.510); `x₀` is the exact
+> global maximum of `T̄`, the north winning a tie; `h` takes `L_v` at
+> all temperatures, and the Earth check's 66.4° and 76.5° rows are the
+> engine's (were 0.63, −1.16, 1.80 and 0.38, −0.85, 1.22); `η` at 2 and
+> 10 bar on the engine's air beside the study's; the energy-flux
+> equator's seasonal swing is a departure (#854); the clamp can
+> evaporate in a dry band-step; the width law's pressure is clamped
+> to the paper's 0.5-30 bar before the ratio to 1 atm (Mars-like and
+> Venus-like rows 0.17 % wider); `H_m` and `k` are marked for
+> recomputation in W3b PR 2 (#798).
 
 ## Purpose and method
 
@@ -160,8 +175,14 @@ L P_global ≤ L P_max = (1 − a) S_sfc       (O'Gorman & Schneider Eq. 6)
   | --- | --- | --- | --- | --- | --- |
   | 0.5 bar | 0.385 | 0.640 | 0.771 | 0.866 | 0.914 |
   | 1.013 bar | 0.236 | 0.466 | 0.623 | 0.759 | 0.837 |
-  | 2 bar | 0.135 | 0.307 | 0.455 | 0.613 | 0.720 |
-  | 10 bar | 0.030 | 0.081 | 0.143 | 0.239 | 0.338 |
+  | 2 bar | 0.135 | 0.307 | 0.455 (engine 0.45445) | 0.613 | 0.720 |
+  | 10 bar | 0.030 | 0.081 | 0.143 (engine 0.14250) | 0.239 | 0.338 |
+
+  The table's values are the study's air, with argon (`M` =
+  28.97 g mol⁻¹, `c_p` ≈ 1004 J kg⁻¹ K⁻¹: 0.45512 and 0.14283 at 288 K
+  and 2 and 10 bar). The engine reads its dry air (`EARTH_DRY_AIR`),
+  which gives 0.45445 and 0.14250 there, half a unit of the last digit
+  apart: a convention of the air, not of the law.
 
 - Its slope at a fixed `A`: 2.9 % K⁻¹ at 280 K, 2.1 % K⁻¹ at 288 K,
   1.2 % K⁻¹ at 300 K (derived), inside the 1.4–3.4 % K⁻¹ of climate
@@ -176,9 +197,13 @@ L P_global ≤ L P_max = (1 − a) S_sfc       (O'Gorman & Schneider Eq. 6)
   in proportion to the annual absorbed sunlight (NCC81's
   `S₂ = −0.477`, the step co-albedo 0.720 and 0.473 at `x_s = 0.893`,
   study 42 § 4; 239.6 W m⁻² globally): sunlight-weighted `⟨η⟩` = 0.655,
-  **122.1 W m⁻², the one taken** (all derived; the engine refits it in
+  **122.1 W m⁻², the one taken** (all derived). The engine refits it in
   the model that runs, with its own profile and seasons, as #796 refit
-  `D_E`). Against O'Gorman & Schneider's 197 W m⁻²
+  `D_E`: the share of the absorbed sunlight available at the surface,
+  `A / (Q Ĥ a)`, is **0.500** there (the fit gives 0.499946, kept to
+  three decimals; 80.009 W m⁻² on Earth's seasonal profile), where
+  122.1 over 239.6, 0.510, gives 81.6 W m⁻² and not 80. Against
+  O'Gorman & Schneider's 197 W m⁻²
   for a GCM whose global mean is 4.3 mm/day, not Earth's.
 - The cap does not bind on Earth as long as the engine's surface share
   of the light is at least 80 / 340.25 = 0.235 (derived); the plan's
@@ -188,7 +213,8 @@ L P_global ≤ L P_max = (1 − a) S_sfc       (O'Gorman & Schneider Eq. 6)
 
 - *Pressure.* At a fixed temperature, `η` falls with `p_s` (more air
   per unit of vapour: larger `β₀`), so a thick atmosphere evaporates
-  less of the same energy: 0.143 at 10 bar and 288 K. This is the
+  less of the same energy: 0.143 at 10 bar and 288 K (0.14250 on the
+  engine's air). This is the
   definition's dependence; whether the other terms (`R_s`, and `κ` through
   `ρ C_H u`) scale with `p_s` "is not in any source read" (second
   pass). No GCM with precipitation against surface pressure was found
@@ -209,7 +235,8 @@ L P_global ≤ L P_max = (1 − a) S_sfc       (O'Gorman & Schneider Eq. 6)
   surface shortwave share, not the downward longwave). Scaling `A` with
   the absorbed sunlight is the calibration of decision 2 for that
   reason; it keeps Earth's ratio of surface available energy to
-  absorbed sunlight, 0.510 (derived, 122.1 over 239.6), for every
+  absorbed sunlight, 0.500 (refit in the model that runs; 0.510,
+  122.1 over 239.6, on Earth's observed annual profile), for every
   planet.
 
 ## 2. The zonal pattern and P − E
@@ -271,7 +298,8 @@ The user's choices of 2026-11-30 complete it:
   temperature the engine's flux diffuses: both columns share `D`, so
   `f_L F_L + f_W F_W = −2π a² D (1 − x²) dT̄/dx`.
 - *The seasons* (O3): the Hadley share is centred on the energy-flux
-  equator `x₀(t)`, the argmax of `T̄` at the step (section 4),
+  equator `x₀(t)`, the exact global argmax of `T̄` on `[−1, 1]` at the
+  step (section 4),
   `w = exp(−(x − x₀)² / σ_x²)`, and `h_T = 1.06 h(x₀)`. In the annual
   mean of a symmetric planet `x₀ = 0`, Siler's form.
 - *No negative rain* (O5): where `E − P` would exceed `E`, the band's
@@ -281,7 +309,9 @@ The user's choices of 2026-11-30 complete it:
   global balance `⟨E⟩ = ⟨P⟩` still holds (raising `E` and `P` by the
   same amount in one band adds as much to both means). The raised `E`
   exceeds what the Penman share of section 1 allows from the band's
-  energy: a departure.
+  energy: a departure. It also acts where nothing may evaporate (polar
+  night, `A` = 0, or past boiling, `e_s ≥ p_s`): there `E` is raised
+  from 0.
 
 ### How D relates to #796's D: one code path, no new number
 
@@ -356,16 +386,30 @@ at the equator and a subtropical minimum of 1.56):
 | 28.2° | 3.25 | 0.87 | 2.38 |
 | 39.7° | 2.48 | −0.22 | 2.71 |
 | 48.6° | 1.84 | −0.79 | 2.63 |
-| 66.4° | 0.63 | −1.16 | 1.80 |
-| 76.5° | 0.38 | −0.85 | 1.22 |
+| 66.4° | 0.62 | −1.22 | 1.84 |
+| 76.5° | 0.37 | −0.87 | 1.24 |
+
+The script is lost; the engine reproduces the table, with `E`
+converted to mm/day at one `L(288 K)` as the study did, within
+0.017 mm/day, except in the two bands below the triple point, given
+here as the engine gives them: `E` 0.623, `E − P` −1.218 and `P`
+1.841 at 66.4°, `E` 0.373 and `P` 1.240 at 76.5° (`E − P` there is
+their difference). The engine's `h` takes `L_v` at all temperatures,
+so that `h` grows with `T` (section 4). Sublimation's latent heat in
+`h` matched the earlier rows (within 0.014: −1.163 and 1.786 at
+66.4°), so the lost script likely took it, but it makes `h` fall at
+the triple point. The engine stores `E` as a mass flux at the local
+latent heat, sublimation's over ice, so its `E` in water depth is
+14 % and 15 % below the table at 66.4° and 76.5°.
 
 The structure is Earth's: a wet equator (the ITCZ), a dry subtropical
 band where `E > P`, a wet storm track. `E − P` changes sign near 9.6°
 and 37.7° (band edges; `E − P` does not depend on `A`); the
 subtropical minimum of `P` is near 18–21°, the storm-track maximum
-near 40°; no band has `P < 0` before the clamp (smallest `P` 1.22
+near 40°; no band has `P < 0` before the clamp (smallest `P` 1.24
 mm/day, at 76.5°), so O5's clamp does not act; the global
-means of `E` and `P` are 80.00 W m⁻²
+means of `E` and `P` are 80.00 W m⁻² with the study's air (with
+argon) and 79.945 W m⁻² on the engine's, whose `η` is 0.2 % lower,
 and `E − P` integrates to zero. `F` peaks at 3.97 PW at 42.3°. At 15°N
 the latent flux is −0.58 PW (eddies +0.70, the Hadley branch −1.28,
 equatorward); at 45°N it is +1.93 PW, all eddies (`w` = 0.0039). The
@@ -445,8 +489,8 @@ engine):
 | Case | Factor, unclamped | Clamped | `Φ_w` | `σ_x` | Set aside, in `φ` |
 | --- | --- | --- | --- | --- | --- |
 | Earth | 1.000 | 1.000 | 30.0° | 0.300 | 0.300 |
-| Mars-like¹ | 2.164 | 1.216 | 36.5° | 0.357 | 0.365 |
-| Venus-like² | 4.398 | 1.814 | 54.4° | 0.488 | 0.544 |
+| Mars-like¹ | 2.164 | 1.218 | 36.5° | 0.357 | 0.365 |
+| Venus-like² | 4.398 | 1.817 | 54.5° | 0.489 | 0.545 |
 | Earth, Ω/4 | 1.840 | 1.840 | 55.2° | 0.493 | 0.552 |
 | Earth, Ω/16 | 3.387 | 3.387 | 101.6°, capped 90° | 0.600 | 1.016 |
 | Earth, 2Ω | 0.737 | 1.000 | 30.0° | 0.300 | 0.300 |
@@ -456,7 +500,8 @@ engine):
 ² 92 bar, a 243 d rotation, 3° of obliquity, a 225 d year.
 
 Three things the table shows. The clamps decide the Mars-like and
-Venus-like cases (pressure to 0.5 and 30, Venus's rotation to 1/16,
+Venus-like cases (pressure to 0.5 and 30 bar, the paper's tested range,
+then divided by 1 atm; Venus's rotation to 1/16,
 its 3° obliquity to 10°). A planet faster than Earth gets Earth's
 width (the sweep stops at Earth's rotation), a departure. And at 1/16
 of Earth's rotation the fit gives an edge past the pole: Guendelman &
@@ -492,11 +537,11 @@ Schneider, after Donohoe et al. 2013); at slow rotation, the predictors
 for `Ω_E/8` and slower "the ITCZ ... lies at ~60 degrees" while the
 cell reaches 75–80°.
 
-**A check for the plan** (not fitted on): Earth's observed zonal ITCZ
-"varies from 5.3 S in the boreal winter to 7.2 N in the boreal summer"
-(Donohoe et al. 2013, abstract only). The reference Earth's
-energy-flux equator by season step against that range is a tier-2
-print of the plan, not a value of this study.
+**A check, and a departure** (not fitted on): Earth's observed zonal
+ITCZ "varies from 5.3 S in the boreal winter to 7.2 N in the boreal
+summer" (Donohoe et al. 2013, abstract only). On symmetric Earth
+inputs the engine's energy-flux equator swings to about ±9.9° through
+the year, too far: a departure of the transport (issue #854).
 
 **What the excursion depends on.** The heat capacity: with a 50 m slab
 "the maximum precipitation remains within 3 degrees of the equator
@@ -517,12 +562,38 @@ follows the energy-flux equator: `w = exp(−(x − x₀)² / σ_x²)`,
 keeps Siler's at `x₀ = 0`.
 
 `x₀(t)` is the latitude of the warmest band-mean temperature, the
-argmax of `T̄` at the step: `F = −2π a² D (1 − x²) dT̄/dx` vanishes
-there, and it is the zero of `F` from which the flux runs both ways
+global argmax of `T̄` on `[−1, 1]` at the step:
+`F = −2π a² D (1 − x²) dT̄/dx` vanishes there, and it is the zero of
+`F` from which the flux runs both ways
 (`F` also vanishes at the poles and at every other extremum of `T̄`,
 for example a second maximum at the summer pole at high obliquity).
 Since `h` grows with `T` at a fixed RH and `p_s`, `h(x) ≤ h(x₀) < h_T`
 everywhere, so `g_ms > 0` by construction.
+
+The maximum is exact, not a band's: `T̄ = Σ aₙ Pₙ(x)` is a polynomial
+in `x` (the step's Legendre modes), so its global maximum is the
+warmest of the two poles and of every real root of `dT̄/dx` in
+`[−1, 1]`. The roots are found without the band edges (the roots of
+the next derivative split `[−1, 1]` into pieces where the polynomial
+is monotone, each bisected for its root, from the highest derivative
+down), and `T̄(x₀)` is read from the modes at `x₀` itself, so no band
+edge is warmer than `x₀`. A tie goes to the north (a flat `T̄`: the
+north pole), the engine's choice where no source speaks. Where
+`T̄(x₀)` is past boiling (`e_s ≥ p_s`), `h_T` is read at the boiling
+point of `p_s`, the limit of `1.06 h(x₀)`.
+
+**Which latent heat in `h`.** `h = c_p T + L_v RH q*` takes the latent
+heat of vaporisation over ice as over liquid, the usual definition
+(AMS Glossary of Meteorology, "moist static energy"); below the triple
+point `L_v` is the liquid curve's latent heat read past its end. With
+sublimation's below the triple point, `h` would drop by
+`(L_s − L_v) RH q*` going warmer through 273.16 K, 0.4 % of `h` at
+1 atm but past the 6 % margin of `h_T` under air thinner than about
+0.04 bar, and `g_ms > 0` would no longer hold by construction.
+Sublimation's heat matched the earlier rows of the Earth check
+(section 2) but makes `h` fall at the triple point. The evaporation
+keeps the latent heat of the condensate at the surface, sublimation's
+over ice (section 1).
 
 When `x₀` is at a pole (`x₀ = ±1`, the summer pole warmest), the same
 forms hold: `w = exp(−(x ∓ 1)² / σ_x²)` is half a Gaussian reaching
@@ -670,9 +741,18 @@ higher).
     `Γ_m` from the datum to the crest (the engine's `radiation::column`,
     one code path). `H_m` is Roe's saturation scale height
     ("approximately 4 km in the tropics and 2 km at high latitudes"):
-    at 1 atm and the surface, `Γ_m` is 5.92, 5.69, 5.35, 4.82 and
-    3.83 K km⁻¹ and `H_m` 2.15, 2.70, 2.94, 3.40 and 4.71 km at 273,
-    280, 283, 288 and 300 K (derived, `precip_check.py` § 11).
+    at 1 atm and the surface, the engine's column gives `Γ_m` 5.889,
+    5.629, 5.285, 4.750 and 3.724 K km⁻¹ at 273, 280, 283, 288 and
+    300 K (`radiation::column`'s `moist_lapse_rate`, with the moist
+    mean molar mass the column uses for its level heights; 273 K is on
+    the ice curve, below the triple point). The AMS Glossary's closed
+    form, `Γ_m = g (1 + L r_s / (R_d T)) / (c_pd + L² r_s ε / (R_d T²))`
+    with the engine's own `L`, `e_s` and dry `c_p`, gives 4.785 K km⁻¹
+    at 288 K, near the column's (no source gives a tolerance). `H_m`
+    2.15, 2.70, 2.94, 3.40 and 4.71 km at 273, 280, 283, 288 and 300 K
+    came with an earlier `Γ_m` from a script that is lost; recomputed
+    in W3b PR 2 (#798): the 2.15 km at 273 K does not follow from the
+    formula (about 2.45 km).
   - *The factor* `k` is a `Calibration:` against data, fitted on the
     Olympics' rain shadow (below), as study 43 fits its coastal reach.
 - **The 600 km window** is a `Calibration:`: Makarieva & Gorshkov's
@@ -706,6 +786,10 @@ Each observed ratio is computed the same way in the model:
 | Olympics | 0.133 | 2.43 km | 283 K | 269.2 K | 2.09 km | 1 |
 | Southern Alps | < 0.091 | 2.5 km | 283 K | 268.7 K | 2.06 km | 2.40 |
 | Southern Andes | < 0.050 | 2.0 km | 280 K | 268.2 K | 1.98 km | 1 |
+
+The table's `H_m(T_c)`, and the `k` fitted on them below, came with
+the earlier `Γ_m`: recomputed in W3b PR 2 (#798), with the refit of
+`k` on the engine's `H_m`.
 
 The observed ratios: the Olympics', Sequim's 0.4 m over Forks' 3.0 m,
 lee lowland over windward lowland; the Southern Alps', the eastern
@@ -868,7 +952,8 @@ put to the user as open items of the first draft):**
   `f_L T_L + f_W T_W` (NCC81 eq. 56). Set aside: the sea column, each
   column apart.
 - **O3.** The Hadley share centred on the energy-flux equator `x₀(t)`,
-  the argmax of `T̄` (so `g_ms > 0` by construction), `h_T = 1.06
+  the exact global argmax of `T̄` on `[−1, 1]`, the north winning a tie
+  (so `g_ms > 0` by construction, `h` taking `L_v`), `h_T = 1.06
   h(x₀)`. Set aside: Siler's equator-centred `w` at each
   step (singular `ψ` where a summer `h` passes `h_T`), the annual `w`.
 - **O4.** `σ_x = 0.6 sin Φ_w`, `Φ_w` capped at 90°. Set aside: scaling
@@ -896,7 +981,8 @@ put to the user as open items of the first draft):**
   the lowest cell upwind within 600 km, `h_r` the highest cell upwind
   within 600 km above the cell; `g` = 0.56 km⁻¹ (Sauter 2020's linear
   gradient; Daly et al. 2008's exponential rates only a comparison),
-  `k` = 0.578 fitted on the Olympics; renormalised so that the band
+  `k` = 0.578 fitted on the Olympics (refit in W3b PR 2 on the
+  engine's `H_m`); renormalised so that the band
   keeps the engine's `P`. The lee factor borrows the shape of Smith
   2020's drying ratio; `k` makes it a ratio of lee to windward rain
   (it would read as a drying ratio of 0.87, against the measured
@@ -922,10 +1008,12 @@ engine's `F` and needs no diffusion coefficient of its own
 (section 5).
 
 **Calibrations:** `A_E` = 122.1 W m⁻² (on Earth's 80 W m⁻², Trenberth
-et al. 2009; refit in the engine's own model); `σ_x = 0.3` and its 30°
+et al. 2009; refit in the engine's own model as an available share of
+0.500); `σ_x = 0.3` and its 30°
 anchor; `h_T = 1.06 h`; the windward gradient `g` = 0.56 km⁻¹ (off
 the regions measured); the lee factor `k` = 0.578 (fitted on the
-Olympics' shadow; the southern Andes' bound fails); the 600 km decay
+Olympics' shadow; the southern Andes' bound fails; refit in W3b PR 2
+on the engine's `H_m`); the 600 km decay
 (weak), reused as the 600 km window of the orographic weight (a
 second calibration of the same number). RH 80 % is a model
 assumption of the sources, not a fit.
@@ -938,12 +1026,18 @@ land evaporation (O1).
 - No law `P(T, S, p_s)` is sourced; the Penman share carries the
   pressure by definition only. Nothing checks it off Earth.
 - `A` keeps Earth's ratio of surface available energy to absorbed
-  sunlight (0.510); the downward longwave and the ocean's storage are
+  sunlight (0.500 in the model that runs); the downward longwave and
+  the ocean's storage are
   not modelled.
 - The transport is the engine's dry-diffusive `F`, ocean included,
   all taken as the atmosphere's (section 2).
 - Where `P` is clamped to 0, the band's `E` is raised past the
-  Penman share of its energy (O5).
+  Penman share of its energy (O5), from 0 in a band-step that cannot
+  evaporate.
+- The energy-flux equator swings to about ±9.9° on symmetric Earth
+  inputs, against Donohoe et al.'s 5.3°S–7.2°N (issue #854).
+- `h` takes `L_v` below the triple point too (section 4): the Earth
+  check's 66.4° and 76.5° rows move by up to 0.06 mm/day.
 - `σ_x` and `h_T` are Earth's; the width law is one GCM's fit, clamped,
   with Earth's width for faster rotators.
 - The ITCZ is the energy-flux equator; slow rotators break it (Faulk
@@ -1005,7 +1099,7 @@ differences); the refit of `A_E` on 80 W m⁻² in the model that runs (its
 profile and seasons, as #796 refit `D_E`); the tier-2 prints and
 assertions (the reference Earth's `η`, `A`, the surface shortwave share
 against 0.235, the energy-flux equator by step against Donohoe et al.'s
-5.3°S–7.2°N, `x₀` as the argmax of `T̄`); the tier-3
+5.3°S–7.2°N, `x₀` as the exact global argmax of `T̄`); the tier-3
 census against Adler et al.'s ratios (what counts as passing is for
 the user); the interpolation of the band values on the map (study 43's
 scheme); the world's wind direction from `Φ_w` per cell; the reader's
@@ -1208,3 +1302,7 @@ parts named), *abstract* (abstract or snippet only).
     Smith, Barstad & Bonneau 2005 (the journal paper); Crochet et al.
     2007; Barstad & Smith 2005; Frei & Schär 1998; Wratt et al. 2000
     (through Roe 2005).
+51. American Meteorological Society, *Glossary of Meteorology*,
+    "Saturation-adiabatic lapse rate" and "moist static energy". The
+    closed form of `Γ_m` (section 5), and `h` with the latent heat of
+    vaporisation (section 4).
