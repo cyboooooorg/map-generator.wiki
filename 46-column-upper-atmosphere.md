@@ -159,7 +159,10 @@ expanded it takes 1543 ms. The cheap form expands at most three "key"
 gases per bin (slant depth over 1e-2, largest first), takes weaker ones
 (over 1e-6) as a layer-mean overlap and drops the rest: 261.2301 W/m²,
 every level's net flux within 0.0003 W/m² of the full expansion, in
-**16 ms** per sweep. Two key gases miss by 1.14 W/m²; four are exact in
+**16 ms** per sweep. (Corrected 2026-12-01, #852: unrounded, the code's
+port misses `radiate` by 3.41e-4 W/m² at the top and the full
+expansion by up to 3.26e-4 per level, so its tests hold 4e-4; on the
+cloudy column it is within 2.5e-4.) Two key gases miss by 1.14 W/m²; four are exact in
 91 ms. The thresholds were checked on Earth's air only.
 
 **The solve.** Heating in, temperatures out, each level owning half of
