@@ -469,6 +469,99 @@ The order of the track: this study, then the code in two pull requests
 (Titan against Huygens, with the haze) and #752 (the shortwave's skin
 and cold trap, after #721).
 
+## 9. The cloud in the equilibrium (added 2026-12-01, #852)
+
+**Why.** The probes of §§ 2-3 swept the infrared of the RCE under a
+clear sky, although the climate's column carries its water clouds
+(`Sky::Cloudy`: a grey screen at `CLOUD_TOP_SHARE`, 0.58 of the surface
+pressure, weighted by the cover times the emissivity). On the climate's
+Earth column at 288 K the clear sweep sent out 264.36 W/m² where
+`radiate` sends 237.58: the stratosphere of §§ 3-5 sat over a warmer
+emitter than the climate's. The user chose on 2026-12-01 to bring the
+cloud into the equilibrium now rather than leave it as a departure.
+
+**The source.** Manabe & Wetherald (1967) put clouds in their RCE:
+high, middle and low clouds of amounts 0.228, 0.090 and 0.313 at 10.0,
+4.1 and 1.7 to 2.7 km (Table 1, p. 244), "full black" in the infrared,
+the cirrus also "half black" (Table 9). "The influence of cloudiness
+upon the equilibrium temperature is more pronounced in the troposphere
+than in the stratosphere, where the influence decreases with increasing
+altitude", and "middle and low clouds have a tendency to lower the
+height of the tropopause" (pp. 253-254, Figs. 21-22). Their convective
+constraint applies wherever radiation would exceed the critical lapse
+rate, and "whenever the lapse rate is subcritical, the condition of
+local radiative equilibrium is satisfied" (requirement 4, p. 242): a
+layer radiation makes stable stays radiative, in the troposphere too.
+
+**The probe.** The third probe's sweep (§ 3) took the column's cloud
+both ways, as a thin grey screen at its top inside its layer: above it,
+the upward light is `(1 − w) F↑clear + w F↑cloud`, the cloudy share
+starting at the cloud top as a black body at its temperature; below it,
+the downward light is `(1 − w) F↓clear + w F↓cloud`, the cloudy share
+starting there downward (`w` the cover times the emissivity). Its
+outgoing flux on the same column: 237.47 W/m², 0.11 under `radiate`
+(which places the screen inside the layer's slant integral). A first
+try with the upward half only gave a radiative layer under the cloud
+and a cold point at 0.70 bar on the M-dwarf Earth: the energy the
+screen absorbs from below was booked as the gas's heating.
+
+**Stable pockets.** With the cloud, the RCE warms the air under the
+screen above its adiabat: +0.84 K at 0.78 bar (Earth, 300 DU), +1.34 K
+at 0.61 bar (Earth without O₂), +5.41 K at 0.70 bar (the M-dwarf
+Earth), isolated layers under a convective troposphere. Taking the
+lowest radiative level as the profile's base would hold the whole
+troposphere above it at the pass's adiabat during the root search.
+**The user's decision, 2026-12-01 (rule C):** the tropopause is the
+base of the topmost unbroken radiative region; above it the column takes
+the RCE's temperatures; below it, the current adiabat plus the RCE's
+excess over its own adiabat (zero where convective), the humidity law
+read at that temperature. Manabe & Wetherald's requirement 4 is kept,
+and the troposphere still moves with the surface.
+
+Rule C also moves Titan: without haze heating its RCE sits on the
+adiabat from 0.36 bar to 0.6 hPa (convective there, a radiative layer
+up to 3.0 K over its adiabat from 1.01 to 0.51 bar under it), so its tropopause is at
+0.6 hPa and the whole column follows the surface in the root search:
+96.807 K instead of § 3's 96.097. Titan's haze (#750) is what gives it
+a stratosphere.
+
+**Results** (third probe off 1eae8e90 with the cloud and rule C, the
+heating still Cronin's beam of § 3, `w` = 0.7, the stop of § 6, the
+cold trap of § 5):
+
+| Planet | Surface (K) | Passes | Tropopause | Cold point | T at 0.01 / 0.001 p_s | CO₂ (bar), skin column → loop | Largest pocket |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Earth, 300 DU | 288.001 | 5 | 0.247 bar, 212.8 K | 0.098 bar, 202.9 K | 222.7 / 273.4 | 3.39e-4 → 3.86e-4 | 0.84 K |
+| Earth, M dwarf, 71 DU | 288.000 | 3 | 0.220 bar, 208.3 K | 0.0062 bar, 184.3 K | 185.2 / 186.4 | 1.39e-5 → 8.25e-6 | 5.41 K |
+| Earth, no O₂ | 288.000 | 8 | 0.138 bar, 196.5 K | 0.0044 bar, 146.1 K | 146.5 / 146.8 | 1.32e-2 → 2.33e-3 | 1.34 K |
+| Mars | 215.737 → 217.235 | 3 | 0.0117 bar, 199.0 K | 0.0002 bar, 139.0 K | 139.0 / n/a | unchanged | none |
+| Titan | 92.421 → 96.807 | 4 | 0.0006 bar, 44.7 K | 0.0001 bar, 42.3 K | 53.8 / 46.7 | none | 3.04 K |
+
+Against the same probe under a clear sky and rule C: the ozone Earth's
+tropopause 2.0 K colder, its cold point 3.4 K colder and lower (0.098
+against 0.088 bar), 0.6 K colder at 0.01 p_s and 1.7 K warmer at
+0.001 p_s; its CO₂ rises by 14 % instead of 33 %. The M-dwarf Earth's
+tropopause rises from 0.247 to 0.220 bar and its stratosphere is 4.9 to
+5.3 K colder. The Earth without O₂ moves by under 0.2 K. Mars and Titan
+carry no water cloud (cover 0) and do not move. The stratosphere moves
+less than the tropopause, as Manabe & Wetherald found; their lowered
+tropopause is not reproduced on the M-dwarf Earth, whose surface is held
+by the thermostat while theirs cooled.
+
+**Against the U.S. Standard Atmosphere** (§ 4): 202.9, 222.7 and
+273.4 K at 0.1, 0.01 and 0.001 bar against 216.7, 227.9 and 270.6. The
+lower stratosphere is now 13.8 K cold at 0.1 bar, outside § 4's 5 to
+10 K: a single global-mean column under a cloud screen at the global
+mean cover, colder than the observed mean where the observed tropical
+cold point is colder still (§ 5). The code lights the heating by
+diffuse light, +3.6 % above 0.22 bar against this probe's beam (#852's
+design, decision 1), which these figures do not include.
+
+**Cost.** One RCE took 0.07 to 0.16 s (release), as in § 6; the passes
+rose on the Earth without O₂ (6 to 8) and fell on the ozone Earth (9 to
+5) under the stop of § 6 (the surface under 0.01 K and the profile
+under 0.05 K at 0.01 p_s).
+
 ## Sources
 
 1. Anderson, G. P., Clough, S. A., Kneizys, F. X., Chetwynd, J. H. &
@@ -503,7 +596,9 @@ and cold trap, after #721).
    (arXiv:1606.05474). Read: §§ 2.2.3–2.2.4.
 10. Manabe, S. & Wetherald, R. T. 1967, "Thermal equilibrium of the
     atmosphere with a given distribution of relative humidity", *J.
-    Atmos. Sci.* 24, 241. Read: § 2 (eqs. 1–3, Fig. 6), Appendix 1.
+    Atmos. Sci.* 24, 241. Read: § 2 (eqs. 1–3, Fig. 6), Appendix 1;
+    for § 9, Table 1, § 4f, Tables 4 and 9, Figs. 21-22 (the scan GFDL
+    hosts, `sm6701.pdf`, read by optical character recognition).
 11. McKay, C. P., Pollack, J. B. & Courtin, R. 1989, "The thermal
     structure of Titan's atmosphere", *Icarus* 80, 23,
     doi:10.1016/0019-1035(89)90160-7. Read, in part: results, Table II,
