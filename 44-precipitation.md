@@ -43,6 +43,12 @@
 > 40 km, not from the upwind low within 600 km (section 5); the census
 > asserts the land to sea ratio at equal latitude, with Earth's values
 > derived from GPCP v2.3 (section 11); section 10 is settled.
+>
+> Revised again 2026-12-01 after the oracle (W3b PR 2): the shadow is
+> reset at the sea (section 12, variant B′); the law and `k` = 0.570 of
+> section 5 are unchanged, and the reach is read at the top of the land
+> run, `h + h_r`. A two-part lee with a near term (model B, `k` =
+> 0.161) was tried and dropped.
 
 ## Purpose and method
 
@@ -1290,6 +1296,115 @@ for b in [(-90,90),(-60,60),(-40,40),(-30,30),(-25,25)]:
     print('equal-latitude land/ocean', b, f'{eqlat(*b):.3f}')
 ```
 
+## 12. How a shadow fades downwind (W3b PR 2, after the oracle)
+
+**What the oracle showed.** The 15 km render of seed 15 c drew rain
+shadows as rectangles the full width of an ocean, with straight edges
+along the parallels. § 5's lee factor `exp(−h_r/(k H_m))` took `h_r`
+from the highest ground within 600 km upwind, sea included, at full
+strength: a cell 590 km downwind of a crest got the same factor as one
+10 km downwind, over the water too. The fit of `k` (Sequim's 0.133) was
+made 58 km downwind of the crest (measured below), and applied over the
+whole window, sea included.
+
+**What the sources say.** A shadow has two parts.
+
+- *The near lee: descent, drift and lee evaporation.* Smith & Barstad
+  2003 (the AMS conference paper, 10th Conference on Mesoscale
+  Processes, p. 2; the journal paper, JAS 61, 1377–1391, 2004, was not
+  reached, HTTP 403): "There is downstream
+  condensation in a lee wave, but lee-side descent, drift and
+  evaporation prevent precipitation." Their Olympics example (p. 3):
+  "a southwest wind with speed 15m/s", "The cloud time delays are each
+  1000 seconds", "mostly the northeast lee slopes are dry". The drift
+  `U (τ_c + τ_f)` is 15 × 2000 s = 30 km (the product is mine). The
+  delays lie inside the 200 to 2000 s Hergarten & Robl 2022 quote from
+  the journal paper (p. 2068) and Barstad & Smith 2005's "0–1000 s"
+  (abstract). Roe & Baker 2006 (p. 866): the lee rain of their standard
+  ridge falls off "becoming negligible for x_s ≳ 20 km".
+- *The far field: the vapour removed.* Smith 2020's drying ratio
+  `1 − e^{−h/H}` (abstract) is carried downstream: far behind a range
+  the lee gets `e^{−h/H}`. Over land nothing read recovers it:
+  Hergarten & Robl's long-range length `L_l` is a transport length,
+  "the ability to transport moisture over large distances" (119 to
+  1191 km for β = 10 at 50 m/s, p. 2068; 500 km chosen, p. 2074), not a
+  recovery of a shadow, and their model without transverse dispersion
+  "causes an infinite precipitation shadow" (p. 2070, Fig. 3). Over the
+  sea it recovers at once:
+  "Ocean areas were considered to be boundaries, where a uniform
+  influx was assumed" (p. 2074), as § 6's inland decay does from the
+  nearest sea.
+
+**The law (variant B′, the user's choice of 2026-12-01).**
+
+```text
+h_r = max (h_j − h) over the land upwind since the first sea sample,
+      within UPWIND_WINDOW (600 km); 0 on a sea cell
+T_c = the band's sea row carried up Γ_m to h + h_r, the top of that run
+W   = (1 + g · h_w) · exp(−h_r / (k · H_m(T_c)))      k = 0.570
+```
+
+§ 5's law and its fit at the Olympics are unchanged; only the sea
+resets the shadow (Hergarten & Robl, p. 2074), and the reach is read at
+the crest that casts it, `h + h_r`, as § 5's fit does: a higher crest
+across the sea no longer sets `T_c`. The windward term and
+the 40 km base are unchanged, and the bands keep their rain.
+
+**Model B, tried and dropped.** A two-part lee,
+`exp(−h_far/H_m) · exp(−h_near (1/k − 1)/H_m)` with
+`h_near = max (h_j − h) e^{−d_j/L_n}` and `L_n = U (τ_c + τ_f)` = 15 m/s
+× 2000 s = 30 km, gave § 5's law just behind a crest and the drying
+ratio far downwind. It needs `k` refitted where the ratio is measured.
+Sequim's distance from the crest was read on Minder et al. 2008's
+Figure 1a (rendered from the PDF; graticule at 125, 124.5 and 123° W
+and 48.5, 48 and 47.5° N, 600 pixels a degree of latitude; 40 km scale
+bar, 5.40 pixels a km): the Sequim COOP station at 48.08° N, 123.04° W;
+the darkest relief, the map's stated maximum of 2.43 km (Mount Olympus,
+2428 m in Smith & Barstad's example), at 47.80° N, 123.70° W. Sequim
+lies 32.0 km north and 48.6 km east of it, **58 km**, at 57° east of
+north, 12° off the southwesterly wind. With the crest as both heights
+and the engine's `H_m` (2.112 km):
+
+```text
+exp(−2.43/2.112) · exp(−2.43 e^{−58/30} (1/k − 1) / 2.112) = 0.133
+k = 0.161 (fitted 0.16110)
+```
+
+The user dropped it: the lee just behind a crest becomes 0.0008 of the
+windward rain, and the fit hangs on the distance (0.185 at 53 km, 0.140
+at 63 km; a second summit nearly as dark lies 32 km south-southwest of
+Sequim, at about 47.81° N, 123.23° W, height not given). The one-part
+lee is fitted at Sequim, 58 km downwind, so it already carries the
+shadow there. The near lee's scale (Smith & Barstad's 30 km, Roe &
+Baker's 20 km) and the drying-ratio limit far downwind are recorded as
+a departure: no decay of the shadow over land.
+
+**Not taken: a spread across latitude (option C, issue #883).** Hergarten & Robl's
+transverse dispersion (Eq. 4, `D = L_d v`; Eqs. 40–41, a mode of
+half-wavelength `L_y` decays as `exp(−π² L_d x / L_y²)`; `L_d` = 25 km
+chosen, p. 2074) would blur the shadow's edges across the parallels
+(`σ = √(2 L_d d)`, 71 km at 100 km downwind, my derivation from Eq. 41).
+The authors too ran one wind direction at a time, and no source found
+gives a fan of wind directions by belt. Over the sea the reset removes
+the streaks; over land a shadow keeps straight edges along the
+parallels (a departure).
+
+**Searched and not found.** A measured e-folding length for the
+recovery of a shadow over the sea (Xie et al. 2001 describe a wind wake
+of 3000 km behind Hawaii, not a rain deficit, abstract only; Kidd &
+McGregor 2007's TRMM figures were not reached) or over land downstream
+of a range (Makarieva & Gorshkov's 93 km Argentine transect is measured
+from an isohyet, not from the crest); a climatology of the steadiness
+of the surface wind's direction by latitude.
+
+**The census with B′** (tier 3, MGS 20230 b; in brackets the branch's
+values with the shadow over the sea, after the perf commits, then model
+B's): land to sea at equal latitude 0.757 (0.802, 0.771) globally and 0.758 (0.805, 0.773) between
+40° S and 40° N, both under 1; raw 0.917 (0.963, 0.932) and 0.799
+(0.841, 0.813). The 15 km render of seed 15 c loses the ocean's
+rectangles and streaks; the world takes no longer to build (10.1 s
+user time, against 11.0 s before).
+
 ## Sources
 
 Read levels: *full* (the parts used read in full), *in part* (the
@@ -1403,8 +1518,8 @@ parts named), *abstract* (abstract or snippet only).
     (<https://ams.confex.com/ams/pdfpapers/76934.pdf>). Full.
 32. Hergarten, S. & Robl, J. 2022, "The linear feedback precipitation
     model (LFPM 1.0)", *Geosci. Model Dev.* 15, 2063,
-    doi:10.5194/gmd-15-2063-2022. Abstract and part of the HTML page
-    (through a summarising fetch).
+    doi:10.5194/gmd-15-2063-2022. Full (the PDF, for § 12: pp. 2065,
+    2068, 2070 and 2074).
 33. Makarieva, A. M. & Gorshkov, V. G. 2007, "Biotic pump of
     atmospheric moisture as driver of the hydrological cycle on land",
     *HESS* 11, 1013–1033, doi:10.5194/hess-11-1013-2007. In part
@@ -1466,7 +1581,7 @@ parts named), *abstract* (abstract or snippet only).
     and 43 ([spatial temperature](43-spatial-temperature)).
 50. Not reached: Held & Hou 1980 (*J. Atmos. Sci.* 37, 515); Smith 1979
     (*Adv. Geophys.* 21); Smith & Barstad 2004 (*J. Atmos. Sci.* 61,
-    1377, the journal paper); Barstad & Smith 2005; Pierrehumbert 2002
+    1377, the journal paper); Pierrehumbert 2002
     (*Nature* 419, 191; abstract only) and the 2010 book; Donohoe et al.
     2013 full text; Del Genio & Suozzo 1987; Pendergrass & Hartmann 2014
     (abstract snippet only); Bordoni & Schneider 2008; Caballero et al.
@@ -1477,8 +1592,8 @@ parts named), *abstract* (abstract or snippet only).
     2013; Walker & Schneider 2005 (abstract only); Trenberth & Caron
     2001 (*J. Climate* 14, 3433; no open copy); Jiang & Smith 2003;
     Smith, Barstad & Bonneau 2005 (the journal paper); Crochet et al.
-    2007; Barstad & Smith 2005; Frei & Schär 1998; Wratt et al. 2000
-    (through Roe 2005).
+    2007; Barstad & Smith 2005 beyond its abstract (listed below);
+    Frei & Schär 1998; Wratt et al. 2000 (through Roe 2005).
 51. American Meteorological Society, *Glossary of Meteorology*,
     "Saturation-adiabatic lapse rate" and "moist static energy". The
     closed form of `Γ_m` (section 5), and `h` with the latent heat of
@@ -1519,5 +1634,21 @@ notes: reached unless stated.
   doi:10.1175/JAMC-D-11-052.1 (Tables 1–2).
 - Data: GPCP v2.3 monthly long-term mean 1991–2020 and the NOAA OISST
   v2 0.25° land mask, NOAA PSL (downloads.psl.noaa.gov).
+- Barstad, I. & Smith, R. B. 2005, "Evaluation of an orographic
+  precipitation model", *J. Hydrometeor.* 6, 85–99,
+  doi:10.1175/JHM-404.1. Abstract: the cloud delay "constrained … to
+  0–1000 s" (§ 12).
+- Roe, G. H. & Baker, M. B. 2006, "Microphysical and geometrical
+  controls on the pattern of orographic precipitation", *J. Atmos.
+  Sci.* 63, 861–880, doi:10.1175/JAS3619.1. In part: the lee rain
+  negligible past about 20 km (§ 12).
+- Minder et al. 2008 (source 45): Figure 1a and Table III read again
+  for § 12, Sequim's distance from the crest.
+- Roe 2005, Figure 1b (Wratt et al. 2000's gauges against the distance
+  from the crest line), read for § 12.
+- Xie, S.-P., Liu, W. T., Liu, Q. & Nonaka, M. 2001, *Science* 292,
+  2057–2060, doi:10.1126/science.1059781. Abstract only.
+- Kidd, C. & McGregor, G. 2007, *Int. J. Climatol.* 27, 541–553,
+  doi:10.1002/joc.1414. Not reached.
 - Not reached: Alpert 1986, Frei & Schär 1998, Schaefer et al.
   2013/2015 (through Sauter), Adler et al. 2017 (Surv. Geophys.).
