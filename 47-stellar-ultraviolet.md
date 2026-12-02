@@ -200,15 +200,23 @@ the spectrum, so the trend is not taken as the stars'.
 Per band `b` below 320 nm (bands 0-34), on every row of the table:
 
 ```text
-corrected(b) = model(b) × f(T, Z) × p(b)        then renormalised to 1
+corrected(b) = model(b) × (1 − w + w × p(b) × D / p̄_row)
+               then renormalised to 1
 
 p(b)    = TSIS-1 v2 over the table's Sun, band b, per 320-1000 nm light
-f(T, Z) = min(1 / p̄, A(T, Z) / A(5772 K, 0))   (see below)
+D(T, Z) = min(1, A(T, Z) / A(5772 K, 0) × p̄)
 A(T, Z) = level(T) × exp(−0.143 Z)              (the fit of § 4)
+w(T)    = the ramps' weight (below)
 ```
 
-where `p̄` is the light-weighted mean of `p` over 200-320 nm (0.755), so
-that the factor never adds light (`f p̄ ≤ 1`).
+where `p̄` is the mean of `p` over 200-320 nm weighted by the table's
+Sun's light (0.755) and `p̄_row` the same weighted by the row's own
+light. A row's 200-320 nm light over the model's, per 320-1000 nm
+light, is then exactly `1 − w + w D`, whatever `p`'s shape, and the cap
+`D ≤ 1` means the correction never adds light. (Revised 2026-12-02,
+when the plan was reviewed: normalising by `p̄` alone gave a hotter row,
+whose ultraviolet is bluer where `p` is larger, a departure over its
+target.)
 
 - **The shape** is the Sun's, measured: the G dwarfs follow it (§ 5),
   and no other is measurable. Its error for K dwarfs is a known
@@ -217,16 +225,21 @@ that the factor never adds light (`f p̄ ≤ 1`).
   `A(T, Z) / A(5772 K, 0)` carries the variation with the star, TSIS-1
   the absolute level. An offset of STIS's ultraviolet calibration
   against TSIS-1 (the twins' 3 %) cancels.
-- **The Sun** is exact: at 5772 K and [M/H] 0, `f = 1` and the table's
-  Sun becomes TSIS-1 v2 below 320 nm. (Interpolating corrected rows
+- **The Sun** is exact: at 5772 K and [M/H] 0, `D = p̄ = p̄_row` and the
+  table's Sun becomes TSIS-1 v2 below 320 nm. (Interpolating corrected rows
   is not correcting the interpolated row; the gap is to be measured.)
 - **Interpolation in temperature**: `level(T)` linear between the
   classes' centres (5000, 5375, 5625, 5875, 6125, 6375, 6875 K).
-- **Outside the measured range**: the departure goes linearly to none
-  (`f p̄ = 1`) from 5000 K down to 4500 K and from 6875 K up to 7500 K,
-  and stays at none beyond. 4000-4500 K reads 0.96 on seven stars and
-  7000-7500 K 1.00 on five; M dwarfs and A stars are left as the models
-  give them (below).
+- **Outside the measured range**: `w` is 1 over 4750-6875 K and goes
+  linearly to 0 from 4750 K down to 4500 K and from 6875 K up to
+  7500 K; at 0 the row is left as the model gives it. 4750 K is the
+  coolest class's edge (4750-5000 K reads 0.59 on nine stars, 4500-4750
+  K 0.84 on two), 6875 K the hottest class's centre (7000-7500 K reads
+  1.00 on five); 4000-4500 K reads 0.96 on seven stars. Beyond the
+  classes' centres `level` holds its end value. M dwarfs and A stars are
+  left as the models give them (below). (Revised 2026-12-02: the low
+  ramp first ran from 5000 K, which undid the correction measured at
+  4750-5000 K.)
 - **Metallicity**: the table's rows at [M/H] −1, −0.5, 0, +0.5 take
   `exp(−0.143 Z)`.
 
@@ -252,7 +265,7 @@ measured:
 1. `level(T)`, seven classes, and the metallicity slope −0.143: fitted on
    LOWLIB's nearby dwarfs (§ 4), because no published departure of the
    models by temperature was found.
-2. The ramps 4500-5000 K and 6875-7500 K: where the measure stops
+2. The ramps 4500-4750 K and 6875-7500 K: where the measure stops
    (§ 4), not a fit.
 
 `p(b)` is a measurement (TSIS-1 v2 over the table), the cap at no
