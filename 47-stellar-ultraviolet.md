@@ -260,6 +260,41 @@ measured:
   `TSIS_CLEAR_SKY_TOLERANCE` (0.003, `albedo_tests.rs`) compare the table's
   Sun with TSIS-1: both become near-identities and must be rethought.
 
+Measured on the branch of #877 (`feat/877-stellar-ultraviolet`), with
+the values the user decided on 2026-12-02:
+
+- The table's Sun gives TSIS-1's 200-320 nm light per 320-1000 nm light
+  within +0.00037 in ln; `SUN_ULTRAVIOLET_TOLERANCE` 0.005 replaces
+  `GAP_CLOSED`. `TSIS_CLEAR_SKY_TOLERANCE` stays at 0.003.
+- Earth's clear sky: 0.1415 under the table's Sun, 0.1417 under TSIS-1
+  version 2 (0.1408 and 0.1416 on main).
+- Earth's Bond albedo rose from 0.29314 to 0.29471 under `CLOUD_ALBEDO`
+  0.321; refitted to 0.317, which gives 0.29294 (0.315 gives 0.29205,
+  0.318 gives 0.29338). The solver's co-albedos at 288 K are then 0.7207
+  ice-free and 0.4701 under ice; the test's 0.473 is re-pinned to 0.470.
+  The reference Earth's snowball chance is 0.01366, inside Hoffman et
+  al.'s window: `SNOWBALL_WARM_BAR` stays.
+- Ozone's heating on RFMIP's field against LBLRTM: the 1 hPa layer at
+  8.150 K/day against 9.107 (−10.5 %, +15.0 % on main), and the mean
+  absolute error over the 29 layers above 200 hPa 0.243 K/day (0.426 on
+  main). The 10 % left is #880.
+- The six benchmark dwarfs of the test `NEARBY_DWARFS` (each class's
+  nearest LOWLIB dwarf with a slit offset of at most 0.5 pixel and
+  −0.7 ≤ [Fe/H] ≤ 0.35; ratio from the scattered-light and slit
+  corrected flux, as in § 4):
+
+  | Star | T_eff (K) | [Fe/H] | Measured | Table after, ln |
+  | --- | --- | --- | --- | --- |
+  | GJ 892 | 4828 | +0.03 | 0.00447 | +0.048 |
+  | HD 185144 | 5283 | −0.11 | 0.01499 | −0.060 |
+  | HD 161797 | 5560 | +0.23 | 0.01822 | −0.016 |
+  | HD 114710 | 5973 | −0.04 | 0.03889 | −0.028 |
+  | HD 9826 | 6269 | +0.19 | 0.04502 | −0.037 |
+  | HD 105452 | 7049 | −0.21 | 0.10754 | −0.055 |
+
+  "Measured" is the star's 200-320 nm over 320-1000 nm light on the
+  table's bands. They are among the 112 stars of the fit.
+
 ## New calibrations
 
 1. `level(T)`, seven classes, and the metallicity slope −0.143: fitted on

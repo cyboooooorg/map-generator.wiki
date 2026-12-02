@@ -12,6 +12,13 @@
 > were scratch tests, reverted. The reader's article is
 > `docs/science/stellar-spectra.md` (*Is a star's light a black
 > body?*), linked from `docs/science/radiative-transfer.md`.
+>
+> Superseded in part on 2026-12-02 by study 47
+> ([47-stellar-ultraviolet](47-stellar-ultraviolet), issue #877): the
+> table's ultraviolet below 320 nm is now corrected to measured stars,
+> the measured Sun is TSIS-1 HSRS version 2 (no black-body continuation
+> past 2730 nm), and `GAP_CLOSED` is replaced by
+> `SUN_ULTRAVIOLET_TOLERANCE`.
 
 ## Purpose and method
 
