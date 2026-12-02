@@ -216,13 +216,13 @@ and the thresholds would lose their meaning.
 The 70 % share in Pthreshold is a ratio of the two half-years' totals;
 it needs no unit.
 
-### Decision 3: Tmon10 as a duration in a window of min(P, Earth's year)
+### Decision 3: Tmon10 as a duration in a window of max(P, Earth's year)
 
 "At least 4 months above 10 °C" becomes "at least 121.75 days above
 10 °C" (4 × 30.4375 days), counted within one year of the planet, or one
 Earth year when the planet's year is shorter:
 
-    t10 = n10 × min(P, 365.25 d) / 12
+    t10 = n10 × max(P, 365.25 d) / 12
 
 with n10 the number of the cell's steps whose mean is above 10 °C and P
 the orbital period. b needs t10 ≥ 121.75 days.
@@ -239,15 +239,19 @@ year, with all twelve steps warm counted as an endless season. The
 branch review found a jump: on a year shorter than 12 × 121.75/11 ≈ 133
 days, b would need all twelve steps above 10 °C, so a 40-day year with
 one cool step of 3 days would fall to c. The user chose the window
-min(P, 365.25 d) on 2026-12-02. It also keeps an Earth whose computed
+of one Earth year for short years on 2026-12-02. (The question put to
+the user, the first push of this decision and the #861 comment wrote it
+min(P, 365.25 d); the rule the user chose, absolute on long years and a
+share of the year on short ones, is max(P, 365.25 d), corrected by the
+PR's review.) It also keeps an Earth whose computed
 period falls a little under 365.25 days at 4 steps for b.
 
 The steps need not be consecutive, as Köppen's months need not be.
 
 Beck's c in C needs 1 ≤ Tmon10, which on Earth always holds when
-Thot > 10 °C (the warmest month is above 10 °C). On a short year one step
-above 10 °C lasts less than a month. The lower bound is dropped: c in C
-is Not (a or b), which is the same on Earth.
+Thot > 10 °C (the warmest month is above 10 °C). Under this rule it
+always holds too, since one warm step counts at least 30.4375 days: c
+in C is Not (a or b).
 
 The single-month extremes (Thot, Tcold, Pdry and the half-year
 extremes) stay the extremes of the twelve steps. The engine publishes
