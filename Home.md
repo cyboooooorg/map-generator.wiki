@@ -56,3 +56,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the heat capacity of the air's gases with temperature (issue #828)](45-gas-heat-capacity)
 - [Study: the column's upper atmosphere, per-level sunlight and a radiative-convective equilibrium (T11, issue #835)](46-column-upper-atmosphere)
 - [Study: the model spectra's ultraviolet against measured stars (T11, issue #877)](47-stellar-ultraviolet)
+- [Study: Köppen-Geiger on a year that is not Earth's (W4a, issue #827)](48-koppen-off-earth)
