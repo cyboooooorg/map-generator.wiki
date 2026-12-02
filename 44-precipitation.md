@@ -951,7 +951,8 @@ the nearest sea cell (`stats::distance_to`, the one study 43 uses).
 
 How it meets the band's total (user's choice of 2026-11-30, O12): the
 weight is spread over all the band's cells, the sea at weight 1, and
-renormalised so that the band keeps the timeline's value. The decay
+renormalised so that the band keeps the timeline's value (by a scale
+continuous across the band edges, see O12). The decay
 alone then sets the land-to-sea ratio: for a strip of land with one
 coast, the mean weight is `(l/W)(1 − e^(−W/l))`: 0.68 for 500 km, 0.29
 for 2000 km, 0.12 for 5000 km; Adler et al.'s global ratio 0.78 is
@@ -1065,7 +1066,25 @@ put to the user as open items of the first draft):**
   every lee at 0 past a 0.03 % downslope); the windward/lee split by
   the sign of the local slope (a checkerboard on plateaus).
 - **O12.** The inland decay over all the band's cells (sea weight 1),
-  renormalised so that the band keeps the engine's `P`.
+  renormalised so that the band keeps the engine's `P`. The scale is
+  continuous in `x` (user's choice of 2026-12-01, W3b PR 2): per step,
+  on each maximal run of consecutive bands with rain and their full
+  weight, linear between the band centres and constant beyond the run's
+  outermost ones (no extrapolation), its node values solved so that
+  every band keeps its `P` exactly (a tridiagonal system per run), since
+  one factor per band made the sea's rain step at every band edge
+  (37 mm/yr on average across an edge against 0.4 mm/yr elsewhere on
+  15 c). A band outside the runs (dry, or on a fallback weight) keeps
+  one factor of its own. When a run's solve meets a zero or non-finite
+  pivot, or gives a negative or non-finite node, only that band is
+  peeled off (its own factor, as a dry band) and the sub-runs on each
+  side are solved again, until every node is valid (37 passes at most:
+  36 peels and a final one). A one-off measurement on 15 c (seed 15,
+  map-generator commit 2dec7a99): the polar night splits off two dry
+  bands at eight of the twelve steps and one band is peeled over the
+  twelve steps (a temporary trace); an analysis of the stored annual
+  mean field gives steps of 1.2 mm/yr at the edges against 1.0 mm/yr
+  elsewhere.
 - **O13.** The window of the upwind search: 600 km along the band's
   wind, the inland decay's length reused (a calibration).
 - **O14.** `h_r` = the upwind crest's height minus the cell's; `H_m` at
