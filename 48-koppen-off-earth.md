@@ -307,6 +307,12 @@ sets no tolerance for it.
 
 ## 5. Left to W4a (#861)
 
+Answered by W4a (#861): the map stores the class and the statistics
+it is computed from, sea cells get no class (code 0), and the codes and
+colours are Beck et al. (2023)'s. See
+[In the map](https://github.com/cyboooooorg/map-generator/blob/main/docs/science/climate-classes.md#in-the-map)
+on the reference page. The questions as they stood:
+
 - Which seasonal statistics the world stores per cell (the class needs
   Thot, Tcold, MAT, MAP, n10, Pdry, the four half-year extremes, the
   summer share and the warmer half), and whether only the class is
