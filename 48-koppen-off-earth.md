@@ -109,8 +109,21 @@ Cwa, Cwb, Cwc, Cfa, Cfb, Cfc; Dsa to Dsd, Dwa to Dwd, Dfa to Dfd; ET, EF.
 
 When both s and w hold, Peel (p. 1637, the Herberton example) gives w
 when the summer half-year has more precipitation than the winter half,
-and s otherwise; Beck makes the two exclusive the same way. This study
-takes that rule.
+and s otherwise. Beck et al. (2018, 2023) word it as making s and w
+exclusive by the half-year totals ("assigning s when more precipitation
+falls in winter than in summer and assigning w otherwise", 2018), which
+read alone would apply to every cell and give w at a tie. The R port of
+Beck et al. (2018)'s Matlab function (MAPASlab, `kgreclass_Rfunction.R`)
+settles it: it applies the rule only where both hold (`overlap <- Cs &
+Cw`), keeps s when the summer half is not wetter (`Cw[overlap & Ps<=Pw]
+<- 0`), which is Peel's rule. This study takes that rule.
+
+The same code chooses summer as `T_AMJJAS > T_ONDJFM`: at an exact tie,
+October-March is summer. Its arid threshold tests `Pw > Ps × 2.333` and
+`Ps > Pw × 2.333`, which is Beck's "more than 70 %".
+
+Beck et al. write Köppen's original temperate/cold boundary as "3 °C";
+Köppen's value is −3 °C (EFSA 2026).
 
 ### What counts the calendar
 
@@ -159,8 +172,8 @@ Sorted by what each criterion needs (from the table above):
   is put, not as a source for a value.
 
 So there is no published rule to port. The choices below are the
-project's, each made so that Earth gets exactly the published
-classification.
+project's, each made so that Earth gets the published classification,
+to within the offset of the steps from the calendar (§ 4).
 
 ### The biology of the durations
 
@@ -195,33 +208,46 @@ A step's precipitation is the engine's mean flux over the step,
 (1 kg m⁻² of water is 1 mm; 365.25 days is the Julian year. Both are
 definitions.) The thresholds then compare a supply of water per unit of
 time with a loss per unit of time, whatever the planet's year. On Earth
-this is exactly the published classification, since a step lasts
-365.25/12 days. Summing the flux over a step and over the orbit was
+a step lasts 365.26/12 days, so this is the published classification
+but for the calendar months' 28 to 31 days (§ 4). Summing the flux over a step and over the orbit was
 rejected: a 2.5-year step would gather 30 times what a month gathers,
 and the thresholds would lose their meaning.
 
 The 70 % share in Pthreshold is a ratio of the two half-years' totals;
 it needs no unit.
 
-### Decision 3: Tmon10 as an absolute duration
+### Decision 3: Tmon10 as a duration in a window of min(P, Earth's year)
 
-"At least 4 months above 10 °C" becomes "at least 121.75 Earth days
-above 10 °C" (4 × 30.4375 days). The time a cell spends above 10 °C is
-the number of its steps whose mean is above 10 °C, times the length of
-a step, P/12, with P the orbital period in days:
+"At least 4 months above 10 °C" becomes "at least 121.75 days above
+10 °C" (4 × 30.4375 days), counted within one year of the planet, or one
+Earth year when the planet's year is shorter:
 
-    warm = n10 × P / 12      (n10 steps above 10 °C, n10 < 12)
-    warm = unlimited          (all 12 steps above 10 °C)
+    t10 = n10 × min(P, 365.25 d) / 12
 
-With all twelve steps above 10 °C the warm season never ends, so it is
-longer than any threshold: a 40-day year that is always warm is b or a,
-never c. The steps need not be consecutive, as Köppen's months need not
-be. On Earth this is exactly Tmon10 ≥ 4.
+with n10 the number of the cell's steps whose mean is above 10 °C and P
+the orbital period. b needs t10 ≥ 121.75 days.
 
-One consequence: Beck's c in C needs 1 ≤ Tmon10, which on Earth always
-holds when Thot > 10 (the warmest month is above 10 °C). On a short year
-one step above 10 °C may last less than a month. The lower bound is
-dropped: c in C is Not (a or b), which is the same on Earth.
+- On a year longer than Earth's, t10 is the absolute time above 10 °C:
+  one step of a 30-year orbit lasts 2.5 years, more than enough for b.
+- On a shorter year, t10 is the share of the year, n10/12, as the warm
+  days a plant gets in one Earth year: b needs 4 steps of 12.
+- At P = 365.25 days the two meet, so the rule has no jump. On Earth it
+  is Tmon10 ≥ 4.
+
+The first version of this decision counted t10 = n10 × P/12 for every
+year, with all twelve steps warm counted as an endless season. The
+branch review found a jump: on a year shorter than 12 × 121.75/11 ≈ 133
+days, b would need all twelve steps above 10 °C, so a 40-day year with
+one cool step of 3 days would fall to c. The user chose the window
+min(P, 365.25 d) on 2026-12-02. It also keeps an Earth whose computed
+period falls a little under 365.25 days at 4 steps for b.
+
+The steps need not be consecutive, as Köppen's months need not be.
+
+Beck's c in C needs 1 ≤ Tmon10, which on Earth always holds when
+Thot > 10 °C (the warmest month is above 10 °C). On a short year one step
+above 10 °C lasts less than a month. The lower bound is dropped: c in C
+is Not (a or b), which is the same on Earth.
 
 The single-month extremes (Thot, Tcold, Pdry and the half-year
 extremes) stay the extremes of the twelve steps. The engine publishes
@@ -232,35 +258,48 @@ cycle, as a month is on Earth.
 
 The two halves of the year are steps 0 to 5 and steps 6 to 11, step 0
 starting at the northern spring equinox. For each cell, summer is the
-half whose mean temperature is higher, winter the other. This is Beck's
-rule (the warmer of two fixed half-years, chosen per cell) on the
-planet's own orbit; it needs no hemisphere, and so holds for any
-obliquity, a retrograde spin or a tilt above 54° alike.
-
-On Earth Beck's halves are April-September and October-March, about ten
-days later than the equinox halves. This is the only difference from
-the published classification on Earth, and it is not measurable on the
-map's twelve steps.
+half whose mean temperature is higher, winter the other; at an exact
+tie, steps 6 to 11 are summer, as October-March is in Beck's code
+(§ 1). This is Beck's rule (the warmer of two fixed half-years, chosen
+per cell) on the planet's own orbit; it needs no hemisphere, and so
+holds for any obliquity, a retrograde spin or a tilt above 54° alike.
 
 **A world without seasons.** With zero obliquity and a circular orbit
-the two halves have the same temperature. When they are exactly equal,
-neither half is summer: Pthreshold takes 2 × MAT + 14 (neither half holds
-70 %), and neither s nor w holds, so the class is f. With a small
-eccentricity the halves differ slightly and the rule applies as is; s
-and w then need a strong contrast in precipitation that such a world
-does not have.
+the twelve steps are equal. Neither half holds 70 % of the
+precipitation, so Pthreshold is 2 × MAT + 14, and neither s nor w can
+hold, so the class is f. No special case is needed. (The first version
+of this decision named one; Beck's code makes it unnecessary.) With a
+small eccentricity the halves differ slightly and the rule applies as
+is.
 
-**A tidally locked world** has no zonal profile and no season steps
-(`zonal_of` returns none; #604 brings its climate). It gets no class
-until then.
+**Worlds with no class.** A tidally locked world has no zonal profile
+and no season steps (`zonal_of` returns none; #604 brings its climate).
+A world without a water cycle has no precipitation
+(`world.climate.no-water-cycle`). Neither gets a class.
+
+### The temperature stands for the air's
+
+Köppen reads air temperature (Beck et al. 2023, Table 1). The map's
+temperature is the ground's, cooled with height by the surface lapse
+rate (`docs/science/surface-temperature.md`); the map has no air
+temperature, so the ground's stands for it. The two part most on
+mountains and under thin air.
 
 ## 4. Earth check
 
-On Earth P = 365.25 days, a step is 30.4375 days, and decisions 2 and 3
-reduce to Beck's criteria exactly. Decision 4 moves the half-years by
-about ten days. The tier-3 census of W4a compares the share of land in
-each main class (A, B, C, D, E) with Beck et al. (2023)'s present-day
-map; this study sets no tolerance for it.
+On Earth P is 365.26 days, a step lasts 30.44 days, and decisions 2 and
+3 reduce to Beck's criteria. Two differences remain, both from the
+steps:
+
+- the half-years start at the equinox, about ten days before Beck's
+  April-September and October-March;
+- each step lasts 30.44 days where Beck's calendar months last 28 to 31
+  and are totalled: at a constant rate, a February gets about 8 % more
+  rain on the map than in Beck's data (30.44/28).
+
+The tier-3 census of W4a compares the share of land in each main class
+(A, B, C, D, E) with Beck et al. (2023)'s present-day map; this study
+sets no tolerance for it.
 
 ## 5. Left to W4a (#861)
 
@@ -272,6 +311,9 @@ map; this study sets no tolerance for it.
 - Field names, codes and the PNG legend of the 30 classes.
 - Where the class is meaningless (no liquid water, thin air): W4a's
   design says what the map shows there.
+- The orbital period P: the map's climate does not read it yet; it is
+  `orbit.period` on the timeline. The Julian year is
+  `science::constants::JULIAN_YEAR_DAYS`.
 
 ## Sources
 
@@ -301,6 +343,9 @@ map; this study sets no tolerance for it.
   24, 9859.
   [doi:10.2903/j.efsa.2026.9859](https://doi.org/10.2903/j.efsa.2026.9859).
   Secondary table of Kottek's criteria next to Beck 2023's.
+- MAPASlab, *KoppenGeiger_inR*, an R port of Beck et al. (2018)'s Matlab
+  function, `kgreclass_Rfunction.R`.
+  [GitHub](https://github.com/MAPASlab/KoppenGeiger_inR). Read in full.
 - Linsenmeier, M., Pascale, S., Lucarini, V. (2015). "Climate of
   Earth-like planets with high obliquity and eccentric orbits:
   implications for habitability conditions". *Planetary and Space
