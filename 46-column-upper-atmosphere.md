@@ -192,7 +192,9 @@ None of these papers gives an iteration count to compare with.
 
 The probe's numerical settings (`column_rce.rs`, uncommitted; the code
 ports them): each step capped at 15 K, at most 60 iterations, the
-tolerance 1e-4 of the outgoing flux, the mixing restarted from the plain
+tolerance 1e-4 of the outgoing flux at the start, floored at 1e-6
+W/m² (`(TOLERANCE_SHARE * olr).max(1e-6)`), each band's `dB/dT` by a
+central difference over 1 K (`B(T + ½) − B(T − ½)`), the mixing restarted from the plain
 step when the largest gain grows past 1.5 times the last one, a ridge of
 1e-10 K² on the mixing's normal equations, `lambda` floored at 1e-9
 W/m²/K, a level radiative when over its adiabat by more than 1e-6 K, the
@@ -558,6 +560,19 @@ same solve gives 275.3 K at 1 hPa, 203.5 K at 0.1 bar (13.2 K under the
 U.S. Standard Atmosphere), a tropopause at 0.258 bar, 213.1 K, and a
 cold point at 0.103 bar, 203.4 K.
 
+*After #877 (measured 2026-12-02).* With the stars' ultraviolet below
+320 nm from TSIS-1 (study 47), and the solve radiating the water of
+the profile it starts from (#852 part 1), the code's first pass from
+the skin takes 7 iterations; letting the loop settle (each pass from
+the last one's profile, 4, 1 and 0 iterations) gives 264.47 K at
+1 hPa, 220.50 K at 0.01 bar, 205.51 K at 0.1 bar (11.2 K under the
+U.S. Standard, accepted by the user on 2026-12-02), a tropopause at
+0.258 bar, 211.97 K, and a cold point at 0.0915 bar, 205.47 K. The
+first pass alone gives 262.60, 217.79 and 202.55 K: it radiates the
+skin's water and does not balance its heating. The shade's cut is
+now 21 % (1.3 to 1.8 W/m² per layer), and 0.816 bar is 0.34 W/m²
+short of a pocket.
+
 Rule C also moves Titan: without haze heating its RCE sits on the
 adiabat from 0.36 bar to 0.6 hPa (convective there, a radiative layer
 up to 3.0 K over its adiabat from 1.01 to 0.51 bar under it), so its tropopause is at
@@ -790,6 +805,8 @@ not a global mean: 270.65 K from 47 to 51 km. RFMIP's weighted sites
 are 8.4 K colder at 1 hPa (262.18 K). The 5 K window of the
 stratopause test reads the U.S. Standard (§ 4): the global value would
 be RFMIP's, or a cited climatology (none was read for this section).
+*Decided 2026-12-02:* the test reads RFMIP's 262.18 K, the 5 K window
+kept, on Earth's settled loop (264.47 K after #877).
 
 **Earlier radiative-convective models.** Manabe and Wetherald (1967)
 stop at 2.3 mb (their level 1, σ = 0.0277, 42.9 km, Table 10, p. 258);
@@ -814,7 +831,7 @@ refused the downloads).
 | Diffuse light at the top | None: within 0.1 K of the hemisphere's mean | +0.1 K | — |
 | Infrared | None: within 3.3 % of LBLRTM at 1 hPa | — | — |
 | Shortwave 10 % under LBLRTM under TSIS-1 (cause unknown; O₂ a candidate) | A study: LBLRTM's absorbers in RFMIP, O₂'s Herzberg continuum (#653) | about −4 K (estimated, not settled) | A later issue, with the Sun's fix |
-| The test's target is the U.S. Standard (45° N) | RFMIP's global 262.2 K at 1 hPa, or a cited climatology; the 5 K window kept | 8.4 K between the two targets | This branch, the user's decision |
+| The test's target is the U.S. Standard (45° N) | RFMIP's global 262.2 K at 1 hPa, or a cited climatology; the 5 K window kept | 8.4 K between the two targets | This branch: RFMIP 262.18 K, 5 K kept (2026-12-02) |
 
 With the first three fixes the settled Earth gives 262.24 K at 1 hPa
 against RFMIP's 262.18 K, and 256.11 K at 2 hPa against 254.39 K; under
