@@ -236,10 +236,11 @@ The Sun's correction is TSIS-1 below 320 nm, which studies 35 and 46
 measured:
 
 - Earth's clear-sky albedo: 0.1579 under the table's Sun, 0.1556 under
-  TSIS-1 (study 35), the cloudy sky at the fit point 0.2827 against 0.2810.
-  The second difference (0.0017) exceeds `EARTH_BOND_TOLERANCE` (0.0015):
-  `CLOUD_ALBEDO` (0.29633) will likely need refitting on 0.293, a
-  calibration the user decides.
+  TSIS-1, the cloudy sky at the fit point 0.2827 against 0.2810 (study 35,
+  before #851 laid ozone in every layer and refitted `CLOUD_ALBEDO` to
+  0.321). A difference of that size would exceed `EARTH_BOND_TOLERANCE`
+  (0.0015): it is to be measured again on the branch, and `CLOUD_ALBEDO`
+  refitted on 0.293 if needed, a calibration the user decides.
 - Earth's settled RCE at 1 hPa: 277.60 K under the table's Sun, 264.70 K
   under TSIS-1 (study 46 § 10).
 - `GAP_CLOSED` (0.80, `starlight_tests.rs`) and
