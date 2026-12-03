@@ -30,7 +30,10 @@
    stays 8, the relaxation 0.7, and the excess keeps being relaxed
    (option E made Titan cycle).
 5. **The tier-1 cost**: the two chain tests whose hot Earth (0.4 au, a
-   dry runaway) loops 6 to 8 passes run in tier 2.
+   dry runaway) loops 6 to 8 passes keep their draw checks in tier 1;
+   what they checked on both paths is asserted on the shared reference
+   7's earth-like in tier 2 (first moved whole to tier 2, then split,
+   since tier 2 asserts only on the shared references).
 
 With these, every planet of the census settles in 3 to 5 passes (Titan
 96.79 K), seed 7 in 5, the hot Earths of § 5 in 5 to 6; #850's case
