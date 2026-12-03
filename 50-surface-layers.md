@@ -1,0 +1,1026 @@
+# Study: surface layers of the map (issue #862)
+
+Issue: [#862](https://github.com/cyboooooorg/map-generator/issues/862)
+(W4b), the surface layers of the map: what fills the seas, seasonal
+snow, the ground's material and the vegetation cover. Track T0
+([#602](https://github.com/cyboooooorg/map-generator/issues/602)); it
+builds on W4a ([#861](https://github.com/cyboooooorg/map-generator/issues/861),
+study 48). Sand is split off to
+[#924](https://github.com/cyboooooorg/map-generator/issues/924), CO₂
+frost to [#818](https://github.com/cyboooooorg/map-generator/issues/818).
+Reference page:
+[What covers the ground: rock, soil, ice, snow or plants?](https://github.com/cyboooooorg/map-generator/blob/main/docs/science/surface-layers.md).
+
+## Purpose and method
+
+The map has a relief (W2) and a climate (W3, W4a): every cell has a
+height, a temperature and a precipitation in twelve season steps, and
+the statistics of W4a. Issue #862 asks for the layers a reader expects
+on top: what liquid fills the sea, where snow lies and for how long,
+whether the ground is ice, bare rock, regolith, soil or salt, and how
+much of it plants cover. No legacy biome is ported (architecture design,
+"Surface layers").
+
+Method:
+
+1. For each layer, search the literature for a law that reads what the
+   map has (relief, monthly climate, the planet's state on the
+   timeline), and read it in the source.
+2. Where no published law exists, fit one on open data (vegetation
+   against aridity, § 4.2) or mark the value as a calibration (§ 6).
+3. Put the choices to the user (2026-12-02 and 2026-12-03), then write
+   down the rules W4b implements (§ 8).
+
+Every claim below says what it rests on. A claim seen only in a
+search-engine summary, not in the document, is marked as such, and
+nothing in the rules relies on it.
+
+## 1. Surface liquid
+
+The timeline already says what fills the oceans: `SurfaceLiquid.kind`,
+one of water, hydrocarbons, nitrogen or lava (`timeline::planet`,
+`LiquidKind`). The map's sea mask (W2) says where the sea is. The layer
+copies the kind onto the sea cells and stores 0 on land. No science is
+involved: it is the timeline's value laid on the mask.
+
+## 2. Seasonal snow and perennial ice
+
+### 2.1 What a monthly model can do
+
+The map has twelve steps, each the mean of a twelfth of the orbit. A
+snowpack must be stepped through them.
+
+- **McCabe & Markstrom (2007)**, USGS monthly water balance model, read.
+  Precipitation is all snow below a threshold, all rain above another,
+  with a linear ramp between: "Within the range defined by Tsnow and
+  Train, the amount of precipitation that is snow decreases linearly
+  from 100 percent to 0 percent". Melt takes a fraction of the pack each
+  month, capped: "meltmax is often set to 0.5". Its equations are images
+  in the PDF and were not read as equations. Being a fraction of the
+  store, the melt never empties a pack in a finite number of steps, so
+  the model cannot count snow-free time. Not used.
+- **Bartolini, Allamano, Laio & Claps (2011)**, HESS 15, 1661, read
+  (pp. 1663-1664, Eqs. 5-8). The pack follows
+  "SWEj = SWEj-1 - Mact,j + NTj.Pj": new snow is "the precipitation Pj
+  fallen during the fraction of month with negative temperatures NTj".
+  Potential melt "is modelled as a parabolic function of temperature,
+  Mpot,j = c.(T+j)^2.PTj", where $(T^+_j)^2$ is the squared temperature
+  above zero taken over a sub-monthly distribution of temperature around
+  the month's mean, of scale σ; the actual melt is the smaller of the
+  potential melt and the pack. The paper calls it "a variant of the
+  classical degree-day approach". It sets "the melting rate c ... to
+  0.7 mm/C2 day" as its reference value; its calibrations give
+  c = 0.1 mm °C⁻² day⁻¹ with σ = 2 °C (global minimum) and
+  c = 0.22 with σ = 3 °C (a local fit). It is validated on the runoff of
+  40 Alpine catchments, not on snow duration.
+
+No monthly model validated on the duration of snow cover was found.
+
+### 2.2 The rule
+
+The pack is stepped through the twelve steps with Bartolini et al.'s
+equations, c = 0.7 mm °C⁻² day⁻¹, spun up over two years so the first
+year does not start bare. A step's melt is the rate times the step's
+length in days, so a step of another planet's year melts in proportion
+to its duration. Snow is water snow only: the layer needs the water
+cycle (a world without one has no precipitation, as in W4a).
+
+The map stores the number of days per year the ground holds snow, a
+statistic stored exactly, like `climate.warm-season`.
+
+A cell whose pack never melts out is not seasonal snow: it is perennial
+ice, and its material is ice (§ 3.1).
+
+### 2.3 Cross-check: the climate at the equilibrium line
+
+Ohmura, Kasser & Funk (1992), read, fit the annual precipitation P at
+the equilibrium line of 70 glaciers against the summer temperature T of
+the free atmosphere at that height: "P = a + bT + cT2, whereby a = 645,
+b = 296 and c = 9, and P and T are in mm w.e. and C, respectively. The
+standard error of estimate is 200 mm w.e." T is the mean of the three
+summer months in the free air, not the ground's. The reference page
+uses it to check where the rule's perennial ice begins; it is not a
+second code path.
+
+### 2.4 CO₂ frost
+
+Mars's seasonal caps are CO₂ deposited from the air: "The seasonal
+polar caps extend to latitudes of 50 [deg] in the middle of polar
+winter" (Hu, Cahoy & Zuber 2012, read, citing Kieffer et al. 2000 and
+Kieffer & Titus 2001). A rule from the step's temperature and the
+CO₂ frost pressure (`science::volatiles::co2_frost_pressure`) would
+need the zonal profile to carry the caps first; that is #818, and this
+layer leaves CO₂ frost to it.
+
+## 3. Material
+
+One class per cell, the dominant material: ice, regolith, rock, soil or
+salt. Sand is deferred (§ 3.6) and keeps a reserved code.
+
+### 3.1 Ice
+
+The perennial pack of § 2.2.
+
+### 3.2 Regolith
+
+- **Airless bodies.** Bart (2025), PSJ 6, 36, read: "A fresh basalt
+  unit or other new solid surface will have no regolith atop it. But a
+  regolith will immediately start to develop as meteorites bombard the
+  solid surface". On the Moon, "both younger and older lunar surfaces
+  have median regolith depths ranging from about 3 to 9 m". A
+  least-squares line of depth against age over 2-4 Gyr mare units
+  "gives an equation of y= 1.45x + 0.724", but "the R2 value of this
+  line is only 0.082": no usable law of thickness with age.
+- **Mercury.** Joulaud et al. (CRPG page, read): "No correlation
+  between regolith thickness and surface age can be established",
+  median 4.6 m in the smooth plains and 3.7 m in the intercrater plains,
+  one region.
+- **Mars.** Fassett et al. (poster, NTRS, read; not peer reviewed):
+  "unmantled bedrock exposures are more common on Mars than the Moon";
+  "On Mars, the regolith in some locations is weathering-limited";
+  "Some young terrains are very deeply buried by dust". The mantle is
+  set by the transport of fines, not only by age.
+- **Venus.** The EnVision proposal (arXiv 1703.09010, read) leaves open
+  whether the lander images show "a surface weathering veneer on
+  otherwise intact lava flows, or thick accumulations of aeolian or
+  pyroclastic deposits".
+
+Rule: on a body with no atmosphere, or an atmosphere without a liquid
+cycle, the ground is regolith (unless it is ice or young rock).
+
+### 3.3 Rock
+
+Bart (2025) supports only that a fresh surface starts bare. No age was
+found below which bare rock dominates a surface: Bart's data start at
+2 Gyr, the lunar growth rates of about a metre per Gyr were seen only in
+search summaries, Fassett et al.'s 0.8 m Gyr⁻¹ is a poster's
+order of magnitude, and the classic texts (Shoemaker, Hörz, Quaide &
+Oberbeck, McKay) were not obtained.
+
+Rule: a terrain unit renewed by lava more recently than a calibrated
+age is rock (§ 6). The relief of W2 places volcanic cones but records no
+age of a lava surface; what the rule reads is left to the design.
+
+On Earth, bare bedrock is a matter of slope and erosion: "the percentage
+of outcropping bedrock increases with catchment erosion rate"
+(Dixon & von Blanckenburg 2012, read), and in southern California
+"for hillslopes with mean hillslope angles greater than 35° there is a
+strong positive relationship between the fraction of exposed bedrock
+and mean hillslope angle" (Neely, DiBiase et al., preprint, read). Those
+slopes are measured on 1 m LiDAR over catchments of about a square
+kilometre, not on cells of about 15 km, so no slope rule is taken.
+
+### 3.4 Soil
+
+Land with a liquid cycle that is neither ice, rock nor salt. Dixon &
+von Blanckenburg (2012) give the global soil production rates: "range
+from 1 to 1300 t km-2 yr-1 ... median of 70 t km-2 yr-1 (equivalent to
+27 mm ky-1)". No primary source was read for the conditions of
+pedogenesis or for the planetary use of the word "soil" (only secondary
+sources were seen); the rule uses the liquid cycle as the divide between
+soil and regolith, a choice of the project.
+
+### 3.5 Salt
+
+**Closed basins.** Barnes, Lehman & Mulla (2014), read: depressions are
+"low areas within a digital elevation model that are surrounded by
+higher terrain, with no outlet to lower areas"; their priority-flood
+algorithm floods "DEMs inwards from their edges using a priority queue"
+so that "every cell is guaranteed to drain", in "O(n) and O(n log2 n)
+time" for integer and float data. On the map, the sea cells are the
+sinks; a depression filled without reaching the sea is a closed basin.
+
+**Lake or salt.** Huybers, Rupper & Roe (2015), read, balance a closed
+lake: inflow "I = alpha P (A_B - A_L)", where "A_B is the entire
+catchment area of the lake" and α "reflects the fact that much of the
+precipitation that falls into the basin is lost to evapotranspiration
+or groundwater percolation"; "For the GSL an alpha of 0.13". The lake
+also gains the rain on its own surface and loses its evaporation E. At
+steady state (derived here from Huybers et al. 2015's balance, not
+printed in the paper):
+
+$$
+\alpha P (A_B - A_L) + P A_L = E A_L
+$$
+
+so
+
+$$
+\frac{A_L}{A_B} = \frac{\alpha P}{E - (1-\alpha) P}
+$$
+
+The lake fits inside its basin ($A_L/A_B \le 1$) only when $E \ge P$;
+when $E \le P$ the water would rise past the rim and the basin
+overflows, so it is not closed. As E grows past P the lake's share of
+its basin falls continuously; the equation draws no line between a
+terminal lake and a playa.
+
+Rule (decision 7): a closed basin with $E \le P$ overflows and gets no
+salt (its ground stays soil). In a closed basin with $E > P$, the lowest
+cells in the order of filling, over the share $A_L/A_B$ of the basin's
+area, are salt: terminal salt lakes and playas together, since the map
+has no lake layer. α = 0.13 is a calibration on one basin (§ 6). A
+first version of the rule, "playa when E > (1−α)P", was wrong: between
+$(1-\alpha)P$ and $P$ the formula gives a lake larger than its basin.
+
+**The evaporation E** (decision 8). The map has no evaporation of open
+water per cell; the timeline's `ZonalWater` holds an evaporation per
+latitude band and step, a band mean of the zonal water cycle, not that
+of a lake in a given basin. E is the Thornthwaite PET (the formula of
+§ 4.2) averaged over the basin, weighted by area, over the year.
+Thornthwaite's formula is said to run low where it is dry: "the
+original Thornthwaite formula overestimates the potential
+evapotranspiration in humid climates, and underestimates it in arid
+climates" (Aschonitis et al. 2022, ESSD; this sentence was seen in a
+search excerpt of the paper, not checked in the text read). A low E in
+the dry basins where salt forms gives fewer salt cells. PET is also the
+loss of a vegetated land surface, not of a lake; no source was read on
+how the two compare.
+
+**Earth anchors.** "Global endorheic basins ... cover a fifth of the
+Earth's land surface but nearly half of its water-stressed regions";
+Table 1 gives 32.67 × 10⁶ km² (Wang et al. 2018, read). In the western
+United States, salt pans and playas cover "a total area of ~10 thousand
+km2" within an endorheic region of "an area of ~700 thousand km2"
+(Safaee & Wang 2020, PANGAEA, read), about 1.4 %, one region. No global
+area of playas was found.
+
+Mars has chloride deposits "in the middle to low latitudes all around
+the planet within ancient, heavily cratered terrain" (THEMIS press page
+on Osterloo et al. 2008; the paper was not read).
+
+### 3.6 Sand, deferred to #924
+
+Sand needs loose grains of a size the wind can move, wind above the
+threshold of motion, and a dry, bare surface (Kok, Parteli, Michaels &
+Karam 2012, read; Lancaster 2023, excerpt read: dunes are governed by
+"the supply of sediment of a size suitable for transport by the wind,
+the existence of wind energy ... and the susceptibility of the surface
+to entrainment"). "The majority of desert dunes (>95%) occur in
+accumulations known as sand seas or ergs" (Lancaster 2023). The map has
+no wind field, and no rule without one was found; the dune mobility
+index of Lancaster (1988) also needs the wind, and "The index is,
+however, untested and unverified" (Lancaster & Helm 2000, abstract).
+Sand is left to #924 with a reserved code.
+
+## 4. Vegetation
+
+The cover is a share of the cell, 0 to 1:
+
+$$
+f = \min(f_w, f_c)
+$$
+
+with $f_w$ the water limit (§ 4.2) and $f_c$ the cold limit (§ 4.1).
+
+### 4.1 The cold limit
+
+**Source.** Walker et al. (2005), the Circumpolar Arctic Vegetation Map
+(CAVM), Table 1 (p. 270), read from the page. Its SWI is the "Sum of
+mean monthly temperatures greater than 0°C, modified from Young (1971)";
+Walker et al. (2003) define it the same way.
+
+| Subzone | SWI (°C month) | Horizontal structure (verbatim) |
+| --- | --- | --- |
+| A | < 6 | "<5% cover of vascular plants, up to 40% cover by mosses and lichens." |
+| B | 6-9 | "5-25% cover of vascular plants, up to 60% cover of cryptogams." |
+| C | 9-12 | "5-50% cover of vascular plants, open patchy vegetation." |
+| D | 12-20 | "50-80% cover of vascular plants, interrupted closed vegetation." |
+| E | 20-35 | "80-100% cover of vascular plants, closed canopy." |
+
+No continuous law of cover against SWI was found. Walker et al. (2003)
+and Raynolds, Walker & Maier (2006) relate SWI to leaf area, NDVI and
+phytomass, not to cover; Raynolds et al. (2008) is paywalled and was not
+read.
+
+**Law.** $f_c$ is linear between the midpoints of each subzone's SWI and
+cover ranges, through (0; 0), and 1 from SWI = 35:
+
+| SWI (°C month) | 0 | 3 | 7.5 | 10.5 | 16 | 27.5 | 35 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $f_c$ | 0 | 0.025 | 0.15 | 0.275 | 0.65 | 0.9 | 1 |
+
+The midpoints are a calibration (§ 6).
+
+**Another year** (decision 9). SWI is the warmth accumulated over a
+window of max(P, 365.25 d), as W4a counts its warm season (study 48,
+decision 3; `climate-classes.md`, "The growing season as a duration"):
+each step's temperature above 0 °C counts for max(P, 365.25 d)/12 of
+time, in months of 30.4375 days:
+
+$$
+SWI = \sum_{j} \max(T_j, 0) \,
+\frac{\max(P,\ 365.25\ \text{d})}{12 \times 30.4375\ \text{d}}
+$$
+
+A short year is repeated over one Earth year, so a 40-day year with
+Earth's monthly temperatures has Earth's SWI; a long year is counted
+whole, so a 30-year orbit gathers 30 years of warmth. On Earth the
+factor is 1.
+
+**What it counts.** CAVM counts vascular plants; mosses and lichens are
+counted apart. The water-limit data below (CGLS) count moss and lichen
+as vegetation. The fit uses only cells with SWI above 35, where the two
+agree that the cover is not limited by cold.
+
+### 4.2 The water limit
+
+No published global law of vegetation cover against aridity was found.
+
+- Berdugo et al. (2020), abstract only: "abrupt decays in plant
+  productivity, soil fertility, and plant cover and richness at aridity
+  values of 0.54, 0.7, and 0.8, respectively". Their aridity is
+  1 − AI (Berdugo et al. 2022, read: "we added aridity, measured as
+  1-aridity index"), so these are AI of 0.46, 0.30 and 0.20, inferred
+  from the 2022 paper's definition. No cover value on either side was
+  obtained. Their AI is Zomer et al. (2008)'s, a "Modified
+  Hargreaves-Thornton" PET, not Thornthwaite's.
+- Sankaran et al. (2005), read: an upper bound of woody cover on mean
+  annual precipitation in Africa, "Cover(%) = 0.14(MAP) - 14.2" between
+  101 and 650 mm. Regional, woody only, a 99th quantile.
+- Good & Caylor (2011): a logistic upper bound in Africa; the equations
+  are images and their form was not read.
+- Hirota et al. (2011), Staver et al. (2011): no equation, not openly
+  readable. Donohue's foliage-cover equation and Eagleson's optimality
+  were not found.
+
+So the project fitted its own law on open Earth data.
+
+#### Data
+
+- **Land cover.** Copernicus Global Land Service, Land Cover 100 m,
+  collection 3, v3.0.1, epoch 2019 (Buchhorn et al. 2020), Zenodo record
+  3939050,
+  [doi:10.5281/zenodo.3939050](https://doi.org/10.5281/zenodo.3939050),
+  licence CC-BY 4.0. Six cover-fraction layers (% per pixel of 1/1008°,
+  about 100 m, 255 = no data): Bare, Snow, PermanentWater,
+  SeasonalWater, BuiltUp, Crops. All six MD5 sums match the record.
+  CGLS covers 80° N to 60° S.
+- **Climate.** WorldClim 2.1 monthly normals 1970-2000 at 10′, mean
+  temperature and precipitation (Fick & Hijmans 2017,
+  [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086)), free for
+  non-commercial and academic use with attribution. Only the fitted
+  coefficients leave the analysis.
+- **Grid.** A WorldClim 10′ cell is exactly 168 × 168 CGLS pixels, so
+  no resampling: each layer is averaged over its valid pixels in each
+  cell (840 × 2160 cells, 80° N to 60° S).
+
+#### The vegetated share
+
+In each cell:
+
+- the dry ground share D = 100 − snow − permanent water − seasonal
+  water − built-up;
+- the vegetation V = max(0, 100 − bare − snow − permanent water −
+  seasonal water − built-up);
+- the **vegetated share of dry ground** V / D: the share of the dry,
+  snow-free, unbuilt ground that is not bare. Crops count as vegetation
+  in V; the cells with many crops are filtered out instead. Moss and
+  lichen count as vegetation.
+
+#### Aridity
+
+AI = P / PET, with P the annual precipitation and PET the annual sum of
+Thornthwaite (1948)'s monthly PET:
+
+- heat index $J = \sum (T_i/5)^{1.514}$ over the months above 0 °C;
+- $a = 6.75 \times 10^{-7} J^3 - 7.71 \times 10^{-5} J^2 + 0.01792 J + 0.49239$;
+- PET = 16 (10 T / J)^a mm for 0 < T < 26.5 °C, the hot branch
+  −415.85 + 32.24 T − 0.43 T² for T ≥ 26.5 °C (Willmott et al.
+  1985), 0 for T ≤ 0 °C;
+- times (N/12)(d/30), N the day length at mid-month from the latitude
+  and Cooper's declination, d the month's days.
+
+The form and constants were read in Aschonitis et al. (2022, ESSD), the
+R package `meteor` (Hijmans) and the Perl module Drought::PET::Thornthwaite;
+Thornthwaite (1948) and Willmott et al. (1985) themselves were not read.
+The 26.5 °C threshold is supported (ESSD: Willmott et al. added "an
+additional parametrization ... for mean monthly temperature above
+26.5 C"). The middle coefficient of the hot branch is 32.24 in `meteor`
+(cited to Willmott 1985) and 32.25 in the Perl module (cited to Huang et
+al. 1996); without Willmott's text this stays unresolved. The fit uses
+32.24, and the generator uses the same constant as the fit.
+
+SWI is the sum of the monthly temperatures above 0 °C.
+
+#### Filters
+
+A cell is kept when every layer has more than half of its 28 224 pixels
+valid (this drops most coastal cells), WorldClim has all twelve months,
+and D ≥ 10 %: 525 031 cells. Cells with PET = 0 (678) have no AI and
+are dropped. The fit set then keeps:
+
+- SWI > 35 °C month, so the cold limit (§ 4.1) does not act;
+- crops ≤ 20 % of the cell (10 % and 50 % as sensitivity).
+
+Main set: 359 881 cells.
+
+#### Binning and fit
+
+26 bins of AI, log-spaced from 0.02 to 10; bins with fewer than 30
+cells dropped. In each bin, the 25th, 50th, 75th and 90th percentiles of
+the vegetated share. Each form is fitted by unweighted least squares
+(`scipy.optimize.curve_fit`) to the 26 bin medians, and to the bin 90th
+percentiles as a "potential cover" variant.
+
+Main set, crops ≤ 20 %:
+
+| Form | Parameters | Median: RMSE | Median: R² | p90: parameters | p90: RMSE | p90: R² |
+| --- | --- | --- | --- | --- | --- | --- |
+| logistic in ln AI, $1/(1+(AI/AI_{50})^{-s})$ | s = 4.057, AI₅₀ = 0.1568 | 0.0510 | 0.9851 | s = 3.225, AI₅₀ = 0.0839 | 0.0152 | 0.9982 |
+| Weibull $1-e^{-(AI/a)^b}$ | a = 0.1836, b = 2.893 | 0.0560 | 0.9820 | a = 0.1034, b = 2.197 | 0.0214 | 0.9964 |
+| $1-e^{-k\,AI}$ | k = 4.309 | 0.1305 | 0.9021 | k = 8.352 | 0.0932 | 0.9308 |
+| $AI/(AI+K)$ | K = 0.1555 | 0.1751 | 0.8237 | K = 0.07544 | 0.1435 | 0.8362 |
+
+(A Hill function $AI^n/(AI^n+K^n)$ was fitted too: it is the logistic in
+ln AI written another way, with the same parameters and errors.)
+
+Restricted to the bins with AI ≤ 3, the median logistic keeps the same
+parameters with RMSE 0.0193 and R² 0.9981; the Weibull has RMSE 0.0322
+and R² 0.9946.
+
+The one-parameter forms fail because the transition is sharp: the
+median goes from 0.069 at AI 0.095 to 0.994 at AI 0.50.
+
+![Vegetated share of dry ground against AI: quartiles, median and 90th
+percentile per bin, with the logistic and exponential fits (left);
+residuals of the median fits (right). Crops ≤ 20 %, SWI >
+35.](50-vegetation-fit.png)
+
+#### The law
+
+$$
+f_w = \frac{1}{1 + \left(AI / 0.157\right)^{-4.06}}
+$$
+
+the logistic in ln AI fitted to the bin medians: the typical land at
+that aridity. Above AI ≈ 3 the observed median falls (0.982 at AI 4.3,
+0.779 at AI 8.9, 66 cells): those cells are cold or high, where the
+Thornthwaite PET is small and something else limits the cover. The law
+is monotone and keeps rising to 1 there; that decline is not modelled.
+
+AI at which the curve of bin values crosses 0.05, 0.5 and 0.9
+(interpolated between bins):
+
+| Set | Median: 0.05 / 0.5 / 0.9 | p90: 0.05 / 0.5 / 0.9 |
+| --- | --- | --- |
+| crops ≤ 20 % (main) | 0.083 / 0.160 / 0.306 | 0.026 / 0.083 / 0.171 |
+| crops ≤ 10 % | 0.087 / 0.162 / 0.311 | 0.026 / 0.085 / 0.176 |
+| crops ≤ 50 % | 0.080 / 0.155 / 0.290 | 0.026 / 0.081 / 0.153 |
+| crops ≤ 20 %, 32.25 | 0.082 / 0.159 / 0.306 | 0.026 / 0.083 / 0.170 |
+
+#### Sensitivity
+
+| Variant | Cells | Median logistic s, AI₅₀ | RMSE | R² |
+| --- | --- | --- | --- | --- |
+| crops ≤ 20 % (main) | 359 881 | 4.057, 0.1568 | 0.0510 | 0.9851 |
+| crops ≤ 10 % | 322 388 | 4.363, 0.1613 | 0.0516 | 0.9849 |
+| crops ≤ 50 % | 424 465 | 4.031, 0.1510 | 0.0516 | 0.9845 |
+| crops ≤ 20 %, hot branch 32.25 | 359 881 | 4.059, 0.1566 | 0.0509 | 0.9851 |
+
+The crops filter moves the midpoint by under 5 % and the slope by under
+8 %. Switching 32.24 for 32.25 changes AI by at most 0.19 % and the
+coefficients in their fourth digit.
+
+#### Limits
+
+- **Spread.** In the transition the cells of one bin differ widely (at
+  AI 0.12: 25th percentile 0.03, 75th 0.56). The law is the typical
+  land, not a prediction for one place.
+- **Periods.** The climate is the 1970-2000 normal, the land cover 2019.
+- **PET.** Thornthwaite's PET reads temperature and day length only. The
+  ESSD bias quoted in § 3.5 (search excerpt) would put a dry cell's AI
+  too high; since the law is fitted with the same PET, it absorbs the
+  bias on Earth's climates, not on others.
+- **Earth's plants.** The fit is Earth's present vegetation, human use
+  included where crops stay under 20 %.
+- **Comparison.** The median crosses 0.5 at AI 0.16; Berdugo et al.'s
+  cover decay at AI 0.20 (inferred) is near, but their AI uses another
+  PET, so the two cannot be compared closely.
+
+### 4.3 The life stage
+
+Vegetation is stored only on a world whose biosphere stage is Modern
+(`timeline::planet::Biosphere::Modern`); elsewhere it is not stored.
+
+- Modern starts at 4.0 Gyr (`science::life::MODERN_OXYGEN_AFTER_GYR`,
+  from Lyons, Reinhard & Planavsky 2014: about 0.6 Ga on Earth), so
+  about 570 Ma in Earth's history.
+- Land plants: "the origin of crown embryophytes is dated to 515.1 Ma to
+  470.0 Ma"; cryptospores "from the Middle Ordovician [Dapingian;
+  469 Ma]"; "The first unequivocal embryophyte body fossil taxon,
+  Cooksonia cf. pertoni, appears in the Wenlock [minimum age of
+  426.9 Ma]" (Morris et al. 2018, read). The oldest fossil forest known
+  is Late Middle Devonian (Stein et al. 2007, abstract).
+- Before: the Oxidising stage stands for the air after the Great
+  Oxidation Event, whose onset Gumsley et al. (2017, abstract) date
+  "between ca. 2,460 and 2,426 Ma" (the engine starts the stage at
+  2.2 Gyr, `science::life::OXYGEN_AFTER_GYR`).
+  Strother et al. (2011, abstract) found eukaryotes "living in
+  freshwater aquatic and subaerially exposed habitats during the
+  Proterozoic era", 1.2-1.0 Gyr ago, but "Direct evidence of fossils
+  within rocks of non-marine origin in the Precambrian is exceedingly
+  rare". No source was found for how much land such life covered.
+- Today, "Biocrusts, such as lichens and algae, cover 12% of Earth's
+  land surface" (Rodriguez-Caballero et al. 2018, abstract). The layer
+  does not map them.
+
+So Modern begins some 55 to 100 Myr before land plants appear on Earth
+(570 against 515-470 Ma); the user chose Modern only (2026-12-03).
+
+## 5. What we do not know
+
+- **Snow duration.** No monthly snow model validated on the duration of
+  cover was found; Bartolini et al. is validated on runoff. The scale σ
+  of the sub-monthly distribution is not decided (their calibrations
+  give 2 °C and 3 °C), nor how a step in which the pack melts out
+  part-way counts towards the days.
+- **Rock against regolith.** No age below which bare rock dominates, on
+  any body. Mars's mantle depends on dust transport, which the map does
+  not model.
+- **Salt.** No global area of playas; the lake balance rests on one
+  basin's α; the map has no open-water evaporation, and the PET that
+  stands for it may run low in dry climates (§ 3.5).
+- **Sand.** No rule without a wind field (#924).
+- **Vegetation off Earth.** Both limits are Earth's plants. Whether
+  other life follows the same water and warmth limits, no source says.
+  Whether a short year's warmth, repeated over an Earth year, means the
+  same to plants as Earth's summer, no source says either.
+- **Life on land before plants.** No source for the cover of
+  Precambrian microbial crusts.
+
+## 6. Calibrations
+
+Each value below is fitted or chosen because no published value was
+found.
+
+1. **The CAVM midpoints** ($f_c$, § 4.1). Searched: Walker et al. 2003
+   (LAI, NDVI and phytomass against SWI, no cover), Raynolds et al. 2006
+   (NDVI per subzone, phytomass), Raynolds et al. 2008 (paywalled, not
+   read). Not found: a continuous relation of vascular cover to SWI.
+2. **The water-limit law** ($f_w$, § 4.2), fitted here on CGLS-LC100
+   and WorldClim. Searched: Berdugo et al. 2020 and 2022, Sankaran et
+   al. 2005, Good & Caylor 2011, Hirota et al. 2011, Staver et al. 2011,
+   Donohue's foliage-cover equation, Eagleson. Not found: a global law
+   of cover against aridity.
+3. **α = 0.13** (salt, § 3.5), the Great Salt Lake's value in Huybers
+   et al. 2015. Searched: Mason et al. 1994 (abstract only),
+   Street-Perrott (not found), Bracht-Flyr et al. 2013 (named in a
+   search summary, not read). Not found: α for other basins or a global
+   value.
+4. **The age of fresh rock** (§ 3.3), value left to the design. Searched:
+   Bart 2025 (no law, no data under 2 Gyr), Joulaud et al. (no age
+   correlation on Mercury), Fassett et al. (poster), lunar growth rates
+   (search summaries only); Shoemaker, Hörz, Quaide & Oberbeck and McKay
+   not obtained. Not found: an age below which bare rock dominates.
+
+## 7. Earth references for the tier-3 census
+
+Printed next to the reference worlds' values, with no tolerance:
+
+| Quantity | Earth | Source |
+| --- | --- | --- |
+| Perennial ice, share of land | 12.5 % | "Ice sheets and glaciers currently cover 12.5% of Earth's land surface (Bamber and others, 2018)", as cited in a Cambridge journal page; Bamber et al. not read |
+| Northern Hemisphere snow extent, January | 46.6 × 10⁶ km² | Robinson (1993), 1972-1991 mean, read |
+| Same, 1991-2020 | 47.24 × 10⁶ km² | Rutgers Global Snow Lab monthly table (NH SCE CDR v01r01, includes Greenland), our mean of its rows |
+| Vegetated share of dry ground, SWI > 35, crops ≤ 20 % | 0.786 | § 4.2, cos-weighted |
+| Vegetated share of dry ground, SWI ≤ 35 | 0.736 | § 4.2, cos-weighted |
+| Endorheic share of land | a fifth (32.67 × 10⁶ km²) | Wang et al. (2018), read |
+
+Global shares from the fit (fractions of cell area, cos φ weighted;
+the last column is V/D):
+
+| Set | Cells | Vegetation | Bare | Snow | Water | Vegetated share of dry |
+| --- | --- | --- | --- | --- | --- | --- |
+| SWI > 35, crops ≤ 10 % | 322 388 | 0.740 | 0.232 | 0.001 | 0.022 | 0.765 |
+| SWI > 35, crops ≤ 20 % | 359 881 | 0.759 | 0.212 | 0.001 | 0.022 | 0.786 |
+| SWI > 35, crops ≤ 50 % | 424 465 | 0.785 | 0.183 | 0.000 | 0.022 | 0.815 |
+| SWI > 35, all cells | 455 840 | 0.795 | 0.172 | 0.000 | 0.022 | 0.826 |
+| SWI ≤ 35, all cells | 69 191 | 0.674 | 0.225 | 0.038 | 0.063 | 0.736 |
+
+(The SWI ≤ 35 set barely changes with the crops filter: 69 180 cells at
+10 %, 69 191 above.)
+
+## 8. Decisions (user, 2026-12-02 and 2026-12-03)
+
+1. **Surface liquid.** Categorical, one byte, on sea cells from
+   `SurfaceLiquid.kind` (water, hydrocarbons, nitrogen, lava); 0 on
+   land. No science.
+2. **Seasonal snow.** A statistic: the number of days the ground holds
+   snow per year, stored exactly (like `climate.warm-season`). The pack
+   is stepped through the 12 season steps, spun up over two years.
+   Snowfall and melt from Bartolini et al. (2011): melt c·(T⁺)²,
+   c = 0.7 mm °C⁻² day⁻¹, with the sub-monthly temperature
+   distribution. Water snow only; it needs the water cycle. A cell whose
+   pack never melts out is perennial ice (material), not seasonal snow.
+   Ohmura, Kasser & Funk (1992) is a cross-check in the page, not a
+   second code path. CO₂ frost is left to #818.
+3. **Material.** Categorical, one byte, the dominant material: ice,
+   regolith, rock, soil, salt; sand deferred to #924 with a reserved
+   code.
+   - Ice: the perennial pack.
+   - Regolith: no atmosphere, or an atmosphere without a liquid cycle.
+   - Rock: a terrain unit renewed by lava more recently than a
+     calibrated age.
+   - Soil: land with a liquid cycle, neither ice, rock nor salt.
+   - Salt: closed basins found by priority-flood depression filling on
+     the height grid with the sea as sink (Barnes et al. 2014). Salt
+     rule as corrected by decision 7. Tier-3 census against Wang et
+     al. (2018).
+4. **Vegetation cover**, 0-1, one byte: f = min(f_w, f_c), only at the
+   biosphere stage Modern; not stored otherwise.
+   - f_w = 1/(1 + (AI/0.157)^(−4.06)), AI = P/PET, Thornthwaite PET
+     with Willmott et al.'s hot branch (32.24, as in the fit), the law
+     monotone above AI ≈ 3. Data CGLS-LC100 v3.0.1 2019 and WorldClim
+     2.1 10′; cells with crops ≤ 20 %, SWI > 35.
+   - f_c: CAVM Table 1, linear between midpoints (0; 0), (3; 0.025),
+     (7.5; 0.15), (10.5; 0.275), (16; 0.65), (27.5; 0.9), (35; 1), 1
+     beyond; the midpoints a calibration. SWI = sum of monthly mean
+     temperatures above 0 °C, its window as decision 9.
+5. **Earth tier-3 census**, printed next to the reference, no
+   tolerance: the table of § 7.
+6. **Life stage**: Modern only.
+7. **Salt, corrected** (2026-12-03). The closed-lake balance gives
+   $A_L/A_B = \alpha P/(E - (1-\alpha)P)$; a basin overflows (no salt,
+   it stays soil) when $E \le P$. In each closed basin with $E > P$,
+   the lowest cells in filling order, over the share $A_L/A_B$ of the
+   basin's area, are salt (terminal salt lakes and playas together; the
+   map has no lake layer). α = 0.13 (calibration). The earlier "playa
+   when E > (1−α)P" was wrong.
+8. **E of a basin** (2026-12-03): the Thornthwaite PET (the vegetation's
+   formula), averaged over the basin by area. Thornthwaite may run low
+   in arid climates (search excerpt only), so fewer salt cells.
+9. **SWI window** (2026-12-03): as W4a's warm season (study 48), the
+   warmth accumulated over max(P, 365.25 d): a short year repeated over
+   one Earth year, a long year counted whole.
+
+### Open for the design
+
+- σ of the snow model, how a part-melted step counts,
+  the age of fresh rock and what terrain unit the rock rule reads, the
+  order in which the material rules apply, and how Thornthwaite's day
+  length and month length are read on another planet.
+
+## Sources
+
+Titles are given only where the document read shows them; the others
+are cited by authors, year, journal, volume and first page.
+
+- Aschonitis, V., et al. (2022). *Earth System Science Data* 14, 163.
+  [Article](https://essd.copernicus.org/articles/14/163/2022/essd-14-163-2022.html).
+  Thornthwaite's equations and Willmott's adjustment read; the arid
+  bias sentence seen in a search excerpt only.
+- Bamber, J. L., et al. (2018), as cited for the ice share of land by a
+  page of Cambridge Core.
+  [Page](https://www.cambridge.org/core/product/202DD32784F5798505B1CCAB279225E4).
+  Bamber et al. not read.
+- Barnes, R., Lehman, C., Mulla, D. (2014). *Computers & Geosciences*
+  62, 117. [arXiv:1511.04463](https://arxiv.org/abs/1511.04463). Read.
+- Bart, G. D. (2025). *The Planetary Science Journal* 6, 36.
+  [doi:10.3847/PSJ/ada24e](https://doi.org/10.3847/PSJ/ada24e). Read.
+- Bartolini, E., Allamano, P., Laio, F., Claps, P. (2011). *Hydrology
+  and Earth System Sciences* 15, 1661.
+  [PDF](https://hess.copernicus.org/articles/15/1661/2011/hess-15-1661-2011.pdf).
+  Eqs. 5-8 read.
+- Berdugo, M., et al. (2020). *Science*.
+  [doi:10.1126/science.aay5958](https://doi.org/10.1126/science.aay5958).
+  Abstract only.
+- Berdugo, M., et al. (2022). "Prevalence and drivers of abrupt
+  vegetation shifts in global drylands". *PNAS*.
+  [PMC9618119](https://pmc.ncbi.nlm.nih.gov/articles/PMC9618119/). Read.
+- Buchhorn, M., et al. (2020). Copernicus Global Land Service: Land
+  Cover 100m: collection 3: epoch 2019: Globe, V3.0.1. Zenodo.
+  [doi:10.5281/zenodo.3939050](https://doi.org/10.5281/zenodo.3939050).
+  CC-BY 4.0.
+- Dixon, J. L., von Blanckenburg, F. (2012). *Comptes Rendus
+  Geoscience* 344, 597.
+  [doi:10.1016/j.crte.2012.10.012](https://doi.org/10.1016/j.crte.2012.10.012).
+  Read.
+- EnVision proposal (2017).
+  [arXiv:1703.09010](https://arxiv.org/abs/1703.09010). Read, p. 7.
+- Fassett, C. I., et al. Conference poster on the depth to bedrock on
+  Mars.
+  [NTRS PDF](https://ntrs.nasa.gov/api/citations/20170012357/downloads/20170012357.pdf).
+  Read; not peer reviewed.
+- Fick, S. E., Hijmans, R. J. (2017). WorldClim 2.1. *International
+  Journal of Climatology*.
+  [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086).
+- Good, S. P., Caylor, K. K. (2011). *PNAS* 108, 4902.
+  [PMC3064349](https://pmc.ncbi.nlm.nih.gov/articles/PMC3064349/).
+  Equations not read (images).
+- Gumsley, A. P., et al. (2017). *PNAS* 114, 1811.
+  [doi:10.1073/pnas.1608824114](https://doi.org/10.1073/pnas.1608824114).
+  Abstract.
+- Hijmans, R. J. R package `meteor`, `pet.R`.
+  [Source](https://rdrr.io/cran/meteor/src/R/pet.R).
+- Hu, R., Cahoy, K., Zuber, M. T. (2012). *Journal of Geophysical
+  Research* 117, E07002.
+  [NTRS PDF](https://ntrs.nasa.gov/api/citations/20140005989/downloads/20140005989.pdf).
+  Read.
+- Huybers, K., Rupper, S., Roe, G. H. (2015). *Climate Dynamics*.
+  [PDF](https://earthweb.ess.washington.edu/roe/GerardWeb/Publications_files/HuybersRupperRoe_Lakes_ClimDyn15.pdf).
+  Read.
+- Joulaud, et al. Regolith thickness across the Borealis Planitia
+  region of Mercury, CRPG.
+  [Page](https://crpg.univ-lorraine.fr/regolith-thickness-across-the-borealis-planitia-region-of-mercury/).
+  Read.
+- Kok, J. F., Parteli, E. J. R., Michaels, T. I., Karam, D. B. (2012).
+  *Reports on Progress in Physics*.
+  [arXiv:1201.4353](https://arxiv.org/abs/1201.4353). Read.
+- Lancaster, N. (2023). *Geomorphology of Desert Dunes*. Cambridge
+  University Press, ch. 1.
+  [Excerpt](https://assets.cambridge.org/97811084/20884/excerpt/9781108420884_excerpt.pdf).
+- Lancaster, N., Helm, P. (2000). *Earth Surface Processes and
+  Landforms*. [USGS record](https://pubs.usgs.gov/publication/70022901).
+  Abstract.
+- Lyons, T. W., Reinhard, C. T., Planavsky, N. J. (2014). *Nature* 506,
+  307. [doi:10.1038/nature13068](https://doi.org/10.1038/nature13068).
+  As cited by `science::life`.
+- McCabe, G. J., Markstrom, S. L. (2007). USGS Open-File Report
+  2007-1088.
+  [PDF](https://pubs.usgs.gov/of/2007/1088/pdf/of07-1088_508.pdf).
+  Read; equations not extracted.
+- Morris, J. L., et al. (2018). *PNAS* 115, E2274.
+  [doi:10.1073/pnas.1719588115](https://doi.org/10.1073/pnas.1719588115).
+  Read.
+- Neely, A. B., DiBiase, R. A., et al. "Bedrock fracture density
+  controls on hillslope erodibility in steep, rocky landscapes".
+  Preprint. [NSF PAR](https://par.nsf.gov/servlets/purl/10133074). Read.
+- Ohmura, A., Kasser, P., Funk, M. (1992). "Climate at the equilibrium
+  line of glaciers". *Journal of Glaciology* 38(130), 397.
+  [PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8DCF1C24E32A6781CC365853535CD16F/S0022143000002276a.pdf/climate-at-the-equilibrium-line-of-glaciers.pdf).
+  Read.
+- Raynolds, M. K., Walker, D. A., Maier, H. A. (2006). *Remote Sensing
+  of Environment* 102, 271.
+  [PDF](https://www.geobotany.uaf.edu/library/pubs/RaynoldsMK2006_RSE102_271.pdf).
+  Read.
+- Robinson, D. A. (1993). *Annals of Glaciology* 17.
+  [PDF](https://climate.rutgers.edu/stateclim_v1/robinson_pubs/refereed/Robinson_1993_hemispheric.pdf).
+  Read.
+- Rodriguez-Caballero, E., et al. (2018). *Nature Geoscience* 11, 185.
+  [doi:10.1038/s41561-018-0072-1](https://doi.org/10.1038/s41561-018-0072-1).
+  Abstract.
+- Rutgers University Global Snow Lab. Monthly area of snow extent (NH
+  SCE CDR v01r01).
+  [Table](https://climate.rutgers.edu/snowcover/table_area.php?ui_set=1&ui_sort=0),
+  fetched 2026-12-03.
+- Safaee, S., Wang, J. (2020). PANGAEA.
+  [doi:10.1594/PANGAEA.913152](https://doi.org/10.1594/PANGAEA.913152).
+  Read.
+- Sankaran, M., et al. (2005). *Nature* 438, 846.
+  [Repository PDF](https://researchspace.csir.co.za/bitstream/handle/10204/2072/sankaran_2005.pdf).
+  Read.
+- Stein, W. E., et al. (2007). *Nature* 446, 904.
+  [doi:10.1038/nature05705](https://doi.org/10.1038/nature05705).
+  Abstract.
+- Strother, P. K., et al. (2011). *Nature* 473, 505.
+  [doi:10.1038/nature09943](https://doi.org/10.1038/nature09943).
+  Abstract.
+- Walker, D. A., et al. (2003). *Journal of Geophysical Research*
+  108(D2), 8169.
+  [doi:10.1029/2001JD000986](https://doi.org/10.1029/2001JD000986).
+  Read.
+- Walker, D. A., et al. (2005). *Journal of Vegetation Science* 16, 267.
+  [PDF](https://www.geobotany.uaf.edu/library/pubs/WalkerDA2005_jvs16_267.pdf).
+  Table 1 read (p. 270).
+- Wang, J., et al. (2018). *Nature Geoscience* 11, 926.
+  [PMC6267997](https://pmc.ncbi.nlm.nih.gov/articles/PMC6267997/). Read.
+- Zomer, R. J., et al. (2022). *Scientific Data* 9, 409.
+  [PMC9287331](https://pmc.ncbi.nlm.nih.gov/articles/PMC9287331/). Read.
+- Zomer, R. J., et al. (2008). *Agriculture, Ecosystems & Environment*
+  126, 67. As cited by Berdugo et al. (2022); not read.
+
+## Appendix: the vegetation fit, reproducible
+
+Python 3 with numpy, scipy, rasterio and matplotlib. Layout: `data/`
+for the downloads, `scripts/` for the code, run from the parent
+directory. `data/rec.json` is the Zenodo record's metadata,
+`https://zenodo.org/api/records/3939050`, saved first:
+
+```bash
+mkdir -p data scripts
+curl -sSL -o data/rec.json https://zenodo.org/api/records/3939050
+bash scripts/download.sh
+for l in Bare Snow PermanentWater SeasonalWater BuiltUp Crops; do
+  python3 -I scripts/aggregate.py "$l"
+done
+python3 -I scripts/climate.py   # self-check of the PET
+python3 -I scripts/analyse.py   # tables, fits, fit_median_p90.png
+```
+
+### download.sh
+
+```bash
+#!/bin/bash
+# Downloads CGLS-LC100 2019 layers + WorldClim 2.1 10', verifies md5.
+cd "$(dirname "$0")/../data"
+python3 -I - <<'PY'
+import json,subprocess,hashlib,os
+r=json.load(open('rec.json'))
+want=['Bare','Snow','PermanentWater','SeasonalWater','BuiltUp','Crops']
+for f in r['files']:
+    if '2019' in f['key'] and any(f'_{w}-CoverFraction' in f['key'] for w in want):
+        k=f['key']
+        subprocess.run(['curl','-sSL','-C','-','--retry','5','-o',k,f['links']['self']],check=True)
+        h=hashlib.md5()
+        with open(k,'rb') as fh:
+            for b in iter(lambda:fh.read(1<<24),b''):h.update(b)
+        print(k,'md5',h.hexdigest()==f['checksum'].split(':')[1],flush=True)
+PY
+for v in tavg prec; do curl -sSL -C - --retry 5 -O https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_$v.zip; unzip -oq wc2.1_10m_$v.zip -d wc_$v; done
+echo DONE
+```
+
+### aggregate.py
+
+```python
+"""Aggregate a CGLS-LC100 layer (1/1008 deg, 80N..60S) to WorldClim 10' cells (168x168 px, exact).
+Output data/agg_<layer>.npz: mean (valid pixels, %), n (valid pixels per cell). Rows = lat 80N..60S (840 rows)."""
+import sys, glob, numpy as np, rasterio
+layer = sys.argv[1]
+f = glob.glob(f'data/PROBAV*_{layer}-CoverFraction-layer_EPSG-4326.tif')[0]
+K = 168; R = 840; C = 2160
+S = np.zeros((R, C), np.float64); N = np.zeros((R, C), np.int32)
+with rasterio.open(f) as d:
+    assert (d.width, d.height) == (C*K, R*K)
+    for r in range(R):
+        a = d.read(1, window=((r*K, (r+1)*K), (0, C*K))).reshape(K, C, K)
+        v = a != 255
+        N[r] = v.sum(axis=(0, 2))
+        S[r] = np.where(v, a, 0).astype(np.uint32).sum(axis=(0, 2))
+        if r % 100 == 0: print(layer, r, flush=True)
+np.savez_compressed(f'data/agg_{layer}.npz', mean=np.where(N > 0, S/np.maximum(N, 1), np.nan), n=N)
+```
+
+### climate.py
+
+```python
+"""Thornthwaite PET, AI and SWI from 12 monthly T (degC) and P (mm) arrays (vectorised)."""
+import numpy as np
+MD = np.array([31,28,31,30,31,30,31,31,30,31,30,31])
+MID = np.array([15.5,45,74.5,105,135.5,166,196.5,227.5,258,288.5,319,349.5])  # mid-month day of year (non-leap)
+C2 = 32.24  # Willmott et al. 1985 (see report for the 32.25 variant)
+
+def daylength_hours(lat_deg, doy):
+    # Spencer-free simple: Cooper declination; N = 24/pi * acos(-tan(phi) tan(dec)) clipped for polar day/night
+    dec = np.radians(23.45) * np.sin(2*np.pi*(284+doy)/365.0)
+    x = -np.tan(np.radians(lat_deg))[..., None] * np.tan(dec)
+    return 24/np.pi*np.arccos(np.clip(x, -1, 1))
+
+def pet_monthly(T, lat, c2=C2):
+    """T: (n,12) degC, lat: (n,) deg. Returns (n,12) mm/month, corrected for day length and month length."""
+    Tp = np.where(T > 0, T, 0.0)
+    J = ((Tp/5.0)**1.514).sum(axis=1, keepdims=True)
+    a = 6.75e-7*J**3 - 7.71e-5*J**2 + 1.792e-2*J + 0.49239
+    with np.errstate(divide='ignore', invalid='ignore'):
+        pet = 16.0*(10*Tp/J)**a
+    pet = np.where(J > 0, pet, 0.0)
+    hot = -415.85 + c2*Tp - 0.43*Tp**2
+    pet = np.where(Tp >= 26.5, hot, pet)
+    pet = np.where(Tp <= 0, 0.0, pet)
+    N = daylength_hours(lat, MID)
+    return pet * (N/12.0) * (MD/30.0)
+
+def indices(T, P, lat, c2=C2):
+    pet = pet_monthly(T, lat, c2).sum(axis=1)
+    swi = np.where(T > 0, T, 0.0).sum(axis=1)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        ai = np.where(pet > 0, P.sum(axis=1)/pet, np.nan)
+    return ai, swi, pet
+
+if __name__ == '__main__':  # self-check against Thornthwaite's textbook case: constant 15 degC at 0 deg lat
+    T = np.full((1,12), 15.0); out = pet_monthly(T, np.array([0.0]))
+    print(out.sum(), 'mm/yr for T=15 equator (expected ~ 700-760 order)')
+    assert 650 < out.sum() < 800
+    T = np.full((1,12), 30.0); h = pet_monthly(T, np.array([0.0])).sum()
+    print(h); assert 1500 < h < 2000
+```
+
+(The self-check bounds are loose sanity checks of the code, not sourced
+values.)
+
+### analyse.py
+
+```python
+import numpy as np, rasterio, json, sys
+sys.path.insert(0, 'scripts')
+from climate import indices
+from scipy.optimize import curve_fit
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+L = ['Bare','Snow','PermanentWater','SeasonalWater','BuiltUp','Crops']
+g = {l: np.load(f'data/agg_{l}.npz') for l in L}
+R0, R1 = 60, 900
+def wc(v):
+    out = []
+    for m in range(1, 13):
+        with rasterio.open(f'data/wc_{v}/wc2.1_10m_{v}_{m:02d}.tif') as d:
+            a = d.read(1).astype(np.float64); nd = d.nodata
+            a[(a == nd) | (a < -1e30)] = np.nan; out.append(a)
+    return np.stack(out, -1)
+T = wc('tavg')[R0:R1]; P = wc('prec')[R0:R1]
+lat = 90 - (np.arange(R0, R1) + 0.5)/6.0
+LAT = np.repeat(lat[:, None], 2160, 1)
+npx = g['Bare']['n'].astype(float)
+ok = npx >= 0.5*168*168
+for l in L: ok &= g[l]['n'] > 0.5*168*168
+ok &= ~np.isnan(T).any(-1) & ~np.isnan(P).any(-1)
+M = {l: g[l]['mean'] for l in L}
+veg = np.clip(100 - M['Bare'] - M['Snow'] - M['PermanentWater'] - M['SeasonalWater'] - M['BuiltUp'], 0, None)
+den = 100 - M['Snow'] - M['PermanentWater'] - M['SeasonalWater'] - M['BuiltUp']
+ok &= den >= 10          # at least 10 % of the cell is dry, snow-free, unbuilt ground
+vs = np.clip(veg/np.where(den > 0, den, np.nan), 0, 1)
+bs = np.clip(M['Bare']/np.where(den > 0, den, np.nan), 0, 1)
+wgt = np.cos(np.radians(LAT))*npx/(168*168)
+def run(c2):
+    ai = np.full(ok.shape, np.nan); swi = ai.copy(); pet = ai.copy()
+    a, s, p = indices(T[ok], P[ok], LAT[ok], c2)
+    ai[ok], swi[ok], pet[ok] = a, s, p
+    return ai, swi, pet
+AI, SWI, PET = run(32.24)
+AI25, _, _ = run(32.25)
+print('land cells', ok.sum(), 'PET==0 cells', (ok & (PET <= 0)).sum(), 'max |dAI| 32.25 vs 32.24', np.nanmax(np.abs(AI25-AI)/AI))
+R = []
+def w(*a):
+    s = ' '.join(str(x) for x in a); print(s); R.append(s)
+
+# global shares (cos-weighted land area; cells with valid land, PET>0 not needed)
+land = ok.copy()
+def share(mask, label):
+    ww = wgt[mask]; W = ww.sum()
+    w(f'| {label} | {mask.sum()} | {np.sum(ww*veg[mask]/100)/W:.3f} | {np.sum(ww*M["Bare"][mask]/100)/W:.3f} | {np.sum(ww*M["Snow"][mask]/100)/W:.3f} | {np.sum(ww*(M["PermanentWater"][mask]+M["SeasonalWater"][mask])/100)/W:.3f} | {np.sum(ww*vs[mask])/W:.3f} |')
+w('GLOBAL_SHARES  (fractions of cell area, cos-weighted; last col = vegetated share of dry ground)')
+w('| set | cells | veg | bare | snow | water | veg share of dry |'); w('|---|---|---|---|---|---|---|')
+for cr in (10, 20, 50, 101):
+    base = land & (M['Crops'] <= cr) if cr < 101 else land
+    nm = f'crops<={cr}' if cr < 101 else 'all cells (crops incl.)'
+    share(base & (SWI > 35), f'SWI>35, {nm}'); share(base & (SWI <= 35), f'SWI<=35, {nm}')
+w('')
+
+edges = np.logspace(np.log10(0.02), np.log10(10), 27)
+ctr = np.sqrt(edges[:-1]*edges[1:])
+def f_logi(x, s, a50): return 1/(1+np.exp(-s*(np.log(x)-np.log(a50))))
+def f_exp(x, k): return 1-np.exp(-k*x)
+def f_weib(x, a, b): return 1-np.exp(-(x/a)**b)
+def f_hyp(x, K): return x/(x+K)
+def f_hyp2(x, K, n): return x**n/(x**n+K**n)
+forms = {'logistic ln AI (s, AI50)': (f_logi, [1.5, 0.3]), '1-exp(-k AI) (k)': (f_exp, [3.]),
+         'Weibull 1-exp(-(AI/a)^b) (a,b)': (f_weib, [0.3, 1.]), 'AI/(AI+K) (K)': (f_hyp, [0.2]),
+         'Hill AI^n/(AI^n+K^n) (K,n)': (f_hyp2, [0.2, 2.])}
+def fit(x, y, f, p0):
+    p, _ = curve_fit(f, x, y, p0=p0, maxfev=20000); r = y - f(x, *p)
+    return p, np.sqrt(np.mean(r**2)), 1 - np.sum(r**2)/np.sum((y-y.mean())**2)
+def table(cr, tag, plot=False):
+    m = ok & (SWI > 35) & (M['Crops'] <= cr) & np.isfinite(AI)
+    a, v = AI[m], vs[m]; b = np.digitize(a, edges)-1
+    rows = []
+    for i in range(len(ctr)):
+        s = v[b == i]
+        if len(s) >= 30: rows.append((ctr[i], len(s), *np.percentile(s, [25, 50, 75, 90])))
+    rows = np.array(rows)
+    w(f'### {tag}: crops<={cr}%, SWI>35: {m.sum()} cells')
+    w('| AI (bin centre) | n | p25 | median | p75 | p90 |'); w('|---|---|---|---|---|---|')
+    for r in rows: w(f'| {r[0]:.3f} | {int(r[1])} | {r[2]:.3f} | {r[3]:.3f} | {r[4]:.3f} | {r[5]:.3f} |')
+    res = {}
+    for q, col in (('median', 3), ('p90', 5)):
+        w(f'Fits to bin {q}:'); w('| form | params | RMSE | R2 |'); w('|---|---|---|---|')
+        for nme, (f, p0) in forms.items():
+            try:
+                p, rm, r2 = fit(rows[:, 0], rows[:, col], f, p0)
+                w(f'| {nme} | {", ".join(f"{x:.4g}" for x in p)} | {rm:.4f} | {r2:.4f} |'); res[(q, nme)] = p
+            except Exception as e: w(f'| {nme} | fail {e} | | |')
+        w('')
+    w('Restricted to AI<=3 (bins above are depressed by cold/high-relief cells where Thornthwaite PET is small):')
+    kk = rows[:, 0] <= 3
+    for q, col in (('median', 3), ('p90', 5)):
+        for nme in ('logistic ln AI (s, AI50)', 'Weibull 1-exp(-(AI/a)^b) (a,b)'):
+            f, p0 = forms[nme]; p, rm, r2 = fit(rows[kk, 0], rows[kk, col], f, p0)
+            w(f'| {q} AI<=3 | {nme} | {", ".join(f"{x:.4g}" for x in p)} | RMSE {rm:.4f} | R2 {r2:.4f} |')
+    w('')
+    for q, col in (('median', 3), ('p90', 5)):
+        xs = np.logspace(-2, 1.3, 4000); y = np.interp(np.log(xs), np.log(rows[:, 0]), rows[:, col])
+        cr_ = []
+        for lv in (0.05, 0.5, 0.9):
+            i = np.where(y >= lv)[0]; cr_.append(f'{xs[i[0]]:.3f}' if len(i) else 'n/a')
+        w(f'AI where {q} crosses 0.05 / 0.5 / 0.9 (interpolated bins): ' + ' / '.join(cr_))
+    w('')
+    if plot:
+        fig, ax = plt.subplots(1, 2, figsize=(11, 4.2), dpi=100)
+        x = rows[:, 0]; xs = np.logspace(-2, 1, 300)
+        ax[0].fill_between(x, rows[:, 2], rows[:, 4], color='0.85', label='p25-p75')
+        ax[0].plot(x, rows[:, 3], 'ko', ms=4, label='median'); ax[0].plot(x, rows[:, 5], 'b^', ms=4, label='p90')
+        for q, c in (('median', 'k'), ('p90', 'b')):
+            for nme, ls in (('logistic ln AI (s, AI50)', '-'), ('1-exp(-k AI) (k)', '--')):
+                if (q, nme) in res: ax[0].plot(xs, forms[nme][0](xs, *res[(q, nme)]), c+ls, lw=1, label=f'{q} {nme.split(" (")[0]}')
+        ax[0].set_xscale('log'); ax[0].set_xlabel('AI = P/PET (Thornthwaite)'); ax[0].set_ylabel('vegetated share of dry ground'); ax[0].legend(fontsize=7); ax[0].set_title(f'crops<={cr}%, SWI>35')
+        for nme, mk in (('logistic ln AI (s, AI50)', 'o'), ('1-exp(-k AI) (k)', 's'), ('Weibull 1-exp(-(AI/a)^b) (a,b)', '^')):
+            if ('median', nme) in res: ax[1].plot(x, rows[:, 3]-forms[nme][0](x, *res[('median', nme)]), mk+'-', ms=3, lw=.7, label=nme.split(' (')[0])
+        ax[1].axhline(0, c='k', lw=.5); ax[1].set_xscale('log'); ax[1].set_xlabel('AI'); ax[1].set_ylabel('median - fit'); ax[1].legend(fontsize=7); ax[1].set_title('residuals of the median fits')
+        fig.tight_layout(); fig.savefig('fit_median_p90.png'); plt.close(fig)
+    return rows, res
+for cr in (20, 10, 50): table(cr, 'MAIN' if cr == 20 else 'SENS', plot=(cr == 20))
+# 32.25 sensitivity
+AI_save = AI; AI = AI25; w('--- with 32.25 coefficient ---'); table(20, 'C2=32.25'); AI = AI_save
+open('analysis_out.txt', 'w').write('\n'.join(R))
+```
+
+`analysis_out.txt` holds every table of § 4.2 and § 7, bin by bin.
