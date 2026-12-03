@@ -60,7 +60,7 @@ snowpack must be stepped through them.
   store, the melt never empties a pack in a finite number of steps, so
   the model cannot count snow-free time. Not used.
 - **Bartolini, Allamano, Laio & Claps (2011)**, HESS 15, 1661, read
-  (pp. 1663-1664, Eqs. 5-8). The pack follows
+  (pp. 1663-1664, Eqs. 2-8). The pack follows
   "SWEj = SWEj-1 - Mact,j + NTj.Pj": new snow is "the precipitation Pj
   fallen during the fraction of month with negative temperatures NTj".
   The within-month temperature is spread: "a constant temperature
@@ -173,8 +173,10 @@ The perennial pack of § 2.2.
   otherwise intact lava flows, or thick accumulations of aeolian or
   pyroclastic deposits".
 
-Rule: on a body with no atmosphere, or an atmosphere without a liquid
-cycle, the ground is regolith (unless it is ice or young rock).
+Rule: on a body with no atmosphere, or an atmosphere without a water
+cycle, the ground is regolith (unless it is ice, salt or young rock). A
+world whose only liquid cycle is another liquid's, as a methane one,
+gets regolith too: the divide is the water cycle, not any liquid cycle.
 
 ### 3.3 Rock
 
@@ -192,9 +194,17 @@ of ~750 Ma (Schaber et al., 1992; McKinnon et al., 1997)". 0.75 Gyr is
 the anchor for the calibrated age of the rule below; Schaber and
 McKinnon were not read.
 
-Rule: a terrain unit renewed by lava more recently than a calibrated
-age is rock (§ 6). The relief of W2 places volcanic cones but records no
-age of a lava surface; what the rule reads is left to the design.
+Rule (decided 2026-12-04): a terrain unit renewed by lava (`Episodic`,
+`HeatPipe` or `TidalEpisode`) more recently than 0.75 Gyr is young
+lava; `Plates` (sea floor), `Formation`, `IceLid`, `LiquidCycle` and
+`VolatileIce` do not count. The age is a calibration (§ 6). The planet
+gives the share of its surface that is young lava, and the map applies
+that share to the land cells left, as if the unit spread evenly between
+land and sea (calibration). The relief of W2 records no age of a lava
+surface and no position of a unit, so the rock cells are taken in a
+chosen order: cells with a cone (W2's volcano height above 0) by
+height, then the rest by distance to the nearest cone, and on a body
+with no cone by height, highest first (calibration, the order).
 
 On Earth, bare bedrock is a matter of slope and erosion: "the percentage
 of outcropping bedrock increases with catchment erosion rate"
@@ -207,13 +217,13 @@ kilometre, not on cells of about 15 km, so no slope rule is taken.
 
 ### 3.4 Soil
 
-Land with a liquid cycle that is neither ice, rock nor salt. Dixon &
+Land with a water cycle that is neither ice, rock nor salt. Dixon &
 von Blanckenburg (2012) give the global soil production rates: "range
 from 1 to 1300 t km-2 yr-1 ... median of 70 t km-2 yr-1 (equivalent to
 27 mm ky-1)". No primary source was read for the conditions of
 pedogenesis or for the planetary use of the word "soil" (only secondary
-sources were seen); the rule uses the liquid cycle as the divide between
-soil and regolith, a choice of the project.
+sources were seen); the rule uses the water cycle (not any liquid cycle) as the divide
+between soil and regolith, a choice of the project.
 
 ### 3.5 Salt
 
@@ -568,14 +578,21 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
 - **Snow duration.** No monthly snow model validated on the duration of
   cover was found; Bartolini et al. is validated on runoff. The scale σ
   is taken as their reference 3 °C (their calibrations give 2 °C and
-  3 °C); not decided is how a step in which the pack melts out
-  part-way counts towards the days.
+  3 °C). A step in which the pack melts out part-way counts for
+  min(1, (pack at its start + its snowfall) / its potential melt) of
+  its length (decided 2026-12-04, a definition of the page); the
+  paper has no such rule.
 - **Rock against regolith.** No age below which bare rock dominates, on
-  any body. Mars's mantle depends on dust transport, which the map does
+  any body: the 0.75 Gyr of the rule is Venus's mean surface age, a
+  calibration (§ 6). Where young lava lies on a body, and how it splits
+  between land and sea, are choices (§ 6), not findings. Mars's mantle depends on dust transport, which the map does
   not model.
 - **Salt.** No global area of playas; the lake balance rests on one
   basin's α; the map has no open-water evaporation, and the PET that
   stands for it may run low in dry climates (§ 3.5).
+- **Thornthwaite's domain.** The PET law above Thornthwaite-Willmott's
+  domain (the hot branch peaks at 37.5 °C) is open in issue
+  [#933](https://github.com/cyboooooorg/map-generator/issues/933).
 - **Sand.** No rule without a wind field (#924).
 - **Vegetation off Earth.** Both limits are Earth's plants. Whether
   other life follows the same water and warmth limits, no source says.
@@ -587,27 +604,40 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
 ## 6. Calibrations
 
 Each value below is fitted or chosen because no published value was
-found.
+found. They are the six of the reference page, in its order; each has a
+`Calibration:` doc comment in the code (updated 2026-12-04).
 
-1. **The CAVM midpoints** ($f_c$, § 4.1). Searched: Walker et al. 2003
-   (LAI, NDVI and phytomass against SWI, no cover), Raynolds et al. 2006
-   (NDVI per subzone, phytomass), Raynolds et al. 2008 (paywalled, not
-   read). Not found: a continuous relation of vascular cover to SWI.
-2. **The water-limit law** ($f_w$, § 4.2), fitted here on CGLS-LC100
-   and WorldClim. Searched: Berdugo et al. 2020 and 2022, Sankaran et
-   al. 2005, Good & Caylor 2011, Hirota et al. 2011, Staver et al. 2011,
-   Donohue's foliage-cover equation, Eagleson. Not found: a global law
-   of cover against aridity.
-3. **α = 0.13** (salt, § 3.5), the Great Salt Lake's value in Huybers
-   et al. 2015. Searched: Mason et al. 1994 (abstract only),
-   Street-Perrott (not found), Bracht-Flyr et al. 2013 (named in a
-   search summary, not read). Not found: α for other basins or a global
-   value.
-4. **The age of fresh rock** (§ 3.3), value left to the design. Searched:
+1. **The age of young lava, 0.75 Gyr** (§ 3.3). Fitted against nothing:
+   Venus's mean surface age, the one resurfacing age found. Searched:
    Bart 2025 (no law, no data under 2 Gyr), Joulaud et al. (no age
    correlation on Mercury), Fassett et al. (poster), lunar growth rates
    (search summaries only); Shoemaker, Hörz, Quaide & Oberbeck and McKay
    not obtained. Not found: an age below which bare rock dominates.
+2. **The rock placement order** (§ 3.3). Where young lava lies on a body
+   is chosen, not measured: nearest the cones, the highest cone first,
+   then the highest ground. No study was made of where young flows lie.
+3. **The young-lava share of the land** (§ 3.3). The planet gives the
+   share of its surface that is young lava; the map applies it to the
+   land cells, as if the unit spread evenly between land and sea.
+   Nothing was found on how lava splits between land and sea.
+4. **Runoff share, α = 0.13** (salt, § 3.5), the Great Salt Lake's value
+   in Huybers et al. 2015. Searched: Mason et al. 1994 (abstract only),
+   Street-Perrott (not found), Bracht-Flyr et al. 2013 (named in a
+   search summary, not read). Not found: α for other basins or a global
+   value.
+5. **The CAVM midpoints** ($f_c$, § 4.1). Searched: Walker et al. 2003
+   (LAI, NDVI and phytomass against SWI, no cover), Raynolds et al. 2006
+   (NDVI per subzone, phytomass), Raynolds et al. 2008 (paywalled, not
+   read). Not found: a continuous relation of vascular cover to SWI.
+6. **The water-limit law** ($f_w$, § 4.2: `AI_HALF` and `AI_SLOPE`),
+   fitted here on CGLS-LC100 and WorldClim. Searched: Berdugo et al.
+   2020 and 2022, Sankaran et al. 2005, Good & Caylor 2011, Hirota et
+   al. 2011, Staver et al. 2011, Donohue's foliage-cover equation,
+   Eagleson. Not found: a global law of cover against aridity.
+
+The melt rate, c = 0.22 mm °C⁻² day⁻¹, is not in this list: it is a
+published value (the regional calibration of Bartolini et al. 2011), so
+its doc comment starts with `Source:`.
 
 ## 7. Earth references for the tier-3 census
 
@@ -636,7 +666,7 @@ the last column is V/D):
 (The SWI ≤ 35 set barely changes with the crops filter: 69 180 cells at
 10 %, 69 191 above.)
 
-## 8. Decisions (user, 2026-12-02 and 2026-12-03)
+## 8. Decisions (user, 2026-12-02 and 2026-12-03; review, 2026-12-04)
 
 1. **Surface liquid.** Categorical, one byte, on sea cells from
    `SurfaceLiquid.kind` (water, hydrocarbons, nitrogen, lava); 0 on
@@ -655,17 +685,22 @@ the last column is V/D):
    regolith, rock, soil, salt; sand deferred to #924 with a reserved
    code.
    - Ice: the perennial pack.
-   - Regolith: no atmosphere, or an atmosphere without a liquid cycle.
-   - Rock: a terrain unit renewed by lava more recently than a
-     calibrated age.
-   - Soil: land with a liquid cycle, neither ice, rock nor salt.
+   - Regolith: no atmosphere, or an atmosphere without a water cycle
+     (a methane cycle alone gives regolith too).
+   - Rock: a terrain unit renewed by lava more recently than 0.75 Gyr
+     (a calibration), placed as § 3.3 says (decided 2026-12-04).
+   - Soil: land with a water cycle, neither ice, rock nor salt.
+   - The rules apply in this order: sea, ice, salt, rock, regolith,
+     soil (decided 2026-12-04).
    - Salt: closed basins found by priority-flood depression filling on
      the height grid with the sea as sink (Barnes et al. 2014). Salt
      rule as corrected by decision 7. Tier-3 census against Wang et
      al. (2018).
-4. **Vegetation cover**, 0-1, one byte: f = min(f_w, f_c), only at the
+4. **Vegetation cover**, 0-1, stored as U16 over [0, 1] (not one
+   byte; decided 2026-12-04): f = min(f_w, f_c), only at the
    biosphere stage Modern; not stored otherwise.
-   - f_w = 1/(1 + (AI/0.157)^(−4.06)), AI = P/PET, Thornthwaite PET
+   - f_w = 1/(1 + (AI/0.157)^(−4.06)) (a calibration: `AI_HALF`,
+     `AI_SLOPE`), AI = P/PET, Thornthwaite PET
      with Willmott et al.'s hot branch (32.24, as in the fit), the law
      monotone above AI ≈ 3. Data CGLS-LC100 v3.0.1 2019 and WorldClim
      2.1 10′; cells with crops ≤ 20 %, SWI > 35.
@@ -681,21 +716,29 @@ the last column is V/D):
    it stays soil) when $E \le P$. In each closed basin with $E > P$,
    the lowest cells in filling order, over the share $A_L/A_B$ of the
    basin's area, are salt (terminal salt lakes and playas together; the
-   map has no lake layer). α = 0.13 (calibration). The earlier "playa
-   when E > (1−α)P" was wrong.
+   map has no lake layer). α = 0.13 (calibration). A lake larger than
+   the depression's floor would rise above its spill level: the basin
+   spills and gets no salt either (decided 2026-12-04). The earlier
+   "playa when E > (1−α)P" was wrong.
 8. **E of a basin** (2026-12-03): the Thornthwaite PET (the vegetation's
    formula), averaged over the basin by area. Thornthwaite may run low
    in arid climates (search excerpt only), so fewer salt cells.
 9. **SWI window** (2026-12-03): as W4a's warm season (study 48), the
    warmth accumulated over max(P, 365.25 d): a short year repeated over
    one Earth year, a long year counted whole.
+10. **Thornthwaite on another planet** (2026-12-04): a year is read as
+    12 steps of P/12; the heat index is summed over those 12 steps, and
+    the day length comes from the solar declination at the step's
+    middle on a circular orbit (a shortcut: the climate's own seasons
+    would carry the eccentricity and the perihelion).
 
 ### Open for the design
 
-- how a part-melted step counts,
-  the age of fresh rock and what terrain unit the rock rule reads, the
-  order in which the material rules apply, and how Thornthwaite's day
-  length and month length are read on another planet.
+Nothing is left open for the design: how a part-melted step counts, the
+age of fresh rock and what the rock rule reads, the order in which the
+material rules apply, and how Thornthwaite's day length and month length
+are read on another planet are decided above (2026-12-04). What is not
+known is in § 5.
 
 ## Sources
 
@@ -717,7 +760,7 @@ are cited by authors, year, journal, volume and first page.
 - Bartolini, E., Allamano, P., Laio, F., Claps, P. (2011). *Hydrology
   and Earth System Sciences* 15, 1661.
   [PDF](https://hess.copernicus.org/articles/15/1661/2011/hess-15-1661-2011.pdf).
-  Eqs. 5-8 read.
+  Eqs. 2-8 read.
 - Berdugo, M., et al. (2020). *Science*.
   [doi:10.1126/science.aay5958](https://doi.org/10.1126/science.aay5958).
   Abstract only.
