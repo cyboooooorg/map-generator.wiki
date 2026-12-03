@@ -63,16 +63,42 @@ snowpack must be stepped through them.
   (pp. 1663-1664, Eqs. 5-8). The pack follows
   "SWEj = SWEj-1 - Mact,j + NTj.Pj": new snow is "the precipitation Pj
   fallen during the fraction of month with negative temperatures NTj".
-  Potential melt "is modelled as a parabolic function of temperature,
-  Mpot,j = c.(T+j)^2.PTj", where $(T^+_j)^2$ is the squared temperature
-  above zero taken over a sub-monthly distribution of temperature around
-  the month's mean, of scale σ; the actual melt is the smaller of the
-  potential melt and the pack. The paper calls it "a variant of the
-  classical degree-day approach". It sets "the melting rate c ... to
-  0.7 mm/C2 day" as its reference value; its calibrations give
-  c = 0.1 mm °C⁻² day⁻¹ with σ = 2 °C (global minimum) and
-  c = 0.22 with σ = 3 °C (a local fit). It is validated on the runoff of
-  40 Alpine catchments, not on snow duration.
+  The within-month temperature is spread: "a constant temperature
+  within the month is inappropriate to describe the processes of snow
+  accumulation and melting"; "the average daily temperature T is
+  assumed to follow a logistic distribution" (Eq. 2), of mean µj and
+  scale sj "directly related to the standard deviation of the daily
+  temperature within the month, σj" by sj = (√3/π)·σj (Eq. 3), with
+  "σj = σ ... σ will be treated as a model parameter to be calibrated".
+  The cold share is "computed as the probability to have T < 0 °C"
+  (Eq. 4), NTj = 1/(1 + e^(µj/s)) (the PDF text of the equation is
+  garbled; this is the logistic's cumulative at 0); "During this time,
+  precipitation falls as snow". Potential melt "is modelled as a
+  parabolic function of temperature, Mpot,j = c.(T+j)^2.PTj" (Eq. 6),
+  with PTj = 1 - NTj, "where c is a coefficient expressing the melting
+  rate ... (T+j)^2, which is used as a proxy for melting energy, is the
+  squared average temperature (conditional above zero)", Eq. 7:
+  the integral of T² p over (0, ∞) divided by the integral of p over
+  (0, ∞), closed form with the dilogarithm Li2. It is the mean of T²
+  over the positive part, not the square of the mean; times PTj it is
+  the expectation E[(T+)²] of the whole distribution, which is
+  c·∫0^∞ T² p dT. "Mact,j" is the potential melt if the pack "is
+  sufficient to sustain snowmelt", else the pack (Eq. 8). There is no
+  melt threshold other than 0 °C. Eq. 6 carries no days: with c in
+  mm/°C² day it is a rate per day, and a step's melt is the rate times
+  its days (our reading; the paper is monthly). Values (Sect. 3.1): "the
+  standard deviation of daily temperature σ is assumed to be 3 °C and
+  the melting rate c is set to 0.7 mm/°C² day, corresponding, for
+  T+j = 5 °C, to a melt factor of 3.5 mm/°C day"; the regional
+  calibration over 39 basins gives "σ = 3 °C and c = 0.22 mm/°C² day",
+  smaller than the reference 0.7 because the time scale is monthly; one
+  basin's global minimum was c = 0.1 and σ = 2 °C. "The calibration
+  grid varies σ between 1 and 10 °C". The paper has no worked number of
+  its own. Computed from Eq. 2: at µ = 0, σ = 3 °C, N = 1/2 and
+  E[T² | T > 0] = σ² = 9 °C², so 30 days at c = 0.7 melt
+  0.7 × 9 × 0.5 × 30 = 94.5 mm; at µ = 5 °C, 708 mm. The spread is
+  logistic, not normal. Validated on the runoff of 40 Alpine catchments, not on
+  snow duration.
 
 No monthly model validated on the duration of snow cover was found.
 
@@ -156,6 +182,13 @@ found below which bare rock dominates a surface: Bart's data start at
 search summaries, Fassett et al.'s 0.8 m Gyr⁻¹ is a poster's
 order of magnitude, and the classic texts (Shoemaker, Hörz, Quaide &
 Oberbeck, McKay) were not obtained.
+
+Venus gives the age scale of a resurfaced world. Kane et al. (2019,
+arXiv 1908.02783, read): "only ~1000 impact craters are preserved on the
+surface of Venus, yielding a remarkably young average age for the planet
+of ~750 Ma (Schaber et al., 1992; McKinnon et al., 1997)". 0.75 Gyr is
+the anchor for the calibrated age of the rule below; Schaber and
+McKinnon were not read.
 
 Rule: a terrain unit renewed by lava more recently than a calibrated
 age is rock (§ 6). The relief of W2 places volcanic cones but records no
@@ -532,8 +565,8 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
 
 - **Snow duration.** No monthly snow model validated on the duration of
   cover was found; Bartolini et al. is validated on runoff. The scale σ
-  of the sub-monthly distribution is not decided (their calibrations
-  give 2 °C and 3 °C), nor how a step in which the pack melts out
+  is taken as their reference 3 °C (their calibrations give 2 °C and
+  3 °C); not decided is how a step in which the pack melts out
   part-way counts towards the days.
 - **Rock against regolith.** No age below which bare rock dominates, on
   any body. Mars's mantle depends on dust transport, which the map does
@@ -611,7 +644,7 @@ the last column is V/D):
    is stepped through the 12 season steps, spun up over two years.
    Snowfall and melt from Bartolini et al. (2011): melt c·(T⁺)²,
    c = 0.7 mm °C⁻² day⁻¹, with the sub-monthly temperature
-   distribution. Water snow only; it needs the water cycle. A cell whose
+   distribution (logistic, σ = 3 °C). Water snow only; it needs the water cycle. A cell whose
    pack never melts out is perennial ice (material), not seasonal snow.
    Ohmura, Kasser & Funk (1992) is a cross-check in the page, not a
    second code path. CO₂ frost is left to #818.
@@ -656,7 +689,7 @@ the last column is V/D):
 
 ### Open for the design
 
-- σ of the snow model, how a part-melted step counts,
+- how a part-melted step counts,
   the age of fresh rock and what terrain unit the rock rule reads, the
   order in which the material rules apply, and how Thornthwaite's day
   length and month length are read on another planet.
@@ -724,6 +757,8 @@ are cited by authors, year, journal, volume and first page.
   region of Mercury, CRPG.
   [Page](https://crpg.univ-lorraine.fr/regolith-thickness-across-the-borealis-planitia-region-of-mercury/).
   Read.
+- Kane, S. R., et al. (2019). Venus as a Laboratory for Exoplanetary
+  Science. *J. Geophys. Res. Planets*. arXiv:1908.02783.
 - Kok, J. F., Parteli, E. J. R., Michaels, T. I., Karam, D. B. (2012).
   *Reports on Progress in Physics*.
   [arXiv:1201.4353](https://arxiv.org/abs/1201.4353). Read.
