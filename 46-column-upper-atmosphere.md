@@ -618,6 +618,11 @@ rose on the Earth without O₂ (6 to 8) and fell on the ozone Earth (9 to
 5) under the stop of § 6 (the surface under 0.01 K and the profile
 under 0.05 K at 0.01 p_s).
 
+*The outer loop (#852 part 2).* Running the loop in `system` found a
+two-cycle at rule C's switch, Titan's haze slab on the top level and a
+slow settling; how they were measured and decided is study 49
+([49-rce-loop-convergence](49-rce-loop-convergence)).
+
 ## 10. The stratopause (added 2026-12-01, #852)
 
 **Why.** Settled with its own stratospheric water, the code's RCE gives
