@@ -365,6 +365,14 @@ by the saturation, which keeps it from making water a cold trap cannot
 hold. Changing the convention moves the ozone Earth's stratosphere by
 0.6 K at 0.01 bar and its CO₂ by 5 % (the third probe).
 
+*Under the switch too (#852 part 2).* The outer loop applies the same
+floor under rule C's switch, `min(saturation, max(law, r_min))`, so the
+water no longer jumps where the switch moves (study 49, option A,
+[49-rce-loop-convergence](49-rce-loop-convergence) §§ 1 and 3). Open:
+whether Manabe & Wetherald's eq. 3 meant r_min at every level where the
+law gives less, which would make this no departure; their eq. 3 is to
+be read again.
+
 ## 6. Cost and tests
 
 | Planet | Release, before → with the loop | Test build, before → with the loop | RCE per pass |
