@@ -105,7 +105,9 @@ No monthly model validated on the duration of snow cover was found.
 ### 2.2 The rule
 
 The pack is stepped through the twelve steps with Bartolini et al.'s
-equations, c = 0.7 mm °C⁻² day⁻¹, spun up over two years so the first
+equations, c = 0.22 mm °C⁻² day⁻¹ and σ = 3 °C (their regional
+calibration, Sect. 4.2; user, 2026-12-03, over the reference case's
+0.7), spun up over two years so the first
 year does not start bare. A step's melt is the rate times the step's
 length in days, so a step of another planet's year melts in proportion
 to its duration. Snow is water snow only: the layer needs the water
@@ -643,7 +645,8 @@ the last column is V/D):
    snow per year, stored exactly (like `climate.warm-season`). The pack
    is stepped through the 12 season steps, spun up over two years.
    Snowfall and melt from Bartolini et al. (2011): melt c·(T⁺)²,
-   c = 0.7 mm °C⁻² day⁻¹, with the sub-monthly temperature
+   c = 0.22 mm °C⁻² day⁻¹ (the regional calibration; user, 2026-12-03,
+   over the reference case's 0.7), with the sub-monthly temperature
    distribution (logistic, σ = 3 °C). Water snow only; it needs the water cycle. A cell whose
    pack never melts out is perennial ice (material), not seasonal snow.
    Ohmura, Kasser & Funk (1992) is a cross-check in the page, not a
