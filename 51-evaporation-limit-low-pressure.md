@@ -151,7 +151,7 @@ q*(T̄)`, Siler et al.'s Eq. 9 with `T_s − T_a = 0`.
 10⁻³, `V` = 9.141 × 10⁻³ m s⁻¹. The 8 m s⁻¹ is Wentz et al.'s: an
 increase of 0.08 m s⁻¹ that is 1.0 % of the mean means a mean of
 8 m s⁻¹ over all oceans. Wentz et al.'s "1.0 %" is rounded: 0.95 to
-1.05 % puts the mean between 7.6 and 8.4 m s⁻¹, so `V` between 8.66 and
+1.05 % puts the mean between 7.62 and 8.42 m s⁻¹, so `V` between 8.66 and
 9.69 × 10⁻³ m s⁻¹ (−5 % to +6 %, derived); on Earth the refit share
 absorbs this, on Mars nothing does. No sourced global mean of `C_E U` was found
 (Kent et al. 2013, abstract: "we cannot presently be confident that
@@ -329,7 +329,9 @@ table not shown follows the same trend.
   south mirrored. 160 of 432 band-steps.
 - **Mid-latitudes improve.** At 44.0°, 48.6° and 53.7° the shape goes
   from 0.70, 0.61, 0.51 to 0.55, 0.44, 0.35, against ICOADS's 0.54,
-  0.44, 0.39.
+  0.44, 0.39. The annual agreement is in part a compensation: at
+  44.0° N the summer stays twice ICOADS's and the winter a third of it
+  (table below), so the two seasons' errors cancel in the year.
 - **Summer moves toward ICOADS, winter is the old departure.** The
   engine's `E` follows `A`, so it peaks in summer; ICOADS's peaks in
   winter. Means of the steps 2–4 (about 20 May to 20 August) and 8–10
@@ -365,6 +367,43 @@ table not shown follows the same trend.
   m s⁻¹ (Eqs. 6a–b, derived), so the windy high latitudes would read up
   to 8 % higher and the calm equator 2 % lower. The engine's bands hold
   land and sea, ICOADS the sea only.
+
+### 6.2 The refit on engine 19, with the ocean's share (2026-12-04)
+
+Study 53 (issue #943) took the ocean's share of the transport out of the
+water cycle's energy, and merged first (engine 19, `AVAILABLE_SHARE`
+0.5015). The same procedure, on that engine, with the decided relative
+humidity of 0.801 (§ 4) where § 6 and study 53 took 0.8:
+
+| Share | L⟨E⟩ (W m⁻²) | Band-steps limited (of 432) |
+| --- | --- | --- |
+| 0.5015 (engine 19, no limit) | 79.999 | 0 |
+| 0.5015 (with the limit) | 73.081 | 160 |
+| 0.580 | 79.947 | 208 |
+| **0.581** | **80.023** | 208 |
+
+The fit gives 0.580694, kept to three decimals: **0.581**. With a
+humidity of 0.8 the same patch gives back study 53's 0.578693, so the
+gap is the humidity alone. No band-step is bounded or clamped.
+
+Earth's zonal shape on that engine (annual `L E`, W m⁻², north; shape
+over 44° S–59° N as in § 6.1):
+
+| Band | No limit, 0.5015 | Limit, 0.581 | ICOADS | Shape: no limit / limit / ICOADS | `P` no limit → limit (mm/yr) |
+| --- | --- | --- | --- | --- | --- |
+| 1.6° | 90.4 | 108.7 | 117.5 | 0.98 / 1.16 / 1.00 | 1366 → 1602 |
+| 17.8° | 113.3 | 123.4 | 152.3 | 1.23 / 1.31 / 1.29 | 1041 → 1172 |
+| 31.9° | 86.8 | 84.1 | 123.3 | 0.94 / 0.90 / 1.05 | 901 → 867 |
+| 44.0° | 64.3 | 51.7 | 64.1 | 0.70 / 0.55 / 0.54 | 1001 → 840 |
+| 53.7° | 47.4 | 33.0 | 46.3 | 0.52 / 0.35 / 0.39 | 928 → 749 |
+| 59.4° | 38.5 | 24.5 | 48.4 | 0.42 / 0.26 / 0.41 | 851 → 680 |
+| 66.4° | 20.4 | 16.5 | 51.2 | 0.22 / 0.18 / 0.43 | 589 → 541 |
+
+The ocean's share had already brought the equator onto ICOADS's
+(0.98), so the limit's cost in the tropics is larger than § 6.1 found:
+the shape's RMS goes from 0.079 to 0.105 (§ 6.1: 0.13 to 0.16). The
+mid-latitudes gain as in § 6.1, by the same seasonal compensation
+(44.0° N: summer 72.5 against ICOADS's 36.3, winter 28.9 against 85.4).
 
 ## 7. Decisions (user, 2026-12-04)
 
