@@ -123,7 +123,12 @@ mathematical symbols; they are restored in brackets where needed.
 The extracted text kept Held's words and lost his symbols. The
 equations below were reconstructed from his steps and checked against
 his own figure, 3/13 at `y = 1/3` with `γ = 1` (the probe prints
-0.230769 against 3/13 = 0.230769).
+0.230769 against 3/13 = 0.230769). The review (mapgen1, 2026-12-04)
+confirmed it by an independent derivation from Held's assumptions
+alone: uniform subsidence `V = 1 − y`, the subducted water returning
+at the mean temperature poleward of `y`, and `T_s = T₀ − ΔT y²` give
+`S_O = c_O ΔT (1 + y − 2y²)/3` and `f_A = 3γy²/(1 + y + (3γ − 2)y²)`
+exactly.
 
 - `y`: latitude over the Hadley edge, 0 at the equator, 1 at the edge.
 - Surface temperature `T_s = T_s(0) − ΔT y²` (Eq. 5).
@@ -169,9 +174,11 @@ engine). Ratio: `E(1.6°)/E(17.8°)`, ICOADS 0.77.
 | Held on `F`, `F_O` out of the Hadley flux too | as decided | as decided | as decided | as decided | as decided |
 
 Ocean shares are read at the band edges 3.2°, 9.6°, 16.1° and 26.4°.
-The last row moves `P − E` as well: taking `F_O` out of the Hadley
-branch's flux dries the ITCZ (`P − E` at 2° from +0.54 to −1.67 mm a
-day), the wrong sign. Rejected.
+The last row is Held's own coupling: with one mass flux `V = F/(S_A
++ βS_O)` for both cells, the air's moisture transport scales with
+`f_A`, so `P − E` moves too and the ITCZ dries (`P − E` at 2° from
++0.54 to −1.67 mm a day), the wrong sign. Rejected; keeping `P − E` is
+a departure from Held (§ 8).
 
 - **Held on `w F` only.** Held works in the tropics, where "the eddy
   heat fluxes in the Tropics are small" (p. 944): his share is of the
@@ -245,7 +252,7 @@ Held's Eq. 12 on the annual mean total `F`, `γ` from the engine, `β`
 the open (ice-free) sea share, 0 without a sea; `F_O = 0` at an
 ice-covered edge (Rose & Marshall 2009); `F_O` removed from `A` only
 (`A = share·absorbed − ∇·F_O`), `P − E` and the band temperatures
-unchanged (Held's shared mass flux). Departure: Held's `β` is the
+unchanged (`P − E` a departure from Held, § 8). Departure: Held's `β` is the
 fraction of the surface stress felt by the ocean (0.7), here taken as
 an area share.
 
@@ -277,6 +284,11 @@ refits again (0.579 with both).
 - **Held's own caveat:** "a framework … rather than … a convincing
   theory" (p. 947), with its loopholes: land stresses, the geostrophic
   part of the ocean's flow, an ocean `ΔT` smaller than the air's.
+- **`P − E` unchanged.** It does not follow from Held: his shared
+  mass flux `V = F/(S_A + βS_O)` scales the air's moisture transport
+  with `f_A` (§ 4, last row: ITCZ `P − E` +0.54 → −1.67 mm a day).
+  Kept because the engine's total `F` is low (3.50 PW at 30° against
+  5.5 PW observed at 35°) and its `P − E` is what study 44 calibrated.
 - **The ocean's heat is not fed back** into the sea's column or its
   temperatures; only `A` moves.
 - **`A` can go negative** on a planet whose ocean divergence exceeds
