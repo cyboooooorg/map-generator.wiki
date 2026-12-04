@@ -61,3 +61,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: surface layers of the map (W4b, issue #862)](50-surface-layers)
 - [Study: the evaporation limit at low pressure (issue #937)](51-evaporation-limit-low-pressure)
 - [Study: why the shortwave heated RFMIP's 1 hPa layer 10 % under LBLRTM (T11, issue #880)](52-shortwave-stratopause-rfmip)
+- [Study: the ocean's share of the heat transport (issue #943)](53-ocean-heat-transport)
