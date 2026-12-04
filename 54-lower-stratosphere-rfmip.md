@@ -22,7 +22,7 @@ into:
 
 - **ozone's shape, +4.0 K**: the column lays the U.S. Standard's ozone
   (`afglus`, 45° N) scaled to 300 DU, 5.94 ppmv at 10.27 hPa, against
-  RFMIP's global 7.79 ppmv; RFMIP's weighted global shape at the same
+  RFMIP's global 7.69 ppmv there; RFMIP's weighted global shape at the same
   300 DU (RFMIP's own column is 294.6 DU) settles 0.01 bar at 224.47 K.
   This is #878's cause, of the other sign at 1 hPa;
 - **diffuse light, +1.7 K**: the sunlight integrated over the sunlit
@@ -31,7 +31,7 @@ into:
   study 46 § 10 found it right within 0.09 K at 1 hPa (#954);
 - **about −2.3 K left**, which two estimates close: the code's
   shortwave heats RFMIP's 8.8-10.9 hPa layer 4 % under LBLRTM (2.324
-  against 2.419 K/day, about −1.0 K), and LBLRTM's net on RFMIP's
+  against 2.419 K/day, about −1.0 K; #955), and LBLRTM's net on RFMIP's
   observed temperatures is −0.145 K/day at 9.84 hPa (about −1.5 K: the
   observed layer lies over its radiative equilibrium).
 
@@ -73,7 +73,7 @@ infrared split switches one gas's lines off in the sweep.
 
 | K/day at 10.27 hPa | `afglus` shape (220.09 K) | RFMIP shape, 300 DU (224.08 K) | LBLRTM, RFMIP global mean, 9.84 hPa (228.67 K) |
 | --- | --- | --- | --- |
-| Ozone, ppmv | 5.94 | 7.74 | 7.79 |
+| Ozone, ppmv | 5.94 | 7.74 | 7.79 (the input file's layer; 7.69 at 10.27 hPa, interpolated as § 1) |
 | Shortwave | +1.766 | +2.147 | +2.419 |
 | Of which without ozone | +0.176 | +0.178 | |
 | Longwave | −1.765 | −2.146 | −2.564 |
@@ -154,6 +154,12 @@ Reading:
   sweeps; a quadrature of a few angles needs its own study (its error
   against the 24, at 1, 10 and 100 hPa, for Earth and the other
   references).
+- **#955**: the code's shortwave 4 to 19 % under LBLRTM from 5 to
+  100 hPa on RFMIP's field, a study first (by band).
+- **The test's window.** `LOWER_STRATOSPHERE_WINDOW_K` = 3.5 K holds
+  0.1 bar on both loops with #878: the test's (heating fixed on the
+  skin column, 203.28 K) and `system`'s (heating recomputed each pass,
+  202.49 K, 3.10 K under RFMIP's 205.59 K).
 
 ## Calibrations
 
@@ -165,7 +171,11 @@ None.
   −1.0 and −1.5 K of the summary are estimates by it, not settled
   variants.
 - No variant changes the code's shortwave toward LBLRTM's 4 % at
-  10 hPa on RFMIP's field: its cause was not looked for.
+  10 hPa on RFMIP's field: its cause was not looked for (#955).
+
+(Corrected 2026-12-04, in review: RFMIP's ozone at the column's
+10.27 hPa is 7.69 ppmv, interpolated as § 1; the 7.79 quoted first was
+the input file's 9.84 hPa layer. No conclusion changes.)
 
 ## Sources
 
