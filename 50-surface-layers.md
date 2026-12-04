@@ -271,16 +271,14 @@ $(1-\alpha)P$ and $P$ the formula gives a lake larger than its basin.
 **The evaporation E** (decision 8). The map has no evaporation of open
 water per cell; the timeline's `ZonalWater` holds an evaporation per
 latitude band and step, a band mean of the zonal water cycle, not that
-of a lake in a given basin. E is the Thornthwaite PET (the formula of
-§ 4.2) averaged over the basin, weighted by area, over the year.
-Thornthwaite's formula is said to run low where it is dry: "the
-original Thornthwaite formula overestimates the potential
-evapotranspiration in humid climates, and underestimates it in arid
-climates" (Aschonitis et al. 2022, ESSD; this sentence was seen in a
-search excerpt of the paper, not checked in the text read). A low E in
-the dry basins where salt forms gives fewer salt cells. PET is also the
-loss of a vegetated land surface, not of a lake; no source was read on
-how the two compare.
+of a lake in a given basin. E is the engine's PET of § 4.2, $\sum \eta(T,
+p_s) A / L(T) \Delta t$, averaged over the basin, weighted by area, over
+the year. It has no advection or vapour-pressure-deficit term, so a hot
+basin evaporates less than a real lake would, which gives fewer salt
+cells. (The first version of the rule used Thornthwaite's PET, which
+also runs low in arid climates: Aschonitis et al. 2022, § 4.2.) PET is
+also the loss of a vegetated land surface, not of a lake; no source was
+read on how the two compare.
 
 **Earth anchors.** "Global endorheic basins ... cover a fifth of the
 Earth's land surface but nearly half of its water-stressed regions";
@@ -425,26 +423,72 @@ In each cell:
 
 #### Aridity
 
-AI = P / PET, with P the annual precipitation and PET the annual sum of
-Thornthwaite (1948)'s monthly PET:
+AI = P / PET, with P the annual precipitation and PET the climate
+engine's evaporation law (study 44 § 1; Siler, Roe, Armour & Feldl 2018,
+Eqs. 10-13), summed over the 12 months:
 
-- heat index $J = \sum (T_i/5)^{1.514}$ over the months above 0 °C;
-- $a = 6.75 \times 10^{-7} J^3 - 7.71 \times 10^{-5} J^2 + 0.01792 J + 0.49239$;
-- PET = 16 (10 T / J)^a mm for 0 < T < 26.5 °C, the hot branch
-  −415.85 + 32.24 T − 0.43 T² for T ≥ 26.5 °C (Willmott et al.
-  1985), 0 for T ≤ 0 °C;
-- times (N/12)(d/30), N the day length at mid-month from the latitude
-  and Cooper's declination, d the month's days.
+$$
+PET = \sum_{\text{12 months}} \eta(T, p_s)\,\frac{A}{L(T)}\,\Delta t
+$$
 
-The form and constants were read in Aschonitis et al. (2022, ESSD), the
-R package `meteor` (Hijmans) and the Perl module Drought::PET::Thornthwaite;
-Thornthwaite (1948) and Willmott et al. (1985) themselves were not read.
-The 26.5 °C threshold is supported (ESSD: Willmott et al. added "an
-additional parametrization ... for mean monthly temperature above
-26.5 C"). The middle coefficient of the hot branch is 32.24 in `meteor`
-(cited to Willmott 1985) and 32.25 in the Perl module (cited to Huang et
-al. 1996); without Willmott's text this stays unresolved. The fit uses
-32.24, and the generator uses the same constant as the fit.
+$\eta A$ is already a Penman-type potential: $A$ includes Siler's wind
+term $\kappa$ (study 44 O8), so no Priestley-Taylor factor goes on top.
+1 kg m⁻² is 1 mm. (This replaces Thornthwaite-Willmott, issue #933; see
+"Why Thornthwaite was dropped" below. The fit's script reproduces the
+old Thornthwaite fit exactly, 4.057 and 0.1568, RMSE 0.0510.)
+
+**Earth's A.** The engine's $A$ is `AVAILABLE_SHARE` (0.500, a
+calibration of study 44 § 1) times the sunlight absorbed at the top of
+the atmosphere, per band of the engine's 36 equal-sin(lat) bands and 12
+steps. For Earth the absorbed sunlight is observed: CERES EBAF-TOA
+Ed4.2.1
+([doi:10.5067/TERRA-AQUA-NOAA20/CERES/EBAF_L3B004.2.1](https://doi.org/10.5067/TERRA-AQUA-NOAA20/CERES/EBAF_L3B004.2.1);
+Loeb et al. 2018,
+[doi:10.1175/JCLI-D-17-0208.1](https://doi.org/10.1175/JCLI-D-17-0208.1)),
+through the open obs4MIPs copy CERES-EBAF-4-2-1 (v20260220: `rsdt`,
+`rsut`) from ESGF ORNL, no login, SHA-256 matched. Absorbed =
+`rsdt` − `rsut`, the 2001-2024 climatology per calendar month, zonal
+mean, averaged over each band by overlap in sin(lat); A = 0.500 × that.
+Global annual means: absorbed 241.6, solar 340.5, A 120.8 W m⁻².
+
+Per cell: T is WorldClim's monthly mean, A the band value read linearly
+between band centres (as the rain is, extrapolated poleward), p_s =
+1 atm, Earth's dry air. The port of η and L reproduces the engine's
+tests: η(288 K) = 0.62255 at 1 atm, 0.45445 at 2 bar, 0.14250 at
+10 bar. The extrapolated A dips below 0 in polar night (10 501
+cell-months, minimum −0.49 W m⁻²): it is set to 0, and W4b clamps the
+interpolated A at 0 the same way.
+
+**Edge rule.** η is defined while water can stay at the surface,
+$e_s < p_s$. Above the boiling temperature $T_b(p_s)$, η holds
+$\eta_b = 1/(1 + c_p/(\alpha L))$ ($q^* \to 1$ there, not ∞):
+0.98773 at 1 atm, 0.96509 at 100 bar. Below water's triple-point
+pressure there is no edge and the world fails with
+`world.surface.no-evaporation-edge`.
+
+**Why Thornthwaite was dropped.** Its hot branch leaves its data:
+
+- Thornthwaite & Mather (1957, p. 209 and p. 226, Table 5) give "the
+  universal relation for values of temperature over 80°F or 26.5°C",
+  rows 26.5 to 38.0 °C; the table ends at 38.0 °C (6.1 mm/day at
+  34.4-36.1, 6.2 at 36.2-38.0).
+- Willmott's quadratic (−415.85 + 32.24 T − 0.43 T² for T ≥ 26.5 °C,
+  1984 manuscript, NASA-CR-173289 appendix 2, p. 3, no upper limit)
+  peaks at T* = 37.49 °C (6.28 mm/day), the end of the table's plateau;
+  its decline and its zero at 58.42 °C are extrapolation (derived).
+  32.24 against Table 5: RMSE 2.6 mm/month (32.25: 2.9).
+- Thornthwaite was fitted on US catchments at 29-43° N (van Wijk & de
+  Vries 1954, p. 107).
+- It underestimates PET in dry places: Aschonitis et al. (2022, p. 164)
+  "overestimates ... in humid climates, and underestimates it in arid
+  climates"; against ASCE Penman-Monteith its AI is 0.169 too high at
+  non-humid stations (Table 2, RMSE 0.194). A new law means a refit.
+
+On Earth the hottest WorldClim monthly mean is 39.55 °C (Sahara); 1 543
+cells have a month at or above 37.5 °C, and holding Thornthwaite's PET
+at its peak would have changed annual PET by at most 0.16 % (mean
+0.012 %), so the old fit was not the issue on Earth; the other planets
+were.
 
 SWI is the sum of the monthly temperatures above 0 °C.
 
@@ -452,8 +496,8 @@ SWI is the sum of the monthly temperatures above 0 °C.
 
 A cell is kept when every layer has more than half of its 28 224 pixels
 valid (this drops most coastal cells), WorldClim has all twelve months,
-and D ≥ 10 %: 525 031 cells. Cells with PET = 0 (678) have no AI and
-are dropped. The fit set then keeps:
+and D ≥ 10 %: 525 031 cells. No cell has PET = 0 with the engine law (678 cells had it with
+Thornthwaite's). The fit set then keeps:
 
 - SWI > 35 °C month, so the cold limit (§ 4.1) does not act;
 - crops ≤ 20 % of the cell (10 % and 50 % as sensitivity).
@@ -468,7 +512,34 @@ the vegetated share. Each form is fitted by unweighted least squares
 (`scipy.optimize.curve_fit`) to the 26 bin medians, and to the bin 90th
 percentiles as a "potential cover" variant.
 
-Main set, crops ≤ 20 %:
+**Refit with the engine's PET (#933, 2026-12-04).** Same data, selection
+and binning, only PET changes. Main set, 359 881 cells, unweighted least
+squares on the bin medians (or the 90th percentiles):
+
+| Fit | Engine: s, AI₅₀ | RMSE | R² | Thornthwaite: s, AI₅₀ | RMSE | R² |
+| --- | --- | --- | --- | --- | --- | --- |
+| median, all bins | 4.191, 0.1480 | 0.0460 | 0.9877 | 4.057, 0.1568 | 0.0510 | 0.9851 |
+| median, AI ≤ 3 | 4.191, 0.1480 | 0.0176 | 0.9984 | 4.057, 0.1568 | 0.0193 | 0.9981 |
+| p90, all bins | 3.311, 0.0858 | 0.0220 | 0.9962 | 3.225, 0.0839 | 0.0152 | 0.9982 |
+
+Crossings of 0.05 / 0.5 / 0.9 by the binned median: engine
+0.081 / 0.147 / 0.274, Thornthwaite 0.083 / 0.160 / 0.306; p90 (engine)
+0.024 / 0.087 / 0.148. Crop-threshold sensitivity of the engine fit:
+crops ≤ 10 %: s 4.294, AI₅₀ 0.1507; crops ≤ 50 %: s 4.219, AI₅₀ 0.1443.
+Other forms on the median: Weibull a 0.1729, b 2.976, RMSE 0.0520;
+$1 - e^{-k\,AI}$ RMSE 0.131; $AI/(AI+K)$ RMSE 0.176. The logistic stays.
+Outside the bins: 15 132 cells below AI 0.02, 5 above 10; the median
+falls above AI ≈ 3 (3 001 cells) and the monotone law is kept.
+
+Annual PET of the fit's cells (mm), 5th / 25th / 50th / 75th / 95th
+percentile: engine 365 / 519 / 1060 / 1444 / 1548; Thornthwaite
+420 / 500 / 799 / 1306 / 1653. The shift of ln AI from Thornthwaite to
+the engine: median −0.066, 10th percentile −0.33, 90th percentile +0.16.
+The vegetated shares of dry ground (0.786 and 0.736, § 7) do not
+depend on PET and stay.
+
+The tables from here to "The law" are the Thornthwaite fit, kept as the
+superseded first version. Main set, crops ≤ 20 %, Thornthwaite PET:
 
 | Form | Parameters | Median: RMSE | Median: R² | p90: parameters | p90: RMSE | p90: R² |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -487,25 +558,33 @@ and R² 0.9946.
 The one-parameter forms fail because the transition is sharp: the
 median goes from 0.069 at AI 0.095 to 0.994 at AI 0.50.
 
-![Vegetated share of dry ground against AI: quartiles, median and 90th
-percentile per bin, with the logistic and exponential fits (left);
+![Vegetated share of dry ground against AI with the engine's PET,
+the law of this study: median and 90th percentile per bin, fit and
+residuals. Crops ≤ 20 %, SWI >
+35.](50-vegetation-fit-engine-pet.png)
+
+![Superseded: the same with Thornthwaite's PET. Quartiles, median and
+90th percentile per bin, with the logistic and exponential fits (left);
 residuals of the median fits (right). Crops ≤ 20 %, SWI >
 35.](50-vegetation-fit.png)
 
 #### The law
 
 $$
-f_w = \frac{1}{1 + \left(AI / 0.157\right)^{-4.06}}
+f_w = \frac{1}{1 + \left(AI / 0.148\right)^{-4.19}}
 $$
 
-the logistic in ln AI fitted to the bin medians: the typical land at
-that aridity. Above AI ≈ 3 the observed median falls (0.982 at AI 4.3,
-0.779 at AI 8.9, 66 cells): those cells are cold or high, where the
-Thornthwaite PET is small and something else limits the cover. The law
-is monotone and keeps rising to 1 there; that decline is not modelled.
+the logistic in ln AI fitted to the bin medians with the engine's PET:
+the typical land at that aridity (RMSE 0.046 over the bins, R² 0.988).
+It gives 0.49 at AI 0.147, 0.93 at AI 0.274 and 0.07 at AI 0.081. (With
+Thornthwaite's PET the fit was 0.157 and 4.06, RMSE 0.051.) Above
+AI ≈ 3 the observed median falls (0.982 at AI 4.3, 0.779 at AI 8.9, 66
+cells with Thornthwaite's PET): those cells are cold or high, where PET
+is small and something else limits the cover. The law is monotone and
+keeps rising to 1 there; that decline is not modelled.
 
 AI at which the curve of bin values crosses 0.05, 0.5 and 0.9
-(interpolated between bins):
+(interpolated between bins), Thornthwaite fit (the engine's are above):
 
 | Set | Median: 0.05 / 0.5 / 0.9 | p90: 0.05 / 0.5 / 0.9 |
 | --- | --- | --- |
@@ -515,6 +594,8 @@ AI at which the curve of bin values crosses 0.05, 0.5 and 0.9
 | crops ≤ 20 %, 32.25 | 0.082 / 0.159 / 0.306 | 0.026 / 0.083 / 0.170 |
 
 #### Sensitivity
+
+Thornthwaite fit (the engine's two variants are in the refit paragraph).
 
 | Variant | Cells | Median logistic s, AI₅₀ | RMSE | R² |
 | --- | --- | --- | --- | --- |
@@ -533,13 +614,18 @@ coefficients in their fourth digit.
   AI 0.12: 25th percentile 0.03, 75th 0.56). The law is the typical
   land, not a prediction for one place.
 - **Periods.** The climate is the 1970-2000 normal, the land cover 2019.
-- **PET.** Thornthwaite's PET reads temperature and day length only. The
-  ESSD bias quoted in § 3.5 (search excerpt) would put a dry cell's AI
-  too high; since the law is fitted with the same PET, it absorbs the
-  bias on Earth's climates, not on others.
+- **PET.** No advection or vapour-pressure-deficit term: the dry air of
+  a hot desert adds nothing, so hot deserts are capped near 1550 mm a
+  year (they stay in the bins where $f_w \approx 0$).
+- **A.** The fit used CERES's observed A; the engine's own A for a
+  reference Earth was not compared with CERES.
+- **Periods.** CERES covers 2001-2024, WorldClim 1970-2000. Calendar
+  month lengths are used, not year/12 (under 1 % expected). p_s is
+  1 atm everywhere. The licence terms of the obs4MIPs copy were not
+  checked.
 - **Earth's plants.** The fit is Earth's present vegetation, human use
   included where crops stay under 20 %.
-- **Comparison.** The median crosses 0.5 at AI 0.16; Berdugo et al.'s
+- **Comparison.** The median crosses 0.5 at AI 0.15; Berdugo et al.'s
   cover decay at AI 0.20 (inferred) is near, but their AI uses another
   PET, so the two cannot be compared closely.
 
@@ -589,10 +675,12 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
   not model.
 - **Salt.** No global area of playas; the lake balance rests on one
   basin's α; the map has no open-water evaporation, and the PET that
-  stands for it may run low in dry climates (§ 3.5).
-- **Thornthwaite's domain.** The PET law above Thornthwaite-Willmott's
-  domain (the hot branch peaks at 37.5 °C) is open in issue
-  [#933](https://github.com/cyboooooorg/map-generator/issues/933).
+  stands for it has no advection (§ 3.5).
+- **PET beyond Earth.** Decided: the engine's law (decision 11, issue
+  [#933](https://github.com/cyboooooorg/map-generator/issues/933)).
+  Not found: any PET law tested above about 40 °C or against pressure;
+  the originals of Milly & Dunne, Penman and Priestley-Taylor were not
+  read (seen through Maes et al. 2019).
 - **Sand.** No rule without a wind field (#924).
 - **Vegetation off Earth.** Both limits are Earth's plants. Whether
   other life follows the same water and warmth limits, no source says.
@@ -699,10 +787,9 @@ the last column is V/D):
 4. **Vegetation cover**, 0-1, stored as U16 over [0, 1] (not one
    byte; decided 2026-12-04): f = min(f_w, f_c), only at the
    biosphere stage Modern; not stored otherwise.
-   - f_w = 1/(1 + (AI/0.157)^(−4.06)) (a calibration: `AI_HALF`,
-     `AI_SLOPE`), AI = P/PET, Thornthwaite PET
-     with Willmott et al.'s hot branch (32.24, as in the fit), the law
-     monotone above AI ≈ 3. Data CGLS-LC100 v3.0.1 2019 and WorldClim
+   - f_w = 1/(1 + (AI/0.148)^(−4.19)) (a calibration: `AI_HALF`,
+     `AI_SLOPE`; 0.157 and 4.06 before decision 11), AI = P/PET, the
+     engine's PET (§ 4.2), the law monotone above AI ≈ 3. Data CGLS-LC100 v3.0.1 2019 and WorldClim
      2.1 10′; cells with crops ≤ 20 %, SWI > 35.
    - f_c: CAVM Table 1, linear between midpoints (0; 0), (3; 0.025),
      (7.5; 0.15), (10.5; 0.275), (16; 0.65), (27.5; 0.9), (35; 1), 1
@@ -720,24 +807,33 @@ the last column is V/D):
    the depression's floor would rise above its spill level: the basin
    spills and gets no salt either (decided 2026-12-04). The earlier
    "playa when E > (1−α)P" was wrong.
-8. **E of a basin** (2026-12-03): the Thornthwaite PET (the vegetation's
-   formula), averaged over the basin by area. Thornthwaite may run low
-   in arid climates (search excerpt only), so fewer salt cells.
+8. **E of a basin** (2026-12-03, PET changed by decision 11): the
+   engine's PET (the vegetation's formula), averaged over the basin by
+   area. It has no advection, so fewer salt cells.
 9. **SWI window** (2026-12-03): as W4a's warm season (study 48), the
    warmth accumulated over max(P, 365.25 d): a short year repeated over
    one Earth year, a long year counted whole.
-10. **Thornthwaite on another planet** (2026-12-04): a year is read as
-    12 steps of P/12; the heat index is summed over those 12 steps, and
-    the day length comes from the solar declination at the step's
-    middle on a circular orbit (a shortcut: the climate's own seasons
-    would carry the eccentricity and the perihelion).
+10. **Thornthwaite on another planet** (2026-12-04, superseded by
+    decision 11): a year was read as 12 steps of P/12, the heat index
+    summed over those steps, and the day length taken from the solar
+    declination at the step's middle on a circular orbit.
+11. **PET from the climate engine** (2026-12-04, user; issues #933 and
+    #862). The engine's PET comes before W4b: $\sum \eta(T, p_s) A / L(T)
+    \Delta t$ (study 44 § 1, Siler et al. 2018) replaces
+    Thornthwaite-Willmott, whose hot branch leaves its data (§ 4.2).
+    $A$ is published by PR #934 (`ZonalWater::available`). Earth's $A$
+    for the fit is CERES EBAF-TOA Ed4.2.1 × 0.500. $f_w$ refitted:
+    AI₅₀ 0.148, slope 4.19. Edge rule, polar clamp of $A$ at 0 and the
+    errors as § 4.2 says. On another planet a year is 12 steps of P/12,
+    and $A$ keeps Earth's ratio of available energy to absorbed
+    sunlight. This closes the open #933 line of § 5.
 
 ### Open for the design
 
 Nothing is left open for the design: how a part-melted step counts, the
 age of fresh rock and what the rock rule reads, the order in which the
-material rules apply, and how Thornthwaite's day length and month length
-are read on another planet are decided above (2026-12-04). What is not
+material rules apply, and which PET law the map uses (decision 11) are
+decided above (2026-12-04). What is not
 known is in § 5.
 
 ## Sources
@@ -814,9 +910,17 @@ are cited by authors, year, journal, volume and first page.
 - Lancaster, N., Helm, P. (2000). *Earth Surface Processes and
   Landforms*. [USGS record](https://pubs.usgs.gov/publication/70022901).
   Abstract.
+- Loeb, N. G., et al. (2018). *Journal of Climate* 31, 895.
+  [doi:10.1175/JCLI-D-17-0208.1](https://doi.org/10.1175/JCLI-D-17-0208.1).
+  Data: CERES EBAF-TOA Ed4.2.1,
+  [doi:10.5067/TERRA-AQUA-NOAA20/CERES/EBAF_L3B004.2.1](https://doi.org/10.5067/TERRA-AQUA-NOAA20/CERES/EBAF_L3B004.2.1),
+  the obs4MIPs copy (`rsdt`, `rsut`).
 - Lyons, T. W., Reinhard, C. T., Planavsky, N. J. (2014). *Nature* 506,
   307. [doi:10.1038/nature13068](https://doi.org/10.1038/nature13068).
   As cited by `science::life`.
+- Maes, W. H., et al. (2019). *Hydrology and Earth System Sciences* 23,
+  925. [doi:10.5194/hess-23-925-2019](https://doi.org/10.5194/hess-23-925-2019).
+  Radiation-driven methods best, temperature-based lowest correlation.
 - McCabe, G. J., Markstrom, S. L. (2007). USGS Open-File Report
   2007-1088.
   [PDF](https://pubs.usgs.gov/of/2007/1088/pdf/of07-1088_508.pdf).
@@ -851,12 +955,24 @@ are cited by authors, year, journal, volume and first page.
 - Sankaran, M., et al. (2005). *Nature* 438, 846.
   [Repository PDF](https://researchspace.csir.co.za/bitstream/handle/10204/2072/sankaran_2005.pdf).
   Read.
+- Siler, N., Roe, G. H., Armour, K. C., Feldl, N. (2018). *Climate
+  Dynamics* 52, 3983.
+  [doi:10.1007/s00382-018-4359-0](https://doi.org/10.1007/s00382-018-4359-0).
+  Eqs. 10-13.
 - Stein, W. E., et al. (2007). *Nature* 446, 904.
   [doi:10.1038/nature05705](https://doi.org/10.1038/nature05705).
   Abstract.
 - Strother, P. K., et al. (2011). *Nature* 473, 505.
   [doi:10.1038/nature09943](https://doi.org/10.1038/nature09943).
   Abstract.
+- Thornthwaite, C. W. (1948). *Geographical Review* 38, 55.
+  [doi:10.2307/210739](https://doi.org/10.2307/210739). Not read.
+- Thornthwaite, C. W., Mather, J. R. (1957). *Publications in
+  Climatology* 10(3), pp. 209 and 226 (Table 5). Read.
+- van Wijk, W. R., de Vries, D. A. (1954). *Netherlands Journal of
+  Agricultural Science* 2, 105.
+  [doi:10.18174/njas.v2i2.17849](https://doi.org/10.18174/njas.v2i2.17849).
+  p. 107 read.
 - Walker, D. A., et al. (2003). *Journal of Geophysical Research*
   108(D2), 8169.
   [doi:10.1029/2001JD000986](https://doi.org/10.1029/2001JD000986).
@@ -866,12 +982,21 @@ are cited by authors, year, journal, volume and first page.
   Table 1 read (p. 270).
 - Wang, J., et al. (2018). *Nature Geoscience* 11, 926.
   [PMC6267997](https://pmc.ncbi.nlm.nih.gov/articles/PMC6267997/). Read.
+- Willmott, C. J., Rowe, C. M., Mintz, Y. (1985). *Journal of
+  Climatology* 5, 589.
+  [doi:10.1002/joc.3370050602](https://doi.org/10.1002/joc.3370050602).
+  Read in the 1984 manuscript, NASA-CR-173289 (NTRS 19840009661),
+  appendix 2, p. 3.
 - Zomer, R. J., et al. (2022). *Scientific Data* 9, 409.
   [PMC9287331](https://pmc.ncbi.nlm.nih.gov/articles/PMC9287331/). Read.
 - Zomer, R. J., et al. (2008). *Agriculture, Ecosystems & Environment*
   126, 67. As cited by Berdugo et al. (2022); not read.
 
 ## Appendix: the vegetation fit, reproducible
+
+The scripts below reproduce the superseded Thornthwaite fit. The
+engine-PET refit (#933) uses the same data and binning with `pet.py`,
+`ceres_bands.py` and `analyse.py`, not reproduced here.
 
 Python 3 with numpy, scipy, rasterio and matplotlib. Layout: `data/`
 for the downloads, `scripts/` for the code, run from the parent
