@@ -250,7 +250,9 @@ Same procedure as the existing calibration: the energy balance's Earth
 profile of `available_share_gives_earth_80` (`earth_profile()`: Earth's
 law inputs, a circular orbit at 23.44°, the sea at 0.7, 1 atm of
 `EARTH_DRY_AIR`, the whole light at the surface) through `water_cycle`
-patched with the decided law (`V` = 9.144e-3 m/s, `ΔT` = 0.76 K,
+patched with the decided law (`V` = 9.144e-3 m/s here, an earlier rounding;
+§ 6.2, study 53 and the engine take 9.141e-3, which moves this fit
+to 0.553975; `ΔT` = 0.76 K,
 `ρ_a = p_s M_dry/(R T̄)`), the patch reverted afterwards. A bisection on
 the share for `L⟨E⟩` = 80.0 W m⁻² (`EARTH_LATENT`), within the test's
 `LATENT_ROUNDING` of 0.05 W m⁻²:
@@ -393,6 +395,8 @@ over 44° S–59° N as in § 6.1):
 | 1.6° | 90.4 | 108.2 | 117.5 | 0.98 / 1.15 / 1.00 | 1366 → 1596 |
 | 17.8° | 113.3 | 123.6 | 152.3 | 1.23 / 1.32 / 1.29 | 1041 → 1174 |
 | 31.9° | 86.8 | 84.2 | 123.3 | 0.94 / 0.90 / 1.05 | 901 → 868 |
+| 35.7° | 80.1 | 73.6 | 113.5 | 0.87 / 0.78 / 0.96 | 960 → 876 |
+| 39.7° | 72.6 | 62.6 | 95.4 | 0.79 / 0.67 / 0.81 | 994 → 867 |
 | 44.0° | 64.3 | 51.9 | 64.1 | 0.70 / 0.55 / 0.54 | 1001 → 842 |
 | 53.7° | 47.4 | 33.1 | 46.3 | 0.52 / 0.35 / 0.39 | 928 → 750 |
 | 59.4° | 38.5 | 24.6 | 48.4 | 0.42 / 0.26 / 0.41 | 851 → 681 |
@@ -417,7 +421,8 @@ mid-latitudes gain as in § 6.1, by the same seasonal compensation
    reaching 80): study the surface–air deficit first.
 4. After the third: `L E = min(η A, L ρ_a V [q*(T̄ + ΔT) − RH q*(T̄)])`,
    `V` = 9.14e-3 m/s, `ΔT` = 0.76 K (ICOADS, this computation), `RH`
-   unchanged, `AVAILABLE_SHARE` refit to ≈ 0.554 (0.554, § 6).
+   unchanged, `AVAILABLE_SHARE` refit to ≈ 0.554 (0.554, § 6);
+   superseded by § 6.2 once study 53 merged first: 0.579.
    Departure: one ocean `V` and `ΔT` for every planet, land and ice
    included.
 5. After mapgen1's review: where `e_s(T̄ + ΔT) ≥ p_s` but `e_s(T̄) <
