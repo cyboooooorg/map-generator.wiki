@@ -316,8 +316,8 @@ share now also absorbs the deficit the band-step loses to averaging (§
 ## Sources
 
 - Freeman, E., et al. (2017). *International Journal of Climatology* 37,
-  2211. [doi:10.1002/joc.5003](https://doi.org/10.1002/joc.5003). The
-  ICOADS Release 3 data set; not read, cited for the data.
+  2211. [doi:10.1002/joc.4775](https://doi.org/10.1002/joc.4775). The
+  ICOADS Release 3 data set; DOI and title checked on Crossref, paper not read, cited for the data.
 - Ingersoll, A. P. (1971). IAU Symposium 40, *Planetary Atmospheres*,
   247. [doi:10.1017/S0074180900102840](https://doi.org/10.1017/S0074180900102840).
   pp. 247–249 read.
