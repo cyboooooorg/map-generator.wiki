@@ -256,6 +256,10 @@ unchanged (`P − E` a departure from Held, § 8). Departure: Held's `β` is the
 fraction of the surface stress felt by the ocean (0.7), here taken as
 an area share.
 
+The runs at `β` 0.3 and 0.1 (§ 4) are sensitivity runs: `β` 0.3 fits
+Earth's shape better (RMS 0.069 against 0.080) but has no source, so
+it was not taken; `β` is the open-sea share by decision.
+
 ## 7. The refit of `AVAILABLE_SHARE`
 
 Same procedure as the existing calibration (study 44, study 51 § 6):
