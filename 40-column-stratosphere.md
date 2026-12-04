@@ -241,6 +241,16 @@ linear in `ln p` (293.9 DU on average): 262.934 W/m² (263.903 over black
   troposphere of #750) goes to track T11. `CLOUD_EMISSIVITY`, fitted on
   that column, is refitted then.
 
+*Done (2026-12-03, issue #916):* `CLOUD_EMISSIVITY` refitted by the same
+method on the CERES-years column held at 288 K, under the upper
+atmosphere it settles to (#852's equilibrium, lit again at each pass
+until a pass takes no step): 25.757 W/m² at 0.848, a fixed point of
+0.8461, rounded up to 0.847 (25.726 W/m²). `CLOUD_ALBEDO` was checked
+under the same profile and kept (Earth's Bond albedo 0.29294 → 0.29304).
+The equilibrium does not close this study's clear-sky gap: the single
+column at 280 ppm moves from 261.23 to 261.43 W/m², still 3.2 under the
+window of 264.64 to 273.08 (#757, #680).
+
 ## Sources
 
 - Anderson, G. P., Clough, S. A., Kneizys, F. X., Chetwynd, J. H.,
