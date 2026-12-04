@@ -123,6 +123,8 @@ heating by 0.07 K/day only, and the line-by-line codes' own solar
 spectrum is stated neither in `sw-lbl-models.nc` nor in its
 repository. Nothing was fitted.
 
+(Corrected 2026-12-04, study 52, [52-shortwave-stratopause-rfmip](52-shortwave-stratopause-rfmip): the deficit under TSIS-1 is the field's ozone, not the radiation's. RFMIP's top piece, 0.01 to 20 Pa, laid by the mean of its two levels times its span, holds 7.4 times RFMIP's ozone, 1.46 times above 0.956 hPa; cut into 8 levels, the 1 hPa layer heats 0.4 % over LBLRTM.)
+
 **Totals.** The probe absorbs 66.3 to 68.5 W/m² in the air against 72.05
 (LBLRTM) and 72.23 (RFM-DISORT); `Paths::budget` on the same columns
 66.38. The shortfall is in the troposphere (100 to 1000 hPa: 54.6
@@ -724,6 +726,8 @@ A4, `rfmip_tests.rs`), and by 8.22 under the measured Sun, 10 % under
 (§ 1). On the Earth column it heats level 60 by 13.68 K/day: the model
 Sun and more ozone than the global mean (below) on top of that.
 
+(Corrected 2026-12-04, study 52, [52-shortwave-stratopause-rfmip](52-shortwave-stratopause-rfmip): the 10 % under TSIS-1 is the field's ozone, not the radiation's. RFMIP's top piece, 0.01 to 20 Pa, laid by the mean of its two levels times its span, holds 7.4 times RFMIP's ozone, 1.46 times above 0.956 hPa; cut into 8 levels, the 1 hPa layer heats 0.4 % over LBLRTM.)
+
 **How much a kelvin costs.** Swapping the model Sun for TSIS-1 lowers
 level 60's heating by 3.09 K/day (13.68 → 10.59, settled profile) and
 the settled 1 hPa by 12.90 K: about 4.2 K per K/day, a relaxation time
@@ -787,6 +791,9 @@ Reading:
   K/day on ERA-Interim's temperatures (about −3 K by the same
   estimate), the real stratopause being held over its radiative
   equilibrium by that much, or the reanalysis being warm.
+  *Corrected 2026-12-04 (study 52):* the first error does not exist; the
+  shortwave's 10 % was the RFMIP field's ozone laid across its 0.01-20 Pa
+  top piece. The agreement holds LBLRTM's imbalance alone.
 
 ### Is the global-mean stratopause in radiative equilibrium?
 
@@ -843,7 +850,7 @@ refused the downloads).
 | Heating fixed on the skin column | The heating recomputed on each pass's profile, as § 7 already plans | −0.4 K (recomputing warms) | Part 2's loop |
 | Diffuse light at the top | None: within 0.1 K of the hemisphere's mean | +0.1 K | — |
 | Infrared | None: within 3.3 % of LBLRTM at 1 hPa | — | — |
-| Shortwave 10 % under LBLRTM under TSIS-1 (cause unknown; O₂ a candidate) | A study: LBLRTM's absorbers in RFMIP, O₂'s Herzberg continuum (#653) | about −4 K (estimated, not settled) | A later issue, with the Sun's fix |
+| Shortwave 10 % under LBLRTM under TSIS-1 | None: an artefact of the test's field (study 52, #880); O₂'s Herzberg continuum adds 0.04 K/day at 1 hPa | none | — |
 | The test's target is the U.S. Standard (45° N) | RFMIP's global 262.2 K at 1 hPa, or a cited climatology; the 5 K window kept | 8.4 K between the two targets | This branch: RFMIP 262.18 K, 5 K kept (2026-12-02) |
 
 With the first three fixes the settled Earth gives 262.24 K at 1 hPa

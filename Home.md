@@ -59,3 +59,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: Köppen-Geiger on a year that is not Earth's (W4a, issue #827)](48-koppen-off-earth)
 - [Study: converging the outer RCE loop (T11, issue #852 part 2)](49-rce-loop-convergence)
 - [Study: surface layers of the map (W4b, issue #862)](50-surface-layers)
+- [Study: why the shortwave heated RFMIP's 1 hPa layer 10 % under LBLRTM (T11, issue #880)](52-shortwave-stratopause-rfmip)

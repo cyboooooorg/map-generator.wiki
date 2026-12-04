@@ -277,7 +277,9 @@ the values the user decided on 2026-12-02:
 - Ozone's heating on RFMIP's field against LBLRTM: the 1 hPa layer at
   8.150 K/day against 9.107 (−10.5 %, +15.0 % on main), and the mean
   absolute error over the 29 layers above 200 hPa 0.243 K/day (0.426 on
-  main). The 10 % left is #880.
+  main). The 10 % left is #880; study 52 (2026-12-04) found it an
+  artefact of the test's field (the ozone laid across RFMIP's 0.01-20 Pa
+  top piece): with that piece cut into 8 levels, +0.4 %.
 - The six benchmark dwarfs of the test `NEARBY_DWARFS` (each class's
   nearest LOWLIB dwarf with a slit offset of at most 0.5 pixel and
   −0.7 ≤ [Fe/H] ≤ 0.35; ratio from the scattered-light and slit
