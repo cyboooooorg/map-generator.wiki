@@ -25,7 +25,8 @@ and the mean absolute error over the 29 layers above 200 hPa falls from
 
 The engine's columns are not affected: their levels are even in `ln p`
 (20 per decade under an upper profile), where the same rule errs by
-about 0.1 % per piece, and the share-wide rescaling removes it. Study 46
+about 0.1 % per piece; the albedo's column (3 per decade) errs by 4.9 %
+per piece and its top piece takes the rest of the whole column (§ 5). Study 46
 § 10's "about −4 K" hidden in the settled Earth's agreement with RFMIP
 does not exist.
 
@@ -142,9 +143,12 @@ column's ozone heating at 1 hPa band by band within 1.3 % from 214 to
 light the probe leaves out.
 
 **Settled.** In the test's set-up (uncommitted copy of `net_fluxes`),
-the top piece cut into `n` levels even in `ln p`, each level the top
-level's row at its pressure and the ozone interpolated linearly in
-`ln p` between the two levels:
+`n` levels added inside the top piece, even in `ln p` (`n + 1`
+sub-pieces), each level the top level's row at its pressure and the
+ozone interpolated linearly in `ln p` between the two levels. The test
+committed for #880 interpolates every column of the row in `ln p`
+instead (temperatures, water) and prints the same figures at `n` = 8
+(9.148 K/day, 0.079 K/day):
 
 | Layer (hPa) | LBLRTM | Column, as tested | `n` = 8 | `n` = 32 |
 | --- | --- | --- | --- | --- |
