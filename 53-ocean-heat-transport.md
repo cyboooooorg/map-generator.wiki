@@ -276,9 +276,7 @@ clamp (`E ≥ −(P − E)`), `L` at each band's temperature.
 With the ocean and no cap, three decimals miss the test's 0.05 W m⁻²
 (0.501: 79.919; 0.502: 80.079), so the share is kept to four, 0.5015.
 No band-step is clamped in any case. #937 lands after this study and
-refits again (0.579 with both). Correction (2026-12-04): the cap rows took
-a relative humidity of 0.8; with study 51's decided 0.801 the fit with
-both is 0.580694, **0.581** (80.023 W m⁻²; study 51 § 6.2).
+refits again (0.579 with both). Checked on engine 19 in study 51 § 6.2.
 
 ## 8. Departures
 

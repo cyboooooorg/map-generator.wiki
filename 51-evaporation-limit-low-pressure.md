@@ -372,38 +372,37 @@ table not shown follows the same trend.
 
 Study 53 (issue #943) took the ocean's share of the transport out of the
 water cycle's energy, and merged first (engine 19, `AVAILABLE_SHARE`
-0.5015). The same procedure, on that engine, with the decided relative
-humidity of 0.801 (§ 4) where § 6 and study 53 took 0.8:
+0.5015). The same procedure on that engine, `RH` unchanged at 0.8
+(decision 4):
 
 | Share | L⟨E⟩ (W m⁻²) | Band-steps limited (of 432) |
 | --- | --- | --- |
 | 0.5015 (engine 19, no limit) | 79.999 | 0 |
-| 0.5015 (with the limit) | 73.081 | 160 |
-| 0.580 | 79.947 | 208 |
-| **0.581** | **80.023** | 208 |
+| 0.5015 (with the limit) | 73.187 | 158 |
+| 0.578 | 79.946 | 202 |
+| **0.579** | **80.024** | 204 |
 
-The fit gives 0.580694, kept to three decimals: **0.581**. With a
-humidity of 0.8 the same patch gives back study 53's 0.578693, so the
-gap is the humidity alone. No band-step is bounded or clamped.
+The fit gives 0.578693, study 53's value, kept to three decimals:
+**0.579**. No band-step is bounded or clamped.
 
 Earth's zonal shape on that engine (annual `L E`, W m⁻², north; shape
 over 44° S–59° N as in § 6.1):
 
-| Band | No limit, 0.5015 | Limit, 0.581 | ICOADS | Shape: no limit / limit / ICOADS | `P` no limit → limit (mm/yr) |
+| Band | No limit, 0.5015 | Limit, 0.579 | ICOADS | Shape: no limit / limit / ICOADS | `P` no limit → limit (mm/yr) |
 | --- | --- | --- | --- | --- | --- |
-| 1.6° | 90.4 | 108.7 | 117.5 | 0.98 / 1.16 / 1.00 | 1366 → 1602 |
-| 17.8° | 113.3 | 123.4 | 152.3 | 1.23 / 1.31 / 1.29 | 1041 → 1172 |
-| 31.9° | 86.8 | 84.1 | 123.3 | 0.94 / 0.90 / 1.05 | 901 → 867 |
-| 44.0° | 64.3 | 51.7 | 64.1 | 0.70 / 0.55 / 0.54 | 1001 → 840 |
-| 53.7° | 47.4 | 33.0 | 46.3 | 0.52 / 0.35 / 0.39 | 928 → 749 |
-| 59.4° | 38.5 | 24.5 | 48.4 | 0.42 / 0.26 / 0.41 | 851 → 680 |
+| 1.6° | 90.4 | 108.2 | 117.5 | 0.98 / 1.15 / 1.00 | 1366 → 1596 |
+| 17.8° | 113.3 | 123.6 | 152.3 | 1.23 / 1.32 / 1.29 | 1041 → 1174 |
+| 31.9° | 86.8 | 84.2 | 123.3 | 0.94 / 0.90 / 1.05 | 901 → 868 |
+| 44.0° | 64.3 | 51.9 | 64.1 | 0.70 / 0.55 / 0.54 | 1001 → 842 |
+| 53.7° | 47.4 | 33.1 | 46.3 | 0.52 / 0.35 / 0.39 | 928 → 750 |
+| 59.4° | 38.5 | 24.6 | 48.4 | 0.42 / 0.26 / 0.41 | 851 → 681 |
 | 66.4° | 20.4 | 16.5 | 51.2 | 0.22 / 0.18 / 0.43 | 589 → 541 |
 
 The ocean's share had already brought the equator onto ICOADS's
 (0.98), so the limit's cost in the tropics is larger than § 6.1 found:
-the shape's RMS goes from 0.079 to 0.105 (§ 6.1: 0.13 to 0.16). The
+the shape's RMS goes from 0.079 to 0.103 (§ 6.1: 0.13 to 0.16). The
 mid-latitudes gain as in § 6.1, by the same seasonal compensation
-(44.0° N: summer 72.5 against ICOADS's 36.3, winter 28.9 against 85.4).
+(44.0° N: summer 72.8 against ICOADS's 36.3, winter 28.8 against 85.4).
 
 ## 7. Decisions (user, 2026-12-04)
 
