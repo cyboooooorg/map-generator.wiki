@@ -289,6 +289,17 @@ refits again (0.579 with both).
   with `f_A` (§ 4, last row: ITCZ `P − E` +0.54 → −1.67 mm a day).
   Kept because the engine's total `F` is low (3.50 PW at 30° against
   5.5 PW observed at 35°) and its `P − E` is what study 44 calibrated.
+- **Two gross stabilities for one Hadley cell.** `f_A` takes Held's
+  `S_A = (dh/dT) ΔT y²` (0 at the ITCZ, 23.9 kJ/kg at 30°), the engine's
+  moisture flux its own `h_T − h` (23.4 and 50.8 kJ/kg). Measured
+  (mapgen1's review): with the engine's `h_T − h` in the partition
+  (`ΔT` 8.844 K fitted on the edge temperatures 0–30°), the ocean's
+  share is 27/26/20/6 % at 3/10/16/26°, `F_O` peaks at 0.44 PW at 16.1°,
+  it never dominates, the shape RMS is 0.101 / 0.137 (no cap / cap)
+  against 0.079 / 0.103, and `E(1.6°)/E(17.8°)` is 1.00 / 1.03 against
+  0.80 / 0.88 (ICOADS 0.77). Decision (user, 2026-12-04): keep Held's
+  form; the engine's large equatorial stability goes to #947.
+  Probe: `research/oht/calc/probe943_stability.*`.
 - **The ocean's heat is not fed back** into the sea's column or its
   temperatures; only `A` moves.
 - **`A` can go negative** on a planet whose ocean divergence exceeds
