@@ -63,3 +63,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: why the shortwave heated RFMIP's 1 hPa layer 10 % under LBLRTM (T11, issue #880)](52-shortwave-stratopause-rfmip)
 - [Study: the ocean's share of the heat transport (issue #943)](53-ocean-heat-transport)
 - [Study: why Earth's lower stratosphere was 7 to 11 K cold (T11, issue #909)](54-lower-stratosphere-rfmip)
+- [Study: Earth's ozone in a global-mean shape (T11, issue #878)](55-ozone-global-shape)
