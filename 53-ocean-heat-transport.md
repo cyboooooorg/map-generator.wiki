@@ -280,8 +280,9 @@ refits again (0.579 with both).
 - **The ocean's heat is not fed back** into the sea's column or its
   temperatures; only `A` moves.
 - **`A` can go negative** on a planet whose ocean divergence exceeds
-  `share × absorbed`; not on Earth. The engine PR must say what happens
-  there (no source).
+  `share × absorbed`; not on Earth. Decision (user, 2026-12-04): `A` is
+  bounded below at 0 there (no source covers it); the existing clamp
+  keeps `P ≥ 0`.
 - **`F` stays the dry-diffusive total**, low on Earth (3.50 PW at 30°),
   so `F_O` is low too.
 
