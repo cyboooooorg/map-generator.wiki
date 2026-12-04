@@ -150,16 +150,30 @@ q*(T̄)`, Siler et al.'s Eq. 9 with `T_s − T_a = 0`.
 8/13.09) × 10⁻³ = 1.0907 × 10⁻³, `C_E` = 34.6 × √`C_D` × 10⁻³ = 1.1427 ×
 10⁻³, `V` = 9.141 × 10⁻³ m s⁻¹. The 8 m s⁻¹ is Wentz et al.'s: an
 increase of 0.08 m s⁻¹ that is 1.0 % of the mean means a mean of
-8 m s⁻¹ over all oceans. No sourced global mean of `C_E U` was found
+8 m s⁻¹ over all oceans. Wentz et al.'s "1.0 %" is rounded: 0.95 to
+1.05 % puts the mean between 7.6 and 8.4 m s⁻¹, so `V` between 8.66 and
+9.69 × 10⁻³ m s⁻¹ (−5 % to +6 %, derived); on Earth the refit share
+absorbs this, on Mars nothing does. No sourced global mean of `C_E U` was found
 (Kent et al. 2013, abstract: "we cannot presently be confident that
 the mean wind speed over the ocean is known to the accuracy required for
 the calculation of air–sea heat fluxes").
 
 **The `e_s ≥ p_s` edge.** `Saturation::at` has no value where `e_s ≥
-p_s`. Where `T̄` has one and `T̄ + ΔT` does not, `q*(T̄ + ΔT)` grows
-without bound as `e_s` nears `p_s`, so the bulk flux's limit is
-unbounded there and `E` is the Penman share: no limit within 0.76 K of
-boiling. This is this study's reading, the decision does not state it.
+p_s`. Its `q* = μ e_s / (p_s − (1 − μ) e_s)` tends to 1, not to
+infinity, as `e_s` nears `p_s` (at `e_s = p_s` it is `μ p_s / (μ p_s)`).
+Where `T̄` has a value and `T̄ + ΔT` does not, the bulk flux continues
+with `q*_s = 1`, its own limit, so the cap has no jump at the edge:
+
+```text
+L E = min( η(T̄, p_s)·A ,  L ρ_a V [1 − RH q*(T̄)] )   where e_s(T̄ + ΔT) ≥ p_s > e_s(T̄)
+```
+
+(the user's decision, 2026-12-04, § 7.5). Where `e_s(T̄) ≥ p_s` too,
+`η` has no value and the engine's existing rule holds: `water_cycle`
+sets `E = 0` there (the band-step evaporates nothing, and
+`water_cycle` returns `None` when no band-step has an `η`). The jump at
+`e_s(T̄) = p_s` stays, now from at most `L ρ_a V (1 − RH)`, the bulk
+flux as `q*(T̄)` tends to 1, to 0.
 
 ## 4. ΔT from ICOADS (own computation)
 
@@ -254,6 +268,104 @@ The fit gives 0.553883, kept to three decimals like the old 0.500:
 share now also absorbs the deficit the band-step loses to averaging (§
 4: 3.48 against 3.86 g/kg).
 
+### 6.1 Earth's zonal shape
+
+The refit keeps Earth's global 80 W m⁻²; this checks where the limit
+moves it. Same profile and patch (reverted afterwards), annual band
+means of `L E` with no limit at share 0.500 and with the limit at
+0.554, against the ocean's latent heat from ICOADS (own computation,
+Appendix):
+
+- **Data.** ICOADS Release 3 1° enhanced monthly summaries (Freeman et
+  al. 2017), variable `lflx`, "Latent Heat Parameter Monthly Mean at
+  Surface" in g/kg m/s, from NOAA's ERDDAP (`noaa_psl_4b78_4d1d_ecdd`,
+  the PSL copy of the 1960–2016 summaries; `lflx` is in `esrlIcoads1ge`
+  too), 2005–2014, every latitude row, every third degree of
+  longitude. The metadata does not define the parameter: on 7 448
+  month-cells of 2010 with `wspd`, `qsminq` > 1 g/kg and `lflx`,
+  `lflx / (wspd × qsminq)` has a median of 1.00 (quartiles 0.95 and
+  1.04), so it is the mean of `W (q_s − q)` (`lflx_check.py`).
+- **Method.** Per latitude row and calendar month, the mean over the
+  cells and years that report (at least 30 values); rows averaged into
+  the energy balance's 36 bands (equal in `sin φ`) with a cos-latitude
+  weight; the band's annual mean over the months it has. Flux `L ρ C_E
+  lflx` with Large & Yeager's `L` = 2.5 × 10⁶ J kg⁻¹ and `ρ` = 1.22
+  kg m⁻³ (2004, p. 6) and `C_E` = 1.1427 × 10⁻³ (§ 3). A constant
+  `C_E` and the ocean alone: the level is not the engine's (land and
+  sea, global 80), so the shape divides each column by its own mean
+  over the bands 44° S–59° N, the ones ICOADS reports in all twelve
+  months (engine 91.9 and 94.0, ICOADS 117.9 W m⁻²).
+
+The engine's profile is symmetric (circular orbit), so the northern
+bands are shown; `P − E` is the same in every band and step before and
+after (the transport sets it; `E` only moves `P`).
+
+| Band | No limit, 0.500 | Limit, 0.554 | ICOADS | Shape: no limit / limit / ICOADS | `P − E` (mm/yr) | `P` before → after (mm/yr) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.6° | 114.7 | 127.1 | 117.5 | 1.25 / 1.35 / 1.00 | 196 | 1680 → 1840 |
+| 8.0° | 112.9 | 125.1 | 133.9 | 1.23 / 1.33 / 1.14 | 125 | 1586 → 1743 |
+| 14.5° | 108.8 | 120.5 | 148.8 | 1.18 / 1.28 / 1.26 | −237 | 1167 → 1319 |
+| 17.8° | 105.7 | 116.4 | 152.3 | 1.15 / 1.24 / 1.29 | −420 | 943 → 1081 |
+| 24.6° | 97.6 | 102.2 | 139.9 | 1.06 / 1.09 / 1.19 | −470 | 786 → 846 |
+| 28.2° | 92.5 | 93.2 | 131.4 | 1.01 / 0.99 / 1.11 | −358 | 830 → 839 |
+| 31.9° | 86.6 | 83.0 | 123.3 | 0.94 / 0.88 / 1.05 | −212 | 898 → 853 |
+| 35.7° | 79.9 | 72.5 | 113.5 | 0.87 / 0.77 / 0.96 | −66 | 957 → 862 |
+| 39.7° | 72.4 | 61.8 | 95.4 | 0.79 / 0.66 / 0.81 | 66 | 991 → 856 |
+| 44.0° | 64.1 | 51.3 | 64.1 | 0.70 / 0.55 / 0.54 | 181 | 998 → 835 |
+| 48.6° | 55.7 | 41.7 | 51.8 | 0.61 / 0.44 / 0.44 | 253 | 957 → 777 |
+| 53.7° | 47.2 | 32.7 | 46.3 | 0.51 / 0.35 / 0.39 | 341 | 927 → 745 |
+| 59.4° | 38.3 | 24.4 | 48.4 | 0.42 / 0.26 / 0.41 | 380 | 849 → 678 |
+| 66.4° | 20.4 | 16.3 | 51.2 (10 months) | 0.22 / 0.17 / 0.43 | 338 | 589 → 539 |
+| 76.5° | 16.1 | 11.9 | 45.5 (8 months) | 0.18 / 0.13 / 0.39 | 224 | 418 → 369 |
+
+`L E` in W m⁻², band centres in latitude (derived). Every band of the
+table not shown follows the same trend.
+
+- **Where it binds.** Never equatorward of 16°. From the 17.8° band
+  poleward, in the local spring and summer: at 17.8° N the steps 11, 0
+  and 1 (about 20 February to 20 May; step 0 starts at the northern
+  spring equinox), widening to steps 11 and 0–5 (about 20 February to
+  20 September) from 28.2° to 59.4°, and 0–4 at 66.4° and 76.5°; the
+  south mirrored. 160 of 432 band-steps.
+- **Mid-latitudes improve.** At 44.0°, 48.6° and 53.7° the shape goes
+  from 0.70, 0.61, 0.51 to 0.55, 0.44, 0.35, against ICOADS's 0.54,
+  0.44, 0.39.
+- **Summer moves toward ICOADS, winter is the old departure.** The
+  engine's `E` follows `A`, so it peaks in summer; ICOADS's peaks in
+  winter. Means of the steps 2–4 (about 20 May to 20 August) and 8–10
+  (about 20 November to 20 February) against ICOADS's JJA and DJF,
+  W m⁻²:
+
+  | Band | Summer: no limit / limit / ICOADS | Winter: no limit / limit / ICOADS |
+  | --- | --- | --- |
+  | 44.0° N | 106.9 / 72.8 / 36.3 | 24.9 / 27.6 / 85.4 |
+  | 59.4° N | 83.3 / 45.1 / 26.3 | 4.5 / 5.0 / 67.7 |
+  | 66.4° N | 51.9 / 38.8 / 26.1 | 0.5 / 0.6 / 94.9 |
+  | 44.0° S | 106.9 / 72.8 / 65.9 | 24.9 / 27.6 / 81.9 |
+
+  The limit brings every summer value it touches nearer to ICOADS.
+  The annual deficit poleward of 55° (59.4°: 0.26 against 0.41) comes
+  from the winter, which the limit does not touch and the Penman share
+  never had: the page's departure "A polar night evaporates nothing".
+- **The tropics get worse.** The share's rise lifts the equator by 11 %
+  (114.7 to 127.1 W m⁻²) where ICOADS has its equatorial minimum
+  (113.6 to 117.5 against 152.3 at 17.8° N). The largest shape
+  deviation is at the equator before (0.28) and after (0.39); the
+  engine has no equatorial minimum either way. Over 44° S–59° N the
+  shape's RMS deviation goes from 0.128 to 0.160.
+- **The rain belts.** `P − E` does not change. The ITCZ stays at the
+  equator and wetter (1680 to 1840 mm/yr); the mid-latitude maximum of
+  `P` flattens and moves equatorward, from 44.0° (998 mm/yr) to a
+  plateau from 31.9° to 39.7° (853–862); the subtropical minimum moves
+  from 24.6° (786) to 28.2° (839) and fills in.
+- **Caveats.** ICOADS reports south of 46° S in fewer than twelve
+  months (mostly summer), and north of 63° N in ten or eight, so those
+  bands are out of the shape's mean. `C_E` is held constant: Large &
+  Yeager's grows from 1.121 × 10⁻³ at 6 m s⁻¹ to 1.240 × 10⁻³ at 12
+  m s⁻¹ (Eqs. 6a–b, derived), so the windy high latitudes would read up
+  to 8 % higher and the calm equator 2 % lower. The engine's bands hold
+  land and sea, ICOADS the sea only.
+
 ## 7. Decisions (user, 2026-12-04)
 
 1. After the first pass: study further before choosing `V` (a sourced
@@ -270,6 +382,9 @@ share now also absorbs the deficit the band-step loses to averaging (§
    unchanged, `AVAILABLE_SHARE` refit to ≈ 0.554 (0.554, § 6).
    Departure: one ocean `V` and `ΔT` for every planet, land and ice
    included.
+5. After mapgen1's review: where `e_s(T̄ + ΔT) ≥ p_s` but `e_s(T̄) <
+   p_s`, the cap continues with `q*_s = 1` (§ 3), the law's own limit,
+   with no jump.
 
 ## 8. Departures
 
@@ -289,12 +404,13 @@ share now also absorbs the deficit the band-step loses to averaging (§
 - **The more physical limit is Monteith's** radiatively coupled Penman,
   which still needs `g_H`, so a wind: left as a follow-up.
 - **The existing ones stay**: the clamp can raise `E` past the limit;
-  `E` jumps to 0 where `e_s` reaches `p_s`.
+  `E` jumps to 0 where `e_s(T̄)` reaches `p_s`, now from at most `L ρ_a
+  V (1 − RH)` (§ 3).
 
 ## 9. Not found
 
 - A wind-free transfer velocity, or a mean Mars `u*` climatology
-  (Viking's peak `u*` 0.4–0.6 m/s, Sutton 1978, abstract only).
+  (Viking's peak `u*` 0.4–0.6 m/s, Sutton et al. 1978, abstract only).
 - A published global-ocean mean of `T_s − T_a`, `q/q*(T_s)` or `q_s − q`
   (Large & Yeager 2009 and the CORE climatology, Berry & Kent, Josey,
   O'Gorman et al. 2012: not open or not fetched; OAFlux reports and Yu
@@ -315,9 +431,19 @@ share now also absorbs the deficit the band-step loses to averaging (§
 
 ## Sources
 
+- Beljaars, A. C. M. (1995). *Quarterly Journal of the Royal
+  Meteorological Society* 121, 255.
+  [doi:10.1002/qj.49712152203](https://doi.org/10.1002/qj.49712152203).
+  Summary and § 1 read; free convection needs a boundary-layer height
+  and a buoyancy flux.
+- Dundas, C. M., Byrne, S. (2010). *Icarus* 206, 716.
+  [doi:10.1016/j.icarus.2009.09.007](https://doi.org/10.1016/j.icarus.2009.09.007).
+  The paper not read: its 6.9 mm is quoted through Naar et al. (2026,
+  p. 16); its EPSC 2009 abstract (EPSC2009-503) read.
 - Freeman, E., et al. (2017). *International Journal of Climatology* 37,
   2211. [doi:10.1002/joc.4775](https://doi.org/10.1002/joc.4775). The
-  ICOADS Release 3 data set; DOI and title checked on Crossref, paper not read, cited for the data.
+  ICOADS Release 3 data set; DOI and title checked on Crossref, paper
+  not read, cited for the data.
 - Ingersoll, A. P. (1971). IAU Symposium 40, *Planetary Atmospheres*,
   247. [doi:10.1017/S0074180900102840](https://doi.org/10.1017/S0074180900102840).
   pp. 247–249 read.
@@ -327,9 +453,17 @@ share now also absorbs the deficit the band-step loses to averaging (§
 - Kent, E. C., et al. (2013). *International Journal of Climatology*
   33, 2520. [doi:10.1002/joc.3606](https://doi.org/10.1002/joc.3606).
   Abstract and introduction read.
+- Komacek, T. D., Abbot, D. S. (2019). *The Astrophysical Journal*
+  871, 245.
+  [doi:10.3847/1538-4357/aafb33](https://doi.org/10.3847/1538-4357/aafb33).
+  The arXiv copy (arXiv:1901.00567) read for its pressure range.
 - Large, W. G., Yeager, S. G. (2004). NCAR/TN-460+STR.
   [doi:10.5065/D6KK98Q6](https://doi.org/10.5065/D6KK98Q6). Sections 2–3
   read.
+- Martínez, G. M., et al. (2017). *Space Science Reviews* 212, 295.
+  [doi:10.1007/s11214-017-0360-x](https://doi.org/10.1007/s11214-017-0360-x).
+  Its 20 K at Gale is quoted through Kling et al. (2020, Appendix); the
+  open copy read gives no `T_g − T_a` figure in its text.
 - Monteith, J. L. (1981). *Quarterly Journal of the Royal
   Meteorological Society* 107, 1.
   [doi:10.1002/qj.49710745102](https://doi.org/10.1002/qj.49710745102).
@@ -353,6 +487,10 @@ share now also absorbs the deficit the band-step loses to averaging (§
   Geophysics* 48, RG3001.
   [doi:10.1029/2009RG000302](https://doi.org/10.1029/2009RG000302).
   pp. 1–4 read.
+- Schorghofer, N., Aharonson, O. (2005). *Journal of Geophysical
+  Research: Planets* 110, E05003.
+  [doi:10.1029/2004JE002350](https://doi.org/10.1029/2004JE002350).
+  The global mean vapour pressure, 0.13 Pa (p. 7), read.
 - Siler, N., Roe, G. H., Armour, K. C., Feldl, N. (2018). *Climate
   Dynamics* 52, 3983.
   [doi:10.1007/s00382-018-4359-0](https://doi.org/10.1007/s00382-018-4359-0).
@@ -360,6 +498,10 @@ share now also absorbs the deficit the band-step loses to averaging (§
 - Siler, N., Roe, G. H., Armour, K. C. (2018). *Journal of Climate* 31,
   7481. [doi:10.1175/JCLI-D-18-0081.1](https://doi.org/10.1175/JCLI-D-18-0081.1).
   The 80 % relative humidity (through study 44).
+- Sutton, J. L., Leovy, C. B., Tillman, J. E. (1978). *Journal of the
+  Atmospheric Sciences* 35, 2346.
+  [doi:10.1175/1520-0469(1978)035<2346:DVOTMS>2.0.CO;2](https://doi.org/10.1175/1520-0469(1978)035%3C2346:DVOTMS%3E2.0.CO;2).
+  Abstract only.
 - Trenberth, K. E., Fasullo, J. T., Kiehl, J. (2009). *Bulletin of the
   American Meteorological Society* 90, 311.
   [doi:10.1175/2008BAMS2634.1](https://doi.org/10.1175/2008BAMS2634.1).
@@ -368,6 +510,10 @@ share now also absorbs the deficit the band-step loses to averaging (§
   *Science* 317, 233.
   [doi:10.1126/science.1140746](https://doi.org/10.1126/science.1140746).
   Read.
+- Xiong, J., Yang, J., Liu, J. (2022). *Geophysical Research Letters*
+  49, e2022GL099599.
+  [doi:10.1029/2022GL099599](https://doi.org/10.1029/2022GL099599).
+  The arXiv copy (arXiv:2209.02294) read for its pressure range.
 
 ## Appendix: the ICOADS computation, reproducible
 
@@ -419,3 +565,87 @@ print(f"bulk L rho V_W (qs-q) = {2.5e6*1.22*9.144e-3*m[1]*1e-3:.1f} W/m2 (ocean,
 
 The second line it prints (107.7 W m⁻²) is a product of means over the
 ocean only, for scale; it is not used.
+
+## Appendix: the zonal check of § 6.1, reproducible
+
+The engine's side comes from a temporary patch of `water_cycle` (never
+committed): per band-step, `L E = min(η A, L(T̄) ρ_a V [q*_s − RH
+q*(T̄)])` with `ρ_a = p_s M_dry / (R T̄)`, `V` = 9.141e-3 m/s, `q*_s =
+q*(T̄ + 0.76 K)` or 1 where it has no value, and a test that prints, on
+`earth_profile()`, the annual and monthly band means of `L E` at share
+0.500 without the limit and at 0.554 with it, `P − E`, `P` and the
+band-steps where the limit binds.
+
+ICOADS's side, about 90 MB (one request per year; the server refuses
+the ten years in one):
+
+```bash
+for y in $(seq 2005 2014); do
+  curl -s -o y$y.csv "https://upwell.pfeg.noaa.gov/erddap/griddap/noaa_psl_4b78_4d1d_ecdd.csv?lflx%5B($y-01-01T00:00:00Z):1:($y-12-01T00:00:00Z)%5D%5B(89.5):1:(-89.5)%5D%5B(0.5):3:(359.5)%5D"
+done
+python3 -I lflx_zonal.py y20*.csv
+curl -s -o check2010.csv "https://coastwatch.pfeg.noaa.gov/erddap/griddap/esrlIcoads1ge.csv?lflx%5B(2010-01-01):1:(2010-07-01)%5D%5B(89.5):3:(-89.5)%5D%5B(0.5):3:(359.5)%5D,wspd%5B(2010-01-01):1:(2010-07-01)%5D%5B(89.5):3:(-89.5)%5D%5B(0.5):3:(359.5)%5D,qsminq%5B(2010-01-01):1:(2010-07-01)%5D%5B(89.5):3:(-89.5)%5D%5B(0.5):3:(359.5)%5D"
+python3 -I lflx_check.py check2010.csv
+```
+
+`lflx_check.py` prints `7448 cells; ratio median 1.0 quartiles [0.95,
+1.0, 1.044]`.
+
+### lflx_zonal.py
+
+```python
+"""ICOADS R3 1-deg enhanced 'Latent Heat Parameter' lflx = W (qs - q), g/kg m/s
+(ERDDAP upwell noaa_psl_4b78_4d1d_ecdd), 2005-2014, every latitude row, every 3rd
+longitude. Per row and calendar month: mean over the cells and years that have a value
+(rows with fewer than 30 values in a month dropped). Rows are averaged into the energy
+balance's 36 bands (equal in x = sin(lat)), weighted by cos(lat), per month, then over
+the months a band has. Flux: L rho C_E lflx with L = 2.5e6 J/kg, rho = 1.22 kg/m3
+(Large & Yeager 2004 p. 6) and C_E = 1.1427e-3 (their Eqs. 6a-b at 8 m/s, study 51 sec. 3).
+E (mm/yr) = flux / L * 3.15576e7 s.
+Run: python3 -I calc/lflx_zonal.py data/y2005.csv ... data/y2014.csv"""
+import csv, math, sys
+from collections import defaultdict
+L, RHO, CE, YEAR = 2.5e6, 1.22, 1.1427e-3, 3.15576e7
+acc = defaultdict(lambda: [0, 0.0])  # (lat, month) -> n, sum
+for path in sys.argv[1:]:
+    with open(path) as f:
+        r = csv.reader(f); next(r); next(r)
+        for t, lat, lon, v in r:
+            v = float(v)
+            if math.isnan(v):
+                continue
+            a = acc[(float(lat), int(t[5:7]))]; a[0] += 1; a[1] += v
+band = lambda lat: min(35, int((math.sin(math.radians(lat)) + 1) / (2 / 36)))
+bm = defaultdict(lambda: [0.0, 0.0])  # (band, month) -> wsum, w
+for (lat, m), (n, s) in acc.items():
+    if n < 30:
+        continue
+    w = math.cos(math.radians(lat)); z = bm[(band(lat), m)]; z[0] += w * s / n; z[1] += w
+print("band lat months LH(W/m2) E(mm/yr) JJA DJF")
+for b in range(36):
+    lat = math.degrees(math.asin(-1 + (b + 0.5) * 2 / 36))
+    ms = {m: z[0] / z[1] for (bb, m), z in bm.items() if bb == b}
+    if not ms:
+        print(b, f"{lat:.1f}", 0); continue
+    lh = lambda vals: L * RHO * CE * 1e-3 * sum(vals) / len(vals)
+    ann = lh(ms.values())
+    jja = lh([ms[m] for m in (6, 7, 8) if m in ms]) if any(m in ms for m in (6, 7, 8)) else float("nan")
+    djf = lh([ms[m] for m in (12, 1, 2) if m in ms]) if any(m in ms for m in (12, 1, 2)) else float("nan")
+    print(b, f"{lat:.1f}", len(ms), f"{ann:.1f}", f"{ann / L * YEAR:.0f}", f"{jja:.1f}", f"{djf:.1f}")
+```
+
+### lflx_check.py
+
+```python
+"""Checks that ICOADS's lflx ("Latent Heat Parameter", g/kg m/s) is the mean of
+W (qs - q): the ratio lflx / (wspd * qsminq) over cells with all three and qsminq > 1 g/kg.
+Run: python3 -I calc/lflx_check.py data/check2010.csv"""
+import csv, math, sys, statistics
+r = csv.reader(open(sys.argv[1])); next(r); next(r)
+x = []
+for row in r:
+    l, w, q = (float(v) for v in row[3:6])
+    if not any(math.isnan(v) for v in (l, w, q)) and q > 1:
+        x.append(l / (w * q))
+print(len(x), "cells; ratio median", round(statistics.median(x), 3), "quartiles", [round(v, 3) for v in statistics.quantiles(x, n=4)])
+```
