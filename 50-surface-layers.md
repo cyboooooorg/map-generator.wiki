@@ -460,11 +460,20 @@ cell-months, minimum −0.49 W m⁻²): it is set to 0, and W4b clamps the
 interpolated A at 0 the same way.
 
 **Edge rule.** η is defined while water can stay at the surface,
-$e_s < p_s$. Above the boiling temperature $T_b(p_s)$, η holds
-$\eta_b = 1/(1 + c_p/(\alpha L))$ ($q^* \to 1$ there, not ∞):
-0.98773 at 1 atm, 0.96509 at 100 bar. Below water's triple-point
-pressure there is no edge and the world fails with
-`world.surface.no-evaporation-edge`.
+$e_s < p_s$. Its edge is the temperature $T_e(p_s)$ where the engine's
+own saturation curve reaches $p_s$: the boiling point at and above
+water's triple-point pressure (611.657 Pa), the frost point under it
+(the curve over ice, latent heat of sublimation). There $q^* = 1$, not
+∞, so η tends to $\eta_e = 1/(1 + c_p/(\alpha L))$ with $\alpha$, $L$,
+$c_p$ at $T_e$: about 0.9877 at 1 atm of Earth's dry air, the closed
+form with IAPWS's slope of the saturation curve at the normal boiling
+point. Above $T_e$, η holds $\eta_e$ and $L$ stays $L(T)$, so PET is
+continuous. $\eta_e$ is computed once per world. Only a step
+temperature that is not finite is an error.
+
+This rule is a choice made by the main session on 2026-12-04, not a
+decision of the user (decision 11); it differs from the engine's own
+$E$, which stops at $e_s \ge p_s$ (study 44, O6).
 
 **Why Thornthwaite was dropped.** Its hot branch leaves its data:
 
@@ -481,7 +490,7 @@ pressure there is no edge and the world fails with
   Vries 1954, p. 107).
 - It underestimates PET in dry places: Aschonitis et al. (2022, p. 164)
   "overestimates ... in humid climates, and underestimates it in arid
-  climates"; against ASCE Penman-Monteith its AI is 0.169 too high at
+  climates"; against the ASCE-standardized Penman-Monteith (formerly FAO-56) its AI is 0.169 too high at
   non-humid stations (Table 2, RMSE 0.194). A new law means a refit.
 
 On Earth the hottest WorldClim monthly mean is 39.55 °C (Sahara); 1 543
@@ -617,8 +626,10 @@ coefficients in their fourth digit.
 - **PET.** No advection or vapour-pressure-deficit term: the dry air of
   a hot desert adds nothing, so hot deserts are capped near 1550 mm a
   year (they stay in the bins where $f_w \approx 0$).
-- **A.** The fit used CERES's observed A; the engine's own A for a
-  reference Earth was not compared with CERES.
+- **A.** The fit used CERES's observed A. The earth-like reference
+  planet (seed 7, a generated planet, not Earth) has a global mean A of
+  109.9 W m⁻², against CERES × 0.500 = 120.8 W m⁻² for Earth; the
+  tier-3 census prints both.
 - **Periods.** CERES covers 2001-2024, WorldClim 1970-2000. Calendar
   month lengths are used, not year/12 (under 1 % expected). p_s is
   1 atm everywhere. The licence terms of the obs4MIPs copy were not
@@ -818,13 +829,14 @@ the last column is V/D):
     summed over those steps, and the day length taken from the solar
     declination at the step's middle on a circular orbit.
 11. **PET from the climate engine** (2026-12-04, user; issues #933 and
-    #862). The engine's PET comes before W4b: $\sum \eta(T, p_s) A / L(T)
+    #862). The PET itself is the user's decision; its edge rule is not
+    (the main session chose it, 2026-12-04; § 4.2). The engine's PET comes before W4b: $\sum \eta(T, p_s) A / L(T)
     \Delta t$ (study 44 § 1, Siler et al. 2018) replaces
     Thornthwaite-Willmott, whose hot branch leaves its data (§ 4.2).
     $A$ is published by PR #934 (`ZonalWater::available`). Earth's $A$
     for the fit is CERES EBAF-TOA Ed4.2.1 × 0.500. $f_w$ refitted:
-    AI₅₀ 0.148, slope 4.19. Edge rule, polar clamp of $A$ at 0 and the
-    errors as § 4.2 says. On another planet a year is 12 steps of P/12,
+    AI₅₀ 0.148, slope 4.19. Edge rule (§ 4.2: $T_e(p_s)$, boiling or
+    frost point), polar clamp of $A$ at 0 and the error as § 4.2 says. On another planet a year is 12 steps of P/12,
     and $A$ keeps Earth's ratio of available energy to absorbed
     sunlight. This closes the open #933 line of § 5.
 
@@ -844,7 +856,7 @@ are cited by authors, year, journal, volume and first page.
 - Aschonitis, V., et al. (2022). *Earth System Science Data* 14, 163.
   [Article](https://essd.copernicus.org/articles/14/163/2022/essd-14-163-2022.html).
   Thornthwaite's equations and Willmott's adjustment read; the arid
-  bias sentence seen in a search excerpt only.
+  bias read in the article (ESSD 14, 163, p. 164, Table 2).
 - Bamber, J. L., et al. (2018), as cited for the ice share of land by a
   page of Cambridge Core.
   [Page](https://www.cambridge.org/core/product/202DD32784F5798505B1CCAB279225E4).
