@@ -20,18 +20,25 @@
 - **The gap is mostly what the column leaves out.** At 9 hPa the column
   (24 beams over the sunlit hemisphere) heats 0.148 K/day under CKDMIP
   (−3.1 %); at 95 hPa 0.091 K/day under it (−17 %), as on RFMIP's field
-  (−3.9 % and −19 %). The split (§§ 3-4), K/day at 9 and 95 hPa:
+  (−3.9 % and −19 %). The split (§§ 3-4c), K/day at 9 and 95 hPa:
+  - **the diffuse light's slant**: the shortwave's two-stream layers take
+    the light the ground and the air send back at the diffusivity 1.66,
+    CKDMIP's at 2, the exact slant of isotropic light through a thin
+    layer: about −0.058 and −0.009 (§ 4c);
   - **O₂'s bands**, which the column does not hold (the A and B bands,
-    1.27 µm): about −0.056 and −0.046;
-  - **ozone's Chappuis band**, the column's 2.5 % under: about −0.046
-    and −0.008;
+    1.27 µm): about −0.058 and −0.044;
   - **the light past 5 µm**, which the column's bands do not reach
     (0.457 % of the Sun's light): about −0.025 and −0.010 (beam only);
   - **CH₄'s bands** (3.3, 2.3 and 1.66 µm), which the column's shortwave
-    does not hold: about −0.022 and −0.023;
-  - **CO₂'s 4.3 µm band**, the column's 5 % under: about −0.009 at
+    does not hold: about −0.021 and −0.021;
+  - **ozone's 4.7 and 3.3 µm bands**, which the shortwave's
+    cross-sections (0.2 to 1.1 µm) do not reach: about −0.017 and
+    −0.001;
+  - **CO₂'s 4.3 µm band**, the column's 4 % under: about −0.006 at
     9 hPa, none at 95 hPa;
-  - ozone's ultraviolet, +0.011 at 9 hPa.
+  - ozone's ultraviolet, +0.025 at 9 hPa once the slant is set aside.
+- **Ozone's cross-sections are right.** Ozone alone under the direct beam,
+  the column's Chappuis band heats within 1 % of LBLRTM's (§ 4b).
 - **The beams' total lies nearer the line-by-line column** in every
   band (§ 5). On CKDMIP's clear skies the air absorbs 0.1778 of the
   hemisphere's light line by line, 0.1615 under the column's 24 beams,
@@ -39,9 +46,10 @@
   diffuse light. CKDMIP's reference is a direct beam with a two-stream
   diffuse part, so the comparison settles the light at the top, not
   the two-stream layers' own error.
-- **What follows** (§ 6, the user's decision of 2026-12-05): one pull
-  request adds O₂ and CH₄ to the shortwave table; the light past 5 µm
-  and the Chappuis band get an issue each.
+- **What follows** (§ 6, the user's decisions of 2026-12-05): one pull
+  request adds O₂, CH₄ and ozone's lines to the shortwave table; the
+  light past 5 µm (#988) and the diffuse light's slant (#989) get an
+  issue each.
 
 ## 1. The references
 
@@ -187,6 +195,8 @@ the gap, it does not measure it to the last digit. K/day:
 | CO₂, H₂O, O₃ together, past 5 µm | 0.025 | 0.011 | 0.008 | 0.012 | (in 3.85-40 µm) |
 | CO₂, H₂O, O₃ together, 3.85-5 µm | 0.184 | 0.030 | 0.015 | 0.010 | (in 3.85-40 µm) |
 | CO₂ alone, 3.85-5 µm | 0.173 | 0.027 | 0.015 | 0.010 | |
+| O₃ alone, 3.85-5 µm | 0.0117 | 0.0023 | 0.0005 | 0.0002 | (in 3.85-40 µm) |
+| O₃ alone, 3.1-3.8 µm | 0.0054 | 0.0011 | 0.0002 | 0.0000 | (in 3.1-3.8 µm) |
 
 Reading:
 
@@ -195,25 +205,78 @@ Reading:
   −0.016 K/day is Chappuis's tail. O₂ also absorbs 0.13 K/day at 9 hPa
   in 0.2-0.263 µm (the Herzberg continuum, #945) when alone, but ozone
   takes that light first: the column is +0.015 K/day over CKDMIP there.
-- **CH₄** accounts for the bands 3.1-3.8, 2.15-2.5 and 1.63-1.94 µm:
-  about 0.022 K/day at every depth, 0.0015 more in 3.85-40 µm.
-- **The band 3.85-40 µm**: the column's heating from 3.85 to 5 µm,
-  0.175 K/day at 9 hPa (its absolute value in § 3's terms, under its own
-  Sun), lies 0.009 under the line-by-line beam's 0.184 (−5 %; −10 % per
-  unit of light, the column's Sun giving that band 6 % more), and the
-  light past 5 µm heats 0.025 K/day that the column cannot. At 95 hPa
-  the beam alone explains about half of the band's −0.019; the rest is
-  the light the ground sends back, which this estimate leaves out.
+- **CH₄** accounts for the bands 2.15-2.5 and 1.63-1.94 µm and most of
+  3.1-3.8 µm (ozone's 3.3 µm band the rest at 9 hPa): about
+  0.021 K/day at every depth, 0.0015 more in 3.85-40 µm.
+- **Ozone's near-infrared bands** (4.7 and 3.3 µm) heat 9 hPa by
+  0.017 K/day, which the column cannot: its ozone is cross-sections
+  from 0.2 to 1.1 µm, and `shortwave.bin` holds no ozone lines.
+- **The band 3.85-40 µm** at 9 hPa: ozone's 4.7 µm band −0.012, the
+  light past 5 µm −0.025, CO₂'s 4.3 µm band about −0.006 (§ 4b),
+  CH₄ −0.0015: −0.045 against the band's −0.040. At 95 hPa the beam
+  alone explains about half of the band's −0.019; the rest is the light
+  the ground sends back, which this estimate leaves out.
 - **Chappuis**: −0.030 K/day in 0.44-0.625 µm at 9 hPa (−2.3 %), and
-  about −0.016 in the next band, together about −2.5 %. Its cause
-  (the cross-sections, their temperature, the in-band Sun) was not
-  looked for.
+  about −0.016 in the next band. Not the cross-sections (§ 4b): the
+  diffuse light's slant (§ 4c).
 
-**The split at 9 hPa**, K/day: O₂ −0.056, Chappuis −0.046, past 5 µm
-−0.025, CH₄ −0.022, CO₂'s 4.3 µm −0.009, ultraviolet +0.011: −0.147
-against the measured −0.148. At 95 hPa: O₂ −0.046, CH₄ −0.023, past
-5 µm about −0.010 (beam only), Chappuis −0.008, the rest small, against
-−0.091.
+### 4b. The column's own gases, under the same light
+
+The column on the median profile (`ckd-median.tsv`, the probe of § 3),
+one gas at a time, no Rayleigh scattering, a black ground, 24 beams: the
+set-up of the line-by-line estimate above, so that the two compare per
+unit of light. K/day, line by line / column (column less line by line,
+%):
+
+| Gas, band | 9 hPa | 95 hPa |
+| --- | --- | --- |
+| H₂O, 2.5-3.1 µm | 0.0254 / 0.0268 (+5 %) | 0.0233 / 0.0232 (−1 %) |
+| H₂O, 1.24-1.63 µm | 0.0239 / 0.0252 (+6 %) | 0.0147 / 0.0152 (+4 %) |
+| CO₂, 3.85-5 µm | 0.1725 / 0.1662 (−4 %) | 0.0148 / 0.0147 (−1 %) |
+| CO₂, 2.5-3.1 µm | 0.1253 / 0.1180 (−6 %) | 0.0766 / 0.0765 (0 %) |
+| CO₂, 1.94-2.15 µm | 0.0296 / 0.0319 (+7 %) | 0.0291 / 0.0279 (−4 %) |
+| O₃, 0.44-0.625 µm | 1.2908 / 1.2931 (0 %) | 0.0530 / 0.0537 (+1 %) |
+| O₃, 0.625-0.78 µm | 0.4433 / 0.4443 (0 %) | 0.0187 / 0.0188 (+1 %) |
+| O₃, 0.263-0.345 µm | 2.5102 / 2.3387 (−7 %) | 0.0240 / 0.0230 (−4 %) |
+| O₃, 3.85-5 µm | 0.0117 / 0 | 0.0005 / 0 |
+| O₃, 3.1-3.8 µm | 0.0054 / 0 | 0.0002 / 0 |
+
+The k-distributions of water and CO₂ hold their bands within 7 %;
+ozone's visible cross-sections within 1 %. The Hartley-Huggins band's
+−7 % per unit of light is offset by the column's Sun, which gives that
+band 8 % more light (§ 1). This is also the yardstick of the new gases'
+tests: no worse than the existing ones'.
+
+### 4c. The diffuse light's slant
+
+The shortwave's two-stream layers (`spectrum::DIFFUSIVITY`, 1.66,
+Elsasser's, shared with the longwave) take diffuse light at one slant.
+The exact mean slant of isotropic light through a thin layer is 2
+(study 56 § 1: `2 E₃(τ) ≈ 1 − 2τ`); CKDMIP's two-stream coefficients
+(Zdunkowski et al. 1980) give `γ₁ = 2` for a pure absorber. The light
+the ground and the Rayleigh scattering send up crosses the stratosphere
+diffuse, mostly in thin bands. The probe of § 3 run again with the
+factor 2 (shortwave and probe only, nothing committed), 24 beams, K/day:
+
+| Band | 9 hPa, 1.66 | 9 hPa, 2 | 95 hPa, 1.66 | 95 hPa, 2 |
+| --- | --- | --- | --- | --- |
+| 0.44-0.625 µm | −0.030 | +0.003 | −0.006 | −0.002 |
+| 0.625-0.78 µm | −0.062 | −0.052 | −0.039 | −0.038 |
+| 1.24-1.63 µm | −0.006 | −0.006 | −0.006 | −0.006 |
+| All | −0.148 (−3.1 %) | −0.091 (−1.9 %) | −0.091 (−17.1 %) | −0.082 (−15.4 %) |
+
+The slant makes about 0.058 K/day of the gap at 9 hPa, 0.009 at 95 hPa.
+Which slant the shortwave should take (it also sets the albedo, the
+cloud's calibration and the upper heating's total, option B) is #989's
+study.
+
+**The split at 9 hPa**, K/day: the slant −0.058; then, with the slant
+at 2 (−0.091): O₂ −0.058 (the bands 0.625-0.78 and 1.24-1.63 µm), the
+light past 5 µm and CO₂'s 4.3 µm band together about −0.026, CH₄
+−0.021, ozone's near infrared −0.017, the ultraviolet +0.025, the rest
++0.007: −0.090 against −0.091. At 95 hPa:
+the slant −0.009; then O₂ −0.044, CH₄ −0.021, the band 3.85-40 µm
+−0.019 (the light past 5 µm about half of it), the rest +0.002.
 
 ## 5. The total: diffuse light or the beams
 
@@ -259,33 +322,40 @@ the absorbers are in.
 
 ## 6. What changes
 
-The user's decision (2026-12-05): one pull request for #955 adds O₂
-and CH₄ to the shortwave; the light past 5 µm and the Chappuis band get
-an issue each. What the pull request needs:
+The user's decisions (2026-12-05): one pull request for #955 adds O₂,
+CH₄ and ozone's lines to the shortwave; the light past 5 µm (#988) and
+the diffuse light's slant (#989) get an issue each. What the pull
+request needs:
 
 - **The table's range.** `shortwave.bin` covers 2000 to 14 364 cm⁻¹
   (0.7 to 5 µm). O₂'s A band (762 nm) lies inside, its B band (688 nm)
   and γ band (628 nm) outside: the table's bins must reach about
-  0.6 µm, or the B band's share (to be measured) is left out as a
-  departure.
-- **The lines.** HITRAN2024's O₂ (air-broadened) and CH₄ (air and self,
-  the sets `opacity.bin` already holds) on the shortwave's bins.
+  0.6 µm (the user's choice). O₂ alone under the direct beam, by band,
+  K/day at 9 and 95 hPa (CKDMIP's median profile, as § 4): A band
+  (12 850-13 250 cm⁻¹) 0.027 and 0.029, B band (14 300-14 650 cm⁻¹)
+  0.017 and 0.006, γ band and the 0.63 µm pairs (15 600-16 100 cm⁻¹)
+  0.0014 and 0.0015, 1.27 µm (7600-8100 cm⁻¹) 0.0066 and 0.0053.
+- **The lines.** HITRAN2024's O₂ (air-broadened), CH₄ (air and self)
+  and ozone (air), the last two sets `opacity.bin` already holds, on the
+  shortwave's bins.
 - **O₂'s collision-induced absorption** (O₂-O₂ and O₂-N₂ at 1.27 and
-  1.06 µm and in the visible), which LBLRTM computes (MT_CKD): the
-  share it takes of § 4's O₂ heating is to be measured, from HITRAN's
-  CIA files.
+  1.06 µm and in the visible), which LBLRTM computes (MT_CKD).
+  CKDMIP's O₂ spectra hold them (their column depth is 0.011 near
+  9450 cm⁻¹, where O₂ has no lines); outside the 1.27 µm band they heat
+  little (1.06 and 0.577 µm: 0.0002 K/day at 9 hPa, 0.0012 at 95 hPa).
+  Their share within the 1.27 µm band is to be measured on the branch.
 - **The overlap.** The shortwave lays ozone's, CO₂'s and water's
   g-points at random overlap (eight each, thin gases merged). Two more
   gases at eight points each would multiply the paths by up to 64 in
   the bins they share: a cost to design and measure (the heating takes
   62 ms in release on Earth's column, study 56 § 6).
-- **The effect, an estimate.** O₂ and CH₄ add about 0.078 K/day at
-  9 hPa; at study 54's damping of about 0.095 K/day per K, Earth's
-  0.01 bar would warm about 0.8 K (225.75 K on main, RFMIP 228.49 K).
-  Only an air holding O₂ or CH₄ moves; the system engine's version
-  moves (26).
-- **The table's size.** Three more sets would take `shortwave.bin`
-  from 1.8 to about 3.2 MB at the same grid.
+- **The effect, an estimate.** O₂, CH₄ and ozone's lines add about
+  0.095 K/day at 9 hPa; at study 54's damping of about 0.095 K/day per
+  K, Earth's 0.01 bar would warm about 1 K (225.75 K on main, RFMIP
+  228.49 K). Only an air holding O₂, CH₄ or ozone moves; the system
+  engine's version moves (26).
+- **The table's size.** Four more sets and the bins to 0.6 µm take
+  `shortwave.bin` from 1.8 to about 3.9 MB at the same grid.
 
 ## Calibrations
 
@@ -298,7 +368,8 @@ None.
 - CKDMIP's fluxes with one gas only: the dataset holds the mixture's
   fluxes and each gas's spectra, not each gas's fluxes; § 4's estimate
   is a direct beam on the spectra.
-- The cause of the Chappuis band's −2.5 % (not looked for).
+- Which diffuse slant an exact column gives for the shortwave's
+  stratospheric heating (#989).
 
 ## Sources
 
@@ -375,3 +446,10 @@ and each experiment's change from `sw-lbl-models.nc`), `ckd_bands.py`,
 `ckd_export.py` (the profiles for the probe), `ckd_compare.py` and
 `ckd_abs.py` (§§ 3 and 5), `gas_direct.py` (§ 4). Run with
 `--ignored --nocapture` in release.
+
+(Corrected 2026-12-05, before the pull request: the Chappuis band's
+−2.5 % is the diffuse light's slant, not ozone's cross-sections, which
+hold within 1 % (§§ 4b-4c, new); ozone's 4.7 and 3.3 µm bands, missing
+from the shortwave, were counted in the band 3.85-40 µm and in CH₄'s
+3.1-3.8 µm; O₂'s bands measured one by one (§ 6). The summary's split
+and § 6 follow; #989 was rescoped to the slant.)
