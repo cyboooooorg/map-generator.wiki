@@ -116,8 +116,9 @@ cycle (a world without one has no precipitation, as in W4a).
 The map stores the number of days per year the ground holds snow, a
 statistic stored exactly, like `climate.warm-season`.
 
-A cell whose pack never melts out is not seasonal snow: it is perennial
-ice, and its material is ice (§ 3.1).
+A cell whose pack is never emptied by melt and sublimation (§ 2.5) is
+not seasonal snow: it is perennial ice, and its material is ice
+(§ 3.1).
 
 ### 2.3 Cross-check: the climate at the equilibrium line
 
@@ -227,7 +228,35 @@ $$
 
 with $M$ the air's molar mass, $M_w$ water's, $p_w$ the vapour
 pressure over the ice and $p_0$ the surface pressure. The length scale
-of the surface cancels. His Table 2 compares the prefactors: Ingersoll
+of the surface cancels.
+
+Eq. 18 stays finite as $p_w \to p_0$, but "in the limit p_w → p_0, the
+sublimation rate must diverge", so Schorghofer rewrites it (his § 2.3,
+read in the journal PDF):
+
+$$
+\frac{\Delta\rho}{\rho} = \frac{p_w}{p_0 - p_w}
+\left(1 - \frac{M_w}{M_1}\right) \qquad (29)
+$$
+
+"which gives almost identical results for small p_w, but diverges at
+p_w = p_0, as desired", and adopts
+
+$$
+E_c = 0.14\, D_m (\rho_w - \rho_\infty)
+\left[\frac{g}{\nu^2}\,\frac{p_w}{p_0 - p_w}
+\left(1 - \frac{M_w}{M_1}\right) \cos\theta\right]^{1/3}
+\mathrm{Sc}^{1/3} \qquad (30)
+$$
+
+"the proposed new parameterization", with $M_1$ the air's molar mass,
+$\rho_\infty$ the vapour density of the air and θ the slope. The map
+uses Eq. 30 on a flat surface ($\cos\theta = 1$) into a dry air
+($\rho_\infty = 0$) (user, 2026-12-05, after the branch's review; the
+first version used Eq. 18 and jumped to unbounded at $p_w = p_0$). At
+small $p_w$, Eq. 29 is $(1 - M_w/M)\, p_w / p_0$, Eq. 18's limit.
+
+His Table 2 compares the prefactors: Ingersoll
 (1970) 0.17, from Jakob (1949), "It is unclear how the factor 0.17 was
 derived"; Fujii & Imura (1972) 0.13; Mills (2001) 0.14, "used in
 Dundas & Byrne (2010)"; Hecht (2002) 0.15 Sc^(1/3); Incropera et al.
@@ -248,8 +277,13 @@ Dundas & Byrne (2010)"; Hecht (2002) 0.15 Sc^(1/3); Incropera et al.
   Eq. 18 is negative: the humid air is stably stratified and there is
   no free convection. The flux is zero.
 - **Vapour pressure at the total pressure.** "In the limit p_w → p_0,
-  the sublimation rate must diverge" (Schorghofer 2020, § 2.3): the
-  pack sublimates whole.
+  the sublimation rate must diverge" (Schorghofer 2020, § 2.3): Eq. 30
+  grows without bound as $p_w$ nears $p_0$, and at and beyond
+  $p_w \geq p_0$ (zero pressure included) the ice boils and the pack
+  sublimates whole.
+- **No dry gas.** An air of vapour alone above $p_w$ is supersaturated
+  over the ice: nothing sublimates, the flux is zero (user,
+  2026-12-05).
 - **Only the cold share.** Above 0 °C the pack melts (§ 2.1). The
   step's sublimation is the expectation of $E$ over the days below
   0 °C of the step's logistic temperature (σ = 3 °C), as the melt is
@@ -313,7 +347,7 @@ Checks against references (computed with the laws above):
 | Quantity | Laws above | Reference |
 | --- | --- | --- |
 | η N₂, 300 K | 17.69 µPa s | 17.88 (Lemmon & Jacobsen 2004) |
-| η CO₂, 300 K | 15.18 µPa s | 15.01 (Fenghour, Wakeham & Vesovic 1998) |
+| η CO₂, 300 K | 15.18 µPa s | 15.02 at 0.1 MPa (Fenghour, Wakeham & Vesovic 1998, Appendix IV) |
 | η air (Wilke), 300 K | 18.35 µPa s | 18.52 (Lemmon & Jacobsen 2004) |
 
 #### Orders of magnitude
@@ -344,12 +378,16 @@ Measured, for comparison:
   read, measure wedge ice in a permafrost tunnel sublimating about 4×
   faster than their free-convection model.
 
-So the law is a lower bound: no wind (forced convection, which
-dominates on Earth, and on Mars above about 2 m/s according to Naar et al.
-2026, citing Hecht 2002), no diurnal cycle
+So without wind and the diurnal cycle the law is low: no wind (forced
+convection, which dominates on Earth, and on Mars above about 2 m/s
+according to Naar et al. 2026, citing Hecht 2002), no diurnal cycle
 (sublimation rises about 6× from 210 to 220 K, and Mars's days swing
-tens of K), and below the few laboratory measurements. No factor is
-fitted to those two measurements (decision, user, 2026-12-05).
+tens of K), and below the few laboratory measurements. Its dry far
+field errs the other way near the frost point: about a fifth too high
+at 210 K on Mars, and still sublimating near 198 K where real ice is in
+balance (above). It is a lower bound for wind and the diurnal cycle,
+not near the frost point: a bound neither way. No factor is fitted to
+those two measurements (decision, user, 2026-12-05).
 
 **What it will do on the map.** A Mars-like cell averaging 210 K loses
 about 1 mm a Mars year; one at 220 K, about 7 mm. The engine's snowfall
@@ -377,7 +415,8 @@ salt. Sand is deferred (§ 3.6) and keeps a reserved code.
 
 ### 3.1 Ice
 
-The perennial pack of § 2.2.
+The perennial pack of § 2.2: a pack never emptied by melt and
+sublimation (§ 2.5).
 
 ### 3.2 Regolith
 
@@ -949,10 +988,12 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
 - **Snow duration.** No monthly snow model validated on the duration of
   cover was found; Bartolini et al. is validated on runoff. The scale σ
   is taken as their reference 3 °C (their calibrations give 2 °C and
-  3 °C). A step in which the pack melts out part-way counts for
-  min(1, (pack at its start + its snowfall) / its potential melt) of
-  its length (decided 2026-12-04, a definition of the page); the
-  paper has no such rule.
+  3 °C). A step in which the pack empties part-way counts for
+  min(1, (pack at its start + its snowfall) / its loss) of its length,
+  the loss being its potential melt plus its sublimation (§ 2.5), and 0
+  when the sublimation is unbounded (decided 2026-12-04, a definition of
+  the page, with the sublimation 2026-12-05); the paper has no such
+  rule.
 - **Sublimation.** No pure-ice measurement at zero wind and Mars
   pressure agrees with the free-convection law: the few found are about
   4-6× higher (§ 2.5). No published annual snowfall per m² on Mars was
@@ -1127,17 +1168,20 @@ the last column is V/D):
 
 13. **Sublimation of the pack** (2026-12-05, user; issue #979, § 2.5).
     Option (a), not a threshold (b); the snowfall excess (c) is #983.
-    Free convection, Schorghofer (2020) Eqs. 18-19 with C = 0.14
+    Free convection, Schorghofer (2020) Eqs. 19 and 29-30 with C = 0.14
     (Mills 2001), dry far field, no wind, no diurnal cycle, over the
-    cold share of each step's logistic; the whole pack when the vapour
-    pressure reaches the surface pressure; none when the air is lighter
-    than vapour. Viscosity: Chapman-Enskog with Neufeld et al.'s
-    collision integral and Svehla's Lennard-Jones parameters, Wilke's
-    mixture. Diffusivity: Burgess (2024) for N₂ (also O₂, Ar) and CO₂,
-    Fuller's ratio for CH₄, NH₃, SO₂, Blanc's law in the mixture. No
-    factor fitted to the laboratory rates; the law is a lower bound.
-    The vegetation fit is on WorldClim and CGLS, not on the engine, so
-    AI₅₀ and the slope do not move.
+    cold share of each step's logistic; growing without bound as the
+    vapour pressure nears the surface pressure, the whole pack at and
+    beyond it; none when the air is lighter than vapour or has no dry
+    gas (amended after the branch's review, same day). Viscosity:
+    Chapman-Enskog with Neufeld et al.'s collision integral and Svehla's
+    Lennard-Jones parameters, Wilke's mixture. Diffusivity: Burgess
+    (2024) for N₂ (also O₂, Ar) and CO₂, Fuller's ratio for CH₄, NH₃ (to
+    N₂) and SO₂ (to CO₂), Blanc's law in the mixture. No factor fitted
+    to the laboratory rates. Without wind and the diurnal cycle the law
+    is low; its dry far field makes it high near the frost point: a
+    bound neither way. The vegetation fit is on WorldClim and CGLS, not
+    on the engine, so AI₅₀ and the slope do not move.
 
 ### Open for the design
 
@@ -1182,7 +1226,9 @@ are cited by authors, year, journal, volume and first page.
   CC-BY 4.0.
 - Burgess, D. R. (2024). NIST Technical Note 2279.
   [doi:10.6028/NIST.TN.2279](https://doi.org/10.6028/NIST.TN.2279). Read: the
-  H₂O-N₂ and H₂O-CO₂ diffusivity fits, from Hellmann (2019, not read).
+  H₂O-N₂ and H₂O-CO₂ diffusivity fits, from Hellmann (2019, the H₂O-CO₂
+  paper read, the H₂O-N₂ one not), and the only H₂O-N₂ value it prints,
+  0.254 cm² s⁻¹ at 298 K (Table 1a).
 - Chittenden, J. D., et al. (2008). *Icarus* 196, 477. Abstract only.
 - Dixon, J. L., von Blanckenburg, F. (2012). *Comptes Rendus
   Geoscience* 344, 597.
@@ -1198,8 +1244,9 @@ are cited by authors, year, journal, volume and first page.
   [NTRS PDF](https://ntrs.nasa.gov/api/citations/20170012357/downloads/20170012357.pdf).
   Read; not peer reviewed.
 - Fenghour, A., Wakeham, W. A., Vesovic, V. (1998). *Journal of
-  Physical and Chemical Reference Data* 27, 31. Read: the dilute CO₂
-  viscosity used as a check.
+  Physical and Chemical Reference Data* 27, 31. Read: the CO₂
+  viscosity at 300 K and 0.1 MPa, 15.02 µPa s (Appendix IV), used as a
+  check.
 - Fick, S. E., Hijmans, R. J. (2017). WorldClim 2.1. *International
   Journal of Climatology*.
   [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086).
@@ -1212,6 +1259,11 @@ are cited by authors, year, journal, volume and first page.
 - Gumsley, A. P., et al. (2017). *PNAS* 114, 1811.
   [doi:10.1073/pnas.1608824114](https://doi.org/10.1073/pnas.1608824114).
   Abstract.
+- Hellmann, R. (2019). *Fluid Phase Equilibria* 485, 251.
+  [doi:10.1016/j.fluid.2018.11.033](https://doi.org/10.1016/j.fluid.2018.11.033).
+  Read (preprint): Table 4, the dilute-gas ρ_m D of H₂O in CO₂; the
+  map's diffusivity is within 1.4 % of it at 250, 273.15 and 298.15 K
+  (the `x1 → 0` column).
 - Hijmans, R. J. R package `meteor`, `pet.R`.
   [Source](https://rdrr.io/cran/meteor/src/R/pet.R).
 - Hu, R., Cahoy, K., Zuber, M. T. (2012). *Journal of Geophysical
