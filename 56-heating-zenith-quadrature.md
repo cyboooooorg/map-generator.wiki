@@ -206,16 +206,19 @@ user:
   close.
 - **B.** The beams' shape, scaled to the diffuse light's layers' total,
   the haze's slab the diffuse light's: the budget closes, the albedo
-  stays the Bond albedo's set-up (#851).
+  stays the Bond albedo's set-up (#851; study 34's exact column, #727).
 - **C.** Everything from the beams, the albedo too: against #954's
   scope and #851's choice; `CLOUD_ALBEDO` would need a refit.
 
 **B was chosen** (the user, 2026-12-05). It keeps 1.25 K of study 54's
 +1.70 K at 0.01 bar (225.72 against 226.17 K for 24 points) and moves
 1 hPa onto RFMIP (262.20 against 262.18 K). Which total is nearer an
-exact column, the diffuse light's or the beams', was not measured: #851
-compared one beam at `μ₀ = 2/3` with the exact column (0.0075 under its
-albedo, #727), not the hemisphere's beams.
+exact column, the diffuse light's or the beams', was not measured.
+Issue #727 compared study 34's exact column (scalar adding-doubling, 12
+Gauss streams per hemisphere) with the code's diffuse light (0.0028 of
+clear-sky albedo under it) and with one beam at `μ₀ = 2/3` (0.0075
+under it), not with the hemisphere's beams; the beams' 0.0010 over the
+diffuse light here is on Earth's cloudy column, not that clear sky.
 
 The haze's slab is computed under each light from that light's fluxes
 at the top; B keeps the diffuse light's. A first probe scaled the
@@ -312,8 +315,10 @@ points and of B is the user's.
   Development* 9, 3447.
   [doi:10.5194/gmd-9-3447-2016](https://doi.org/10.5194/gmd-9-3447-2016).
   RFMIP's mean temperatures, as study 54 § 1.
-- Issues #851 and #727: the diffuse light as the Bond albedo's set-up,
-  and the single beam's 0.0075 under the exact column.
+- Study 34 ([34-ozone-oxygen-aerosols-audit](34-ozone-oxygen-aerosols-audit))
+  through issue #727: the exact column, against which the diffuse light
+  and one beam were compared; issue #851: the diffuse light as the Bond
+  albedo's set-up.
 - Study 46 ([46-column-upper-atmosphere](46-column-upper-atmosphere)),
   § 10: the 24 midpoints.
 - Study 54 ([54-lower-stratosphere-rfmip](54-lower-stratosphere-rfmip)),
@@ -340,3 +345,9 @@ The nodes and weights: a scratch script building the orthogonal
 polynomials from their exact moments (`1/(k + 2)` for the weight `μ`,
 `1/(k + 1)` for Legendre's), their roots by bisection, the weights from
 the moments. Run in release with `--ignored --test-threads 1`.
+
+(Corrected 2026-12-05, after review: the exact column the single beam
+was compared with is study 34's, through issue #727, as
+`docs/science/radiative-transfer.md` cites it; the first version
+attributed the comparison to #851 alone. § 4 now also gives #727's
+diffuse light against that column. No conclusion changes.)
