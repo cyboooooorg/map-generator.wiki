@@ -64,3 +64,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the ocean's share of the heat transport (issue #943)](53-ocean-heat-transport)
 - [Study: why Earth's lower stratosphere was 7 to 11 K cold (T11, issue #909)](54-lower-stratosphere-rfmip)
 - [Study: Earth's ozone in a global-mean shape (T11, issue #878)](55-ozone-global-shape)
+- [Study: the upper column's heating over the sunlit hemisphere (T11, issue #954)](56-heating-zenith-quadrature)
