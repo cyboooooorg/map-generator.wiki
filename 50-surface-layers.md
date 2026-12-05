@@ -428,8 +428,17 @@ engine's evaporation law (study 44 § 1; Siler, Roe, Armour & Feldl 2018,
 Eqs. 10-13), summed over the 12 months:
 
 $$
-PET = \sum_{\text{12 months}} \eta(T, p_s)\,\frac{A}{L(T)}\,\Delta t
+PET = \sum_{\text{12 months}} \min\!\Big(\eta(T, p_s)\,\frac{A}{L(T)},\;
+E_{max}(T)\Big)\,\Delta t
 $$
+
+with $E_{max}$ the bulk limit of the wind the water cycle puts on its
+own $E$ since #937 (study 51 § 3; `evaporation_limit`,
+$\rho_a V [q^*(T + \Delta T) - RH\,q^*(T)]$): the same `min`, the same
+function and constants (decision 12, 2026-12-05). It binds where the
+air is cold for its $A$: at 1 atm of Earth's dry air, $E_{max} < \eta
+A / L$ up to 261 K at $A$ = 50 W m⁻², 283.5 K at 100 and 301.5 K at
+200 (never at 10); on the fit's land, in 58 % of the month-cells.
 
 $\eta A$ is already a Penman-type potential: $A$ includes Siler's wind
 term $\kappa$ (study 44 O8), so no Priestley-Taylor factor goes on top.
@@ -437,8 +446,8 @@ term $\kappa$ (study 44 O8), so no Priestley-Taylor factor goes on top.
 "Why Thornthwaite was dropped" below. The fit's script reproduces the
 old Thornthwaite fit exactly, 4.057 and 0.1568, RMSE 0.0510.)
 
-**Earth's A.** The engine's $A$ is `AVAILABLE_SHARE` (0.500, a
-calibration of study 44 § 1) times the sunlight absorbed at the top of
+**Earth's A.** The engine's $A$ is `AVAILABLE_SHARE` (0.579 since
+#937, 0.500 before; a calibration of study 44 § 1 and study 51) times the sunlight absorbed at the top of
 the atmosphere, per band of the engine's 36 equal-sin(lat) bands and 12
 steps. For Earth the absorbed sunlight is observed: CERES EBAF-TOA
 Ed4.2.1
@@ -448,8 +457,9 @@ Loeb et al. 2018,
 through the open obs4MIPs copy CERES-EBAF-4-2-1 (v20260220: `rsdt`,
 `rsut`) from ESGF ORNL, no login, SHA-256 matched. Absorbed =
 `rsdt` − `rsut`, the 2001-2024 climatology per calendar month, zonal
-mean, averaged over each band by overlap in sin(lat); A = 0.500 × that.
-Global annual means: absorbed 241.6, solar 340.5, A 120.8 W m⁻².
+mean, averaged over each band by overlap in sin(lat); A = 0.579 × that.
+Global annual means: absorbed 241.6, solar 340.5, A 139.9 W m⁻² (120.8
+at 0.500).
 
 Per cell: T is WorldClim's monthly mean, A the band value read linearly
 between band centres (as the rain is, extrapolated poleward), p_s =
@@ -474,6 +484,16 @@ temperature that is not finite is an error.
 This rule is a choice made by the main session on 2026-12-04, not a
 decision of the user (decision 11); it differs from the engine's own
 $E$, which stops at $e_s \ge p_s$ (study 44, O6).
+
+$E_{max}$ has no value above $T_e$ either. It holds its edge value
+$E_e = \rho_a(T_e)\,V\,(1 - RH)$, its limit from below: both humidities
+reach $q^* = 1$ (`evaporation_limit_at_edge`), so PET is continuous.
+Without it, PET would jump at $T_e$ wherever the cap binds under it:
+×2.5 at 600 Pa (1.21 to 3.03 mm a day at $A$ = 100 W m⁻²). In the last
+kelvin under $T_e$ the cap falls with $T$ (1.61 then 1.21 mm a day at
+600 Pa), the bulk formula's own shape. This rule is the user's
+decision (decision 12, 2026-12-05). Both edge values are computed once
+per world.
 
 **Why Thornthwaite was dropped.** Its hot branch leaves its data:
 
@@ -547,6 +567,25 @@ the engine: median −0.066, 10th percentile −0.33, 90th percentile +0.16.
 The vegetated shares of dry ground (0.786 and 0.736, § 7) do not
 depend on PET and stay.
 
+**Refit with the cap and the share 0.579 (2026-12-05, decision 12).**
+Same data, selection and binning; PET as above, $A$ = 0.579 × CERES.
+The port of the limit matches the engine's `evaporation_limit` to 9
+digits (250, 288 and 300 K at 1 atm), and the scripts with share 0.500
+and no cap reproduce the fit of 2026-12-04 exactly (4.191, 0.1480).
+Main set, logistic in ln AI:
+
+| PET | Median: s, AI₅₀ | RMSE | R² | Median AI ≤ 3: RMSE | p90: s, AI₅₀ | Median crosses 0.05 / 0.5 / 0.9 |
+| --- | --- | --- | --- | --- | --- | --- |
+| capped, share 0.579 (the law) | 4.233, 0.1350 | 0.0394 | 0.9907 | 0.0179 | 3.263, 0.0769 | 0.075 / 0.132 / 0.253 |
+| uncapped, share 0.579 | 4.347, 0.1285 | 0.0461 | 0.9873 | 0.0142 | 3.271, 0.0741 | 0.071 / 0.128 / 0.237 |
+| uncapped, share 0.500 | 4.191, 0.1480 | 0.0460 | 0.9877 | 0.0176 | 3.311, 0.0858 | 0.081 / 0.147 / 0.274 |
+
+Crops ≤ 10 % with the cap: s 4.401, AI₅₀ 0.1377. Annual PET of the
+fit's cells with the cap (mm), 5th / 25th / 50th / 75th / 95th
+percentile: 304 / 432 / 987 / 1562 / 1767 (uncapped at 0.579:
+423 / 601 / 1228 / 1672 / 1792). Outside the bins: 16 482 cells below
+AI 0.02, 45 above 10. The vegetated shares of dry ground do not change.
+
 The tables from here to "The law" are the Thornthwaite fit, kept as the
 superseded first version. Main set, crops ≤ 20 %, Thornthwaite PET:
 
@@ -580,13 +619,14 @@ residuals of the median fits (right). Crops ≤ 20 %, SWI >
 #### The law
 
 $$
-f_w = \frac{1}{1 + \left(AI / 0.148\right)^{-4.19}}
+f_w = \frac{1}{1 + \left(AI / 0.135\right)^{-4.23}}
 $$
 
-the logistic in ln AI fitted to the bin medians with the engine's PET:
-the typical land at that aridity (RMSE 0.046 over the bins, R² 0.988).
-It gives 0.49 at AI 0.147, 0.93 at AI 0.274 and 0.07 at AI 0.081. (With
-Thornthwaite's PET the fit was 0.157 and 4.06, RMSE 0.051.) Above
+the logistic in ln AI fitted to the bin medians with the engine's
+capped PET at the share 0.579: the typical land at that aridity (RMSE
+0.039 over the bins, R² 0.991). It gives 0.48 at AI 0.132, 0.93 at AI
+0.253 and 0.08 at AI 0.075. (Uncapped at 0.500 the fit was 0.148 and
+4.19, RMSE 0.046; with Thornthwaite's PET 0.157 and 4.06, RMSE 0.051.) Above
 AI ≈ 3 the observed median falls (0.982 at AI 4.3, 0.779 at AI 8.9, 66
 cells with Thornthwaite's PET): those cells are cold or high, where PET
 is small and something else limits the cover. The law is monotone and
@@ -628,15 +668,15 @@ coefficients in their fourth digit.
   year (they stay in the bins where $f_w \approx 0$).
 - **A.** The fit used CERES's observed A. The earth-like reference
   planet (seed 7, a generated planet, not Earth) has a global mean A of
-  109.9 W m⁻², against CERES × 0.500 = 120.8 W m⁻² for Earth; the
-  tier-3 census prints both.
+  109.9 W m⁻² at the share 0.500, against CERES × 0.500 = 120.8 W m⁻²
+  for Earth (139.9 at 0.579); the tier-3 census prints both.
 - **Periods.** CERES covers 2001-2024, WorldClim 1970-2000. Calendar
   month lengths are used, not year/12 (under 1 % expected). p_s is
   1 atm everywhere. The licence terms of the obs4MIPs copy were not
   checked.
 - **Earth's plants.** The fit is Earth's present vegetation, human use
   included where crops stay under 20 %.
-- **Comparison.** The median crosses 0.5 at AI 0.15; Berdugo et al.'s
+- **Comparison.** The median crosses 0.5 at AI 0.13 (0.15 uncapped); Berdugo et al.'s
   cover decay at AI 0.20 (inferred) is near, but their AI uses another
   PET, so the two cannot be compared closely.
 
@@ -765,7 +805,7 @@ the last column is V/D):
 (The SWI ≤ 35 set barely changes with the crops filter: 69 180 cells at
 10 %, 69 191 above.)
 
-## 8. Decisions (user, 2026-12-02 and 2026-12-03; review, 2026-12-04)
+## 8. Decisions (user, 2026-12-02 to 2026-12-05; review, 2026-12-04)
 
 1. **Surface liquid.** Categorical, one byte, on sea cells from
    `SurfaceLiquid.kind` (water, hydrocarbons, nitrogen, lava); 0 on
@@ -798,9 +838,9 @@ the last column is V/D):
 4. **Vegetation cover**, 0-1, stored as U16 over [0, 1] (not one
    byte; decided 2026-12-04): f = min(f_w, f_c), only at the
    biosphere stage Modern; not stored otherwise.
-   - f_w = 1/(1 + (AI/0.148)^(−4.19)) (a calibration: `AI_HALF`,
-     `AI_SLOPE`; 0.157 and 4.06 before decision 11), AI = P/PET, the
-     engine's PET (§ 4.2), the law monotone above AI ≈ 3. Data CGLS-LC100 v3.0.1 2019 and WorldClim
+   - f_w = 1/(1 + (AI/0.135)^(−4.23)) (a calibration: `AI_HALF`,
+     `AI_SLOPE`; 0.157 and 4.06 before decision 11, 0.148 and 4.19
+     before decision 12), AI = P/PET, the engine's capped PET (§ 4.2), the law monotone above AI ≈ 3. Data CGLS-LC100 v3.0.1 2019 and WorldClim
      2.1 10′; cells with crops ≤ 20 %, SWI > 35.
    - f_c: CAVM Table 1, linear between midpoints (0; 0), (3; 0.025),
      (7.5; 0.15), (10.5; 0.275), (16; 0.65), (27.5; 0.9), (35; 1), 1
@@ -839,6 +879,12 @@ the last column is V/D):
     frost point), polar clamp of $A$ at 0 and the error as § 4.2 says. On another planet a year is 12 steps of P/12,
     and $A$ keeps Earth's ratio of available energy to absorbed
     sunlight. This closes the open #933 line of § 5.
+12. **PET capped by the bulk limit** (2026-12-05, user; issues #937
+    and #862). The PET takes the water cycle's `min(η A / L,
+    evaporation_limit)` at the cell's temperature (§ 4.2), and above
+    $T_e$ the limit holds its edge value $\rho_a(T_e) V (1 - RH)$, as
+    η holds $\eta_e$. Earth's $A$ for the fit is CERES × 0.579 (the
+    share of #937). $f_w$ refitted: AI₅₀ 0.135, slope 4.23.
 
 ### Open for the design
 
@@ -1007,8 +1053,11 @@ are cited by authors, year, journal, volume and first page.
 ## Appendix: the vegetation fit, reproducible
 
 The scripts below reproduce the superseded Thornthwaite fit. The
-engine-PET refit (#933) uses the same data and binning with `pet.py`,
-`ceres_bands.py` and `analyse.py`, not reproduced here.
+engine-PET refits (#933, then decision 12) use the same data and
+binning with `pet.py`, `ceres_bands.py` and `analyse.py`, not
+reproduced here; for decision 12 `pet.py` gains `limit` (a port of
+`bulk_limit`) and `analyse.py` reads the share and the cap from the
+environment (`SHARE=0.579 CAP=1`).
 
 Python 3 with numpy, scipy, rasterio and matplotlib. Layout: `data/`
 for the downloads, `scripts/` for the code, run from the parent
