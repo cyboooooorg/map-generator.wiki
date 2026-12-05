@@ -271,8 +271,9 @@ $(1-\alpha)P$ and $P$ the formula gives a lake larger than its basin.
 **The evaporation E** (decision 8). The map has no evaporation of open
 water per cell; the timeline's `ZonalWater` holds an evaporation per
 latitude band and step, a band mean of the zonal water cycle, not that
-of a lake in a given basin. E is the engine's PET of § 4.2, $\sum \eta(T,
-p_s) A / L(T) \Delta t$, averaged over the basin, weighted by area, over
+of a lake in a given basin. E is the engine's PET of § 4.2, $\sum \min(\eta(T,
+p_s) A / L(T), E_{max}(T)) \Delta t$ (capped by the bulk limit since
+decision 12), averaged over the basin, weighted by area, over
 the year. It has no advection or vapour-pressure-deficit term, so a hot
 basin evaporates less than a real lake would, which gives fewer salt
 cells. (The first version of the rule used Thornthwaite's PET, which
@@ -664,12 +665,15 @@ coefficients in their fourth digit.
   land, not a prediction for one place.
 - **Periods.** The climate is the 1970-2000 normal, the land cover 2019.
 - **PET.** No advection or vapour-pressure-deficit term: the dry air of
-  a hot desert adds nothing, so hot deserts are capped near 1550 mm a
-  year (they stay in the bins where $f_w \approx 0$).
+  a hot desert adds nothing, so hot deserts are capped near 1770 mm a
+  year, the 95th percentile of the capped PET at the share 0.579 (1550
+  uncapped at 0.500); they stay in the bins where $f_w \approx 0$.
 - **A.** The fit used CERES's observed A. The earth-like reference
   planet (seed 7, a generated planet, not Earth) has a global mean A of
-  109.9 W m⁻² at the share 0.500, against CERES × 0.500 = 120.8 W m⁻²
-  for Earth (139.9 at 0.579); the tier-3 census prints both.
+  127.2 W m⁻² at the share 0.579 (109.9 at 0.500), against CERES ×
+  0.579 = 139.9 W m⁻² for Earth (120.8 at 0.500); the tier-3 census
+  prints both. In that census the bulk limit caps the PET in 25.9 % of
+  the planet's land steps.
 - **Periods.** CERES covers 2001-2024, WorldClim 1970-2000. Calendar
   month lengths are used, not year/12 (under 1 % expected). p_s is
   1 atm everywhere. The licence terms of the obs4MIPs copy were not
