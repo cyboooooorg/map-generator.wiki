@@ -140,6 +140,236 @@ CO₂ frost pressure (`science::volatiles::co2_frost_pressure`) would
 need the zonal profile to carry the caps first; that is #818, and this
 layer leaves CO₂ frost to it.
 
+### 2.5 Sublimation of the pack (issue #979)
+
+Issue: [#979](https://github.com/cyboooooorg/map-generator/issues/979).
+The rule of § 2.2 calls a cell perennial when its pack ends the year
+larger than it started. Below 0 °C nothing melts, and the pack had no
+other loss, so any snowfall made ice: in the W4b oracle (develop
+9e31c72f, seeds 1-12), 10 Mars-like bodies of 12 had ice on 99 % of
+their land or more; legacy-final had none. The climate engine snows
+about 0.2 to 150 mm of water a year on them (7e-9 to 4.7e-6
+kg m⁻² s⁻¹ of `climate.precipitation.mean`; about 0.7 mm on seed 1).
+Issue #936 had set a sublimation term aside (2026-12-04) because the surface
+layers' η·A/L was 7-100× above Mars's measured rates.
+
+#### What Mars receives
+
+1 pr-µm = 1 g m⁻² = 1 µm of liquid water ("1 pr-µm = 1 g m−2", Spiga
+et al. 2017).
+
+- Global annual mean water vapour column: 13 pr-µm. Smith (2002), TES:
+  "The annually-averaged total amount of water vapor is ...
+  1.9x10^15 g (equivalent to ... 13 pr-µm) for ... the entire globe";
+  read (NTRS preprint).
+- Column in fall and winter at middle and high latitudes: below
+  5 pr-µm (Smith 2002, read).
+- Ice in a night cloud over Phoenix (68° N): "the amount of ice water
+  integrated in the vertical ... is 1.9 g m−2", sublimated in the
+  morning (Whiteway et al. 2009, read).
+- Frost at Viking Lander 2 (48° N): "almost continuous early frost
+  10–20 µm thick, and later patchy frost probably 100–200 µm thick"
+  (Svitek & Murray 1990 as quoted by Schorghofer 2020, § 4; read in
+  Schorghofer).
+- Net accumulation of the north polar layered deposits: 0.55 mm a⁻¹ of
+  ice and dust (Hvidberg et al. 2012, abstract only).
+- Present ice budget of the LMD GCM: the north cap accumulates above
+  80° N; "in southern polar regions, ice is accumulating at a rate of
+  0.5 mm per year" (Navarro et al. 2014, read, arXiv 1310.1010).
+- Where ice lasts: "ice is unstable outside polar regions" (Naar et al.
+  2023, read).
+
+No published annual snowfall per m² was found. Reading the table, the
+real deposition away from the poles is seasonal frost of tens to
+hundreds of µm that sublimates every year, and the net accumulation is
+of the order of 0.5 mm a year at the poles only. The engine's 0.2 to
+150 mm a year is 20 to 10⁴ times the mid-latitude deposition. That is
+filed as [#983](https://github.com/cyboooooorg/map-generator/issues/983)
+(option c below).
+
+#### Three options
+
+- **(a) A sublimation term in the pack.** The physics that is missing:
+  on Mars the seasonal frost goes back to the air by sublimation, not
+  by melting.
+- **(b) A minimum net accumulation for perennial ice.** No source gives
+  one. Dome C keeps an ice sheet with about 25 mm a year, so a
+  threshold would have to be below it, and the wetter Mars-like bodies
+  would stay ice. Ohmura, Kasser & Funk's equilibrium line (§ 2.3)
+  gives about 15 m a year at −60 °C, far outside its data. Not used.
+- **(c) The snowfall itself is too high** (#983). True, but without an
+  ablation term even 10 µm a year makes ice, so it cannot fix #979
+  alone; and #973 finds the evaporation limit about 20× too low on
+  Mars, so where the engine's water comes from is a study of its own.
+
+Decision (user, 2026-12-05): (a).
+
+#### The law
+
+Free convection over a horizontal surface, the law used for exposed
+ice on Mars since Ingersoll (1970). Schorghofer (2020, ApJ 890, 49),
+read, writes the vapour flux as
+
+$$
+E = C\, D \left(\frac{\Delta\rho}{\rho}\,\frac{g}{\nu^2}\right)^{1/3}
+\left(\frac{\nu}{D}\right)^{1/3} \Delta\rho_w
+$$
+
+(his Eq. 19, with $\mathrm{Sh} = C\,\mathrm{Gr}^{1/3}\mathrm{Sc}^{1/3}$,
+Eq. 15), where $D$ is the diffusivity of water vapour in the air, $\nu$
+the kinematic viscosity, $g$ the gravity, $\Delta\rho_w$ the vapour
+density at the surface minus far away, and the buoyancy of humid air
+(Eq. 18)
+
+$$
+\frac{\Delta\rho}{\rho} = \frac{(M - M_w)\, p_w}{M p_0 - (M - M_w)\, p_w}
+$$
+
+with $M$ the air's molar mass, $M_w$ water's, $p_w$ the vapour
+pressure over the ice and $p_0$ the surface pressure. The length scale
+of the surface cancels. His Table 2 compares the prefactors: Ingersoll
+(1970) 0.17, from Jakob (1949), "It is unclear how the factor 0.17 was
+derived"; Fujii & Imura (1972) 0.13; Mills (2001) 0.14, "used in
+Dundas & Byrne (2010)"; Hecht (2002) 0.15 Sc^(1/3); Incropera et al.
+(2007) 0.15. "In this work we adopt C = 0.14." So does the map
+(decision, user, 2026-12-05). With Sc ≈ 0.6, $C\,\mathrm{Sc}^{1/3}$
+≈ 0.12 for H₂O in CO₂, "lower than the 0.17 used by Ingersoll".
+
+- **Dry far field.** $\Delta\rho_w$ is the saturation vapour density
+  over ice at the step's temperature, as Ingersoll's "surroundings ...
+  almost completely dry" (his Eq. 2). Mars's air holds about 0.13 Pa of
+  vapour (Schorghofer & Aharonson 2005, from TES), against 0.7 Pa over
+  ice at 210 K: the dry far field overstates the flux by about a fifth
+  there, and keeps sublimating near 198 K where real ice is in balance.
+- **No thermal buoyancy.** Eq. 17's temperature-driven term needs the
+  ice colder or warmer than the air; the map has one temperature per
+  cell and step.
+- **Air lighter than vapour.** When $M < M_w$ (an air of CH₄ or NH₃),
+  Eq. 18 is negative: the humid air is stably stratified and there is
+  no free convection. The flux is zero.
+- **Vapour pressure at the total pressure.** "In the limit p_w → p_0,
+  the sublimation rate must diverge" (Schorghofer 2020, § 2.3): the
+  pack sublimates whole.
+- **Only the cold share.** Above 0 °C the pack melts (§ 2.1). The
+  step's sublimation is the expectation of $E$ over the days below
+  0 °C of the step's logistic temperature (σ = 3 °C), as the melt is
+  over the days above: $\int_{-\infty}^{0} E(T)\,p(T)\,dT$ times the
+  step's length.
+
+#### Transport properties
+
+**Viscosity of each gas.** The first-order Chapman-Enskog viscosity,
+"η × 10⁶ = 26.693 √(MT) / (σ² Ω^(2,2)\*)" (Svehla 1962, Eq. 1, read; in
+micropoise, M in g/mol, T in K, σ in Å), with Neufeld, Janzen & Aziz's
+collision integral "Ω = [A(T\*)^−B] + C[exp(−DT\*)] + E[exp(−FT\*)] ...
+A = 1.16145, B = 0.14874, C = 0.52487, D = 0.77320, E = 2.16178, and
+F = 2.43787 ... applicable from 0.3 ≤ T\* ≤ 100 with an average
+deviation of only 0.064%" (Poling, Prausnitz & O'Connell 2001, Eq.
+9-4.3, read), T\* = T / (ε/k). The Lennard-Jones parameters are Svehla's
+Table I(a), read, each a "Least-squares fit of experimental viscosity
+data" (method 1); Poling et al. use the same values (their Example
+11-1 for N₂ and CO₂).
+
+| Gas | M (g/mol) | σ (Å) | ε/k (K) | Fuller volume |
+| --- | --- | --- | --- | --- |
+| N₂ | 28.0134 | 3.798 | 71.4 | 18.5 |
+| CO₂ | 44.0095 | 3.941 | 195.2 | 26.9 |
+| H₂O | 18.0153 | 2.641 | 809.1 | 13.1 |
+| CH₄ | 16.0425 | 3.758 | 148.6 | 25.14 (C + 4 H) |
+| NH₃ | 17.0305 | 2.900 | 558.3 | 20.7 |
+| SO₂ | 64.0638 | 4.112 | 335.4 | 41.8 |
+| O₂ | 31.9988 | 3.467 | 106.7 | 16.3 |
+| Ar | 39.948 | 3.542 | 93.3 | 16.2 |
+
+**Viscosity of the air.** Wilke (1950), read, as Poling Eqs. 9-5.13 to
+9-5.15: $\eta_m = \sum_i y_i \eta_i / \sum_j y_j \phi_{ij}$,
+$\phi_{ij} = [1 + (\eta_i/\eta_j)^{1/2}(M_j/M_i)^{1/4}]^2 / [8(1 +
+M_i/M_j)]^{1/2}$. Wilke "compared values with data on 17 binary systems
+and reported an average deviation of less than 1%" (Poling). Then
+$\nu = \eta_m / \rho$.
+
+**Diffusivity of vapour in each gas.**
+
+- N₂ and CO₂: Burgess (2024, NIST TN 2279), read, fits
+  $\ln D = A + B/T + C \ln T$ (cm² s⁻¹ at 101.325 kPa) to Hellmann's
+  (2019) first-principles values: H₂O-N₂ A = −10.324, B = −84.181,
+  C = 1.620 (150-2000 K); H₂O-CO₂ A = −10.298, B = −180.060,
+  C = 1.597 (250-2000 K); 2-3 %. D scales as 1/p.
+- O₂ and Ar: N₂'s fit. Fuller's correlation puts H₂O-Ar within 1.6 % of
+  H₂O-N₂ at 273 K (computed).
+- CH₄, NH₃, SO₂: no pair data was found. Fuller, Schettler & Giddings
+  (1966), read, as Poling Eq. 11-4.4: $D = 0.00143\,T^{1.75} /
+  [P\,M_{AB}^{1/2}(\Sigma_v{}_A^{1/3} + \Sigma_v{}_B^{1/3})^2]$ (cm² s⁻¹,
+  bar, $M_{AB} = 2[1/M_A + 1/M_B]^{-1}$), "average absolute error of
+  about 4%", volumes of Table 11-1. Used as a ratio to the nearest
+  fitted pair (N₂ for CH₄ and NH₃, CO₂ for SO₂): Fuller overstates
+  H₂O-CO₂ by 27 % at 298 K and 60 % at 200 K against Burgess, so the
+  ratio is the safer use.
+- In the air: Blanc's law for a dilute component, $1/D_{im} =
+  \sum_j x_j / D_{ij}$ (Poling Eq. 11-7.4, read; Blanc 1908, read).
+
+Checks against references (computed with the laws above):
+
+| Quantity | Laws above | Reference |
+| --- | --- | --- |
+| η N₂, 300 K | 17.69 µPa s | 17.88 (Lemmon & Jacobsen 2004) |
+| η CO₂, 300 K | 15.18 µPa s | 15.01 (Fenghour, Wakeham & Vesovic 1998) |
+| η air (Wilke), 300 K | 18.35 µPa s | 18.52 (Lemmon & Jacobsen 2004) |
+
+#### Orders of magnitude
+
+Computed with the law and the properties above, the vapour pressure
+over ice of Wagner et al. (2011), the map's
+`science::water::sublimation_pressure`:
+
+| Case | Without spread | Logistic, σ = 3 °C |
+| --- | --- | --- |
+| Mars, 610 Pa, 200 K | 0.15 mm per Mars year | 0.18 |
+| Mars, 610 Pa, 210 K | 1.05 | 1.22 |
+| Mars, 610 Pa, 220 K | 6.2 | 7.0 |
+| Earth air, −30 °C | 0.014 mm a day | 0.015 |
+| Earth air, −10 °C | 0.17 mm a day | 0.18 |
+
+Measured, for comparison:
+
+- Earth: "Mean surface sublimation rates range from 0.08–0.15 mm d−1
+  and 15–27 mm yr−1 at the six sites" of tundra and taiga in Alaska,
+  "21 % of the measured solid precipitation" (Stockert, Euskirchen &
+  Stuefer 2025, abstract read), with wind and humid air.
+- Mars, laboratory: pure ice at −15 °C in CO₂ at Mars pressure,
+  $E = 0.68 + 0.025\,V$ mm h⁻¹ (Chittenden et al. 2008, abstract only);
+  the law at −15 °C, 700 Pa of CO₂ and Earth gravity gives 0.12 mm h⁻¹,
+  5.6× lower. Zero-wind rates "4-10 times higher than predicted by
+  theory" (Chittenden et al., abstract only); Douglas & Mellon (2019),
+  read, measure wedge ice in a permafrost tunnel sublimating about 4×
+  faster than their free-convection model.
+
+So the law is a lower bound: no wind (forced convection, which
+dominates on Earth, and on Mars above about 2 m/s according to Naar et al.
+2026, citing Hecht 2002), no diurnal cycle
+(sublimation rises about 6× from 210 to 220 K, and Mars's days swing
+tens of K), and below the few laboratory measurements. No factor is
+fitted to those two measurements (decision, user, 2026-12-05).
+
+**What it will do on the map.** A Mars-like cell averaging 210 K loses
+about 1 mm a Mars year; one at 220 K, about 7 mm. The engine's snowfall
+there is 0.2 to 150 mm a year: the driest bodies lose their ice outside
+the cold latitudes, the wetter ones keep it until #983 brings the
+snowfall down. On Earth, the ice sheets (−30 to −50 °C, 25 to 300 mm
+of snow a year) lose under 6 mm a year and stay; the census's
+perennial ice (21.0 % of land against 12.5 %) may fall a little.
+
+#### Departures
+
+- No wind, no diurnal cycle, dry far field (above).
+- Below about 10 Pa the mean free path nears the boundary layer's
+  scale and the continuum laws fail; above a few tens of bars the
+  gases are dense and the dilute-gas viscosity and diffusivity
+  understate. Both are outside the law and recorded as such.
+- H₂O-CO₂ below 250 K extrapolates Burgess's fit.
+- The Lennard-Jones model fits polar gases (H₂O, NH₃, SO₂) worse;
+  they are minor gases of the map's atmospheres.
+
 ## 3. Material
 
 One class per cell, the dominant material: ice, regolith, rock, soil or
@@ -723,6 +953,11 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
   min(1, (pack at its start + its snowfall) / its potential melt) of
   its length (decided 2026-12-04, a definition of the page); the
   paper has no such rule.
+- **Sublimation.** No pure-ice measurement at zero wind and Mars
+  pressure agrees with the free-convection law: the few found are about
+  4-6× higher (§ 2.5). No published annual snowfall per m² on Mars was
+  found. Hecht (2002), Chittenden et al. (2008) and Dundas & Byrne
+  (2010) were not read in full.
 - **Rock against regolith.** No age below which bare rock dominates, on
   any body: the 0.75 Gyr of the rule is Venus's mean surface age, a
   calibration (§ 6). Where young lava lies on a body, and how it splits
@@ -890,6 +1125,20 @@ the last column is V/D):
     η holds $\eta_e$. Earth's $A$ for the fit is CERES × 0.579 (the
     share of #937). $f_w$ refitted: AI₅₀ 0.135, slope 4.23.
 
+13. **Sublimation of the pack** (2026-12-05, user; issue #979, § 2.5).
+    Option (a), not a threshold (b); the snowfall excess (c) is #983.
+    Free convection, Schorghofer (2020) Eqs. 18-19 with C = 0.14
+    (Mills 2001), dry far field, no wind, no diurnal cycle, over the
+    cold share of each step's logistic; the whole pack when the vapour
+    pressure reaches the surface pressure; none when the air is lighter
+    than vapour. Viscosity: Chapman-Enskog with Neufeld et al.'s
+    collision integral and Svehla's Lennard-Jones parameters, Wilke's
+    mixture. Diffusivity: Burgess (2024) for N₂ (also O₂, Ar) and CO₂,
+    Fuller's ratio for CH₄, NH₃, SO₂, Blanc's law in the mixture. No
+    factor fitted to the laboratory rates; the law is a lower bound.
+    The vegetation fit is on WorldClim and CGLS, not on the engine, so
+    AI₅₀ and the slope do not move.
+
 ### Open for the design
 
 Nothing is left open for the design: how a part-melted step counts, the
@@ -925,23 +1174,38 @@ are cited by authors, year, journal, volume and first page.
 - Berdugo, M., et al. (2022). "Prevalence and drivers of abrupt
   vegetation shifts in global drylands". *PNAS*.
   [PMC9618119](https://pmc.ncbi.nlm.nih.gov/articles/PMC9618119/). Read.
+- Blanc, A. (1908). *Journal de Physique Théorique et Appliquée* 7, 825.
+  Read; the mixture law as Poling et al. (2001) Eq. 11-7.4.
 - Buchhorn, M., et al. (2020). Copernicus Global Land Service: Land
   Cover 100m: collection 3: epoch 2019: Globe, V3.0.1. Zenodo.
   [doi:10.5281/zenodo.3939050](https://doi.org/10.5281/zenodo.3939050).
   CC-BY 4.0.
+- Burgess, D. R. (2024). NIST Technical Note 2279.
+  [doi:10.6028/NIST.TN.2279](https://doi.org/10.6028/NIST.TN.2279). Read: the
+  H₂O-N₂ and H₂O-CO₂ diffusivity fits, from Hellmann (2019, not read).
+- Chittenden, J. D., et al. (2008). *Icarus* 196, 477. Abstract only.
 - Dixon, J. L., von Blanckenburg, F. (2012). *Comptes Rendus
   Geoscience* 344, 597.
   [doi:10.1016/j.crte.2012.10.012](https://doi.org/10.1016/j.crte.2012.10.012).
   Read.
+- Douglas, T. A., Mellon, M. T. (2019). *Nature Communications* 10,
+  1716. [Article](https://pmc.ncbi.nlm.nih.gov/articles/PMC6461685).
+  Read (Europe PMC text).
 - EnVision proposal (2017).
   [arXiv:1703.09010](https://arxiv.org/abs/1703.09010). Read, p. 7.
 - Fassett, C. I., et al. Conference poster on the depth to bedrock on
   Mars.
   [NTRS PDF](https://ntrs.nasa.gov/api/citations/20170012357/downloads/20170012357.pdf).
   Read; not peer reviewed.
+- Fenghour, A., Wakeham, W. A., Vesovic, V. (1998). *Journal of
+  Physical and Chemical Reference Data* 27, 31. Read: the dilute CO₂
+  viscosity used as a check.
 - Fick, S. E., Hijmans, R. J. (2017). WorldClim 2.1. *International
   Journal of Climatology*.
   [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086).
+- Fuller, E. N., Schettler, P. D., Giddings, J. C. (1966). *Industrial
+  & Engineering Chemistry* 58(5), 18. Read; used as Poling et al. (2001)
+  Eq. 11-4.4 and Table 11-1.
 - Good, S. P., Caylor, K. K. (2011). *PNAS* 108, 4902.
   [PMC3064349](https://pmc.ncbi.nlm.nih.gov/articles/PMC3064349/).
   Equations not read (images).
@@ -957,6 +1221,9 @@ are cited by authors, year, journal, volume and first page.
 - Huybers, K., Rupper, S., Roe, G. H. (2015). *Climate Dynamics*.
   [PDF](https://earthweb.ess.washington.edu/roe/GerardWeb/Publications_files/HuybersRupperRoe_Lakes_ClimDyn15.pdf).
   Read.
+- Hvidberg, C. S., et al. (2012). *Icarus* 221, 405. Abstract only.
+- Ingersoll, A. P. (1970). *Science* 168, 972; reprinted in IAU
+  Symposium 40 (1971), 247. The reprint read.
 - Joulaud, et al. Regolith thickness across the Borealis Planitia
   region of Mercury, CRPG.
   [Page](https://crpg.univ-lorraine.fr/regolith-thickness-across-the-borealis-planitia-region-of-mercury/).
@@ -972,6 +1239,8 @@ are cited by authors, year, journal, volume and first page.
 - Lancaster, N., Helm, P. (2000). *Earth Surface Processes and
   Landforms*. [USGS record](https://pubs.usgs.gov/publication/70022901).
   Abstract.
+- Lemmon, E. W., Jacobsen, R. T. (2004). *International Journal of
+  Thermophysics* 25, 21. Read: N₂ and air viscosities used as checks.
 - Loeb, N. G., et al. (2018). *Journal of Climate* 31, 895.
   [doi:10.1175/JCLI-D-17-0208.1](https://doi.org/10.1175/JCLI-D-17-0208.1).
   Data: CERES EBAF-TOA Ed4.2.1,
@@ -990,6 +1259,10 @@ are cited by authors, year, journal, volume and first page.
 - Morris, J. L., et al. (2018). *PNAS* 115, E2274.
   [doi:10.1073/pnas.1719588115](https://doi.org/10.1073/pnas.1719588115).
   Read.
+- Naar, J., et al. (2023). SF2A 2023, 387. Read.
+- Navarro, T., et al. (2014). *Journal of Geophysical Research:
+  Planets* 119, 1479. [arXiv:1310.1010](https://arxiv.org/abs/1310.1010).
+  Read.
 - Neely, A. B., DiBiase, R. A., et al. "Bedrock fracture density
   controls on hillslope erodibility in steep, rocky landscapes".
   Preprint. [NSF PAR](https://par.nsf.gov/servlets/purl/10133074). Read.
@@ -997,6 +1270,10 @@ are cited by authors, year, journal, volume and first page.
   line of glaciers". *Journal of Glaciology* 38(130), 397.
   [PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8DCF1C24E32A6781CC365853535CD16F/S0022143000002276a.pdf/climate-at-the-equilibrium-line-of-glaciers.pdf).
   Read.
+- Poling, B. E., Prausnitz, J. M., O'Connell, J. P. (2001). *The
+  Properties of Gases and Liquids*, 5th ed. McGraw-Hill. Read: Eqs.
+  9-3.9, 9-4.3, 9-5.13 to 9-5.15, 11-4.4, 11-7.4, Table 11-1; Appendix
+  B not read.
 - Raynolds, M. K., Walker, D. A., Maier, H. A. (2006). *Remote Sensing
   of Environment* 102, 271.
   [PDF](https://www.geobotany.uaf.edu/library/pubs/RaynoldsMK2006_RSE102_271.pdf).
@@ -1017,16 +1294,28 @@ are cited by authors, year, journal, volume and first page.
 - Sankaran, M., et al. (2005). *Nature* 438, 846.
   [Repository PDF](https://researchspace.csir.co.za/bitstream/handle/10204/2072/sankaran_2005.pdf).
   Read.
+- Schorghofer, N. (2020). *The Astrophysical Journal* 890, 49.
+  [doi:10.3847/1538-4357/ab612f](https://doi.org/10.3847/1538-4357/ab612f).
+  Read.
+- Schorghofer, N., Aharonson, O. (2005). *Journal of Geophysical
+  Research* 110, E05003. Read.
 - Siler, N., Roe, G. H., Armour, K. C., Feldl, N. (2018). *Climate
   Dynamics* 52, 3983.
   [doi:10.1007/s00382-018-4359-0](https://doi.org/10.1007/s00382-018-4359-0).
   Eqs. 10-13.
+- Smith, M. D. (2002). *Journal of Geophysical Research* 107(E11).
+  Read (NTRS preprint).
+- Spiga, A., et al. (2017). *Nature Geoscience* 10, 652. Read (HAL).
 - Stein, W. E., et al. (2007). *Nature* 446, 904.
   [doi:10.1038/nature05705](https://doi.org/10.1038/nature05705).
   Abstract.
+- Stockert, F., Euskirchen, E. S., Stuefer, S. L. (2025). *The
+  Cryosphere* 19, 1739. Abstract read.
 - Strother, P. K., et al. (2011). *Nature* 473, 505.
   [doi:10.1038/nature09943](https://doi.org/10.1038/nature09943).
   Abstract.
+- Svehla, R. A. (1962). NASA Technical Report R-132. Read: Eq. 1 and
+  Table I(a).
 - Thornthwaite, C. W. (1948). *Geographical Review* 38, 55.
   [doi:10.2307/210739](https://doi.org/10.2307/210739). Not read.
 - Thornthwaite, C. W., Mather, J. R. (1957). *Publications in
@@ -1044,15 +1333,18 @@ are cited by authors, year, journal, volume and first page.
   Table 1 read (p. 270).
 - Wang, J., et al. (2018). *Nature Geoscience* 11, 926.
   [PMC6267997](https://pmc.ncbi.nlm.nih.gov/articles/PMC6267997/). Read.
+- Whiteway, J. A., et al. (2009). *Science* 325, 68. Read.
+- Wilke, C. R. (1950). *Journal of Chemical Physics* 18, 517.
+  [doi:10.1063/1.1747673](https://doi.org/10.1063/1.1747673). Read.
 - Willmott, C. J., Rowe, C. M., Mintz, Y. (1985). *Journal of
   Climatology* 5, 589.
   [doi:10.1002/joc.3370050602](https://doi.org/10.1002/joc.3370050602).
   Read in the 1984 manuscript, NASA-CR-173289 (NTRS 19840009661),
   appendix 2, p. 3.
-- Zomer, R. J., et al. (2022). *Scientific Data* 9, 409.
-  [PMC9287331](https://pmc.ncbi.nlm.nih.gov/articles/PMC9287331/). Read.
 - Zomer, R. J., et al. (2008). *Agriculture, Ecosystems & Environment*
   126, 67. As cited by Berdugo et al. (2022); not read.
+- Zomer, R. J., et al. (2022). *Scientific Data* 9, 409.
+  [PMC9287331](https://pmc.ncbi.nlm.nih.gov/articles/PMC9287331/). Read.
 
 ## Appendix: the vegetation fit, reproducible
 
