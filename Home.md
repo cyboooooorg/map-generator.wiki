@@ -69,3 +69,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: how much surface ice makes a crust behave as ice (issue #1006)](58-ice-crust-threshold)
 - [Study: the shortwave's two-stream closure and the light at the top (T11, issues #989 and #727)](59-shortwave-two-stream-closure)
 - [Study: where a planet's limited water lies as ice (issue #1018)](60-ice-reach-placement)
+- [Study: named biomes of the map (W4c, issue #863)](61-named-biomes)
