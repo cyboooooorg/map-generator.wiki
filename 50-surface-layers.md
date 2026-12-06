@@ -464,7 +464,7 @@ What the table shows (derived):
   and the mean temperature 188 to 263 K; seeds 1, 4, 8 and 11 are
   covered by ice, seeds 3, 10 and 12 by more than half. Only seeds 10
   and 12 have Mars's pressure. Seeds 2, 5 and 6 are thick, mild
-  planets whose 8 to 21 mm a year at 45-50° compare with cold Earth
+  planets whose 8 to 21 mm a year near 47.5° compare with cold Earth
   climates, not with Mars.
 - **The snow is the band's own evaporation falling back.** In every
   band `P/E` is 1.00 within 1-2 %: the transport moves 0.1 to 2 % of
