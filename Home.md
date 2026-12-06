@@ -67,3 +67,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the upper column's heating over the sunlit hemisphere (T11, issue #954)](56-heating-zenith-quadrature)
 - [Study: what the shortwave column misses in the lower stratosphere (T11, issue #955)](57-shortwave-missing-absorbers)
 - [Study: how much surface ice makes a crust behave as ice (issue #1006)](58-ice-crust-threshold)
+- [Study: the shortwave's two-stream closure and the light at the top (T11, issues #989 and #727)](59-shortwave-two-stream-closure)
