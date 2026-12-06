@@ -851,6 +851,128 @@ After #985 pinned the Mars-like composition (system engine 28, main
 0.1-25.5 %, regolith 74.5-99.9 % and soil 0-2.1 % of the land: the
 seeds 2 and 6 of the table above no longer thaw.
 
+#### Soil without a thawed step (issue #1005)
+
+Issue #992 lays regolith where no season step's mean is above
+0 °C (calibration 7). #1005 asks whether a sourced criterion lets cold
+ground that never thaws for a month still form soil.
+
+**What the sources say.**
+
+- *University Valley is called soil, with no thaw at all.* Goordial et
+  al. (2016, ISME J 10, 1613; full text read, PMC4918446): "mean
+  temperature −23 °C; no degree days above freezing" (abstract); "The
+  mean annual air temperature was −23.4±0.9 °C, with the maximum hourly
+  value always below −2.8 °C. The mean annual soil surface temperature
+  ranged between −23.5 °C and −26.5 °C, with the mean daily values
+  remaining below 0 °C [...] as such the soils are perennially cryotic
+  lacking a seasonal thaw layer. Maximum hourly ground surface
+  temperatures rose above 0 °C only for a few hours during clear summer
+  days due to solar insolation, accounting for <1% of the year (<80
+  total h per year)." Bulk water ("temperature > −15 °C, RH >95%") is
+  present "for ∼0.84% of the year (74 h per year)". The material is
+  "dry cryotic soil".
+- *Thin films are not the path there.* Same paper: "Thin films of water
+  do not appear to be a relevant source of water in University Valley";
+  the ice "originates from vapour deposition rather than liquid water".
+  This corrects the reading of Tamppari et al. used for #992.
+- *The coldest valleys are soil too.* Kounaves et al. (2010, Environ.
+  Sci. Technol. 44, 2360; full text read): mean annual temperatures
+  "about −20 °C in the lower valleys [...] to about −33 °C in the upper
+  valleys (Beacon, University)"; samples come "from pits dug in all
+  three of the microclimate zones [...] subxerous (wetter coastal),
+  xerous (inland), and ultraxerous (highlands)", described by "soil
+  horizons". Bockheim (1997, SSSAJ 61, 224; abstract seen through a
+  search summary only) classes such soils as Gelisols, failing the
+  aridic regime "because of the very cold temperatures".
+- *The only temperature zonation is geomorphic.* Salvatore & Levy
+  (2021, ch. 11 of an Elsevier Mars-analog volume,
+  doi:10.1016/B978-0-12-820245-6.00011-2; read), after Marchant & Head
+  (2007, Icarus 192, 187; not read): zones "defined [...] by summer
+  temperatures. The Stable Upland Zone occurs where temperatures are
+  <−10° C, the Intermediate Mixed Zone [...] −10° C to −5° C, and the
+  Coastal Thaw Zone [...] exceeding −5° C". In the Stable Upland Zone
+  "the air temperature rarely exceeds 0° C and geomorphic evidence for
+  liquid water on the surface is virtually absent". It sorts landforms,
+  not soil from regolith.
+- *Aridity changes the process, not the word.* Ewing et al. (2006, GCA
+  70, 5293; not read, seen only through a citing paper) set the
+  hyperarid transition at P/PET < 0.05, where salts accumulate instead
+  of weathering leaching: a change of soil process, not a limit of soil.
+
+**Not found.** A temperature, a number of thawed days or hours, an
+amount of liquid water or a surface age below which the literature
+stops calling cold ground soil. Every site read, down to a mean annual
+−33 °C, is described as soil. Campbell & Claridge (1987), the original
+Marchant & Head (2007), Bockheim's age stages and Ewing et al. (2006)
+were not obtained.
+
+**What the engine can read.** Twelve season-step means per cell, and,
+for the snowpack, a logistic spread of daily means within a step
+(σ = 3 °C, Bartolini et al. 2011; `science::surface::snowpack`), which
+gives an expected number of days whose mean is above 0 °C. It has no
+diurnal range (#990), no ground-over-air warming and no ground humidity.
+University Valley's thaw is hours of ground surface on clear days, with
+daily means below 0 °C: none of the engine's quantities sees it.
+
+**Measured** (main 055a47c7, 15 km, a throwaway tier-3 probe not kept).
+Regolith under a water cycle, as a share of land; the warmest step's
+mean of those cells; the share of land whose warmest step is above −5,
+−10 and −15 °C; the share with at least 1 expected day a year whose
+mean is above 0 °C (σ = 3 °C). The Mars-like planets are those of
+`the_mars_like_material_census`; the earth-like is the reference MGS
+20230 b (seed 7).
+
+| Seed | p (Pa) | Regolith | Warmest step (°C) | Mean T (°C) | > −5 | > −10 | > −15 | ≥ 1 d |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2481 | 83.1 | −37.8 to 0.0 | −54.5 | 3.1 | 14.7 | 31.7 | 3.7 |
+| 2 | 461 | 98.9 | −45.8 to −1.6 | −58.7 | 2.0 | 5.7 | 22.9 | 2.4 |
+| 3 | 2190 | 95.2 | −32.0 to −7.4 | −54.9 | 0.0 | 2.2 | 30.1 | 0.0 |
+| 4 | 2390 | 85.8 | −34.9 to 0.0 | −54.8 | 3.1 | 10.4 | 30.7 | 3.4 |
+| 5 | 663 | 99.2 | −43.4 to −0.9 | −57.9 | 2.5 | 6.4 | 24.9 | 2.8 |
+| 6 | 3818 | 88.9 | −26.2 to −4.2 | −54.5 | 0.1 | 3.3 | 15.4 | 0.3 |
+| 7 | 2439 | 96.5 | −26.9 to −6.8 | −55.1 | 0.0 | 1.6 | 5.7 | 0.0 |
+| 8 | 4482 | 74.5 | −32.0 to −0.6 | −54.6 | 1.9 | 12.8 | 30.6 | 2.4 |
+| 9 | 3842 | 75.2 | −34.5 to 0.0 | −53.2 | 3.5 | 24.9 | 32.2 | 4.3 |
+| 10 | 1417 | 98.5 | −26.5 to −13.6 | −56.1 | 0.0 | 0.0 | 0.8 | 0.0 |
+| 11 | 1036 | 99.8 | −33.4 to −6.3 | −57.0 | 0.0 | 2.4 | 6.5 | 0.0 |
+| 12 | 708 | 99.9 | −36.0 to −10.4 | −57.8 | 0.0 | 0.0 | 4.1 | 0.0 |
+| Earth-like 7 | 107152 | 4.2 | −33.2 to 0.0 | −43.9 | 1.1 | 2.0 | 2.7 | 1.3 |
+
+The regolith of the Mars-like planets has a mean annual temperature
+of −53 to −59 °C, 20 to 35 °C colder than University Valley (−23 °C)
+and the upper valleys (−33 °C); only their warmest edges come near it.
+The earth-like's regolith (−44 °C on average, 9 mm a year of
+precipitation) is an ice-free polar desert. Seed 2's surface pressure,
+461 Pa, is below water's triple point (611.657 Pa, IAPWS R10-06;
+`science::water::TRIPLE_POINT_PRESSURE`), where liquid water cannot
+exist at any temperature; the surface layers do not read that.
+
+**The options.**
+
+- **(a) Keep calibration 7, close #1005.** No source gives a cold
+  limit to read in its place. The pages cite Goordial et al. (2016)
+  for University Valley instead of the abstract, and drop the
+  thin-film reading. Engines unchanged.
+- **(b) Soil wherever the water cycle runs.** Follow the soil
+  literature: no floor found, soil down to −33 °C a year. Back to the
+  rule before #992: the Mars-like land becomes soil again (75 to 100 %
+  of it), against legacy and planetary usage, which call it regolith.
+  World engine 14.
+- **(c) Soil where the warmest step is above −10 °C.** The bound of the
+  Stable Upland Zone, read through a secondary source; a zonation of
+  landforms used as a soil line, so a calibration still. It adds soil
+  on 0 to 25 % of the Mars-like land (median about 6 %) and on 2 % of
+  the earth-like's. World engine 14.
+- **(d) Soil from the expected days above 0 °C (σ = 3 °C).** It reuses
+  the snowpack's spread, but needs a number of days no source gives,
+  and University Valley has no day whose mean is above 0 °C: it would
+  stay regolith. Rejected.
+
+Recommended: (a). The sources say cold ground is soil, but none gives a
+line the engine can read, and the two rules that read something ((c),
+(d)) would replace one calibration with another, not with a source.
+
 ### 3.5 Salt
 
 **Closed basins.** Barnes, Lehman & Mulla (2014), read: depressions are
@@ -1418,6 +1540,9 @@ found. They are the seven of the reference page, in its order; each has a
    season step whose mean is above 0 °C (the melting point, a
    definition); reading it on the step's mean rather than on warm days
    is chosen. Searched: Levy 2021, Hopkins et al. 2006, Tamppari et al.,
+   Goordial et al. 2016, Kounaves et al. 2010, Salvatore & Levy 2021
+   (#1005: soil is described with no thaw at all, down to −33 °C a
+   year, but with no line),
    Amundson et al. 2008 and Certini et al. 2020 (abstracts). Not found:
    an amount of liquid water, a number of thawed days or an age that
    turns regolith into soil.
@@ -1594,6 +1719,8 @@ are cited by authors, year, journal, volume and first page.
   [PMC9618119](https://pmc.ncbi.nlm.nih.gov/articles/PMC9618119/). Read.
 - Blanc, A. (1908). *Journal de Physique Théorique et Appliquée* 7, 825.
   Read; the mixture law as Poling et al. (2001) Eq. 11-7.4.
+- Bockheim, J. G. (1997). *Soil Science Society of America Journal* 61,
+  224. Abstract seen through a search summary only.
 - Buchhorn, M., et al. (2020). Copernicus Global Land Service: Land
   Cover 100m: collection 3: epoch 2019: Globe, V3.0.1. Zenodo.
   [doi:10.5281/zenodo.3939050](https://doi.org/10.5281/zenodo.3939050).
@@ -1625,6 +1752,9 @@ are cited by authors, year, journal, volume and first page.
   Read (Europe PMC text).
 - EnVision proposal (2017).
   [arXiv:1703.09010](https://arxiv.org/abs/1703.09010). Read, p. 7.
+- Ewing, S. A., et al. (2006). *Geochimica et Cosmochimica Acta* 70,
+  5293. Not read: the P/PET < 0.05 threshold seen through a citing
+  paper.
 - Fassett, C. I., et al. Conference poster on the depth to bedrock on
   Mars.
   [NTRS PDF](https://ntrs.nasa.gov/api/citations/20170012357/downloads/20170012357.pdf).
@@ -1651,6 +1781,9 @@ are cited by authors, year, journal, volume and first page.
 - Good, S. P., Caylor, K. K. (2011). *PNAS* 108, 4902.
   [PMC3064349](https://pmc.ncbi.nlm.nih.gov/articles/PMC3064349/).
   Equations not read (images).
+- Goordial, J., et al. (2016). *The ISME Journal* 10, 1613.
+  [PMC4918446](https://pmc.ncbi.nlm.nih.gov/articles/PMC4918446/).
+  Read: abstract, site climate and unfrozen water.
 - Greve, P., et al. (2016). *Hydrology and Earth System Sciences* 20,
   2195. Read: p. 2196, the steady state of the supply limit at mean
   annual scales (§ 2.6).
@@ -1687,6 +1820,8 @@ are cited by authors, year, journal, volume and first page.
 - Kok, J. F., Parteli, E. J. R., Michaels, T. I., Karam, D. B. (2012).
   *Reports on Progress in Physics*.
   [arXiv:1201.4353](https://arxiv.org/abs/1201.4353). Read.
+- Kounaves, S. P., et al. (2010). *Environmental Science & Technology*
+  44, 2360. Read.
 - Lancaster, N. (2023). *Geomorphology of Desert Dunes*. Cambridge
   University Press, ch. 1.
   [Excerpt](https://assets.cambridge.org/97811084/20884/excerpt/9781108420884_excerpt.pdf).
@@ -1711,6 +1846,8 @@ are cited by authors, year, journal, volume and first page.
 - Maes, W. H., et al. (2019). *Hydrology and Earth System Sciences* 23,
   925. [doi:10.5194/hess-23-925-2019](https://doi.org/10.5194/hess-23-925-2019).
   Radiation-driven methods best, temperature-based lowest correlation.
+- Marchant, D. R., Head, J. W. (2007). *Icarus* 192, 187. Not read:
+  its zones quoted by Salvatore & Levy (2021).
 - McCabe, G. J., Markstrom, S. L. (2007). USGS Open-File Report
   2007-1088.
   [PDF](https://pubs.usgs.gov/of/2007/1088/pdf/of07-1088_508.pdf).
@@ -1762,6 +1899,11 @@ are cited by authors, year, journal, volume and first page.
 - Safaee, S., Wang, J. (2020). PANGAEA.
   [doi:10.1594/PANGAEA.913152](https://doi.org/10.1594/PANGAEA.913152).
   Read.
+- Salvatore, M. R., Levy, J. S. (2021). "The McMurdo Dry Valleys of
+  Antarctica: a geological, environmental, and ecological analog to the
+  Martian surface and near surface", ch. 11, Elsevier.
+  [doi:10.1016/B978-0-12-820245-6.00011-2](https://doi.org/10.1016/B978-0-12-820245-6.00011-2).
+  Read: § on the microclimate zones, p. 302, and Table 11.1.
 - Sankaran, M., et al. (2005). *Nature* 438, 846.
   [Repository PDF](https://researchspace.csir.co.za/bitstream/handle/10204/2072/sankaran_2005.pdf).
   Read.
