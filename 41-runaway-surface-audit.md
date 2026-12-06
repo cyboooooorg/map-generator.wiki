@@ -474,16 +474,30 @@ asked for is closed by the line lists.
   falling with temperature) gives an optical depth well under 1 at
   70 bar: it does not matter here.
 
-**The test's new bound.** The test `a_hot_steam_column_lets_its_surface_out_past_2_um`
-keeps its two grounds and becomes an upper bound: the ground's light
-that reaches space past 2 µm stays under 1 % of the ground's black-body
-flux past 2 µm. Calibration: no published surface transmission of a
-70 bar steam column exists (searched: Boukrouche et al. 2021, Goldblatt
-et al. 2013, Lichtenberg et al. 2021, Selsis et al. 2023, Nicholls et
-al. 2024); the bound lies under Lichtenberg et al.'s 1.6 % at 260 bar
-and 2000 K, and the line lists say none. The mechanism the old floor
-guarded (the column's tail summed on the shortwave table, not copied)
-stays tested by the transparent air's black-body share (above).
+**The test's new bound.** The test
+`a_hot_steam_column_keeps_its_surface_light_in_past_2_um` (renamed from
+`a_hot_steam_column_lets_its_surface_out_past_2_um`) keeps its two
+grounds and becomes an upper bound: the ground's light that reaches
+space past 2 µm stays under 1 % of the ground's black body past 2 µm.
+Calibration, and a loose one: a guard against the window reopening,
+not a fit to the literature. It catches the old open window at 3000 K
+(1.9 %), not at 2300 K (0.67 %). The literature lets out far less:
+Goldblatt et al. none past about 1600 K; Lichtenberg et al.'s whole
+outgoing light, 282.5 W/m² at 2000 K under 260 bar, is about 0.065 %
+of the ground's black body past 2 µm (`F(0→4000 µm K)` = 0.4809 of
+`σT⁴`). The column lets out more than that (1.22e3 W/m² at 2300 K),
+for want of water's hot lines and of its lines below 0.6 µm (#781); the
+bound tightens when #781 lands. No published transmission of a 70 bar
+column exists (searched: Boukrouche et al. 2021, Goldblatt et al. 2013,
+Lichtenberg et al. 2021, Selsis et al. 2023, Nicholls et al. 2024). The
+mechanism the old floor guarded (the column's tail summed on the
+shortwave table, not copied) stays tested by the transparent air's
+black-body share (above).
+
+(This paragraph corrected on 2026-12-06, before the pull request: it
+first said the 1 % lies under Lichtenberg et al.'s 1.6 %, a share of
+the ground's light from 0.25 to 0.8 µm only, not of the test's
+denominator.)
 
 ## Sources
 
