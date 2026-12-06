@@ -357,6 +357,81 @@ request needs:
 - **The table's size.** Four more sets and the bins to 0.6 µm take
   `shortwave.bin` from 1.8 to about 3.9 MB at the same grid.
 
+## 7. What the pull request built and measured
+
+On `fix/955-shortwave-o2-ch4` (system engine 26), 2026-12-06:
+
+- **The table.** `shortwave.bin` reaches 0.6 µm (159 bins, 2000 to
+  16 872 cm⁻¹), holds eight line sets (CO₂, water foreign and self, CO₂
+  self, CH₄ air and self, O₂, ozone's lines) and O₂'s pairs (O₂-O₂,
+  O₂-N₂, HITRAN's 2024 CIA files) past 5000 cm⁻¹, 4.56 MB. The
+  shortwave's random overlap takes a list of gases, thin ones merged as
+  before.
+- **Nine g-points in the shortwave.** On the eight g-points of the
+  longwave (bounds 0, 0.3, 0.6, 0.8, 0.9, 0.96, 0.99, 0.998, 1, the mean
+  k per interval), CH₄ alone heated 8-10 hPa in 2600-3250 cm⁻¹ 10.3 %
+  over line by line. CKDMIP's LBLRTM spectra pushed through the same
+  intervals give +10.6 %: the cause is the quadrature (the merging of
+  thin gases, the table's interpolation, the self-broadening, the line
+  cut and the bands' split each move it under 0.1 %). Splitting the same
+  spectra, at 8-10 and 89-103 hPa: 0.995 added, +5.0 % and +2.5 %; 0.98
+  and 0.995 added, +2.5 % and +1.6 %; converged (400 points), −2.3 % and
+  −2.2 %, correlated-k's own error. The user chose 0.995 alone (nine
+  points): ten cost one heating 150 ms against 100 ms on eight, nine
+  119 ms (the branch's probe, Earth's clear column). The longwave keeps
+  its eight.
+- **One gas at a time against line by line** (§ 4b's set-up, CKDMIP's
+  median profile, tier-1 tests within ±10 %, the user's window), the
+  column less LBLRTM:
+
+| Gas, band (cm⁻¹) | 8-10 hPa | 89-103 hPa |
+| --- | --- | --- |
+| O₂, 6150-8050 | +2.4 % | +4.9 % |
+| O₂, 12 850-16 000 | +9.2 % | +4.1 % |
+| CH₄, 2600-3250 | +4.8 % | +2.0 % |
+| CH₄, 4000-4650 | −2.2 % | +2.1 % |
+| CH₄, 5150-6150 | −4.2 % | −0.4 % |
+
+- **RFMIP's field**, present day, heating in K/day (LBLRTM, `main`,
+  the branch): 8.8-10.9 hPa 2.419, 2.324 (−3.9 %), 2.357 (−2.6 %);
+  49-60 hPa 0.440, 0.392 (−11 %), 0.417 (−5.2 %); 87.7-104.2 hPa 0.210,
+  0.170 (−19 %), 0.193 (−8.1 %). The mean absolute error over the 29
+  layers barely moves (0.079 to 0.078 K/day): the 1 hPa layer goes
+  from +0.45 % to +1.78 % over LBLRTM. What stays: the diffuse slant
+  (#989), the light past 5 µm (#988).
+- **Earth.** `CLOUD_ALBEDO` refitted to Earth's Bond albedo, 0.317 to
+  0.323 (Bond albedo 0.29292); `CLOUD_EMISSIVITY` stays 0.845; the
+  co-albedo under ice re-pinned from 0.470 to 0.476 (the light the ice
+  sends back crosses the air twice and the new absorbers take part of
+  it). The settled upper air (the census, Earth's 0.21 bar of O₂):
+  0.01 of the surface pressure 223.2 to 223.1 K, 0.001 of it 256.8 to
+  256.3 K; the cold point from 0.117 bar and 204.8 K to 0.185 bar and
+  208.6 K.
+- **Titan**, whose shortwave held no absorber before (no ozone, no CO₂,
+  its CH₄ in the longwave only), now heats its stratosphere through
+  CH₄'s bands. The census against Huygens' HASI descent and entry
+  profiles (NASA PDS, `HP-SSA-HASI-2-3-4-MISSION-V1.1`; the values
+  interpolated linearly in pressure between the two bracketing rows):
+
+| Titan | `main` | Branch | HASI |
+| --- | --- | --- | --- |
+| Surface | 96.8 K | 96.1 K | 93.50 K, 1466.45 hPa (3 m) |
+| Tropopause | 0.0005 bar, 44.6 K | 0.0222 bar, 56.2 K | 93.35 hPa, 70.33 K (the profile's minimum, 47.0 km) |
+| 0.01 of the surface pressure | 44.6 K | 68.7 K | 132.5 K at 14.7 hPa |
+| 0.001 of it | 44.6 K | 150.0 K | 172.9 K at 1.47 hPa |
+
+The branch is far nearer, still 20 to 65 K too cold above the
+tropopause. Titan's haze, a shortwave absorber of its stratosphere,
+is not in the model; how much of the gap it makes was not measured.
+
+- **Runaways.** The steam's visible window closes (study 41's
+  correction of 2026-12-06): the seven runaway and steam rows of tier
+  2's reference planets move by −86 to +134 K (re-pinned with the user's
+  approval); the earth-like reference loses 2 of its 136 ice cells. No
+  other reference moves past 0.1 K.
+- **The snowball's width** (`SNOWBALL_WARM_BAR`) moves about 1.3 % on
+  the branch; its fit had drifted on `main` before (#998).
+
 ## Calibrations
 
 None.
@@ -373,6 +448,13 @@ None.
 
 ## Sources
 
+- NASA PDS Atmospheres Node, Huygens HASI mission data,
+  `HP-SSA-HASI-2-3-4-MISSION-V1.1`, products
+  `HASI_L4_ATMO_PROFILE_DESCEN` and `HASI_L4_ATMO_PROFILE_ENTRY`
+  (time, altitude, pressure, temperature); the measurements of
+  Fulchignoni et al. (2005), *Nature* 438, 785,
+  [doi:10.1038/nature04314](https://doi.org/10.1038/nature04314)
+  (the paper not read). Used in § 7.
 - Bucholtz, A. (1995). *Applied Optics* 34, 2765.
   [doi:10.1364/AO.34.002765](https://doi.org/10.1364/AO.34.002765). As
   Hogan & Matricardi (2020) cite it; not read.
@@ -453,3 +535,5 @@ hold within 1 % (§§ 4b-4c, new); ozone's 4.7 and 3.3 µm bands, missing
 from the shortwave, were counted in the band 3.85-40 µm and in CH₄'s
 3.1-3.8 µm; O₂'s bands measured one by one (§ 6). The summary's split
 and § 6 follow; #989 was rescoped to the slant.)
+
+(Completed 2026-12-06 with the pull request's results, § 7.)
