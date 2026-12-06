@@ -678,6 +678,8 @@ Rule: on a body with no atmosphere, or an atmosphere without a water
 cycle, the ground is regolith (unless it is ice, salt or young rock). A
 world whose only liquid cycle is another liquid's, as a methane one,
 gets regolith too: the divide is the water cycle, not any liquid cycle.
+Under a water cycle, land whose every season step is at or below 0 °C
+is regolith too (§ 3.4, #992, world engine 13).
 
 ### 3.3 Rock
 
@@ -723,8 +725,9 @@ von Blanckenburg (2012) give the global soil production rates: "range
 from 1 to 1300 t km-2 yr-1 ... median of 70 t km-2 yr-1 (equivalent to
 27 mm ky-1)". No primary source was read for the conditions of
 pedogenesis or for the planetary use of the word "soil" (only secondary
-sources were seen); the rule uses the water cycle (not any liquid cycle) as the divide
-between soil and regolith, a choice of the project.
+sources were seen); the first rule used the water cycle (not any liquid
+cycle) as the divide between soil and regolith, a choice of the
+project. Since #992 (below), soil also needs a season step above 0 °C.
 
 #### Soil or regolith on a cold world (issue #992)
 
@@ -879,7 +882,8 @@ its basin falls continuously; the equation draws no line between a
 terminal lake and a playa.
 
 Rule (decision 7): a closed basin with $E \le P$ overflows and gets no
-salt (its ground stays soil). In a closed basin with $E > P$, the lowest
+salt (its ground stays soil, or regolith if it never thaws, § 3.4). In
+a closed basin with $E > P$, the lowest
 cells in the order of filling, over the share $A_L/A_B$ of the basin's
 area, are salt: terminal salt lakes and playas together, since the map
 has no lake layer. α = 0.13 is a calibration on one basin (§ 6). A
@@ -1334,6 +1338,8 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
 
 ## 5. What we do not know
 
+- **How much liquid water makes soil.** No amount of water, number of
+  thawed days or age was found that turns regolith into soil (§ 3.4).
 - **Snow duration.** No monthly snow model validated on the duration of
   cover was found; Bartolini et al. is validated on runoff. The scale σ
   is taken as their reference 3 °C (their calibrations give 2 °C and
@@ -1466,6 +1472,8 @@ the last column is V/D):
    - Rock: a terrain unit renewed by lava more recently than 0.75 Gyr
      (a calibration), placed as § 3.3 says (decided 2026-12-04).
    - Soil: land with a water cycle, neither ice, rock nor salt.
+     Amended 2026-12-06 (#992, § 3.4): soil needs a season step above
+     0 °C; land under a water cycle without one is regolith.
    - The rules apply in this order: sea, ice, salt, rock, regolith,
      soil (decided 2026-12-04).
    - Salt: closed basins found by priority-flood depression filling on
@@ -1553,6 +1561,10 @@ known is in § 5.
 Titles are given only where the document read shows them; the others
 are cited by authors, year, journal, volume and first page.
 
+- Amundson, R., et al. (2008). "On the in situ aqueous alteration of
+  soils on Mars". *Geochimica et Cosmochimica Acta* 72, 3845.
+  [USGS record](https://www.usgs.gov/publications/situ-aqueous-alteration-soils-mars).
+  Abstract only.
 - Aschonitis, V., et al. (2022). *Earth System Science Data* 14, 163.
   [Article](https://essd.copernicus.org/articles/14/163/2022/essd-14-163-2022.html).
   Thornthwaite's equations and Willmott's adjustment read; the arid
@@ -1563,10 +1575,6 @@ are cited by authors, year, journal, volume and first page.
   Bamber et al. not read.
 - Barnes, R., Lehman, C., Mulla, D. (2014). *Computers & Geosciences*
   62, 117. [arXiv:1511.04463](https://arxiv.org/abs/1511.04463). Read.
-- Amundson, R., et al. (2008). "On the in situ aqueous alteration of
-  soils on Mars". *Geochimica et Cosmochimica Acta* 72, 3845.
-  [USGS record](https://www.usgs.gov/publications/situ-aqueous-alteration-soils-mars).
-  Abstract only.
 - Bart, G. D. (2025). *The Planetary Science Journal* 6, 36.
   [doi:10.3847/PSJ/ada24e](https://doi.org/10.3847/PSJ/ada24e). Read.
 - Bartolini, E., Allamano, P., Laio, F., Claps, P. (2011). *Hydrology
@@ -1680,13 +1688,13 @@ are cited by authors, year, journal, volume and first page.
 - Lancaster, N., Helm, P. (2000). *Earth Surface Processes and
   Landforms*. [USGS record](https://pubs.usgs.gov/publication/70022901).
   Abstract.
+- Lemmon, E. W., Jacobsen, R. T. (2004). *International Journal of
+  Thermophysics* 25, 21. Read: N₂ and air viscosities used as checks.
 - Levy, J. (2021). "Episodic basin-scale soil moisture anomalies
   associated with high relative humidity events in the McMurdo Dry
   Valleys, Antarctica". *Antarctic Science* 33, 533.
   [doi:10.1017/S0954102021000341](https://doi.org/10.1017/S0954102021000341).
   Read, pp. 533-535.
-- Lemmon, E. W., Jacobsen, R. T. (2004). *International Journal of
-  Thermophysics* 25, 21. Read: N₂ and air viscosities used as checks.
 - Loeb, N. G., et al. (2018). *Journal of Climate* 31, 895.
   [doi:10.1175/JCLI-D-17-0208.1](https://doi.org/10.1175/JCLI-D-17-0208.1).
   Data: CERES EBAF-TOA Ed4.2.1,
