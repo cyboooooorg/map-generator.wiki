@@ -9,6 +9,22 @@ water >= 5 % (`ICY_MIN_WATER`), surface water >= 0.01 Earth oceans
 How thick, or how ice-rich, must a crust be to crater and relax as ice rather
 than rock?
 
+## Decision (#1006)
+
+- The ice world class and the ice lid share one rule
+  (`system::planet::classify::ice_crust`): bulk water of at least 5 %
+  (`ICY_MIN_WATER`) and a global equivalent layer of surface water of at
+  least **3 km** (`ICE_CRUST_MIN_LAYER`, a `Calibration:` built on the
+  inference below, at the low end of Turtle & Pierazzo's 3-4 km),
+  replacing 0.01 Earth oceans (`ICE_WORLD_MIN_OCEANS`, removed).
+- The ice lid also needs a surface under water's melting point
+  (273.15 K), which this study does not discuss: on origin/main a steam
+  world at 3413 K (seed 44, planet 5) got an ice lid, because the rule
+  only excluded liquid water. On seeds 1 to 300 that body is the only
+  one that changes; no drawn body lies between 0.01 ocean and 3 km
+  (every body of at least 5 % water keeps 98 oceans or more at its
+  surface).
+
 ## Sources read
 
 Tags: **P** = published value, **D** = derived here by arithmetic, **I** = inference.

@@ -260,7 +260,7 @@ The rewrite already decides a body's kind before any class
 | `MINI_NEPTUNE_MIN_ENVELOPE` | 1e-3 | Lopez & Fortney 2014: under about 0.1 % "the rock/iron core dominates the planets size" | yes: `MIN_ENVELOPE` decides `Body::MiniNeptune` | read the `Body` variant; no constant |
 | `MINI_NEPTUNE_MIN_RADIUS` | 1.6 R⊕ | Rogers 2015 § 4.1: transition at 1.48 R⊕, "95% confidence upper bound of Rthresh = 1.59 R⊕"; Fulton et al. 2017: the gap at 1.5 to 2.0 R⊕, emptiest bin 1.59 to 1.77; Lopez & Fortney: "we suggest 1.75 R⊕" | no | open (below): a population statistic applied to a body whose envelope the model knows |
 | `ICE_WORLD_MIN_WATER` | 0.05 | no source sets a share; Europa 6 to 9 % (Kuskov & Kronrod 2005, quoted); COSPAR's draft defines icy worlds by the crust's volume | yes: `heat::ICY_MIN_WATER` 0.05, a calibration with its searched-and-not-found (legacy: "the ice world line of classify is the same share") | the class reads `ICY_MIN_WATER` (moved where both can read it); no new calibration |
-| `ICE_WORLD_MIN_OCEANS` | 0.01 | Carr & Head 2015 not reached; legacy's arithmetic (34 m global layer on Mars, about 0.004 oceans) is consistent with the rewrite's `OCEAN_MASS` | no | keep as a calibration (#452) |
+| `ICE_WORLD_MIN_OCEANS` | 0.01 | Carr & Head 2015 not reached; legacy's arithmetic (34 m global layer on Mars, about 0.004 oceans) is consistent with the rewrite's `OCEAN_MASS` | no | keep as a calibration (#452); replaced by a 3 km global layer, `ICE_CRUST_MIN_LAYER` (#1006, study 58) |
 | `SUPER_EARTH_MIN_RADIUS` | 1.25 R⊕ | Borucki et al. 2011, abstract: "approximately Earth-size (Rp < 1.25 R⊕), 288 super-Earth size (1.25 R⊕ < Rp < 2 R⊕)" | no | keep, `Source:` |
 | `DENSE_AIR_BAR` | 1 bar | not found: the runaway is defined by absorbed light (Goldblatt et al. 2013) or distance (Hamano et al. 2013); Goldblatt & Watson 2012 discuss 100 bar of CO₂ and radiation limits, not a class | no | calibration (new in the rewrite) |
 | `METHANE_TRIPLE_BAR` | 0.1169 bar | NIST | yes: `science::surface::condense` uses `methane_saturation_bar(METHANE_TRIPLE_TEMPERATURE)` | read the rewrite's function, not a literal |
@@ -365,7 +365,10 @@ With the recommendations, two, the limit of the design:
 1. **`DENSE_AIR_BAR`**, 1 bar: no source parts a runaway greenhouse from
    a bare rock by pressure.
 2. **`ICE_WORLD_MIN_OCEANS`**, 0.01 Earth ocean (#452), ported as
-   legacy had it; its cited source was not reached.
+   legacy had it; its cited source was not reached. Update (#1006):
+   removed, replaced by `ICE_CRUST_MIN_LAYER`, a global equivalent layer
+   of 3 km, also a calibration
+   ([58-ice-crust-threshold](58-ice-crust-threshold)).
 
 `ICE_WORLD_MIN_WATER` reuses the rewrite's `ICY_MIN_WATER`, an existing
 calibration, and `MINI_NEPTUNE_MIN_ENVELOPE` the existing
