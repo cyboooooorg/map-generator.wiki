@@ -973,6 +973,11 @@ Recommended: (a). The sources say cold ground is soil, but none gives a
 line the engine can read, and the two rules that read something ((c),
 (d)) would replace one calibration with another, not with a source.
 
+Decision (user, 2026-12-06): (a). Calibration 7 stays; the page cites
+Goordial et al. (2016) for University Valley in place of Tamppari et
+al.'s abstract and drops the thin-film reading (branch
+`docs/1005-cold-soil-sources`). The engines are unchanged.
+
 ### 3.5 Salt
 
 **Closed basins.** Barnes, Lehman & Mulla (2014), read: depressions are
