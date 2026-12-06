@@ -547,8 +547,8 @@ the engine's `P` at the band's zonal mean temperature
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 185 | 0.19 | 1.54 | 0.12 | 161 | 0.035 | 0.15 | 0.23 |
 | 2 | 223 | 20.6 | 34.8 | 0.59 | 189 | 2.56 | 2.25 | 1.1 |
-| 3 | 185 | 0.86 | 1.61 | 0.53 | 169 | 0.36 | 0.33 | 1.1 |
-| 4 | 183 | 0.30 | 1.35 | 0.22 | 164 | 0.056 | 0.20 | 0.28 |
+| 3 | 185 | 0.86 | 1.61 | 0.53 | 169 | 1.82 | 0.33 | 5.6 |
+| 4 | 183 | 0.30 | 1.35 | 0.22 | 164 | 0.18 | 0.20 | 0.89 |
 | 5 | 217 | 5.17 | 21.5 | 0.24 | 187 | 0.44 | 1.91 | 0.23 |
 | 6 | 237 | 8.1 | 92 | 0.088 | 187 | 0.025 | 1.89 | 0.013 |
 | 7 | 207 | 9.84 | 10.2 | 0.96 | 190 | 9.33 | 2.41 | 3.9 |
@@ -560,7 +560,11 @@ the engine's `P` at the band's zonal mean temperature
 
 At 45-50° the engine is at or below Earth's cold end on every seed
 (0.09 to 1.4 times). Its coldest bands range from 0.013 to 6.7
-times. Measured against an Earth-like cold climate, the Mars-like
+times. The coldest band is the first of the two hemispheres' at the
+lowest mean; the table is the output of the tier-3 census
+`the_mars_like_snowfall_census` (#983), which takes the ice
+saturation pressure from IAPWS (`science::water`), within 1 % of
+Murphy & Koop's here. Measured against an Earth-like cold climate, the Mars-like
 snowfall is not in excess; it is in excess only against the dry Mars,
 whose surface has no sea and almost no exposed ice. The law is
 Earth's, for air fed by an ocean, so this is a check, not a law
