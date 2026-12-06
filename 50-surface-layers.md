@@ -441,12 +441,12 @@ means; the column is the water's partial pressure over gravity; the
 residence time is the column over the global `E`; the transport is
 `Σ|P − E| / ΣE` over the bands and steps.
 
-| Seed | p_s (kPa) | T_s (K) | Rotation (h) | Column (pr-µm) | Sea share | Ice share | Global P (mm/a) | P at 45-50° (mm/a) | Coldest band: T (K), P (mm/a) | Residence (d) | Transport / E |
+| Seed | p_s (kPa) | T_s (K) | Rotation (h) | Column (pr-µm) | Sea share | Ice share | Global P (mm/a) | P in the band containing 47.5° (46.2-51.1°, mm/a) | Coldest band: T (K), P (mm/a) | Residence (d) | Transport / E |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 56.6 | 197 | 4.7 | 29.3 | 1.000 | 1.00 | 0.81 | 0.19 | 161, 0.035 | 13.2 | 0.9 % |
 | 2 | 90.2 | 241 | 1.4 | 4900 | 0.014 | 0.08 | 106 | 20.6 | 189, 2.56 | 16.9 | 0.1 % |
 | 3 | 6.98 | 194 | 1.8 | 11.6 | 0.163 | 0.87 | 0.94 | 0.86 | 169, 1.82 | 4.5 | 0.1 % |
-| 4 | 18.9 | 193 | 4.2 | 18.1 | 1.000 | 1.00 | 0.55 | 0.30 | 164, 0.056 | 12.1 | 0.6 % |
+| 4 | 18.9 | 193 | 4.2 | 18.1 | 1.000 | 1.00 | 0.55 | 0.30 | 164, 0.18 | 12.1 | 0.6 % |
 | 5 | 128 | 232 | 5.5 | 1890 | 0.074 | 0.43 | 34.5 | 5.17 | 187, 0.44 | 20.1 | 2.0 % |
 | 6 | 294 | 263 | 1.8 | 43800 | 0.002 | 0.00 | 152 | 8.1 | 187, 0.025 | 105 | 1.2 % |
 | 7 | 3.09 | 216 | 4.0 | 319 | 0.029 | 0.13 | 11.5 | 9.84 | 190, 9.33 | 10.2 | 0.3 % |
@@ -506,7 +506,7 @@ What the table shows (derived):
   this temperature ... sets an upper limit to the amount of vapour
   available for precipitation ... first suggested by Robin (1977)"
   (Fortuin & Oerlemans 1990, p. 80), with `T_f = 0.67 T_s + 88.9 K`
-  (Jouzel & Merlivat 1984, their Eq. 1). Ice cores and GCMs give
+  (Jouzel & Merlivat 1984, as given by Fortuin & Oerlemans' Eq. 1). Ice cores and GCMs give
   "5±1% K⁻¹" (Frieler et al. 2015). Dome C receives about 25 mm w.e. a
   year at −54.5 °C (Stenni et al. 2016), Dome F 27.3 mm at −57.7 °C
   (Dittmann et al. 2016), 40 % of it clear-sky. Anchored on Dome C
@@ -543,7 +543,7 @@ The inversion law above, anchored on Dome C (25 mm a year at
 the engine's `P` at the band's zonal mean temperature
 `T̄ = (1 − f_W) T_L + f_W T_W` (derived; mm a year):
 
-| Seed | T̄ at 45-50° (K) | Engine | Law | Ratio | Coldest band T̄ (K) | Engine | Law | Ratio |
+| Seed | T̄ at 47.5° (band 46.2-51.1°, K) | Engine | Law | Ratio | Coldest band T̄ (K) | Engine | Law | Ratio |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 185 | 0.19 | 1.54 | 0.12 | 161 | 0.035 | 0.15 | 0.23 |
 | 2 | 223 | 20.6 | 34.8 | 0.59 | 189 | 2.56 | 2.25 | 1.1 |
@@ -558,7 +558,7 @@ the engine's `P` at the band's zonal mean temperature
 | 11 | 180 | 0.39 | 0.98 | 0.40 | 164 | 0.19 | 0.20 | 0.96 |
 | 12 | 192 | 1.73 | 3.05 | 0.57 | 177 | 4.39 | 0.75 | 5.9 |
 
-At 45-50° the engine is at or below Earth's cold end on every seed
+In the band containing 47.5° the engine is at or below Earth's cold end on every seed
 (0.09 to 1.4 times). Its coldest bands range from 0.013 to 6.7
 times. The coldest band is the first of the two hemispheres' at the
 lowest mean; the table is the output of the tier-3 census
@@ -633,7 +633,12 @@ vigor of atmospheric mixing", as cited by Richardson & Wilson, p. 7-2).
 
 Decision (user, 2026-12-06): (a) through #824 first. The supply
 limit's effect and the cold-end comparison above were measured after
-that decision and submitted again to the user.
+that decision and submitted again to the user, who then decided
+(2026-12-06): #983 is closed as diagnosed, with a tier-3 census of the
+snowfall against Earth's cold end (`the_mars_like_snowfall_census`),
+without a Mars-exchange line (the 10 µm a year is a GCM's output, not
+a law to print against). #824 keeps its own priority, detached from
+#983; the cold trap waits on #953.
 
 ## 3. Material
 
@@ -1616,7 +1621,7 @@ are cited by authors, year, journal, volume and first page.
 - Stein, W. E., et al. (2007). *Nature* 446, 904.
   [doi:10.1038/nature05705](https://doi.org/10.1038/nature05705).
   Abstract.
-- Stenni, B., et al. (2016). *The Cryosphere* 10, 2415. Read: § 2,
+- Stenni, B., et al. (2016). *The Cryosphere* 10, 2415. Read: § 1, p. 2418,
   Dome C at −54.5 °C (10 m) and about 25 mm w.e. a year (§ 2.6).
 - Stockert, F., Euskirchen, E. S., Stuefer, S. L. (2025). *The
   Cryosphere* 19, 1739. Abstract read.
