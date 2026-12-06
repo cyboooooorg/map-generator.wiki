@@ -408,6 +408,169 @@ perennial ice (21.0 % of land against 12.5 %) may fall a little.
 - The Lennard-Jones model fits polar gases (H₂O, NH₃, SO₂) worse;
   they are minor gases of the map's atmospheres.
 
+### 2.6 Snowfall on the Mars-like bodies (issue #983)
+
+Issue: [#983](https://github.com/cyboooooorg/map-generator/issues/983).
+§ 2.5 found the engine snowing 20 to 10⁴ times Mars's mid-latitude
+deposition on its Mars-like bodies, and the coldest cells of the wettest
+one (seed 6) getting 0.003 mm a year. This section finds where that
+snow comes from, seed by seed, before any law is chosen.
+
+#### Where the snow comes from
+
+The chain, read in the code (main `fe45ee4a`):
+
+1. The system engine's `water_cycle` (`science::energy_balance::moisture`)
+   gives per band and step the evaporation `E`, the smaller of the
+   Penman share `η A / L` and the bulk limit `ρ_a V [q*(T̄ + ΔT) −
+   RH q*(T̄)]` (study 51), over every band as over a wet surface
+   (study 44, O1), and `P − E` from the latent part of the energy
+   transport, `F RH (dq*/dT)/(dh/dT)` (study 44 § 2).
+2. The timeline carries `E` and `P − E`; `P = max(E + (P − E), 0)`.
+3. The world spreads each band's `P` over its cells by the inland decay
+   and the relief, keeping the band's mean (`world::climate::rain`).
+   No cell's temperature or saturation enters.
+4. The snowpack takes `P` times the snow share of the cell's step
+   temperature, less the melt and the sublimation of § 2.5.
+
+#### Measured, seed by seed
+
+The system engine of main `fe45ee4a` (`map-generator system --seed N
+--archetype mars-like=1`), the Mars-like planet of each seed, annual
+means; the column is the water's partial pressure over gravity; the
+residence time is the column over the global `E`; the transport is
+`Σ|P − E| / ΣE` over the bands and steps.
+
+| Seed | p_s (kPa) | T_s (K) | Rotation (h) | Column (pr-µm) | Sea share | Ice share | Global P (mm/a) | P at 45-50° (mm/a) | Coldest band: T (K), P (mm/a) | Residence (d) | Transport / E |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 56.6 | 197 | 4.7 | 29.3 | 1.000 | 1.00 | 0.81 | 0.19 | 161, 0.035 | 13.2 | 0.9 % |
+| 2 | 90.2 | 241 | 1.4 | 4900 | 0.014 | 0.08 | 106 | 20.6 | 189, 2.56 | 16.9 | 0.1 % |
+| 3 | 6.98 | 194 | 1.8 | 11.6 | 0.163 | 0.87 | 0.94 | 0.86 | 169, 1.82 | 4.5 | 0.1 % |
+| 4 | 18.9 | 193 | 4.2 | 18.1 | 1.000 | 1.00 | 0.55 | 0.30 | 164, 0.056 | 12.1 | 0.6 % |
+| 5 | 128 | 232 | 5.5 | 1890 | 0.074 | 0.43 | 34.5 | 5.17 | 187, 0.44 | 20.1 | 2.0 % |
+| 6 | 294 | 263 | 1.8 | 43800 | 0.002 | 0.00 | 152 | 8.1 | 187, 0.025 | 105 | 1.2 % |
+| 7 | 3.09 | 216 | 4.0 | 319 | 0.029 | 0.13 | 11.5 | 9.84 | 190, 9.33 | 10.2 | 0.3 % |
+| 8 | 31.5 | 191 | 2.4 | 6.27 | 0.294 | 1.00 | 0.74 | 0.65 | 163, 1.22 | 3.1 | 0.2 % |
+| 9 | 3.5 | 218 | 3.6 | 454 | 0.014 | 0.06 | 17.6 | 16.8 | 192, 5.71 | 9.4 | 0.2 % |
+| 10 | 0.90 | 201 | 2.2 | 41.9 | 0.133 | 0.58 | 1.76 | 1.49 | 177, 2.29 | 8.7 | 0.1 % |
+| 11 | 8.36 | 188 | 7.1 | 7.91 | 1.000 | 1.00 | 0.43 | 0.39 | 164, 0.19 | 6.7 | 1.8 % |
+| 12 | 0.74 | 200 | 3.0 | 36.9 | 0.123 | 0.57 | 1.84 | 1.73 | 177, 4.39 | 7.3 | 0.2 % |
+
+Mars: 0.6 kPa, about 210 K, 24.6 h, 13 pr-µm (Smith 2002, § 2.5).
+
+What the table shows (derived):
+
+- **The archetype is not Mars.** The pressure spans 0.7 kPa to 2.9 bar
+  and the mean temperature 188 to 263 K; seeds 1, 4, 8 and 11 are
+  covered by ice, seeds 3, 10 and 12 by more than half. Only seeds 10
+  and 12 have Mars's pressure. Seeds 2, 5 and 6 are thick, mild
+  planets whose 8 to 21 mm a year at 45-50° compare with cold Earth
+  climates, not with Mars.
+- **The snow is the band's own evaporation falling back.** In every
+  band `P/E` is 1.00 within 1-2 %: the transport moves 0.1 to 2 % of
+  `E`. The snowfall is the gross exchange of each band with its air,
+  not water brought from elsewhere.
+- **Why the transport is so weak: the spin.** Every seed turns in 1.4
+  to 7.1 h, a primordial spin with no tidal spin-down (#953). The
+  energy balance's `D` goes with the period squared (Williams &
+  Kasting 1997, #816), so it is 12 to 300 times below a 24.6 h Mars.
+  The same holds on the earth-like reference (1.49 h, #949): its
+  `|P − E|` is 0.7 % of `E` too, and #949 measured its transport
+  about 50 times below the science tests' Earth profile.
+- **The turnover is Earth's.** The vapour stays 3 to 20 days in the air
+  (seed 6: 105), like Earth's 8.9 days (Trenberth 1998, as cited by
+  van der Ent & Tuinenburg 2017, abstract read). On Mars, a GCM fitted to Viking
+  moves "roughly 1.5 10^15 g of water ... backward and forward between
+  the hemispheres each year" (Richardson & Wilson 2002, p. 7-11) out
+  of a vapour load of "1-2 10^15 g" (p. 7-2): 10 pr-µm a year over the
+  globe, a residence of 460 to 920 days (derived). On the thin seeds
+  (3, 8, 10, 11, 12) the engine turns its air over 50 to 300 times
+  faster.
+
+#### Against what reference
+
+- *Dry Mars.* The real Mars exposes ice on its caps only; the rest of
+  its surface is dry. Its gross exchange per year is about 10 pr-µm
+  of the globe (above), its net accumulation 0.5 mm a year at the
+  poles (§ 2.5).
+- *Exposed ice on Mars.* Per square metre of exposed ice, the summer
+  sublimation is 43 to 62 µm of ice a sol (Naar et al. 2026; Dundas &
+  Byrne 2010; study 51), so tens of mm over a Martian year: a planet
+  covered by ice exchanges far more per square metre than Mars's
+  globe does. The engine's 0.4 to 1.8 mm a year on its ice-covered
+  thin seeds (1, 3, 4, 8, 10, 11, 12) is not above that; the bulk
+  limit is itself 20 times too low on Mars (#973).
+- *The cold end on Earth.* The accumulation of the Antarctic interior
+  follows the saturation vapour pressure at the top of the inversion:
+  "The saturation vapour pressure over ice was then calculated for
+  this temperature ... sets an upper limit to the amount of vapour
+  available for precipitation ... first suggested by Robin (1977)"
+  (Fortuin & Oerlemans 1990, p. 80), with `T_f = 0.67 T_s + 88.9 K`
+  (Jouzel & Merlivat 1984, their Eq. 1). Ice cores and GCMs give
+  "5±1% K⁻¹" (Frieler et al. 2015). Dome C receives about 25 mm w.e. a
+  year at −54.5 °C (Stenni et al. 2016), Dome F 27.3 mm at −57.7 °C
+  (Dittmann et al. 2016), 40 % of it clear-sky. Anchored on Dome C
+  and scaled by the ice saturation pressure (Murphy & Koop 2005) at
+  `T_f`: 0.15 mm a year at a 161 K surface, 0.75 at 177 K, 1.9 at
+  187 K, 91 at 237 K (derived, Earth's air; a check, not a law for
+  other air). Seed 6's coldest band (187 K) gets 0.025 mm, 75 times
+  less; its 237 K band gets 7.6.
+
+So the "20 to 10⁴" of § 2.5 mixes three cases:
+
+1. **Dry land evaporating like the sea** (seeds 2, 5, 6, 7, 9: sea and
+   ice under 45 %, often under 15 %). Their land evaporates `η A` or
+   the bulk limit as if wet (study 44 O1); its rain is its own
+   recycled evaporation. That is #824, the supply limit on land
+   evaporation, still without a sourced law.
+2. **Ice-covered thin planets** (1, 3, 4, 8, 10, 11, 12). Their gross
+   exchange is not above what exposed ice does on Mars; they are icy
+   worlds, not Mars. Their perennial ice is a matter of the ablation
+   (§ 2.5, #990), not of the snowfall.
+3. **The coldest cells get nothing** because nothing carries vapour to
+   them: the fast spins leave no transport (#953), and the latent share
+   of the transport, `RH (dq*/dT)/(dh/dT)`, vanishes in cold air. A
+   real cold trap is fed by vapour carried from warmer air, as the
+   inversion law above and the Mars GCMs say: "The downward flux ... is
+   calculated from the vapor pressure difference between the lowest
+   model level and the condensation point pressure" (Richardson &
+   Wilson 2002, p. 7-5).
+
+#### The options
+
+- **(a) Correct the precipitation or humidity law for thin, cold air.**
+  No source gives `P(T, p_s)` or a humidity law for thin air (study
+  44 § 1 and study 51 § 9, searched again here). The measured
+  reference is one planet's GCM output (Richardson & Wilson 2002), so
+  a change would be a calibration on Mars. Lowering `RH` raises the
+  bulk deficit and the evaporation; #973 raises the limit by about 20
+  on Mars. Each would raise the recycled snowfall, the opposite of
+  #983. The part of (a) that physics supports is the supply: dry land
+  evaporates what it receives, not what a sea would (#824). A
+  Budyko-type bound, `E ≤ P` over land in the long run, is the
+  supply's limit; its zonal and seasonal form and its shape parameter
+  are not sourced yet (#824).
+- **(b) A cold-trap deposition.** The law is sourced in its form
+  (deposition where the air's vapour exceeds the saturation at the
+  surface, Richardson & Wilson 2002; the inversion law on Earth,
+  Fortuin & Oerlemans 1990), but it needs the vapour of the air that
+  reaches the cold surface, which the engine has only through its
+  transport, and the transport is almost nil while the spins are
+  primordial (#953). Done in `world` alone, as a weight within the
+  band, it can only move a band's snow, not bring any from warmer
+  bands: and Earth's inversion law gives a cold cell less of its
+  band's snow, not more.
+- **(c) Both.**
+
+Not found: a vapour residence time or a global annual deposition for
+Mars stated in a paper (the 10 pr-µm and the 460-920 days are derived
+from Richardson & Wilson's GCM); Montmessin et al. 2004 (not
+retrieved); a column-times-mixing law for a cold trap (Jakosky 1983b's
+1.4-4.1 10^14 g a year net loss to the south cap depends "mainly on the
+vigor of atmospheric mixing", as cited by Richardson & Wilson, p. 7-2).
+
+Decision: open (user).
+
 ## 3. Material
 
 One class per cell, the dominant material: ice, regolith, rock, soil or
@@ -1230,6 +1393,10 @@ are cited by authors, year, journal, volume and first page.
   paper read, the H₂O-N₂ one not), and the only H₂O-N₂ value it prints,
   0.254 cm² s⁻¹ at 298 K (Table 1a).
 - Chittenden, J. D., et al. (2008). *Icarus* 196, 477. Abstract only.
+- Dittmann, A., et al. (2016). *Atmospheric Chemistry and Physics* 16,
+  6883. Read: Dome F accumulation 27.3 mm w.e. a year at −57.7 °C;
+  synoptic events 60 % and diamond dust about 40 % of the year's
+  precipitation (§ 2.6).
 - Dixon, J. L., von Blanckenburg, F. (2012). *Comptes Rendus
   Geoscience* 344, 597.
   [doi:10.1016/j.crte.2012.10.012](https://doi.org/10.1016/j.crte.2012.10.012).
@@ -1250,6 +1417,12 @@ are cited by authors, year, journal, volume and first page.
 - Fick, S. E., Hijmans, R. J. (2017). WorldClim 2.1. *International
   Journal of Climatology*.
   [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086).
+- Fortuin, J. P. F., Oerlemans, J. (1990). *Annals of Glaciology* 14,
+  78. Read: p. 80, Eq. 1 (`T_f = 0.67 T_s + 88.9`, after Jouzel &
+  Merlivat 1984) and the saturation pressure at `T_f` as the upper
+  limit of the vapour available, after Robin 1977 (§ 2.6).
+- Frieler, K., et al. (2015). *Nature Climate Change* 5, 348. Read:
+  Antarctic accumulation "5±1% K⁻¹" (§ 2.6).
 - Fuller, E. N., Schettler, P. D., Giddings, J. C. (1966). *Industrial
   & Engineering Chemistry* 58(5), 18. Read; used as Poling et al. (2001)
   Eq. 11-4.4 and Table 11-1.
@@ -1311,6 +1484,9 @@ are cited by authors, year, journal, volume and first page.
 - Morris, J. L., et al. (2018). *PNAS* 115, E2274.
   [doi:10.1073/pnas.1719588115](https://doi.org/10.1073/pnas.1719588115).
   Read.
+- Murphy, D. M., Koop, T. (2005). *Quarterly Journal of the Royal
+  Meteorological Society* 131, 1539. The ice saturation pressure, Eq. 7,
+  used for the derived scaling of § 2.6.
 - Naar, J., et al. (2023). SF2A 2023, 387. Read.
 - Navarro, T., et al. (2014). *Journal of Geophysical Research:
   Planets* 119, 1479. [arXiv:1310.1010](https://arxiv.org/abs/1310.1010).
@@ -1330,6 +1506,11 @@ are cited by authors, year, journal, volume and first page.
   of Environment* 102, 271.
   [PDF](https://www.geobotany.uaf.edu/library/pubs/RaynoldsMK2006_RSE102_271.pdf).
   Read.
+- Richardson, M. I., Wilson, R. J. (2002). *Journal of Geophysical
+  Research* 107(E5), 5031.
+  [PDF](https://www.gfdl.noaa.gov/bibliography/related_files/richardson0202.pdf).
+  Read: pp. 7-2, 7-5, 7-11, 7-12 (the hemispheric exchange, the
+  surface deposition scheme, the net loss to the south cap; § 2.6).
 - Robinson, D. A. (1993). *Annals of Glaciology* 17.
   [PDF](https://climate.rutgers.edu/stateclim_v1/robinson_pubs/refereed/Robinson_1993_hemispheric.pdf).
   Read.
@@ -1361,6 +1542,8 @@ are cited by authors, year, journal, volume and first page.
 - Stein, W. E., et al. (2007). *Nature* 446, 904.
   [doi:10.1038/nature05705](https://doi.org/10.1038/nature05705).
   Abstract.
+- Stenni, B., et al. (2016). *The Cryosphere* 10, 2415. Read: § 2,
+  Dome C at −54.5 °C (10 m) and about 25 mm w.e. a year (§ 2.6).
 - Stockert, F., Euskirchen, E. S., Stuefer, S. L. (2025). *The
   Cryosphere* 19, 1739. Abstract read.
 - Strother, P. K., et al. (2011). *Nature* 473, 505.
@@ -1372,6 +1555,9 @@ are cited by authors, year, journal, volume and first page.
   [doi:10.2307/210739](https://doi.org/10.2307/210739). Not read.
 - Thornthwaite, C. W., Mather, J. R. (1957). *Publications in
   Climatology* 10(3), pp. 209 and 226 (Table 5). Read.
+- van der Ent, R. J., Tuinenburg, O. A. (2017). *Hydrology and Earth
+  System Sciences* 21, 779. Abstract read: Earth's mean residence time
+  of atmospheric water, 8.9 days after Trenberth 1998 (§ 2.6).
 - van Wijk, W. R., de Vries, D. A. (1954). *Netherlands Journal of
   Agricultural Science* 2, 105.
   [doi:10.18174/njas.v2i2.17849](https://doi.org/10.18174/njas.v2i2.17849).
