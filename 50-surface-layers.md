@@ -846,6 +846,11 @@ index is above 0, regolith elsewhere; world engine 13 (branch
 `fix/992-thawed-soil`). The threshold on the season step's mean is a
 calibration (§ 6).
 
+After #985 pinned the Mars-like composition (system engine 28, main
+1c21f441), the census on the #992 branch gives, per seed 1-12, ice
+0.1-25.5 %, regolith 74.5-99.9 % and soil 0-2.1 % of the land: the
+seeds 2 and 6 of the table above no longer thaw.
+
 ### 3.5 Salt
 
 **Closed basins.** Barnes, Lehman & Mulla (2014), read: depressions are
