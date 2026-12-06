@@ -10,7 +10,7 @@
 > exact multi-stream column on the shortwave column's own optical depths,
 > for the albedo, the light the air absorbs and each layer's heating.
 > No repository code was changed; the probes are an uncommitted patch in
-> a detached worktree at main `6d8d357c` and scratch scripts (appendix).
+> a detached worktree at main `055a47c7` and scratch scripts (appendix).
 
 ## Summary
 
@@ -295,9 +295,12 @@ The user's decisions (2026-12-06):
   `HEMISPHERE_BEAMS`, the diffuse light and option B of study 56
   retired; the longwave keeps 1.66 (`column::beyond`'s scattering part
   keeps its own `D`);
-- `CLOUD_ALBEDO` refitted by its bisection on Earth's Bond albedo 0.293,
-  then `SNOWBALL_WARM_BAR`, and the boil tests' `BOILING_MASS`
-  re-checked (#727's comments);
+- `CLOUD_ALBEDO` refitted by its bisection on Earth's Bond albedo 0.293
+  (0.323 to 0.325, which gives 0.29318), and the boil tests'
+  `BOILING_MASS` re-checked (#727's comments; its five boil tests pass);
+  `SNOWBALL_WARM_BAR` left to #998 (amended by the user on 2026-12-06:
+  the pair barely moves, `d` 0.107319 to 0.107233 bar, and its drift
+  from its doc comment's 0.1116 bar is main's);
 - #988 deferred, with § 7's numbers;
 - a diffusivity that depends on depth (#989's third option) not
   pursued, nor looked for in the literature: § 4 shows that the error
@@ -306,8 +309,8 @@ The user's decisions (2026-12-06):
 
 ## Calibrations
 
-None new. The pull request refits `CLOUD_ALBEDO` and
-`SNOWBALL_WARM_BAR` by their documented methods.
+None new. The pull request refits `CLOUD_ALBEDO` by its documented
+method (0.325); `SNOWBALL_WARM_BAR` is left to #998.
 
 ## Searched and not found
 
@@ -349,7 +352,7 @@ None new. The pull request refits `CLOUD_ALBEDO` and
 
 ## Appendix: the probes
 
-An uncommitted patch on main `6d8d357c`, in
+An uncommitted patch on main `055a47c7`, in
 `crates/science/src/radiation/`:
 
 - `shortwave.rs`: a thread-local `RECORD` that `walk`'s `emit` fills
