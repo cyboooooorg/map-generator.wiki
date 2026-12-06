@@ -838,7 +838,10 @@ of the cell, it gives legacy's and the planetary usage's answer on the
 cold seeds, and it keeps soil where liquid water and plants are
 possible.
 
-Decision: pending (submitted to the user on 2026-12-06).
+Decision (user, 2026-12-06): (a). Soil where the cell's summer warmth
+index is above 0, regolith elsewhere; world engine 13 (branch
+`fix/992-thawed-soil`). The threshold on the season step's mean is a
+calibration (§ 6).
 
 ### 3.5 Salt
 
@@ -1369,7 +1372,7 @@ So Modern begins some 55 to 100 Myr before land plants appear on Earth
 ## 6. Calibrations
 
 Each value below is fitted or chosen because no published value was
-found. They are the six of the reference page, in its order; each has a
+found. They are the seven of the reference page, in its order; each has a
 `Calibration:` doc comment in the code (updated 2026-12-04).
 
 1. **The age of young lava, 0.75 Gyr** (§ 3.3). Fitted against nothing:
@@ -1399,6 +1402,14 @@ found. They are the six of the reference page, in its order; each has a
    2020 and 2022, Sankaran et al. 2005, Good & Caylor 2011, Hirota et
    al. 2011, Staver et al. 2011, Donohue's foliage-cover equation,
    Eagleson. Not found: a global law of cover against aridity.
+
+7. **Soil at a season step's mean** (§ 3.4, #992). Soil needs one
+   season step whose mean is above 0 °C (the melting point, a
+   definition); reading it on the step's mean rather than on warm days
+   is chosen. Searched: Levy 2021, Hopkins et al. 2006, Tamppari et al.,
+   Amundson et al. 2008 and Certini et al. 2020 (abstracts). Not found:
+   an amount of liquid water, a number of thawed days or an age that
+   turns regolith into soil.
 
 The melt rate, c = 0.22 mm °C⁻² day⁻¹, is not in this list: it is a
 published value (the regional calibration of Bartolini et al. 2011), so
