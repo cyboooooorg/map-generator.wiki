@@ -870,8 +870,8 @@ ground that never thaws for a month still form soil.
   temperatures rose above 0 °C only for a few hours during clear summer
   days due to solar insolation, accounting for <1% of the year (<80
   total h per year)." Bulk water ("temperature > −15 °C, RH >95%") is
-  present "for ∼0.84% of the year (74 h per year)". The material is
-  "dry cryotic soil".
+  present "for ∼0.84% of the year (74 h per year)". Of the Dry Valleys
+  as a whole, the same paper writes of "a layer of dry cryotic soil".
 - *Thin films are not the path there.* Same paper: "Thin films of water
   do not appear to be a relevant source of water in University Valley";
   the ice "originates from vapour deposition rather than liquid water".
