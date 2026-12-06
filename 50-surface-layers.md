@@ -1549,8 +1549,10 @@ found. They are the seven of the reference page, in its order; each has a
    (#1005: soil is described with no thaw at all, down to −33 °C a
    year, but with no line),
    Amundson et al. 2008 and Certini et al. 2020 (abstracts). Not found:
-   an amount of liquid water, a number of thawed days or an age that
-   turns regolith into soil.
+   an amount of liquid water, a number of thawed days, a temperature or
+   an age that turns regolith into soil. Tamppari et al.'s thin-film
+   reading is withdrawn: Goordial et al. 2016 find thin films not
+   relevant in University Valley.
 
 The melt rate, c = 0.22 mm °C⁻² day⁻¹, is not in this list: it is a
 published value (the regional calibration of Bartolini et al. 2011), so
