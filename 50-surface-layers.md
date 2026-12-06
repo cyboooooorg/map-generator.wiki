@@ -726,6 +726,120 @@ pedogenesis or for the planetary use of the word "soil" (only secondary
 sources were seen); the rule uses the water cycle (not any liquid cycle) as the divide
 between soil and regolith, a choice of the project.
 
+#### Soil or regolith on a cold world (issue #992)
+
+The rule above is a shortcut taken at the scale of the body: as soon as
+the engine publishes a water cycle (`rain` in `world::surface::layers`),
+every cell of land that is neither ice, salt nor rock is soil. It reads
+no quantity of the cell: neither its temperature, nor liquid water, nor
+life. Since #979 sublimates the snowpack, the land of the Mars-like
+bodies freed of ice became soil.
+
+**What the word means.** The sources split on a definition, not on a
+measured threshold:
+
+- *Process definition.* Certini & Ugolini (2013, Geoderma 192, 378;
+  abstract read) look for a definition of soil that also holds for the
+  loose surfaces of other rocky bodies. Certini et al. (2020, Planetary
+  and Space Science 186, 104922; abstract read, full text refused with
+  HTTP 403) find the sediment at Gusev, Meridiani and Gale "consistent
+  with pedogenesis" and call it soil. Soil Taxonomy widened its
+  definition to "areas of Antarctica where pedogenesis occurs but where
+  the climate is too harsh to support the higher plant forms" (9th and
+  11th editions of the Keys, as quoted in search results; the NRCS
+  text was refused with HTTP 403). Under this definition, the surface
+  of real Mars is soil too.
+- *Traditional definition.* In its "traditional meaning, soil is the
+  natural medium for the growth of land plants" (Keys to Soil
+  Taxonomy, 13th ed. 2022, as quoted in search results). The planetary
+  usage calls the material of Mars and of the Moon regolith, as legacy
+  did.
+
+**What forms soil: liquid water.** In the McMurdo Dry Valleys, "the
+presence of liquid water is considered to be a primary limiting
+resource in biological and geochemical processes", and "Soil moisture
+also controls geological and physical processes such as chemical
+weathering" (Levy 2021, Antarctic Science 33, 533, p. 533; read).
+"Liquid water is available in summer through melting of near-surface
+permafrost and light snowfalls"; "only during the short summer do the
+air and ground temperatures rise above 0 °C" (Hopkins et al. 2006,
+Proc. R. Soc. B 273, 2687, § 1; read). Amundson et al. (2008, GCA 72,
+3845; abstract read) find on Mars "the presence of small amounts of
+liquid water even in relatively recent Martian history", and "a
+pedogenic origin is consistent with observed Martian geology and
+geochemistry". The limit of the liquid-water rule: in University
+Valley, "temperatures are below zero throughout the entire year,
+preventing free flowing water. Nonetheless, UV – the best Mars analog
+location – shows soil pedogenesis, salt distribution, and living
+microbes, each requiring water", by thin films condensed from vapour
+(Tamppari et al., LPSC abstract, not peer reviewed; read). No source
+gives an amount of liquid water, a number of thawed days or an age
+below which the ground stays regolith.
+
+**Measured** (main 6d8d357c, 15 km, the Mars-like planet of
+`map-generator system --seed N --archetype mars-like=1`, a throwaway
+tier-3 measurement not kept). Shares of land; "thawed" is the share of
+the soil cells with at least one of the twelve season steps above
+0 °C, that is a summer warmth index above 0 (§ 4.1). Every thawed cell
+also receives precipitation.
+
+| Seed | Ice | Soil | Of the soil, thawed | Soil mean T (K) |
+| --- | --- | --- | --- | --- |
+| 1 | 98.7 | 1.3 | 0 | 201 |
+| 2 | 54.2 | 45.8 | 68.2 | 252 |
+| 3 | 74.7 | 25.3 | 0 | 194 |
+| 4 | 98.2 | 1.8 | 0 | 196 |
+| 5 | 87.0 | 13.0 | 1.0 | 235 |
+| 6 | 32.3 | 67.7 | 88.3 | 282 |
+| 7 | 12.5 | 87.5 | 0 | 215 |
+| 8 | 71.2 | 28.8 | 0 | 192 |
+| 9 | 22.5 | 77.5 | 1.3 | 218 |
+| 10 | 18.0 | 82.0 | 0 | 200 |
+| 11 | 95.9 | 4.1 | 0 | 190 |
+| 12 | 15.1 | 84.9 | 0 | 200 |
+
+No regolith, rock or salt on any seed. The earth-like reference
+(MGS 20230 b, seed 7): ice 17.0 %, soil 81.0 %, salt 2.0 %; 94.8 % of
+its soil is thawed.
+
+Legacy-final on the same seeds (about 15 km, cos-weighted, measured by
+the oracle): no water and no ice; DustPlain 53-76 % (median 68.4 %),
+RockyWaste 9-16 % (13.3 %), Mountain 9-38 % (18.3 %). No soil-like
+biome on any seed.
+
+**The options.**
+
+- **(a) Soil where the cell thaws.** Soil where the summer warmth index
+  of the cell is above 0 (at least one step's mean above 0 °C, the
+  melting point: a definition), regolith elsewhere. It reads the
+  liquid water the sources name, at the cell, from the SWI the
+  vegetation already computes (one code path), and it is the line
+  where the cold limit of the plants (§ 4.1, CAVM) leaves 0. With it,
+  the Mars-like soil becomes regolith on ten seeds, and stays soil on
+  31 % of the land of seed 2 and 60 % of seed 6, the two warm, thick
+  seeds. The earth-like reference loses 5.2 % of its soil (4.2 % of
+  its land) to regolith, on land too cold to thaw that is not ice.
+  Taking the threshold at the mean of a season step is a calibration:
+  a cell whose monthly mean stays below 0 °C can still thaw on warm
+  days (Hopkins et al. 2006) and form soil by thin films (University
+  Valley).
+- **(b) Soil only with life.** Soil on a body with a biosphere
+  (Jenny's organisms, the traditional definition). The earth-like
+  references are `Lifeless`, so their land would all become regolith,
+  and Earth's paleosols formed before land plants contradict it. No
+  cell-level reading.
+- **(c) Keep the water cycle.** Take the process definition: Mars-like
+  surfaces are soil, as Certini et al. (2020) would call real Mars.
+  #992 is closed with no engine change; only the page says which
+  definition the map uses.
+
+Recommended: (a). It is the only option that reads a physical quantity
+of the cell, it gives legacy's and the planetary usage's answer on the
+cold seeds, and it keeps soil where liquid water and plants are
+possible.
+
+Decision: pending (submitted to the user on 2026-12-06).
+
 ### 3.5 Salt
 
 **Closed basins.** Barnes, Lehman & Mulla (2014), read: depressions are
@@ -1438,6 +1552,10 @@ are cited by authors, year, journal, volume and first page.
   Bamber et al. not read.
 - Barnes, R., Lehman, C., Mulla, D. (2014). *Computers & Geosciences*
   62, 117. [arXiv:1511.04463](https://arxiv.org/abs/1511.04463). Read.
+- Amundson, R., et al. (2008). "On the in situ aqueous alteration of
+  soils on Mars". *Geochimica et Cosmochimica Acta* 72, 3845.
+  [USGS record](https://www.usgs.gov/publications/situ-aqueous-alteration-soils-mars).
+  Abstract only.
 - Bart, G. D. (2025). *The Planetary Science Journal* 6, 36.
   [doi:10.3847/PSJ/ada24e](https://doi.org/10.3847/PSJ/ada24e). Read.
 - Bartolini, E., Allamano, P., Laio, F., Claps, P. (2011). *Hydrology
@@ -1461,6 +1579,14 @@ are cited by authors, year, journal, volume and first page.
   H₂O-N₂ and H₂O-CO₂ diffusivity fits, from Hellmann (2019, the H₂O-CO₂
   paper read, the H₂O-N₂ one not), and the only H₂O-N₂ value it prints,
   0.254 cm² s⁻¹ at 298 K (Table 1a).
+- Certini, G., Ugolini, F. C. (2013). "An updated, expanded, universal
+  definition of soil". *Geoderma* 192, 378.
+  [doi:10.1016/j.geoderma.2012.07.008](https://doi.org/10.1016/j.geoderma.2012.07.008).
+  Abstract only.
+- Certini, G., et al. (2020). "Disambiguating the soils of Mars".
+  *Planetary and Space Science* 186, 104922.
+  [doi:10.1016/j.pss.2020.104922](https://doi.org/10.1016/j.pss.2020.104922).
+  Abstract only; the postprint was refused (HTTP 403).
 - Chittenden, J. D., et al. (2008). *Icarus* 196, 477. Abstract only.
 - Dittmann, A., et al. (2016). *Atmospheric Chemistry and Physics* 16,
   6883. Read: Dome F accumulation 27.3 mm w.e. a year at −57.7 °C;
@@ -1514,6 +1640,10 @@ are cited by authors, year, journal, volume and first page.
   (the `x1 → 0` column).
 - Hijmans, R. J. R package `meteor`, `pet.R`.
   [Source](https://rdrr.io/cran/meteor/src/R/pet.R).
+- Hopkins, D. W., et al. (2006). "Controls on the distribution of
+  productivity and organic resources in Antarctic Dry Valley soils".
+  *Proceedings of the Royal Society B* 273, 2687.
+  [PMC1635502](https://pmc.ncbi.nlm.nih.gov/articles/PMC1635502). § 1 read.
 - Hu, R., Cahoy, K., Zuber, M. T. (2012). *Journal of Geophysical
   Research* 117, E07002.
   [NTRS PDF](https://ntrs.nasa.gov/api/citations/20140005989/downloads/20140005989.pdf).
@@ -1539,6 +1669,11 @@ are cited by authors, year, journal, volume and first page.
 - Lancaster, N., Helm, P. (2000). *Earth Surface Processes and
   Landforms*. [USGS record](https://pubs.usgs.gov/publication/70022901).
   Abstract.
+- Levy, J. (2021). "Episodic basin-scale soil moisture anomalies
+  associated with high relative humidity events in the McMurdo Dry
+  Valleys, Antarctica". *Antarctic Science* 33, 533.
+  [doi:10.1017/S0954102021000341](https://doi.org/10.1017/S0954102021000341).
+  Read, pp. 533-535.
 - Lemmon, E. W., Jacobsen, R. T. (2004). *International Journal of
   Thermophysics* 25, 21. Read: N₂ and air viscosities used as checks.
 - Loeb, N. G., et al. (2018). *Journal of Climate* 31, 895.
@@ -1630,6 +1765,10 @@ are cited by authors, year, journal, volume and first page.
   Abstract.
 - Svehla, R. A. (1962). NASA Technical Report R-132. Read: Eq. 1 and
   Table I(a).
+- Tamppari, L. K., et al. "McMurdo Dry Valleys, Antarctica – A Mars
+  Phoenix Mission Analog". Lunar and Planetary Science Conference
+  abstract. [NSF PAR](https://par.nsf.gov/servlets/purl/10322589).
+  Read; not peer reviewed.
 - Thornthwaite, C. W. (1948). *Geographical Review* 38, 55.
   [doi:10.2307/210739](https://doi.org/10.2307/210739). Not read.
 - Thornthwaite, C. W., Mather, J. R. (1957). *Publications in
