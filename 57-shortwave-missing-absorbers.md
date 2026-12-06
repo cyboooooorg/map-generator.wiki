@@ -353,13 +353,13 @@ request needs:
   0.095 K/day at 9 hPa; at study 54's damping of about 0.095 K/day per
   K, Earth's 0.01 bar would warm about 1 K (225.75 K on main, RFMIP
   228.49 K). Only an air holding O₂, CH₄ or ozone moves; the system
-  engine's version moves (26).
+  engine's version moves (27).
 - **The table's size.** Four more sets and the bins to 0.6 µm take
   `shortwave.bin` from 1.8 to about 3.9 MB at the same grid.
 
 ## 7. What the pull request built and measured
 
-On `fix/955-shortwave-o2-ch4` (system engine 26), 2026-12-06:
+On `fix/955-shortwave-o2-ch4` (system engine 27; 26 went to #995, merged first), 2026-12-06:
 
 - **The table.** `shortwave.bin` reaches 0.6 µm (159 bins, 2000 to
   16 872 cm⁻¹), holds eight line sets (CO₂, water foreign and self, CO₂
