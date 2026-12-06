@@ -361,8 +361,8 @@ with a before-and-after table. The user decides.
 ## Decision (2026-11-27)
 
 The user chose A and B, B's visible through Rayleigh scattering, with a
-code in the cause tree for the surfaces past 4300 K; C became issue
-#781, and E (the volatiles' retention) a comment on #685. Built on
+code in the cause tree for the surfaces past 4300 K; C became
+issue #781, and E (the volatiles' retention) a comment on #685. Built on
 `fix/climate-runaway-surface` (after `main` 568ebfc1):
 
 - **B.** The longwave column's tail no longer copies its last bin
@@ -422,6 +422,69 @@ unmet and no node says so yet (#782). In the near infrared the k-table's
 lines are read at 900 K at most, while MT_CKD's continua take the
 level's own temperature, extrapolated.
 
+## Correction (2026-12-06): the steam window and Boukrouche's surface light
+
+Found while building #955 (the shortwave table reaches 0.6 µm instead of
+0.7 µm, on 9 g-points, and takes O₂, CH₄ and ozone's lines). The
+validation above compared the ground's light under steam with
+Boukrouche et al. 2021's surface contribution (`SCFF`) within a
+calibrated decade. That reference does not hold, and the window it
+asked for is closed by the line lists.
+
+- **What moved.** With water's lines from 0.6 µm, the 70 bar steam
+  column over a 2300 K ground lets 1.22e3 W/m² of the ground's light out
+  past 2 µm (6.13e3 before), 1.85e4 W/m² at 3000 K (6.45e4 before): 0.13 %
+  and 0.54 % of the ground's black-body flux past 2 µm (9.19e5 and
+  3.39e6 W/m²). The test's floor, a tenth of `SCFF`, asks for 3.8e3 and
+  3.3e4 W/m².
+- **`SCFF` is not a measure of the ground's light.** It is
+  `I⁺(0) e^−τ∞` (their eq. 10, Appendix A) through one grey band from
+  0.25 to 0.8 µm (Table 1), whose opacity, the mean of the band's
+  Rosseland and Planck means of POKAZATEL, Table 2 scales by 4.6e-2
+  (10 bar) and 4.23e-3 (260 bar) so that the band-grey model matches
+  SOCRATES' outgoing radiation, not any surface flux. At 10 bar their
+  `SCFF` (1.5e5 and 1.4e6 W/m² at 2300 and 3000 K, § 4.2) is 2.1 times
+  the ground's whole black-body flux in that band (7.02e4 and
+  6.44e5 W/m², this correction's integral): one grey band cannot hold an
+  open blue beside a closed red. The test also set a 70 bar column (the
+  `STEAM_MAX_BAR` cap) against their 260 bar values.
+- **The line-by-line literature closes the window.** Goldblatt et al.
+  2013 (line by line, HITEMP2010 from 0 to 30 000 cm⁻¹): past a surface
+  of about 1600 K "No surface radiation escapes directly to space"; they
+  add that the water continuum has "no measurements in the visible
+  region". Lichtenberg et al. 2021 (SOCRATES, 260 bar of steam): the
+  outgoing radiation holds at 282.5 W/m² from about 300 to 2000 K, while
+  the ground at 2000 K emits 1.79e4 W/m² from 0.25 to 0.8 µm (this
+  correction's integral): at most about 1.6 % of it gets out.
+- **Hot water closes it further.** ExoMol POKAZATEL's cross-sections
+  (Polyansky et al. 2018, zero pressure, 1 cm⁻¹ bins, ExoMol's
+  cross-section service) in 0.6-0.7 µm: the band's means grow 3 to 7
+  times from 900 to 2300 K (0.667-0.69 µm: 3.5e-26 to 2.5e-25
+  cm²/molecule), its weakest bin 18 times (2.9e-27 to 5.2e-26); 70 bar
+  of steam holds 2.39e27 molecules/cm², an optical depth of at least
+  11.5 at 900 K's cross-sections. HITRAN2024's lines lack these hot
+  bands, and `shortwave.bin` reads them at 900 K at most and holds no
+  water lines below 0.6 µm (the 0.59 and 0.54 µm bands): through
+  POKAZATEL at 2300 K (an isothermal column, absorption only, no
+  pressure broadening: an upper bound) 4.5 W/m² would get out at 2300 K
+  and 155 W/m² at 3000 K. The column lets out more, not less; that
+  stays with #781.
+- **MT_CKD 4.3's self continuum** in the visible (1.5e-29 at
+  14 000 cm⁻¹, 1.0e-31 at 15 000, 6.4e-32 cm²/molecule at 16 000, 296 K,
+  falling with temperature) gives an optical depth well under 1 at
+  70 bar: it does not matter here.
+
+**The test's new bound.** The test `a_hot_steam_column_lets_its_surface_out_past_2_um`
+keeps its two grounds and becomes an upper bound: the ground's light
+that reaches space past 2 µm stays under 1 % of the ground's black-body
+flux past 2 µm. Calibration: no published surface transmission of a
+70 bar steam column exists (searched: Boukrouche et al. 2021, Goldblatt
+et al. 2013, Lichtenberg et al. 2021, Selsis et al. 2023, Nicholls et
+al. 2024); the bound lies under Lichtenberg et al.'s 1.6 % at 260 bar
+and 2000 K, and the line lists say none. The mechanism the old floor
+guarded (the column's tail summed on the shortwave table, not copied)
+stays tested by the transparent air's black-body share (above).
+
 ## Sources
 
 - Andrault, D. et al. 2018, *Nature Geosci.* 11, 139,
@@ -435,6 +498,9 @@ level's own temperature, extrapolated.
 - Davies, E. J. et al. 2020, *J. Geophys. Res. Planets* 125,
   e2019JE006227, doi:10.1029/2019JE006227, arXiv:2002.00998 (§ 3.1
   read).
+- Goldblatt, C., Robinson, T. D., Zahnle, K. J., Crisp, D. 2013,
+  *Nature Geosci.* 6, 661, doi:10.1038/ngeo1892 (accepted manuscript,
+  the radiation limit and the solar calculations read).
 - Guillot, T. 2010, *A&A* 520, A27, doi:10.1051/0004-6361/200913396,
   arXiv:1006.4702 (§ 2, Eqs. 27, 29 and 49 read).
 - Incropera, F. P., DeWitt, D. P., Bergman, T. L., Lavine, A. S. 2007,
@@ -450,6 +516,11 @@ level's own temperature, extrapolated.
 - Nicholls, H., Pierrehumbert, R. T., Lichtenberg, T., Soucasse, L.,
   Smeets, S. 2024, *MNRAS* 536, 2957, doi:10.1093/mnras/stae2772,
   arXiv:2412.11987 (§ 3 read).
+- Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., Tennyson, J.,
+  Yurchenko, S. N., Lodi, L. 2018, *MNRAS* 480, 2597,
+  doi:10.1093/mnras/sty1877 (POKAZATEL; cross-sections at 296, 900,
+  1500, 2300 and 3000 K from ExoMol's cross-section service, 5000 to
+  25 000 cm⁻¹, 1 cm⁻¹ bins, used).
 - Schaefer, L., Fegley, B. 2009, *ApJ* 703, L113,
   doi:10.1088/0004-637X/703/2/L113, arXiv:0906.1204 (read).
 - Selsis, F., Leconte, J., Turbet, M., Chaverot, G., Bolmont, E. 2023,
