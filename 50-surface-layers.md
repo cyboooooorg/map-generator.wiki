@@ -536,6 +536,64 @@ So the "20 to 10⁴" of § 2.5 mixes three cases:
    model level and the condensation point pressure" (Richardson &
    Wilson 2002, p. 7-5).
 
+#### Against Earth's cold end, seed by seed
+
+The inversion law above, anchored on Dome C (25 mm a year at
+218.65 K) and scaled by the ice saturation pressure at `T_f`, against
+the engine's `P` at the band's zonal mean temperature
+`T̄ = (1 − f_W) T_L + f_W T_W` (derived; mm a year):
+
+| Seed | T̄ at 45-50° (K) | Engine | Law | Ratio | Coldest band T̄ (K) | Engine | Law | Ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 185 | 0.19 | 1.54 | 0.12 | 161 | 0.035 | 0.15 | 0.23 |
+| 2 | 223 | 20.6 | 34.8 | 0.59 | 189 | 2.56 | 2.25 | 1.1 |
+| 3 | 185 | 0.86 | 1.61 | 0.53 | 169 | 0.36 | 0.33 | 1.1 |
+| 4 | 183 | 0.30 | 1.35 | 0.22 | 164 | 0.056 | 0.20 | 0.28 |
+| 5 | 217 | 5.17 | 21.5 | 0.24 | 187 | 0.44 | 1.91 | 0.23 |
+| 6 | 237 | 8.1 | 92 | 0.088 | 187 | 0.025 | 1.89 | 0.013 |
+| 7 | 207 | 9.84 | 10.2 | 0.96 | 190 | 9.33 | 2.41 | 3.9 |
+| 8 | 181 | 0.65 | 1.11 | 0.59 | 163 | 1.22 | 0.18 | 6.7 |
+| 9 | 209 | 16.8 | 12.2 | 1.4 | 192 | 5.71 | 2.83 | 2.0 |
+| 10 | 193 | 1.49 | 3.12 | 0.48 | 177 | 2.29 | 0.75 | 3.1 |
+| 11 | 180 | 0.39 | 0.98 | 0.40 | 164 | 0.19 | 0.20 | 0.96 |
+| 12 | 192 | 1.73 | 3.05 | 0.57 | 177 | 4.39 | 0.75 | 5.9 |
+
+At 45-50° the engine is at or below Earth's cold end on every seed
+(0.09 to 1.4 times). Its coldest bands range from 0.013 to 6.7
+times. Measured against an Earth-like cold climate, the Mars-like
+snowfall is not in excess; it is in excess only against the dry Mars,
+whose surface has no sea and almost no exposed ice. The law is
+Earth's, for air fed by an ocean, so this is a check, not a law
+for other air.
+
+#### What the supply limit (#824) would do
+
+Budyko's curve, `E/P = [φ tanh(1/φ)(1 − e^(−φ))]^(1/2)`, `φ = E_p/P`
+(Budyko 1974, as printed by Gerrits et al. 2009, Table 1, and Moussa
+& Lhomme 2016, Table 1), holds "at mean annual scales" where the
+storage term is zero (Greve et al. 2016, p. 2196). In a zonal band,
+every drop evaporated falls back in the band (`P = E + (P − E)`), so
+with a wet share `f` (sea and ice) evaporating `E_p` and the land on
+Budyko's curve, the band's annual `P` solves `P = f E_p + (1 − f) P
+B(E_p/P) + (P − E)`. With no transport (derived):
+
+| `f` | 0.71 | 0.30 | 0.13 | 0.03 | 0.01 | 0.002 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `P / E_p` | 0.90 | 0.70 | 0.55 | 0.37 | 0.28 | 0.19 | 0 |
+
+The arid end of the curve, `B ≈ 1 − 1/(6φ²)`, recycles almost all
+of what the land receives, so a band with 0.2 % of sea still keeps a
+fifth of its potential. On the dry seeds (2, 5, 6, 7, 9) the limit
+would lower `P` 2 to 5 times. Since they are already at or below
+Earth's cold end, that takes them further from it. On Earth (`f` ≈
+0.71) it lowers the band evaporation by about a tenth, so
+`AVAILABLE_SHARE` would be refit, and so would the vegetation fit,
+whose PET uses the share (`AI_HALF`, `AI_SLOPE`). Observed land
+`E/P` is 0.61 (Rodell et al. 2015, p. 8302: land P, E and runoff
+"116 500 ± 5100, 70 600 ± 5000, and 45 900 ± 4400 km3 yr-1").
+No paper applying Budyko's curve to latitude bands or season
+steps was found.
+
 #### The options
 
 - **(a) Correct the precipitation or humidity law for thin, cold air.**
@@ -569,7 +627,9 @@ retrieved); a column-times-mixing law for a cold trap (Jakosky 1983b's
 1.4-4.1 10^14 g a year net loss to the south cap depends "mainly on the
 vigor of atmospheric mixing", as cited by Richardson & Wilson, p. 7-2).
 
-Decision: open (user).
+Decision (user, 2026-12-06): (a) through #824 first. The supply
+limit's effect and the cold-end comparison above were measured after
+that decision and submitted again to the user.
 
 ## 3. Material
 
@@ -1426,9 +1486,15 @@ are cited by authors, year, journal, volume and first page.
 - Fuller, E. N., Schettler, P. D., Giddings, J. C. (1966). *Industrial
   & Engineering Chemistry* 58(5), 18. Read; used as Poling et al. (2001)
   Eq. 11-4.4 and Table 11-1.
+- Gerrits, A. M. J., Savenije, H. H. G., Veling, E. J. M., Pfister, L.
+  (2009). *Water Resources Research* 45, W04403. Read: Table 1, p. 2,
+  Budyko's (1974) curve (§ 2.6).
 - Good, S. P., Caylor, K. K. (2011). *PNAS* 108, 4902.
   [PMC3064349](https://pmc.ncbi.nlm.nih.gov/articles/PMC3064349/).
   Equations not read (images).
+- Greve, P., et al. (2016). *Hydrology and Earth System Sciences* 20,
+  2195. Read: p. 2196, the steady state of the supply limit at mean
+  annual scales (§ 2.6).
 - Gumsley, A. P., et al. (2017). *PNAS* 114, 1811.
   [doi:10.1073/pnas.1608824114](https://doi.org/10.1073/pnas.1608824114).
   Abstract.
@@ -1484,6 +1550,8 @@ are cited by authors, year, journal, volume and first page.
 - Morris, J. L., et al. (2018). *PNAS* 115, E2274.
   [doi:10.1073/pnas.1719588115](https://doi.org/10.1073/pnas.1719588115).
   Read.
+- Moussa, R., Lhomme, J.-P. (2016). *Hydrology and Earth System
+  Sciences* 20, 4867. Read: Table 1, p. 4868 (§ 2.6).
 - Murphy, D. M., Koop, T. (2005). *Quarterly Journal of the Royal
   Meteorological Society* 131, 1539. The ice saturation pressure, Eq. 7,
   used for the derived scaling of § 2.6.
@@ -1514,6 +1582,8 @@ are cited by authors, year, journal, volume and first page.
 - Robinson, D. A. (1993). *Annals of Glaciology* 17.
   [PDF](https://climate.rutgers.edu/stateclim_v1/robinson_pubs/refereed/Robinson_1993_hemispheric.pdf).
   Read.
+- Rodell, M., et al. (2015). *Journal of Climate* 28, 8289. Read:
+  § 5a, p. 8302, the global land water budget (§ 2.6).
 - Rodriguez-Caballero, E., et al. (2018). *Nature Geoscience* 11, 185.
   [doi:10.1038/s41561-018-0072-1](https://doi.org/10.1038/s41561-018-0072-1).
   Abstract.
