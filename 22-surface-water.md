@@ -34,7 +34,8 @@ What "reached" means here, per source:
 - **Abstract only** (OpenAlex or Crossref record): Hirschmann 2006, Sandu
   et al. 2011, Ohtani 2021, Karato et al. 2020, Fei et al. 2017, Dorn,
   Noack & Rozel 2018, Foley & Smye 2018, Scheller et al. 2021, Carr &
-  Head 2015, McCubbin et al. 2012, Donahue et al. 1982.
+  Head 2015, McCubbin et al. 2012, McCubbin et al. 2016 (GSA 2016
+  abstract, NTRS 20160011250), Donahue et al. 1982.
 - **Secondhand** (only a search summary seen): Peslier et al. 2017 (the
   publisher page is closed and blocks automated access; its "total water"
   figure was seen only in a search engine's summary, so it is not used).
@@ -171,7 +172,7 @@ the rest goes to the surface, whatever its gravity.
 | Body | Surface water today | Interior water | Use as a target |
 | --- | --- | --- | --- |
 | Earth | 1.4e21 kg ocean (Korenaga et al. 2017) | see §1 | The calibration point; share 0.07-0.6 depending on the bulk adopted |
-| Mars | 34 m global equivalent layer in polar deposits and shallow ice (Carr & Head 2015, abstract) = 4.9e18 kg, 7.6 ppm of Mars's mass (derived; area from the NSSDC radius 3389.5 km, mass 0.64169e24 kg) | Mantle 73-290 ppm (McCubbin et al. 2012, abstract) | A stagnant lid that lost most of its surface water: 30-99 % into the crust (Scheller et al. 2021, abstract) and to space. Present share of order a few per cent to about 10 % (derived, assuming a mantle of about three quarters of the mass, a figure not sourced here); its history is escape and crustal hydration, not only partition |
+| Mars | 34 m global equivalent layer in polar deposits and shallow ice (Carr & Head 2015, abstract) = 4.9e18 kg, 7.6 ppm of Mars's mass (derived; area from the NSSDC radius 3389.5 km, mass 0.64169e24 kg) | Mantle 73-290 ppm (McCubbin et al. 2012, abstract); mantle sources 14-73 ppm from the samples without crustal contamination and a crust of about 1400 ppm, a 229 m global equivalent layer (McCubbin et al. 2016, GSA abstract). The code takes 2016 (`science::habitable::MARS_BULK_WATER_FRACTION` = 1e-4, #985, #1007): its later range excludes the samples that assimilated hydrated crust; 2012's range would give up to 2.6e-4 of Mars's mass, still far from an icy bulk | A stagnant lid that lost most of its surface water: 30-99 % into the crust (Scheller et al. 2021, abstract) and to space. Present share of order a few per cent to about 10 % (derived, assuming a mantle of about three quarters of the mass, a figure not sourced here); its history is escape and crustal hydration, not only partition |
 | Venus | 20 ppmv of vapour (NSSDC) in an atmosphere of 4.8e20 kg, about 4e15 kg or 3e-6 oceans (derived, with a mean molar mass taken as CO2's) | Unknown | D/H of 1.6e-2, a hundredfold enrichment: "at least 0.3 percent of a terrestrial ocean was outgassed" (Donahue et al. 1982, abstract). A target for the escape law, not for the partition |
 
 No body other than Earth constrains the partition with plates. Mars is
@@ -295,6 +296,9 @@ confirmed the share and the draw with these numbers.
 - McCubbin, F. M. et al. (2012). Hydrous melting of the martian mantle
   produced both depleted and enriched shergottites. *Geology* 40,
   683-686. doi:10.1130/G33242.1 (abstract).
+- McCubbin, F. M. et al. (2016). Heterogeneous distribution of H2O in
+  the Martian interior. *Meteoritics & Planetary Science* 51, 2036.
+  doi:10.1111/maps.12639 (GSA 2016 abstract, NTRS 20160011250).
 - Moore, K. & Cowan, N. B. (2020). Keeping M-Earths habitable in the face
   of atmospheric loss by sequestering water in the mantle. *Monthly
   Notices of the Royal Astronomical Society*. arXiv:2006.08514 (abstract
