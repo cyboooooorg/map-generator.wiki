@@ -24,6 +24,10 @@ than rock?
   one that changes; no drawn body lies between 0.01 ocean and 3 km
   (every body of at least 5 % water keeps 98 oceans or more at its
   surface).
+- Since #1015 (PR #1021, system engine 35), the ice world class reads
+  the same whole test as the ice lid: `classify::ice_crust` also needs no
+  liquid water at the surface and a mean surface under water's melting
+  point. No class changed on seeds 1 to 300 (9 ice worlds, 43 to 198 K).
 
 ## Sources read
 
