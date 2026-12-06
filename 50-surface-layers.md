@@ -1061,6 +1061,70 @@ index of Lancaster (1988) also needs the wind, and "The index is,
 however, untested and unverified" (Lancaster & Helm 2000, abstract).
 Sand is left to #924 with a reserved code.
 
+### 3.7 Water below the triple point (issue #1011)
+
+Under water's triple-point pressure, 611.657 Pa (IAPWS R10-06(2009),
+Table 1; `science::water::TRIPLE_POINT_PRESSURE`), liquid water cannot
+exist at any temperature: ice turns straight to vapour. A body whose
+surface pressure is lower has ice and vapour only.
+
+**What the engines already do there** (main 8579c850, read):
+
+- `science::water::boiling_temperature` is `None` below it, so
+  `science::surface::liquid` never returns water and the timeline's
+  `surface.liquid` is `None`: the world draws no sea (its sea mask
+  reads `liquid.ocean_share`).
+- The frozen-sea share of #794 (`water.ocean_share`) is published: an
+  ice cover holds below the triple point (an ice shell is a solid).
+  Only the system engine reads it.
+- The zonal water cycle runs. Mars has one with no liquid: vapour from
+  the caps moved by the circulation (§ 2.6, Richardson & Wilson 2002,
+  pp. 7-2 and 7-11), ice falling from clouds onto the ground ("Fall
+  streaks in the cloud structure traced the precipitation of ice
+  crystals toward the ground", Whiteway et al. 2009, abstract, read),
+  frost at Viking Lander 2 (§ 2.5). The engine's cycle stands for it;
+  its departures are § 2.6's.
+- The snowpack's melt has no effect of its own: below the triple point
+  the frost point is under 0 °C, and the pack's sublimation is
+  unbounded above it (§ 2.5), before any melt.
+
+**What has no meaning there.** Soil, "where liquid water can weather
+the ground" (§ 3.4), and salt, the floor of a closed-basin lake (§ 3.5):
+both need liquid water at the surface. The map reads soil from the
+summer warmth index and salt from a basin's `E > P`, neither of which
+reads the pressure.
+
+**Measured** (throwaway tier-3 probe, main 8579c850): Mars-like seeds 1
+to 12, the tier-2 references and the systems of 60 default seeds. Bodies
+below the triple point with water and a cycle (none in the references):
+
+| Body | p (Pa) | Frozen sea | T (K) | Soil, salt |
+| --- | --- | --- | --- | --- |
+| MGS 19340 c (mars-like, seed 2) | 461 | 0.0048 | 214 | 0 %, 0 % |
+| MGS 99401 d (default seed 15) | 0.7 | 1.0 | 143 | (all cold) |
+| MGS 99401 e (default seed 15) | 1.9 | 0.0066 | 133 | (all cold) |
+| MGS 85937 e (default seed 60) | 108 | 0.070 | 178 | (all cold) |
+
+The nearest above: mars-like seed 5 (663 Pa, warmest step −0.9 °C)
+and seed 12 (708 Pa).
+
+**Options.**
+
+- **(A) No water cycle below the triple point** (legacy cut it at
+  0.01 bar, `LIQUID_WATER_BAR`, a rounding with no source). Measured:
+  MGS 19340 c goes from 1.1 % to 100 % ice, because the world's no-cycle
+  path lays ice from the `Global` edge and ignores the reach-capped
+  share, 0.0213 (#1018). It also drops a snowfall Mars has.
+- **(B) Keep the cycle and the frozen sea; publish whether liquid water
+  can stand at the surface**, from the same law as `surface.liquid`
+  (`boiling_temperature(p)` has a value), with the pressure as its
+  cause; the world lays no soil and no salt where it cannot. No world
+  measured above changes; it guards a body just under the triple point
+  with a step above 0 °C.
+- **(C) Pages only.** The soil and salt hole stays in the code.
+
+Decision (user, 2026-12-06): (B). System engine 32, world engine 14.
+
 ## 4. Vegetation
 
 The cover is a share of the cell, 0 to 1:
@@ -1684,6 +1748,11 @@ the last column is V/D):
     is low; its dry far field makes it high near the frost point: a
     bound neither way. The vegetation fit is on WorldClim and CGLS, not
     on the engine, so AI₅₀ and the slope do not move.
+14. **Water below the triple point** (2026-12-06, user; issue #1011,
+    § 3.7): option (B). The cycle and the frozen sea stay; the system
+    engine publishes whether liquid water can stand at the surface,
+    from the law `surface.liquid` reads, and the world lays no soil and
+    no salt where it cannot (system engine 32, world engine 14).
 
 ### Open for the design
 
@@ -1816,6 +1885,9 @@ are cited by authors, year, journal, volume and first page.
   [PDF](https://earthweb.ess.washington.edu/roe/GerardWeb/Publications_files/HuybersRupperRoe_Lakes_ClimDyn15.pdf).
   Read.
 - Hvidberg, C. S., et al. (2012). *Icarus* 221, 405. Abstract only.
+- IAPWS R10-06(2009), Revised Release on the Equation of State 2006
+  for H₂O Ice Ih, Table 1: the triple point, 273.16 K and 611.657 Pa,
+  as `science::water` takes it (`TRIPLE_POINT_PRESSURE`).
 - Ingersoll, A. P. (1970). *Science* 168, 972; reprinted in IAU
   Symposium 40 (1971), 247. The reprint read.
 - Joulaud, et al. Regolith thickness across the Borealis Planitia
