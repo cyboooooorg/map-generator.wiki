@@ -31,6 +31,13 @@ ice-albedo feedback?
   (where the annual-mean profile crosses the ice-line temperature: sea
   ice, which needs no ice sheet, and the ocean transport). The two are
   equal when the water reaches farther than the climate's ice.
+- **The feedback stops with the water.** The co-albedo steps at the
+  sheets' edge, not at the ice line, in the branch of edges too
+  (`Annual::mean_at`): past the reach the line moves with no more
+  ice-albedo feedback. A planet whose water covers 2 % of its sphere has
+  no unstable branch and no snowball threshold of its own; its stable
+  branch runs down to a global line over cold, bare ground. With a
+  reach of 1 nothing changes, bit for bit.
 - Rejected: placing the share on the map's coldest cells (a second
   placement of the same value, the albedo blind to it), and a polar cap
   whatever the obliquity (wrong above about 54°, where the equator is
