@@ -2,7 +2,8 @@
 
 ## Question
 
-`Renewal::IceLid` (`crates/system/src/planet/terrain.rs`, stagnant branch) and
+`Renewal::IceLid` (`crates/system/src/planet/terrain.rs`, any tectonic regime
+since system engine 39, #560) and
 `PlanetClass::IceWorld` (`crates/system/src/planet/classify.rs`) both need bulk
 water >= 5 % (`ICY_MIN_WATER`), surface water >= 0.01 Earth oceans
 (`ICE_WORLD_MIN_OCEANS`, `OCEAN_MASS` = 1.4e21 kg) and no liquid surface water.
@@ -28,6 +29,13 @@ than rock?
   the same whole test as the ice lid: `classify::ice_crust` also needs no
   liquid water at the surface and a mean surface under water's melting
   point. No class changed on seeds 1 to 300 (9 ice worlds, 43 to 198 K).
+- Since #1040 (system engine 39, decision on #560), `terrain()` no longer
+  looks for the ice lid in its stagnant branch only. It applies, in this
+  order: a liquid cycle (still under a stagnant lid only, see #1033), then
+  an ice crust (`classify::ice_crust`), which gives `Renewal::IceLid`
+  whatever the tectonic regime, then the regime's own renewal. The ice
+  lid's age reads `science::surface_age::ice_lid_age_share` of the
+  internal heat flux; its range past Europa's flux is #1041.
 
 ## Sources read
 
