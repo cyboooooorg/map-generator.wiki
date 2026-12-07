@@ -1491,11 +1491,26 @@ coefficients in their fourth digit.
   127.2 W m⁻² at the share 0.579 (109.9 at 0.500), against CERES ×
   0.579 = 139.9 W m⁻² for Earth (120.8 at 0.500); the tier-3 census
   prints both. In that census the bulk limit caps the PET in 25.9 % of
-  the planet's land steps.
+  the planet's land steps. On the living reference Earth instead (1 au,
+  e = 0.0167, 23.44°, perihelion at 282.9° from the spring equinox;
+  tier-3 `the_reference_earth_available_energy_against_ceres`, #935)
+  the global annual A is 139.0 against 139.9 W m⁻² and the absorbed
+  sunlight 240.1 against 241.6, but band by band A is 23 % under CERES
+  at the equator, 11 to 15 % over it in the band just inside the
+  Hadley cell's edge (28°; the edge is at 30.1°) and 9 to 32 % over it in the bands centred 44° to 59°. Two causes: the
+  engine's albedo has no latitude shape (#801; its tropics absorb 9 to
+  24 W m⁻² less, the bands centred 44° to 59° 18 to 42 more), and A inside the Hadley
+  cell carries the ocean's transport (study 53; −31 W m⁻² at the
+  equator, +27 at the edge), which the fit's A from CERES does not.
+  Decision (#935): f_w stays fitted on CERES's A; the band gaps of the
+  absorbed sunlight go to #801, the ocean term to #1067. Band and step
+  tables: `ceres_steps.py` below.
 - **Periods.** CERES covers 2001-2024, WorldClim 1970-2000. Calendar
   month lengths are used, not year/12 (under 1 % expected). p_s is
-  1 atm everywhere. The licence terms of the obs4MIPs copy were not
-  checked.
+  1 atm everywhere. The obs4MIPs copy is under CC BY 4.0 (its
+  `license` attribute: "Data in this file produced by NASA-LaRC are
+  licensed under a Creative Commons Attribution 4.0 International
+  License"; checked for #935).
 - **Earth's plants.** The fit is Earth's present vegetation, human use
   included where crops stay under 20 %.
 - **Comparison.** The median crosses 0.5 at AI 0.13 (0.15 uncapped); Berdugo et al.'s
@@ -2288,3 +2303,80 @@ open('analysis_out.txt', 'w').write('\n'.join(R))
 ```
 
 `analysis_out.txt` holds every table of § 4.2 and § 7, bin by bin.
+
+### ceres_steps.py (#935)
+
+CERES's absorbed sunlight per engine band and season step, the table
+`CERES_ABSORBED` of `crates/system/src/planet/climate/ceres_tests.rs`
+(values under 0 set to 0 there). Python 3 with numpy and netCDF4; the
+two files from ESGF ORNL, SHA-256
+`3e4cd4ad8f1c283369cd2dd385ac3f655c4e10c9ed2a6b954b829097a61125e8`
+(`rsdt`) and
+`6869b2207d86ec6581a6518f63b65f41fc209dda4ea5e64afbf6f3b6d47ea592`
+(`rsut`):
+
+```bash
+B=https://esgf-node.ornl.gov/thredds/fileServer/user_pub_work/obs4MIPs/NASA-LaRC/CERES-EBAF-4-2-1/mon
+mkdir -p ceres
+for v in rsdt rsut; do
+  curl -sSL -o ceres/${v}_mon_CERES-EBAF-4-2-1_NASA-GISS_gn_200003-202509.nc \
+    $B/$v/gn/v20260220/${v}_mon_CERES-EBAF-4-2-1_NASA-GISS_gn_200003-202509.nc
+done
+shasum -a 256 ceres/*.nc
+python3 -I scripts/ceres_steps.py ceres
+```
+
+It prints the global means (absorbed 241.6, solar 340.5 W m⁻²) and the
+36 rows, south first, of 12 steps from the northern spring equinox.
+
+```python
+"""CERES EBAF-TOA Ed4.2.1 absorbed sunlight (rsdt - rsut), 2001-2024
+climatology, per engine band (36, equal in sin(lat), south first) and
+season step (12, from the northern spring equinox)."""
+import sys, numpy as np, netCDF4
+d = sys.argv[1]
+f = lambda v: netCDF4.Dataset(f"{d}/{v}_mon_CERES-EBAF-4-2-1_NASA-GISS_gn_200003-202509.nc")
+dt, ut = f("rsdt"), f("rsut")
+t = netCDF4.num2date(dt["time"][:], dt["time"].units, dt["time"].calendar)
+lat = dt["lat"][:].astype(float)
+absorbed = (dt["rsdt"][:] - ut["rsut"][:]).astype(float).mean(axis=2)  # zonal mean, (time, lat)
+solar = dt["rsdt"][:].astype(float).mean(axis=2)
+years = np.array([x.year for x in t]); months = np.array([x.month for x in t])
+keep = (years >= 2001) & (years <= 2024)
+clim = np.array([absorbed[keep & (months == m)].mean(axis=0) for m in range(1, 13)])  # (12, 180)
+sclim = np.array([solar[keep & (months == m)].mean(axis=0) for m in range(1, 13)])
+# 1-degree cells: edges in sin(lat)
+edges = np.sin(np.radians(np.linspace(-90, 90, 181)))
+bands = np.linspace(-1, 1, 37)
+w = np.zeros((36, 180))
+for b in range(36):
+    lo, hi = bands[b], bands[b + 1]
+    w[b] = np.clip(np.minimum(edges[1:], hi) - np.maximum(edges[:-1], lo), 0, None)
+w /= w.sum(axis=1, keepdims=True)
+month_band = clim @ w.T  # (12, 36)
+solar_band = sclim @ w.T
+# Steps: equal twelfths of a 365.2422-day year from the equinox (day 78.5
+# counted from 0, 20 March 12h). Months by calendar length (non-leap).
+ml = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], float)
+mstart = np.concatenate([[0], np.cumsum(ml)])
+year, eq = 365.2422, 78.5
+def step_mean(series):
+    out = np.zeros((12, 36))
+    for s in range(12):
+        a, b = eq + s * year / 12, eq + (s + 1) * year / 12
+        tot = 0.0
+        for m in range(12):
+            for shift in (0, 365):
+                lo, hi = max(a, mstart[m] + shift), min(b, mstart[m + 1] + shift)
+                if hi > lo:
+                    out[s] += (hi - lo) * series[m]; tot += hi - lo
+        out[s] /= tot
+    return out
+steps = step_mean(month_band)
+print("global absorbed (month-length weighted):", (month_band.mean(axis=1) * ml).sum() / ml.sum())
+print("global solar:", (solar_band.mean(axis=1) * ml).sum() / ml.sum())
+print("global absorbed over steps:", steps.mean())
+np.save(f"{d}/steps.npy", steps); np.save(f"{d}/months.npy", month_band)
+for b in range(36):
+    print(f"[{', '.join(f'{steps[s, b]:.1f}' for s in range(12))}],")
+```
