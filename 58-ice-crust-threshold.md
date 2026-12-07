@@ -35,7 +35,8 @@ than rock?
   an ice crust (`classify::ice_crust`), which gives `Renewal::IceLid`
   whatever the tectonic regime, then the regime's own renewal. The ice
   lid's age reads `science::surface_age::ice_lid_age_share` of the
-  internal heat flux; its range past Europa's flux is #1041.
+  internal heat flux; past Europa's flux the law is kept as an
+  extrapolation (#1041), and a resurfacing-rate law is #1046.
 
 ## Sources read
 
