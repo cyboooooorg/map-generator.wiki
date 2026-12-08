@@ -384,6 +384,42 @@ What is sourced: the 0.3 limit on e (via Castro-González et al. 2024), the
 (Lundkvist et al. 2016), the ridge 3.2 to 5.7 d (Castro-González et al.
 2024), the 10 to 30 M⊕ range (count of the archive, GJ 436 b, LTT 9779 b).
 
+## 7. The flux cap weighed for issue #1111
+
+After #1100 and #1108, seed 1 of 16 still ended a lava world: a 15 M⊕
+planet at 3065 F⊕ around a 1.37 M⊙ host of 6730 K, its envelope
+stripped by the XUV escape. On main 51ebd010 (system engine 50), seeds
+1 to 200 of `--archetype hot-neptune=1` gave 189 hot Neptunes, 7 lava
+worlds, 3 runaway greenhouses and 1 steam world. The failures were
+placed at 499 to 3873 F⊕ and weighed 10.0 to 15.8 M⊕.
+
+The cap read: Osborn et al. 2026 (A&A, arXiv:2603.12345, Sect. 6,
+p. 19), read in the paper: "we estimate the instellation at which the
+desert opens to be 830.7 ±0.1 S⊕ around FGK stars compared to 57.8 ±0.2
+S⊕ around M dwarfs", M dwarfs being hosts under 3900 K (Sect. 6). They
+add that "present day bolometric instellation is not the main driver of
+the location of the desert": the XUV history is.
+
+Checked on the 200 seeds (our arithmetic, the cap's period from the
+host's luminosity and mass by Kepler's law):
+
+- 6 of the 11 failures were placed above the cap; the other 5 (499 to
+  681 F⊕, 10.0 to 13.0 M⊕) were stripped under it.
+- Around 15 hosts of 200 (bright F hosts), the cap's period lies past
+  the archetype's 8 days (17.7 d for a 1.59 M⊙ host of 20 L⊙), so the
+  asked planet would find no orbit; 9 with the band widened to the
+  class's 10 days.
+- No M-dwarf host put its planet above 57.8 S⊕.
+
+Decision (user, 2026-12-08): no cap. An asked `hot-neptune` spends a
+try whose planet ends another class (`KEPT_CLASSES`,
+`crates/system/src/archetype.rs`), and is refused with `NoRoom` once its
+20 tries are spent. With system engine 51 the 200 seeds all end hot
+Neptunes, none refused. Hot Neptunes kept around hosts at or above
+7200 K, which emit no XUV in the engine, reach 7619 F⊕, above the
+archive's highest (§ 2): a question of the XUV model, left to its own
+issue.
+
 ## Searched and not found
 
 - A paper that states the host-star mass or spectral-type range of hot
