@@ -71,3 +71,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: where a planet's limited water lies as ice (issue #1018)](60-ice-reach-placement)
 - [Study: named biomes of the map (W4c, issue #863)](61-named-biomes)
 - [Study: giants that escape below 20 Earth masses (issue #1045)](62-giants-below-the-giant-mass)
+- [Study: where the hot Neptune lives (issue #1100)](63-where-the-hot-neptune-lives)
