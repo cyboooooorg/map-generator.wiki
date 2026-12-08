@@ -77,3 +77,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: what the Moon analogue's relief span measures (issue #1127)](66-the-moon-analogue-span)
 - [Study: the largest crater a body can hold (issue #1146)](67-the-largest-crater-a-body-holds)
 - [Study: the simple-to-complex crater transition at low gravity (issue #1147)](68-the-crater-transition-at-low-gravity)
+- [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
