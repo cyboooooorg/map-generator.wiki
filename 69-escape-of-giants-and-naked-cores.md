@@ -314,7 +314,7 @@ with η and `1/K`.
 
 ## 3. Chthonian and naked cores
 
-**The term.** Hébrard et al. 2004 (ASP Conference Series, arXiv:astro-ph/0312384)
+**The term.** Hébrard et al. 2004 (XIXth IAP Colloquium, arXiv:astro-ph/0312384)
 propose, from Jeans escape at 10 000 K and tidal forces, that planets with
 periods below 2-3 days lose their envelope and leave "the residual central
 core of former hot Jupiters, which we propose to call the 'Chthonian'
@@ -323,7 +323,8 @@ arXiv:astro-ph/0609744) draws the "evaporation-forbidden region" of the
 potential energy against the received EUV energy, with ε = 1 (eq. 14,
 `dm/dt = F_EUV π R³ / (G M_p)`), where a gaseous planet would evaporate in
 less than 5 Gyr, "leaving a remaining core, an evaporation remnant (also
-named a 'chthonian' planet)" (§ 6); its prediction: GJ 436 b, 55 Cnc e and
+named a 'chthonian' planet; …)" (§ 6; the cut reference is Lecavelier des
+Etangs et al. 2004, A&A 418, L1); its prediction: GJ 436 b, 55 Cnc e and
 HD 69830 b "cannot be low mass gaseous planets" (abstract). Both are upper
 bounds (ε = 1 or Jeans escape at an assumed 10 000 K), which later
 hydrodynamics lowered by 20 to 100 (Owen 2019, § 4.2.1).
@@ -337,7 +338,11 @@ except through a runaway:
 - Owen 2019, § 4.2.1: "atmospheric escape is not a bulk evolutionary driver
   of giant planets"; hot Jupiters and close-in low-mass planets "are not
   genetically related through atmospheric escape".
-- Armstrong et al. 2020 (Nature 583, 39, arXiv:2003.10314), Methods § 2.11:
+- Armstrong et al. 2020 (Nature 583, 39, arXiv:2003.10314; the values of
+  this section are those of arXiv v1, whose abstract reads "cannot provide"
+  where the published one reads "cannot account for", and gives 40.8 M⊕
+  and 5.5 g/cm³ where it gives 39.1 (+2.7 −2.6) M⊕ and
+  5.2 (+0.7 −0.8) g/cm³), Methods § 2.11:
   from a Jupiter at TOI-849 b's orbit, 4.0 % lost over the life with the
   energy-limited law at 15 %, 0.81 % with Kubyshkina's; "Photoevaporation
   rates cannot provide the mass loss required to reduce a Jupiter-like gas
@@ -381,7 +386,8 @@ Consequences for the model:
   trial before the escape was a `Giant` or a `MiniNeptune` at or above
   `MINI_NEPTUNE_MAX_MASS`, and the escape (XUV loss or runaway) left
   `envelope = 0` (under `MIN_ENVELOPE`). `envelope_lost` is already
-  recorded.
+  recorded. (Amended in the Decisions: the formed body and the drawn mass
+  decide, and the boil-off's loss counts too.)
 - It is orthogonal to #498: a super-Mercury is a composition (a core mass
   fraction), a remnant core is a history; TOI-849 b has an Earth-like
   density, not a super-Mercury's. One body can carry both, so a tag, not a
@@ -478,12 +484,20 @@ is the radius valley, part (a). None changes part (b).
   eqs. 4 and 6) is decided with #1151, which measures the radius valley and
   the desert.
 - The naked core is a tag on the planet, not a class, and stays apart from
-  the super-Mercury of #498.
+  the super-Mercury of #498. It is a `remnant_core: Traced<bool>` field of
+  the planet's state (`planet.remnant-core`), recorded for every planet
+  (the user's choice of 2026-12-08, option A). It is true for a body
+  formed a `Giant`, or a `MiniNeptune` of at least `MINI_NEPTUNE_MAX_MASS`
+  on the drawn mass (the class's line), that ends under `MIN_ENVELOPE`
+  after the boil-off and the escape. Every loss counts, the boil-off's
+  too (the user's decision of 2026-12-09): Tang et al. 2024's ceiling can
+  leave a hot ice giant under the floor (4e-4 for a 13 M⊕ core at
+  1 000 F⊕), and can bring one under 10 M⊕ before the escape strips it.
 
 ## Sources
 
 - Armstrong, D. J. et al. 2020, Nature 583, 39, "A remnant planetary core in
-  the hot Neptunian desert", arXiv:2003.10314.
+  the hot-Neptune desert", arXiv:2003.10314.
 - Caldiroli, A. et al. 2022, A&A, "Irradiation-driven escape of
   primordial planetary atmospheres II", arXiv:2112.00744.
 - Castro-González, A. et al. 2024, A&A 689, A250, "Mapping the
@@ -493,8 +507,9 @@ is the radius valley, part (a). None changes part (b).
   atmospheric loss of 'Hot Jupiters'", arXiv:astro-ph/0612729.
 - Giacalone, S. et al. 2022, ApJL 935, L10, "HD 56414 b: A Warm Neptune
   Transiting an A-type Star", arXiv:2208.06396.
-- Hébrard, G. et al. 2004, ASP Conference Series, "Evaporation rate of hot
-  Jupiters and formation of Chthonian planets", arXiv:astro-ph/0312384.
+- Hébrard, G. et al. 2004, proceedings of the XIXth IAP Colloquium,
+  "Evaporation rate of hot Jupiters and formation of Chthonian planets",
+  arXiv:astro-ph/0312384.
 - Kubyshkina, D. et al. 2018, ApJL, "Overcoming the limitations of
   the energy-limited approximation for planet atmospheric escape",
   arXiv:1810.06920.
