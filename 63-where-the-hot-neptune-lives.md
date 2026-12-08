@@ -417,8 +417,8 @@ try whose planet ends another class (`KEPT_CLASSES`,
 20 tries are spent. With system engine 51 the 200 seeds all end hot
 Neptunes, none refused. Hot Neptunes kept around hosts at or above
 7200 K, which emit no XUV in the engine, reach 7619 F⊕, above the
-archive's highest (§ 2): a question of the XUV model, left to its own
-issue.
+archive's highest (§ 2): a question of the XUV model, left to
+[#497](https://github.com/cyboooooorg/map-generator/issues/497).
 
 ## Searched and not found
 
