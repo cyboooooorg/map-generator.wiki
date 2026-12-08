@@ -143,7 +143,11 @@ Fortney 2014 § 4 are two.
   | HAT-P-11 b | 26.2 | 4.77 (+1 %) | 4.73 (0 %) | 4.73 |
   | K2-27 b | 30.9 | 4.68 (+5 %) | 4.65 (+4 %) | 4.48 |
 
-  As good as Eq. 3 alone, without its jump at 20 M⊕. A blend from the
+  As good as Eq. 3 alone, without its jump at 20 M⊕. Eq. 3 is fitted
+  to the enhanced-opacity models and the tables are solar metallicity;
+  between the tables' 13 and 20 M⊕ rows (5 to 20 % of gas) the thickness
+  falls as `M^−0.15` on average, from −0.37 to +0.01 (27 pairs, our
+  arithmetic), so −0.21 lies inside what the tables do. A blend from the
   tables to Eq. 3 between 20 and 30 M⊕ was considered and left out: its
   weighting would be a calibration, for no gain on these planets.
 - **Fortney et al. 2007** (in the repo): the 25 M⊕ core starts at
