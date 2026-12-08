@@ -73,3 +73,4 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: giants that escape below 20 Earth masses (issue #1045)](62-giants-below-the-giant-mass)
 - [Study: where the hot Neptune lives (issue #1100)](63-where-the-hot-neptune-lives)
 - [Study: Neptunes above 20 Earth masses (issue #1108)](64-neptunes-above-twenty-earth-masses)
+- [Study: sub-Saturns of 20 to 30 Earth masses (issue #1122)](65-sub-saturns-of-twenty-to-thirty-earth-masses)

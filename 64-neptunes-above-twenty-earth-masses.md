@@ -111,17 +111,20 @@ Fortney 2014 § 4 are two.
   (M/M⊕)^0.25` (Eq. 1). The authors: "These fits are done purely to help
   understand the qualitative behavior of our thermal evolution models,
   not to be used in place of the full models", accurate "to within
-  ∼0.1 dex". Against measured planets (Eq. 1 + Eq. 3, our arithmetic):
+  ∼0.1 dex". Against measured planets (Eq. 1 + Eq. 3, our arithmetic;
+  fluxes and ages from the NASA Exoplanet Archive `pscomppars`, read
+  2026-12-08, corrected from uncited values by #1132):
 
-  | Planet | M | H/He (LF14 / Petigura) | F (F⊕) | Eq. 1+3 | Measured |
-  | --- | --- | --- | --- | --- | --- |
-  | GJ 436 b | 23.0 | 12.0 % | 29 | 4.20 | 4.22 |
-  | Kepler-4 b | 24.5 | 7.7 % | 1 540 | 4.10 | 4.00 |
-  | HAT-P-11 b | 26.2 | 15.1 % | 130 | 4.73 | 4.73 |
-  | K2-27 b | 30.9 | 13.9 % | 160 | 4.65 | 4.48 |
-  | Kepler-35 b | 40.3 | 47.0 % | 240 | 7.04 | 8.16 |
+  | Planet | M | H/He (LF14 / Petigura) | F (F⊕) | Age (Gyr) | Eq. 1+3 | Measured |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | GJ 436 b | 23.0 | 12.0 % | 29 | 6 | 4.13 | 4.22 |
+  | Kepler-4 b | 24.5 | 7.7 % | 1 245 | 4.5 | 4.07 | 4.00 |
+  | HAT-P-11 b | 26.2 | 15.1 % | 101 | 2.69 | 4.90 | 4.73 |
+  | K2-27 b | 30.9 | 13.9 % | 116 | 10.3 | 4.25 | 4.48 |
+  | Kepler-35 b | 40.3 | 47.0 % | 2.6 | (5) | 5.86 | 8.16 |
 
-  Good to 4 % up to 31 M⊕ and 15 % of gas; 14 % low at 47 %. (The
+  Good to 5 % up to 31 M⊕ and 15 % of gas; 28 % low at 47 % (Kepler-35 b
+  has no age in the archive: 5 Gyr, Eq. 3's reference). (The
   envelope fractions come from the authors' full models, so this checks
   the fit against those models at measured points.) Against the tables
   at 20 M⊕ it is off by −10 % to +14 % (1 and 10 Gyr, 0.1 to 1000 F⊕,
@@ -138,12 +141,17 @@ Fortney 2014 § 4 are two.
 
   | Planet | M | Tables × `(M/20)^−0.21` | Eq. 1+3 | Measured |
   | --- | --- | --- | --- | --- |
-  | GJ 436 b | 23.0 | 4.24 (+1 %) | 4.20 (−1 %) | 4.22 |
-  | Kepler-4 b | 24.5 | 4.03 (+1 %) | 4.10 (+2 %) | 4.00 |
-  | HAT-P-11 b | 26.2 | 4.77 (+1 %) | 4.73 (0 %) | 4.73 |
-  | K2-27 b | 30.9 | 4.68 (+5 %) | 4.65 (+4 %) | 4.48 |
+  | GJ 436 b | 23.0 | 4.24 (+0 %) | 4.13 (−2 %) | 4.22 |
+  | Kepler-4 b | 24.5 | 4.04 (+1 %) | 4.07 (+2 %) | 4.00 |
+  | HAT-P-11 b | 26.2 | 4.81 (+2 %) | 4.90 (+4 %) | 4.73 |
+  | K2-27 b | 30.9 | 4.55 (+2 %) | 4.25 (−5 %) | 4.48 |
 
-  As good as Eq. 3 alone, without its jump at 20 M⊕. Eq. 3 is fitted
+  (The first version of this table read Kepler-4 b at 1 540 F⊕,
+  HAT-P-11 b at 130 and K2-27 b at 160, with no source and no age;
+  `neptunes_are_read_above_the_tables` checks the first three rows within
+  one sigma. K2-27 b is past the 30 M⊕ edge: the engine refuses it.)
+
+  Better than Eq. 3 alone, without its jump at 20 M⊕. Eq. 3 is fitted
   to the enhanced-opacity models and the tables are solar metallicity;
   between the tables' 13 and 20 M⊕ rows (5 to 20 % of gas) the thickness
   falls as `M^−0.15` on average, from −0.37 to +0.01 (27 pairs, our
