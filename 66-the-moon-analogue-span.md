@@ -1,6 +1,10 @@
 # Study: what the Moon analogue's relief span measures (issue #1127)
 
-Status: option A decided by the user on 2026-12-08 (§ 5).
+Status: option A decided by the user on 2026-12-08 (§ 5). Superseded in
+part: #1147 refitted the rock strength (study 68), so the analogue's
+transition is 18.3 km, not 24.8, and its span 14.1 km; the census now
+compares it with the Moon on 15 km cells outside South Pole–Aitken
+(study 70).
 
 ## Purpose and method
 

@@ -1,11 +1,11 @@
 # Study: the simple-to-complex crater transition at low gravity (issue #1147)
 
-Status: option A decided by the user on 2026-12-08 (§ 5).
+Status: option A1 decided by the user on 2026-12-08 (§ 5, § 6).
 
 ## Purpose and method
 
 `science::craters::transition_km` puts the simple-to-complex transition
-of a dry rock crust at `D_t = 9.0 Y / (ρ g)` (Melosh 1989's law, as the
+of a dry rock crust at `D_t = 9.0 Y / (ρ g)` (O'Keefe & Ahrens 1993's law, as the
 page "Impact craters" cites it), with one effective strength
 `ROCK_STRENGTH` = 12.5 MPa and ρ = 2800 kg/m³. The strength is
 calibrated on Earth (4.1 km at 9.8 m/s², the top of its 2 to 4 km) and
@@ -103,6 +103,24 @@ A changes the worlds of every dry-rock archetype; not before the #866
 reference, and the user decides any census that moves.
 
 **Decision (user, 2026-12-08): A.**
+
+## 6. The wet crust (added after the decision)
+
+Mars does not take dry rock's strength: the engine gives it a crust rich
+in volatiles, `WET_ROCK_WEAKENING` = 1.5 times weaker, fitted on the gap
+Barnouin et al. 2012 set between Mercury (10.9 km) and Mars (7.2 km).
+Option A reads that gap as Mercury's fast impacts, and Talpe's Mercury at
+8 km closes it: at 9.2 MPa a 1.5 weakening would put Mars at 5.3 km,
+outside Garvin & Frawley's 8.0 ± 0.5 km (inside Pike 1988's 5.8 ± 2 km),
+and none puts it at 8.0 km.
+
+- **A1.** 9.2 MPa and no weakening (1.0): Mars at 8.0 km.
+- **A2.** 9.2 MPa and the 1.5 kept: Mars at 5.3 km.
+
+**Decision (user, 2026-12-08): A1.** The Mercury test reads Pike 1988's
+10.4 ± 4 km (secondary), which holds Talpe's 8 km and Barnouin's 10.9 km,
+and the Moon is checked at Pike 1980's 10 to 20 km. The crater census's
+Moon analogue then falls to 14.1 km, which study 70 measures against.
 
 ## Sources
 
