@@ -36,7 +36,7 @@ Exoplanet Archive's `pscomppars` table, queried 2026-12-08.
   | HAT-P-11 b | 25.7 | 4.73 | 17.1 % |
   | K2-24 c | 27.0 | 7.82 | 57.3 % |
 
-  Three of seven lie in the engine's ice-giant range (0.09 to 0.20), one
+  Two of seven lie in the engine's ice-giant range (0.09 to 0.20), one
   under it, three between 21 and 28 %, one at 57 %.
 - **Millholland, Petigura & Batygin 2020** (abstract): tidal heating
   inflates many sub-Saturns; with it K2-19 b needs about 10 % of gas
@@ -92,7 +92,8 @@ the gap between Lopez & Fortney's 20 % and Fortney's 54 %.
 `envelope_thickness` reads Lopez & Fortney's tables to 20 M⊕ and scales
 the thickness by their Eq. 3's `(M/20)^−0.21` above (study 64, § 4). Its
 range ends where the classification starts: it refuses masses above
-`GAS_GIANT_MIN_MASS`. Lopez & Fortney give Eq. 3 no validity range:
+`GAS_GIANT_MIN_MASS`. Lopez & Fortney fit Eq. 3 on their models of 1 to
+20 M⊕ ("We covered planets from 1-20 M⊕", § 3) and state no range for it:
 "We fit power-laws only to the evolution after 100 Myr" and "the results
 of these fits are only meant to be a rough approximation of the full
 models" (§ 3.1, ar5iv). The extrapolation is checked against three
@@ -139,7 +140,8 @@ None on the generated systems: the bound equals today's edge.
   Sub-giant to 300 M⊕", § 7.1).
 - A published, irradiated radius grid for 20 to 30 M⊕ with 20 to 54 % of
   gas.
-- A validity range for Lopez & Fortney 2014's Eq. 3.
+- A validity range for Lopez & Fortney 2014's Eq. 3 beyond the 1 to
+  20 M⊕ of the models it was fitted on.
 
 ## Sources
 
