@@ -194,12 +194,17 @@ lower the early loss. Not proposed for (b).
 **Erkaev et al. 2007** (A&A 472, 329, arXiv:astro-ph/0612729), eq. 11:
 
 ```text
-K = (η − 1)² (2η + 1) / (2η³) = 1 − 3/(2ξ) + 1/(2ξ³),   ξ = r_Rl / r_pl
+K = (ξ − 1)² (2ξ + 1) / (2ξ³) = 1 − 3/(2ξ) + 1/(2ξ³),   ξ = r_Rl / r_pl
 r_Rl ≈ a (M_pl / (3 M_star))^(1/3)
 ```
 
 with the enhancement `1/K` "about 2" for HD 209458 b and 2.4 for
-OGLE-TR-56 b (Table 1). Valid for `d ≫ r_Rl > r_pl` and `M_star ≫ M_pl`
+OGLE-TR-56 b (Table 1). Table 1 does not follow eq. 11 at its own ratios:
+HD 209458 b's printed `K` = 0.47 at `ξ` = 3.9 is 0.62 by eq. 11 (0.619 by the
+exact Roche potential of eq. 1), OGLE-TR-56 b's 0.41 at 3.0 is 0.52, and
+OGLE-TR-132 b, OGLE-TR-10, OGLE-TR-113 b and TrES-1 disagree too (TrES-1's
+listed parameters give `ξ` = 2.9, not 4.9); OGLE-TR-111 b (5.8, 0.74)
+agrees. The model uses eq. 11; § 1.2's table is eq. 11. Valid for `d ≫ r_Rl > r_pl` and `M_star ≫ M_pl`
 (§ 2, eq. 7). The code has no K. It is sourced, cheap (mass, radius, orbit,
 star mass), and used by every rate in § 1.1 except Owen & Wu's and Owen &
 Schlichting's. In the code's convention it multiplies the loss by `1/K`.
@@ -462,6 +467,12 @@ is the radius valley, part (a). None changes part (b).
 
 - Keep `EFFICIENCY` at 0.1 and add the Roche-lobe factor `K` of Erkaev et
   al. 2007, eq. 11.
+- Below the domain, for a planet filling its Roche lobe (`ξ ≤ 1`), `K` = 0:
+  under any XUV light the envelope (or the steam) is lost whole, without XUV
+  nothing is (Erkaev § 1: at the lobe the atmosphere "can freely escape";
+  eq. 8 falls to zero at `ξ` = 1). The overflow itself stays unmodelled. It
+  is reached only by draw trials, since the escape reads the radius before
+  the loss. The steam of a runaway greenhouse takes the same `K`.
 - Close #702: the missing 1/4 is a convention (Owen & Wu 2017, footnote 6).
 - Whether η should follow the gravitational potential (Salz et al. 2016,
   eqs. 4 and 6) is decided with #1151, which measures the radius valley and
