@@ -9,8 +9,8 @@ diameters by octave, from the smallest a cell resolves up to the octave
 `floor(log2 R)`, R the body's mean radius in km. On the Moon (1737.4 km)
 the largest crater stays under 2048 km, 1.18 R, so no basin of South
 Pole–Aitken's size can be drawn (Wiki study 66); on another body the cap
-jumps by a factor 2 at each power of 2 of R (0.5 to 1 R just above a
-power of 2, 1 to 2 R just below one). No source gives this rule. This
+jumps by a factor 2 at each power of 2 of R (from about R just below a
+power of 2 to about 2 R just above one). No source gives this rule. This
 study asks what does set the largest crater on a body.
 
 Papers were read in full text unless marked "abstract" (the abstract or
