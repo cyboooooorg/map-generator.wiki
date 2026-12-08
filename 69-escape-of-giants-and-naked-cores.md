@@ -1,4 +1,6 @@
-# 69. Envelope escape of giants and Neptunes, and naked cores (issue #497, part b)
+# Study: envelope escape of giants and Neptunes, and naked cores (issue #497, part b)
+
+Status: decided by the user on 2026-12-08 (Decisions, below).
 
 Study for issue #497, part (b): whether the energy-limited XUV escape the
 model applies holds for gas giants and Neptune-mass planets, what shapes the
