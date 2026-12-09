@@ -482,7 +482,8 @@ is the radius valley, part (a). None changes part (b).
 - Close #702: the missing 1/4 is a convention (Owen & Wu 2017, footnote 6).
 - Whether η should follow the gravitational potential (Salz et al. 2016,
   eqs. 4 and 6) is decided with #1151, which measures the radius valley and
-  the desert.
+  the desert. Measured in study
+  [75](75-escape-against-the-desert-and-the-valley).
 - The naked core is a tag on the planet, not a class, and stays apart from
   the super-Mercury of #498. It is a `remnant_core: Traced<bool>` field of
   the planet's state (`planet.remnant-core`), recorded for every planet
