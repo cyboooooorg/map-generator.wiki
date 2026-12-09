@@ -80,4 +80,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the Moon's span at the census grid (issue #1147)](70-the-moons-span-at-the-census-grid)
 - [Study: Mercury's span at the census grid (issue #1157)](71-mercurys-span-at-the-census-grid)
 - [Study: near-ultraviolet escape around A and B stars (issue #701)](72-near-ultraviolet-escape-around-hot-stars)
+- [Study: metal-rich giants left by the escape (issue #1166)](73-metal-rich-giants-after-escape)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
