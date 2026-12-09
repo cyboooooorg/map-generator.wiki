@@ -83,4 +83,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: metal-rich giants left by the escape (issue #1166)](73-metal-rich-giants-after-escape)
 - [Study: the present air an archetype promises (issue #1079)](74-archetype-air-targets)
 - [Study: escape against the hot-Neptune desert and the radius valley (issue #1151)](75-escape-against-the-desert-and-the-valley)
+- [Study: potassium in the radiogenic draw (issue #1092)](76-potassium-in-the-radiogenic-draw)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
