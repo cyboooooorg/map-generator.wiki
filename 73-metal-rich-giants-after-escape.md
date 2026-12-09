@@ -55,10 +55,10 @@ core over the kept mass.
 | --- | --- | --- | --- | --- | --- |
 | 1 | seed 74, `--archetype hot-jupiter=1`, branch of #701 (asked slot, the system fails) | 117.66 | 52.84 | 0.449 | 0.551 |
 | 2 | plain draw, seed 557, main 790eddeb | 76.5 | 51.7 | 0.676 | 0.324 |
-| 3 | plain draw, seed 916 | 120.1 | 76.5 | 0.637 | 0.363 |
-| 4 | plain draw, seed 1177 | 56.7 | 56.1 | 0.989 | 0.011 |
-| 5 | plain draw, seed 2208 | 57.9 | 34.4 | 0.594 | 0.406 |
-| 6 | plain draw, seed 2738 | 58.5 | 35.6 | 0.609 | 0.391 |
+| 3 | plain draw, seed 2738 | 120.1 | 76.5 | 0.637 | 0.363 |
+| 4 | plain draw, seed 2208 | 56.7 | 56.1 | 0.989 | 0.011 |
+| 5 | plain draw, seed 1177 | 57.9 | 34.4 | 0.594 | 0.406 |
+| 6 | plain draw, seed 916 | 58.5 | 35.6 | 0.609 | 0.391 |
 | 7-10 | seeds 28 and 46, `lava-world` or `mercury-like`, main f9a7e035 (drawn siblings) | 96.9 to 124.2 | 79.7 to 87.7 | 0.64 to 0.91 | 0.09 to 0.36 |
 
 The issue gives only the ranges of cases 7 to 10, not each pair; a test
@@ -362,9 +362,14 @@ Tier 1, in `science::giants` (or the new reader):
 5. Case 4 (56.7 / 56.1 M⊕) still refused under B (or read under B').
 
 Tier 2 / system: seed 74 with `--archetype hot-jupiter=1` on #701's
-branch draws its hot Jupiter; plain draws 557, 916, 1177 (refused under
-B), 2208 and 2738 keep their sibling; a system engine bump, since
-planets dropped today are kept.
+branch draws its hot Jupiter; plain draws 557, 916, 1177 and 2738 read
+their giant (2208, at Z 0.989, and seed 46's lava-world sibling, at Z
+0.905, stay refused under B); a system engine bump. Measured on the fix
+(#1166): those plain draws' giants, now read, are still spent by the
+placement as not clear of the star, so they change only which inner
+hot Jupiter is kept; the asked hot Jupiter of #701's seed 74 is the one
+that gets through. The seeds of cases 3 to 6 were corrected after the
+fix captured each planet's values.
 
 ## Searched and not found
 
