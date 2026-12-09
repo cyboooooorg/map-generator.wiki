@@ -212,7 +212,8 @@ would hold 3.4 times its ⁴⁰Ar (finding 5).
 
 What the law shares with the code, so one path holds each value: the
 potassium, the radiogenic abundance draw (`radiogenic_abundance`,
-which scales U, Th and K together), the silicate mass the heat reads
+which scales U, Th and K together; since #1092, U and Th only, see the
+note below), the silicate mass the heat reads
 (`interior.mantle_mass`), the age, the half-life (`HALF_LIFE_K40`), the
 weight (`column_pressure`), the ocean's share (`released_under_ocean`)
 and the shoreline (`shoreline_kept`). Argon is not recycled by
@@ -220,6 +221,14 @@ subduction (`*_RECYCLED_UNDER_PLATES` are for what the crust binds;
 0.41 is already the share left in the air). Argon condenses only as
 the frost of a body colder than its triple point, 83.806 K (study 29b,
 [29b-argon-frost](29b-argon-frost)), and no photochemistry touches it.
+
+> Note of 2026-12-09 (issue #1092, [study
+> 76](76-potassium-in-the-radiogenic-draw)): the radiogenic abundance
+> no longer scales potassium. K-40, and so the ⁴⁰Ar made, stays at
+> Earth's per kilogram of silicate whatever the draw: `a` leaves the
+> law above and from the implementation outline
+> (`radiogenic_argon(silicate, age)`), and the argon's node no longer
+> cites the abundance.
 
 ### 3. Primordial argon: left out of the first step
 
