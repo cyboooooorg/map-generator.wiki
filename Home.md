@@ -81,4 +81,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: Mercury's span at the census grid (issue #1157)](71-mercurys-span-at-the-census-grid)
 - [Study: near-ultraviolet escape around A and B stars (issue #701)](72-near-ultraviolet-escape-around-hot-stars)
 - [Study: metal-rich giants left by the escape (issue #1166)](73-metal-rich-giants-after-escape)
+- [Study: the present air an archetype promises (issue #1079)](74-archetype-air-targets)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
