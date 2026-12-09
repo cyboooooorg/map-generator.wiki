@@ -1,6 +1,6 @@
 # Study: potassium in the radiogenic draw (issue #1092)
 
-Status: draft, for the user's decision.
+Status: decided 2026-12-09, option B (the user).
 
 ## Purpose
 
@@ -74,7 +74,7 @@ at formation K-40 made 46 % of it (48 of 104 TW). Over the ±0.5 dex draw
 | --- | --- | --- | --- |
 | Radiogenic power today, K with U and Th | 6.4 TW | 20.3 TW | 64.0 TW |
 | Radiogenic power today, K at Earth's | 9.0 TW | 20.3 TW | 55.8 TW |
-| Surface heat flow (plus about 26.5 TW of cooling), K with U and Th | 33 TW | 46.7 TW | 90 TW |
+| Surface heat flow (plus about 26.4 TW of cooling), K with U and Th | 33 TW | 46.7 TW | 90 TW |
 | Surface heat flow, K at Earth's | 35 TW | 46.7 TW | 82 TW |
 
 The radiogenic Ar-40 of the air follows K only: with K at Earth's it
