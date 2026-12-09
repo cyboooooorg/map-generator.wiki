@@ -70,7 +70,8 @@ one on 2 km cells. At the census's own grid the Moon spans 17.96 km,
 
 Mercury's 9.85 km (MLA) is also a fine-grid span; at 15 km it would be
 lower, and `mercury-like` (13.21 km with A1) further above it. Not
-measured here (MLA covers the north only).
+measured here; study 71 measures it on 15.3 km cells of the USGS global
+DEM: 9.45 km.
 
 **Decision (user, 2026-12-08): A.**
 
