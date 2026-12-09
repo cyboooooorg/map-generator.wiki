@@ -1,6 +1,6 @@
 # Study: near-ultraviolet escape around A and B stars (issue #701)
 
-Status: awaiting the user's decision (Candidate changes, below).
+Status: decided by the user on 2026-12-09 (Decisions, below).
 
 Study for issue #701, part (a) of #497: the envelope escape driven by the
 near-ultraviolet light of stars too hot for a corona. Parts (b) and (c) are
@@ -178,10 +178,42 @@ their own. Left to an issue.
 | 4c | `η_NUV` against `log φ`, log-linear between the two anchors | Both anchors | `log φ` 12.1-13.4 | Calibration, two points; belongs with #1151 |
 | 5 | No NUV term; document the domain (escape is a lower bound round hosts above 7 200 K) | García Muñoz & Schneider 2019 § 4 | — | Nothing invented |
 
-## Proposed changes
+## 6. The Balmer share from PHOENIX
 
-To be decided by the user: 2a, 3 and 4a, with 4c left to #1151 if `η`
-comes to follow `φ` there; or 5.
+`∫ F_λ dλ` from 912 to 3646 Å over `σ T_eff⁴`, on the HiRes spectra of
+Husser et al. 2013 (PHOENIX-ACES-AGSS-COND-2011, `Z-0.0`, log g 4.0,
+trapezoids on the grid's wavelengths; script in the PR):
+
+| T_eff (K) | 7 000 | 7 200 | 7 600 | 8 000 | 8 400 | 8 800 | 9 200 | 9 600 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Share | 0.1185 | 0.1299 | 0.1497 | 0.1799 | 0.2117 | 0.2457 | 0.2874 | 0.3299 |
+
+| T_eff (K) | 10 000 | 10 400 | 10 800 | 11 200 | 11 600 | 12 000 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Share | 0.3709 | 0.4103 | 0.4483 | 0.4846 | 0.5107 | 0.5430 |
+
+Checks: the grid's whole spectrum holds 96 to 98 % of `σ T⁴` (it stops at
+5.5 µm); at 5 800 K the share is 0.057, against 0.052 for the Sun from
+García Muñoz & Schneider's `F_BaC`; log g 4.5 moves it by under 3 %
+(5 800, 8 400, 10 000 K). The Planck fraction overstates it by a third at
+8 500 K (0.296 against 0.220): the Balmer jump. The grid stops at 12 000 K.
+
+With this share at 8 500 K (0.220) and HD 56414 b's `K` (`ξ` = 23.5,
+`K` = 0.936), Giacalone et al.'s text gives `η_NUV` ≥ 4.4×10⁻⁵. At that
+value KELT-9 b loses 5×10¹³ g s⁻¹, 35 % of its mass per Gyr, against
+Zhang et al.'s about 8 %: within the measured span (§ 2), above its middle.
+
+## Decisions (user, 2026-12-09)
+
+- 2a, 3 and 4a: an energy-limited NUV loss
+  `η_NUV π R³ F_BaC / (G M K)`, on the Balmer-continuum fluence (912 to
+  3646 Å), counted only while the host has no corona, with the share of
+  § 6 and `η_NUV = 4.4×10⁻⁵` (calibration on Giacalone et al. 2022's
+  text, a lower bound). Same `K`; boil-off, runaway of puffy giants and
+  steam unchanged.
+- Above 12 000 K the share is held at the grid's last value (a lower
+  bound); whether `η` follows `φ` (4c) goes to #1151.
+- The 7 200 to 8 250 K window is #1165.
 
 ## Searched and not found
 
