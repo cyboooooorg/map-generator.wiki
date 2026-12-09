@@ -1,6 +1,7 @@
 # Study: escape against the hot-Neptune desert and the radius valley (issue #1151)
 
-Status: measured on 2026-12-09, waiting for the user's decisions.
+Status: decided on 2026-12-09 (Decisions); the fix measured on 2026-12-10
+(§ 5), the tier-3 test's tolerances waiting for the user.
 
 Part (c) of the split of #497. It compares the population the system
 engine draws with the observed hot-Neptune desert and radius valley, and
@@ -228,6 +229,58 @@ The desert is not an escape matter in the model:
 | 4 | A tier-3 census test of #1151: the valley's `m` and `R₀` and the desert's share, against Petigura et al. 2022 and Castro-González et al. 2024 | as named | Targets sourced; the tolerances are calibrations (none published for a simulated population) |
 | 5 | Hot Jupiters at 1-1.5 d under 15.8 R⊕: their inflation | #621 | Out of scope |
 
+## 5. After the fix (system engine 62)
+
+The same census on `main` 43dc3bda (system engine 61) and on the branch of
+#1151 (engine 62). A first version read the formed density on every body:
+it refused four asked lava worlds (seeds 52, 60, 84 and 95, 1.7 to 3.6 M⊕
+formed with 6 to 19 % of H/He at 0.68 to 0.86 d, `system.no-room`). A
+sub-Neptune whose envelope fills its lobe loses it through `K` = 0 and
+leaves its rocky core, as ultra-short-period planets "might be the exposed
+rocky cores of 'gas dwarfs'" (Winn, Sanchis-Ojeda & Rappaport 2018,
+arXiv:1803.03303, abstract read): the formed density is read on giants
+only, twice their floor; any other body keeps the floor of the body kept.
+The table is that final rule's.
+
+| Check (deduplicated) | Observed | Engine 61 | Engine 62 |
+| --- | --- | --- | --- |
+| Inside Castro-González et al. 2024, FGK, `P` < 30 d | 0.1 % | 11.1 % (199) | 2.4 % (40) |
+| the same, drawn planets only | | 14.4 % (183 of 1 274) | 2.1 % (24 of 1 118) |
+| of which remnant cores | | 164 | 4 |
+| Lundkvist box, FGK | none | 113 | 12 |
+| Remnant cores, 14 × 100 census | | 126 | 21 |
+| Remnant cores per archetype (14 × 100) | | 4 to 20 | 0 to 2 |
+| Valley `m`, FGK (bootstrap 16/50/84) | −0.11 ± 0.02 | −0.19 / −0.15 / −0.08 | unchanged |
+| Valley `R₀` at 10 d | 1.84 ± 0.03 R⊕ | 1.66 / 1.70 / 1.76 | unchanged |
+| Failed requests (`system.no-room`) | | super-earth 26 (and 174, 315, 347, 450 of the valley census) | the same |
+
+The 24 drawn FGK planets still inside the desert:
+
+- 12 lava worlds of 0.6 to 24 M⊕ at 0.22 to 0.51 d, under 2.4 R⊕: the
+  corner below `LP` = −0.30 that this study's reading of eqs. 6 to 9
+  closes at `LR` = −0.07 (§ 1.2), the ultra-short-period planets Winn et
+  al. find "almost always smaller than 2 R⊕";
+- 8 hot Jupiters of 424 to 2 620 M⊕ at 0.71 to 1.48 d, 11.1 to 13.2 R⊕,
+  under `LR` = 1.20 (15.8 R⊕): the radius matter of § 3 (#621);
+- 2 remnant cores of 22 and 24 M⊕ at 0.51 and 0.87 d, 2.2 and 2.4 R⊕;
+- the two drawn Neptunes of seed 234 (§ 3).
+
+The valley does not move: the fix touches the floor of giants, and no
+giant is drawn among the 3 to 32 d planets of 1 to 4 R⊕.
+
+## Decisions
+
+The user's, on 2026-12-09, following § 4:
+
+1. `η` stays 0.1 for XUV, Balmer and steam; the reason Salz et al.'s
+   eq. 6 is not applied is documented in `escape.rs` and in
+   `docs/science/planet-atmospheres.md` (candidate 1, not 1b).
+2. Berger et al. 2023's arXiv id is added (candidate 2).
+3. The Roche floor reads the giant as it formed, twice its floor
+   (candidate 3), in the same pull request; on giants only, by § 5.
+4. A tier-3 census test (candidate 4), its tolerances to be chosen by the
+   user from § 5's numbers.
+
 ## Searched and not found
 
 - A population model with Salz et al. 2016's eq. 6 (Owen & Wu 2017 decline
@@ -277,3 +330,5 @@ The desert is not an escape matter in the model:
 - Salz, M. et al. 2016, A&A 585, L2, arXiv:1511.09348.
 - Van Eylen, V. et al. 2018, MNRAS 479, 4786, arXiv:1710.05398.
 - Van Eylen, V. et al. 2021, MNRAS 507, 2154, arXiv:2101.01593.
+- Winn, J. N., Sanchis-Ojeda, R. & Rappaport, S. 2018, *New Astron. Rev.* 83, 37,
+  doi:10.1016/j.newar.2019.03.006, arXiv:1803.03303 (abstract read).
