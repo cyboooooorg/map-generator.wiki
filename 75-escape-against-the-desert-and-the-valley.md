@@ -42,13 +42,13 @@ quoted fit.
 | Emptiness | not empty: "the gap is partially filled in" (Fulton & Petigura 2018, abstract); peak-to-valley ratio `E_avg` = 2.98 (+0.60/−0.47), 2.14 for Fulton & Petigura's sample, 6.05 for Van Eylen's (Ho & Van Eylen 2023, eqs. 9-10, § 4.3) | as named |
 | M dwarfs | `m` = −0.11 (+0.05/−0.04), `a` = 0.30 (Van Eylen et al. 2021); +0.058 (Cloutier & Menou 2020, centre 1.54 R⊕); about 0 (Luque & Pallé 2022) | as named |
 
-**A citation of the code is not in its source.** The module comment of
-`escape.rs` says the boil-off line has "the valley's slope (`R ∝ F^0.081`
-against `F^0.069`, Berger et al. 2023)". "0.069" is not in Berger et al.
-2023 (arXiv:2301.11338), nor in Berger et al. 2020b or 2018b, as a slope:
-none of them fits the gap against flux. Berger et al. 2020b only places
-the separation "from (≈10 F⊕, ≈1.5 R⊕) to (≈1000 F⊕, ≈2.2 R⊕)" (about
-`F^0.083`, derived). The published fits are those of the table above.
+**The code's `F^0.069` is Berger, Schlieder, Huber & Barclay 2023.** The
+module comment of `escape.rs` gives the valley's slope as "`F^0.069`,
+Berger et al. 2023" without an arXiv id. It is arXiv:2302.00009
+(abstract): "α = 0.069 +0.019 −0.023 and β = −0.046 +0.125 −0.117", α
+the slope against flux at constant stellar mass. Not the catalogue of
+Berger et al. 2023 (arXiv:2301.11338), which fits no gap slope. The id
+is added to the code.
 
 ### 1.2 The hot-Neptune desert
 
@@ -223,7 +223,7 @@ The desert is not an escape matter in the model:
 | --- | --- | --- | --- |
 | 1 | Keep `η` = 0.1 for XUV and steam; document that Salz's eq. 6 is not applied, and why | Owen & Wu 2017 § 4.5; Caldiroli et al. 2022; Salz et al. 2016 § 4.3 and domain; this census | Sourced |
 | 1b | Alternative: `η = η_eva(φ)` of Salz eq. 6 for the H/He envelope only (0.23 below 12.0), with `β` = 1; steam and Balmer unchanged | Salz et al. 2016 eqs. 5, 6, § 4.2 | Sourced law outside its flux domain; `β` = 1 is a calibration (eq. 4 needs the instantaneous flux) |
-| 2 | Correct the module comment of `escape.rs`: the valley's slope against flux is +0.06 ± 0.01 (Petigura et al. 2022, Table 3), not "F^0.069, Berger et al. 2023" | Petigura et al. 2022 | Sourced |
+| 2 | Add arXiv:2302.00009 to the "F^0.069, Berger et al. 2023" of `escape.rs` (two papers of that name) | Berger, Schlieder, Huber & Barclay 2023, abstract | Sourced |
 | 3 | Test the Roche floor of an enveloped body on the drawn density, before the escape (twice the floor for a giant, as for a hot Jupiter) | Rappaport et al. 2013; Ford & Rasio 2006; Owen & Lai 2018 § 4 | Sourced; a draw change (system engine) |
 | 4 | A tier-3 census test of #1151: the valley's `m` and `R₀` and the desert's share, against Petigura et al. 2022 and Castro-González et al. 2024 | as named | Targets sourced; the tolerances are calibrations (none published for a simulated population) |
 | 5 | Hot Jupiters at 1-1.5 d under 15.8 R⊕: their inflation | #621 | Out of scope |
@@ -237,7 +237,6 @@ The desert is not an escape matter in the model:
   Wu 2017 only assume "an optimistic efficiency of 0.1".
 - A tolerance for comparing a simulated population with the valley or
   the desert.
-- A gap-against-flux slope in Berger et al. 2018b, 2020b or 2023.
 - Not read: Jin & Mordasini 2018, Kubyshkina et al. 2022
   (arXiv:2211.10166), Wu 2019, Owen & Alvarez 2016, Hallatt & Lee 2022.
 
@@ -250,6 +249,9 @@ The desert is not an escape matter in the model:
   Properties Catalog II", arXiv:2005.14671.
 - Berger, T. A. et al. 2023, "The Gaia-Kepler-TESS-Host Stellar Properties
   Catalog", arXiv:2301.11338.
+- Berger, T. A., Schlieder, J. E., Huber, D. & Barclay, T. 2023,
+  "Evidence that core-powered mass-loss dominates over photoevaporation in
+  shaping the Kepler radius valley", arXiv:2302.00009.
 - Caldiroli, A. et al. 2022, A&A, "Irradiation-driven escape of primordial
   planetary atmospheres II", arXiv:2112.00744.
 - Castro-González, A. et al. 2024, A&A 689, A250, arXiv:2409.10517.
