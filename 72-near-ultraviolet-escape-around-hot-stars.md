@@ -211,8 +211,13 @@ Zhang et al.'s about 8 %: within the measured span (§ 2), above its middle.
   § 6 and `η_NUV = 4.4×10⁻⁵` (calibration on Giacalone et al. 2022's
   text, a lower bound). Same `K`; boil-off, runaway of puffy giants and
   steam unchanged.
-- Above 12 000 K the share is held at the grid's last value (a lower
-  bound); whether `η` follows `φ` (4c) goes to #1151.
+- Above 12 000 K the share comes from the ATLAS9 `ck04models` spectra
+  (Castelli & Kurucz 2003, log g 4.0) up to 27 000 K, through the same
+  pipeline as the shortwave's spectra (`tools/stellar-spectra`, which
+  already reads them), instead of being held at PHOENIX's last value: at
+  [Fe/H] 0 it steps from 0.543 (12 000 K) to 0.633 (13 000 K), against
+  0.076 and 0.055 for the neighbouring steps, and reaches 0.92 at
+  27 000 K. Whether `η` follows `φ` (4c) goes to #1151.
 - The 7 200 to 8 250 K window is #1165.
 
 ## Searched and not found
@@ -245,6 +250,8 @@ Zhang et al.'s about 8 %: within the measured span (§ 2), above its middle.
 - Giacalone, S. & Dressing, C. D. 2024, AJ, "Small and Close-In Planets are
   Uncommon Around A-type Stars", arXiv:2411.13363.
 - Gray, D. F. & Nagel, T. 1989, ApJ 341, 421.
+- Castelli, F. & Kurucz, R. L. 2003, IAU Symposium 210, A20,
+  "New Grids of ATLAS9 Model Atmospheres", arXiv:astro-ph/0405087.
 - Husser, T.-O. et al. 2013, A&A 553, A6, "A new extensive library of
   PHOENIX stellar atmospheres and synthetic spectra", arXiv:1303.5632.
 - Mitani, H. et al. 2021, "Atmospheric Escape of Close-in Giants around
