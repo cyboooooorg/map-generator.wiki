@@ -123,7 +123,8 @@ What an energy-limited NUV term would need, measured on the anchors above
   mass per Gyr, against Zhang et al.'s "∼8% of its total mass in 1 Gyr".
 - HD 56414 b at 0.229 AU, 8 M⊕, with the Planck share below 3646 Å at
   8 500 K (0.296, a definition, below): `η_NUV` ≥ 3.5×10⁻⁵ from the text,
-  3.5×10⁻⁴ from the plot.
+  3.5×10⁻⁴ from the plot (with the Planck share; § 6 redoes it with the
+  PHOENIX share: 4.4×10⁻⁵).
 - The planets sit at `log φ` = 13.38 (KELT-9 b) and 12.13 (HD 56414 b,
   cgs). Salz et al. 2016 (study 69, § 1.2) find the XUV efficiency falls
   steeply above `log φ` 13.1; the spread of the two anchors is of that
@@ -161,7 +162,8 @@ Fossati et al. 2018 put the XUV drop at about 8 250 K (8 000 to 8 500 K),
 the model at 7 200 K (Gray & Nagel 1989's granulation boundary). Their
 7 400 K star emits more XUV than the Sun at the same distance, though a
 small share of its light (2×10⁻⁴ of its FUV, Table 1). The model gives
-that window neither band. Moving `DYNAMO_LIMIT` would hand those stars the
+that window no XUV; with the decision below it gets the Balmer term,
+counted while a star has no corona. Moving `DYNAMO_LIMIT` would hand those stars the
 saturated share of a young solar-type star (5.2×10⁻⁴ of `L_ZAMS`), not
 their own. Left to an issue.
 
@@ -173,7 +175,7 @@ their own. Left to an issue.
 | 2a | Balmer share against Teff from PHOENIX spectra (Husser et al. 2013), log g 4.0, [Fe/H] 0, integrated | The grid both papers use | 7 200 K to the grid's top | Sourced (a table computed from a published grid) |
 | 2b | Alternative: Planck fraction below 3646 Å | Planck's law | +60 % for the Sun; A stars unchecked | Definition |
 | 3 | Energy-limited NUV loss `η_NUV π R³ F_BaC / (G M K)`, on the NUV fluence, counted only while the host has no corona | Form: Owen & Wu 2017 eq. 19, Erkaev 2007 eq. 11; switch: `has_corona` | Hosts above 7 200 K; anchors at 8 500 and 9 600 K; above 10 200 K extrapolated | The form is sourced for XUV only; its use for the NUV is a calibration |
-| 4a | `η_NUV` = 3.5×10⁻⁵ | Giacalone et al. 2022 § 5 text (8 M⊕ at 0.229 AU, lower bound); inside KELT-9 b's measured span (9×10⁻⁷ to 1.7×10⁻⁴) | Neptunes of 8-14 M⊕ | Calibration |
+| 4a | `η_NUV` = 3.5×10⁻⁵ (4.4×10⁻⁵ with the PHOENIX share, § 6, the value decided) | Giacalone et al. 2022 § 5 text (8 M⊕ at 0.229 AU, lower bound); inside KELT-9 b's measured span (9×10⁻⁷ to 1.7×10⁻⁴) | Neptunes of 8-14 M⊕ | Calibration |
 | 4b | `η_NUV` ≈ 6×10⁻⁶ | KELT-9 b, Wyttenbach 2020 LTE and Zhang 2026 | Giants; under-strips Neptunes 6× (text) to 60× (plot) | Calibration |
 | 4c | `η_NUV` against `log φ`, log-linear between the two anchors | Both anchors | `log φ` 12.1-13.4 | Calibration, two points; belongs with #1151 |
 | 5 | No NUV term; document the domain (escape is a lower bound round hosts above 7 200 K) | García Muñoz & Schneider 2019 § 4 | — | Nothing invented |
@@ -193,13 +195,15 @@ trapezoids on the grid's wavelengths; script in the PR):
 | Share | 0.3709 | 0.4103 | 0.4483 | 0.4846 | 0.5107 | 0.5430 |
 
 Checks: the grid's whole spectrum holds 96 to 98 % of `σ T⁴` (it stops at
-5.5 µm); at 5 800 K the share is 0.057, against 0.052 for the Sun from
+5.5 µm); at 5 800 K the share is 0.057 at log g 4.0 (0.059 at 4.5), against 0.052 for the Sun from
 García Muñoz & Schneider's `F_BaC`; log g 4.5 moves it by under 3 %
 (5 800, 8 400, 10 000 K). The Planck fraction overstates it by a third at
 8 500 K (0.296 against 0.220): the Balmer jump. The grid stops at 12 000 K.
 
 With this share at 8 500 K (0.220) and HD 56414 b's `K` (`ξ` = 23.5,
-`K` = 0.936), Giacalone et al.'s text gives `η_NUV` ≥ 4.4×10⁻⁵. At that
+`K` = 0.936), Giacalone et al.'s text gives `η_NUV` ≥ 4.4×10⁻⁵ (Table 1's
+8 500 K; at the 8 600 K of the spectrum their model ran, 0.227, it gives
+4.3×10⁻⁵, which 4.4×10⁻⁵ still meets). At that
 value KELT-9 b loses 5×10¹³ g s⁻¹, 35 % of its mass per Gyr, against
 Zhang et al.'s about 8 %: within the measured span (§ 2), above its middle.
 
