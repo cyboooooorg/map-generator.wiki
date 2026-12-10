@@ -458,6 +458,12 @@ reads it as `methane_saturation_pressure` at the triple-point
 temperature, a `Definition:` (one code path), which needs that
 temperature public. No new constant.
 
+(Note 2026-12-10, #1187: the rewrite reads it as
+`volatiles::methane_triple_pressure`, methane's saturation at the
+triple-point temperature, which stays crate-private;
+`methane_saturation_pressure` is now a test helper, the engines reading
+the curve as `methane_saturation_bar`.)
+
 ### 12. Heat-pipe names (#670)
 
 Text only: `tectonics::HEAT_PIPE_FLUX` (1 W/m²) becomes
