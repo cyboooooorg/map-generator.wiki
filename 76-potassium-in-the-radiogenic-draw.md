@@ -54,8 +54,11 @@ source covers Th and U only.
   (95 %, 179 FGK stars, appendix A.4), but that is the star's, before
   any depletion.
 - **The Solar System's bodies differ by their volatility, not by a
-  pattern a draw could follow.** K/U, by mass: Earth about 12 000
-  (Arevalo, McDonough & Luong 2009, EPSL 278, 361), Venus about 7 000
+  pattern a draw could follow.** K/U, by mass: Earth about 13 800
+  (Arevalo, McDonough & Luong 2009, EPSL 278, 361); about 12 000 in
+  Jochum et al. 1983 (as Marty 2012, p. 15, quotes it). (Corrected
+  2026-12-10, #1188: this line first gave Jochum's 12 000 to Arevalo;
+  the conclusion does not change.) Venus about 7 000
   (Venera and Vega, Nikolaeva 1997), the Moon 2 000 to 2 500, Mercury
   8 000 to 17 000 (McCubbin et al. 2012, GRL 39, L09202), Mars about
   18 000 in the table of the Wikipedia article "K-U ratio" (uncited
