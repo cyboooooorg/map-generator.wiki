@@ -1,7 +1,7 @@
 # Study: escape against the hot-Neptune desert and the radius valley (issue #1151)
 
-Status: decided on 2026-12-09 (Decisions); the fix measured on 2026-12-10
-(§ 5), the tier-3 test's tolerances waiting for the user.
+Status: decided on 2026-12-09 and 2026-12-10 (Decisions); the fix measured
+on 2026-12-10 (§ 5).
 
 Part (c) of the split of #497. It compares the population the system
 engine draws with the observed hot-Neptune desert and radius valley, and
@@ -278,8 +278,15 @@ The user's, on 2026-12-09, following § 4:
 2. Berger et al. 2023's arXiv id is added (candidate 2).
 3. The Roche floor reads the giant as it formed, twice its floor
    (candidate 3), in the same pull request; on giants only, by § 5.
-4. A tier-3 census test (candidate 4), its tolerances to be chosen by the
-   user from § 5's numbers.
+4. A tier-3 census test (candidate 4): on 2026-12-10 the user chose at
+   most 3 % of drawn FGK planets within 30 d inside the desert, a valley
+   slope in −0.25 to −0.03 and a centre at 10 d in 1.60 to 1.95 R⊕, over
+   this study's whole census. It is
+   `the_drawn_population_keeps_the_desert_and_the_valley`
+   (`crates/regression/tests/escape_census.rs`), about 2 h of CPU; its
+   single fit (no bootstrap, `R₀` searched from 1.40 R⊕) gives 24 of
+   1 118 (2.15 %), `m` = −0.13 and `R₀` = 1.66 R⊕. Super-earth 174 is
+   left out for #1145.
 
 ## Searched and not found
 
