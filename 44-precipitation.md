@@ -1424,6 +1424,21 @@ B's): land to sea at equal latitude 0.757 (0.802, 0.771) globally and 0.758 (0.8
 rectangles and streaks; the world takes no longer to build (10.1 s
 user time, against 11.0 s before).
 
+## 13. The engine's air and its two fits (#1229, 2026-12-10)
+
+The engine's Earth air became the CIPM-2007 air, argon included
+([study 77](77-earth-reference-air)), close to this study's script's
+air (`M` 28.97, `c_p` about 1004). On it the engine gives the study's
+own η at 2 and 10 bar (0.45512 and 0.14283, now asserted) and
+`L⟨E⟩` 80.015 W m⁻² on the Earth check's inputs (79.945 before). Its
+moist lapse rate at 1 atm is 5.918, 5.656, 5.309, 4.771 and
+3.739 K/km at 273, 280, 283, 288 and 300 K, and its `H_m` 2.145,
+2.714, 2.964, 3.435 and 4.823 km. The two fits made in the engine are
+re-measured: `AVAILABLE_SHARE` 0.578 (fit 0.578222, 79.983 W m⁻²; was
+0.579) and `k` 0.574 (fit 0.5743; was 0.570). With it the southern
+Andes give 0.174 (bound `k` ≤ 0.336) and the Southern Alps 0.051
+(`k` ≤ 0.792).
+
 ## Sources
 
 Read levels: *full* (the parts used read in full), *in part* (the

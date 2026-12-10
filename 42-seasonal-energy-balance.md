@@ -706,6 +706,15 @@ inputs; the science page (`energy-balance-climate.md`) holds the values.
 - *Earth's rotation.* `D_E` holds for 2π / ω with IERS 2010's
   ω = 7.292115 × 10⁻⁵ rad/s (about 86 164.10 s).
 
+## 14. The reference air of `D_E` (#1229, 2026-12-10)
+
+The ratio's reference air of § 4, "Earth's own air", was legacy's
+0.78/0.21 bar without argon. It is now the CIPM-2007 air at the weight
+of Earth's dry air, 0.98731 bar ([study 77](77-earth-reference-air)),
+the dry air the model's own Earth weighs, so that the model's Earth
+gets `D_E` in pressure to 0.03 %. `D_E` itself, fitted with no air,
+stays 0.494; every body's `D` rises by 1.644 %.
+
 ## Sources
 
 1. North, G. R., Cahalan, R. F. & Coakley, J. A. 1981, "Energy balance

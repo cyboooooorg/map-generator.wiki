@@ -653,6 +653,15 @@ of 7.39 bar in the chain Earth's air). The science page,
 `planet-atmospheres.md` ("Calibration of `SNOWBALL_WARM_BAR`"), holds
 the values.
 
+## Earth's reference air in #1229 (2026-12-10)
+
+The plateau's air became the CIPM-2007 air (argon included) at the
+weight of Earth's dry air ([study 77](77-earth-reference-air)):
+`EARTH_MOIST_PLATEAU` is 289.716 W/m² (289.7107 before), and round the
+Sun (5772 K) `A_rg` is 0.2301 on both airs; the 0.2302 of "After
+execution" above was already off by one in the last digit. The range
+over the fit, about 0.07 to 0.34, holds.
+
 ## Sources
 
 - Buratti, B. J. et al. 2017, Global albedos of Pluto and Charon from
