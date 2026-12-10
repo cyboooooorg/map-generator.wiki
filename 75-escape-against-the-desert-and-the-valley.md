@@ -277,15 +277,23 @@ The user's, on 2026-12-09, following § 4:
    `docs/science/planet-atmospheres.md` (candidate 1, not 1b).
 2. Berger et al. 2023's arXiv id is added (candidate 2).
 3. The Roche floor reads the giant as it formed, twice its floor
-   (candidate 3), in the same pull request; on giants only, by § 5.
+   (candidate 3), in the same pull request; on giants only, by § 5. On
+   2026-12-10 the user kept it to gas giants (the planet model's
+   `Body::Giant`): an ice giant of 10 to 30 M⊕ keeps the floor of the
+   body kept, as Ford & Rasio 2006 and Owen & Lai 2018 treat gas giants
+   and an ice giant's envelope overflowing its lobe leaves its core (the
+   two remnant cores of 22 and 24 M⊕ of § 5 stay).
 4. A tier-3 census test (candidate 4): on 2026-12-10 the user chose at
-   most 3 % of drawn FGK planets within 30 d inside the desert, a valley
+   most 3 % of drawn planets within 30 d inside the desert, a valley
    slope in −0.25 to −0.03 and a centre at 10 d in 1.60 to 1.95 R⊕, over
-   this study's whole census. It is
+   this study's whole census, and hosts of 0.5 to 1.4 M☉ (Petigura et
+   al. 2022, Table 3's sample) in place of the 3 900 to 7 200 K "FGK"
+   cut of §§ 3 and 5, which no source gives. It is
    `the_drawn_population_keeps_the_desert_and_the_valley`
-   (`crates/regression/tests/escape_census.rs`), about 2 h of CPU; its
-   single fit (no bootstrap, `R₀` searched from 1.40 R⊕) gives 24 of
-   1 118 (2.15 %), `m` = −0.13 and `R₀` = 1.66 R⊕. Super-earth 174 is
+   (`crates/regression/tests/escape_census.rs`), about 2 h of CPU on
+   three threads; its single fit (no bootstrap, `R₀` searched from
+   1.40 R⊕) gives 25 of 1 119 (2.23 %), `m` = −0.16 and `R₀` = 1.70 R⊕
+   (24 of 1 118, −0.13 and 1.66 with the Teff cut). Super-earth 174 is
    left out for #1145.
 
 ## Searched and not found

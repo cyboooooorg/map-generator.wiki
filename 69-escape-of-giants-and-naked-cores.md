@@ -222,6 +222,10 @@ close-in hot Jupiters". The model already has both guards: no planet is
 placed inside the Roche period (Rappaport et al. 2013), hot Jupiters stay
 beyond twice it (Ford & Rasio 2006), and a giant that would inflate is
 handled by the runaway rule. A separate overflow step is not needed.
+(Up to system engine 61 the first guard read the body kept, so a giant
+drawn inside its own Roche limit passed as its stripped core; study
+[75](75-escape-against-the-desert-and-the-valley), § 3, found it and
+engine 62 reads a gas giant as it formed, #1151.)
 
 ### 1.5 The hydro-based approximation (Kubyshkina et al. 2018)
 
