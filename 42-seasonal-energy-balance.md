@@ -715,6 +715,17 @@ the dry air the model's own Earth weighs, so that the model's Earth
 gets `D_E` in pressure to 0.03 %. `D_E` itself, fitted with no air,
 stays 0.494; every body's `D` rises by 1.644 %.
 
+## 15. Out of its domain (#1145, 2026-12-11)
+
+Where `B + 6D` is one to two orders of magnitude below Earth's (a
+column at a shoulder or plateau of its outgoing flux, a fast rotator),
+the modal profile runs below 0 K: super-earth seed 174 at −6 to −9 K at
+its poles, venus-like seed 79 at −1 334 K. More modes make it colder
+(the truncation to modes 0–6 is not the cause). The seasonal balance now publishes
+no profile with a band at or below 0 K, as for a locked rotator; a
+nonlinear outgoing flux on a latitude grid is left to a track of its
+own ([study 78](78-zonal-balance-out-of-its-domain)).
+
 ## Sources
 
 1. North, G. R., Cahalan, R. F. & Coakley, J. A. 1981, "Energy balance

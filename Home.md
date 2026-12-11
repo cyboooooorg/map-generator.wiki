@@ -85,4 +85,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: escape against the hot-Neptune desert and the radius valley (issue #1151)](75-escape-against-the-desert-and-the-valley)
 - [Study: potassium in the radiogenic draw (issue #1092)](76-potassium-in-the-radiogenic-draw)
 - [Study: Earth's reference air for the engines (issue #1229)](77-earth-reference-air)
+- [Study: the zonal energy balance out of its domain (issue #1145)](78-zonal-balance-out-of-its-domain)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
