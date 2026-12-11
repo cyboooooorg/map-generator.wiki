@@ -260,9 +260,12 @@ Three findings:
 ## 7. The rule adopted for #1145
 
 The user's choice of 2026-12-11, from §§ 5–6: the seasonal balance does
-not publish a profile with a band at or below 0 K, at any step, on land
-or sea; the planet then has no zonal climate, as a tidally locked
-rotator has none. No temperature is clamped.
+not publish a profile with a temperature at or below 0 K, at any step:
+a band of land or sea, or the zonal mean at a band edge, the poles
+included (the water cycle reads the edges; at seed 174 the pole point,
+`Σ aₙ Pₙ(1)`, is near −42 K against −9 K for its band, derived). The
+planet then has no zonal climate, as a tidally locked rotator has none.
+No temperature is clamped.
 
 - It follows the published practice of § 5, item 2: a declared domain,
   runs outside it refused, no floor.
