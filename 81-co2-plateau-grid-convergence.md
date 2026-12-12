@@ -36,6 +36,18 @@ Placement, a probe setting: the base keeps 1.31365 AU; every other case
 is moved (flux as 1/a²) until its 160-level root sits 6 K above $T_a$,
 where the onset leaves the surface (the base's root is $T_a$ + 6.09 K).
 
+The base air at the plateau's foot (247.94 K), as the probe printed it
+and as the convergence test `the_co2_plateaus_grid_is_converged`
+(`crates/science/src/balance_tests.rs`) holds it:
+
+| Input | Value |
+| --- | --- |
+| Partial pressures (bar) | N₂ 0.9914310903494391, CO₂ 16.711651483892766, H₂O 0.0004768718341635826, CH₄ 4.908136580947572, Ar 0.012065600470670672, NH₃, SO₂, O₂ 0 |
+| Light | 146.7863 W/m² |
+| Internal heat | 0.09223245316462256 W/m² |
+| Surface gravity | 9.87415 m/s² |
+| Albedo (held) | 0.2555 |
+
 Since `frozen_at` now finds the onset exactly (#999), the held albedo is
 0.2555, not study 79's 0.2556, and every root lies 0.10 K above study
 79's; the gaps between grids are unchanged (20 against 160 levels:
@@ -202,29 +214,38 @@ convergence test), not shared with `PLATEAU_LEVELS_PER_DECADE` (the
 moist plateau's, held by another test), so that neither moves the other
 silently.
 
-The grid follows the climate's path, so that no search, over the
-surface temperature, the CO₂ or the albedo's passes, ever switches grid:
+The grid follows the climate's path, and is fixed before any search
+over the surface temperature, the CO₂ or the albedo's passes:
 
-- **CO₂'s collapse** (the frozen branch, its starts and the thaw search,
-  and the carbon thermostat's hand-over to a collapse): always the finer
-  grid. CO₂ condenses at the surface there by construction, so the
-  column sits on the plateau, and the whole collapse search stays on one
-  grid. Study 81's thirteen cases all settle through it.
+- **A collapse search of CO₂** (the frozen branch, its starts and the
+  thaw search, and the carbon thermostat's hand-over to a collapse):
+  decided at the search's entry from the CO₂ it holds, with the test
+  below, and kept through the search. Study 81's thirteen cases hold 2
+  to 140 bar there and take the finer grid; Earth's icy starts hold
+  about 0.1 bar, far under the CO₂ where the test switches (20 bar for
+  Earth), and keep 20 levels.
 - **The carbon thermostat** and the maximum greenhouse it is capped by:
-  20 levels. The thermostat regulates a thin CO₂ air, off the plateau;
-  Earth's outputs do not move by a bit.
+  20 levels, so that Earth's outputs do not move by a bit. Its regulated
+  CO₂ can condense on these planets; the temperature is held at the
+  thermostat's target, and one case lands on another root (#1311).
 - **A dry body, or a wet one without plates** (balanced on its starting
-  air, with no search over CO₂): decided once per planet, the finer grid
-  when that air's CO₂ saturates in the 20-level column at the planet's
-  grey-body temperature under a zero albedo (its light and internal
-  heat, emissivity 1), the hottest the balance's lowest end can reach.
+  air, with no search over CO₂): decided once per planet with the same
+  test.
 
-A first rule, once per planet from the starting air everywhere, was
-dropped: a plates world's starting air holds its whole carbon inventory
+The test: the air's CO₂ saturates in the 20-level column at the
+planet's grey-body temperature under a zero albedo, at emissivity 1,
+from its light and internal heat. That is the hottest the balance's
+lowest end reaches at emissivity 1, except for a water runaway, whose
+lowest end is its steam's boiling point, and an emissivity under
+1 − albedo; there the test may give another grid, never a switching one.
+
+Earlier rules were dropped. Once per planet from the starting air
+everywhere: a plates world's starting air holds its whole carbon inventory
 (52 bar on Earth), which saturates, so it would have put Earth and most
-plates worlds on the finer grid. A rule on each balance's air was dropped
-too: the collapse search would switch grid between its steps, a jump of
-about 1.5 K. The maximum greenhouse on 20 levels and the upper profile's
+plates worlds on the finer grid. On each balance's air: the collapse search would switch grid between
+its steps, a jump of about 1.5 K. The finer grid on every collapse
+search: it also runs every wet body's icy starts, where nothing
+condenses, at three times the cost. The maximum greenhouse on 20 levels and the upper profile's
 RCE grid are left to #1310. It changes the system engine's output.
 
 ## Sources
