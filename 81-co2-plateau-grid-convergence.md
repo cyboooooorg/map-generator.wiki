@@ -200,9 +200,22 @@ The user's, 2026-12-12: **A80**, with its own constant (80 levels per
 decade, a declared calibration held by this study and its own
 convergence test), not shared with `PLATEAU_LEVELS_PER_DECADE` (the
 moist plateau's, held by another test), so that neither moves the other
-silently. The grid is chosen once per balance from whether CO₂ saturates
-in the column at the bracket's lowest end, never per surface
-temperature. It changes the system engine's output.
+silently.
+
+The grid is chosen once per planet, from its inputs, when its climate
+body is built: the finer grid when the starting air's CO₂ saturates in
+the column at the planet's grey-body temperature under a zero albedo
+(its light and internal heat, emissivity 1), the hottest the bracket's
+lowest end can reach. Saturation holds at every temperature under the
+plateau's top, so it then holds at every lowest end the solve meets. The
+grid never switches between the albedo's passes nor between the paths
+that compute an OLR for that planet (balance, slope, carbon thermostat,
+maximum greenhouse). The rule misses only planets absorbing more than
+about σ·(370 K)⁴ ≈ 1060 W/m² at zero albedo, whose root lies above the
+plateau where 20 levels err by about 0.1 K; a planet that loses CO₂ in
+the solve keeps the finer grid, a cost without an error. The upper
+profile's RCE keeps its own grid (not measured here). It changes the
+system engine's output.
 
 ## Sources
 
