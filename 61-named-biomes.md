@@ -215,13 +215,14 @@ code. The domain stores the code; the names live in `adapters`.
 | 18 | continental forest | Dsa, Dsb, Dwa, Dwb, Dfa, Dfb | Bailey 2100, 2200 |
 | 19 | taiga | Dsc, Dsd, Dwc, Dwd, Dfc, Dfd | Bailey 1300 |
 | 20 | tundra | ET | Beck, Bailey 1200 |
+| 21 | lake | a liquid off the connected sea, checked first | study [80](80-flow-routing-and-runoff) § 8, #1298 |
 
 Notes:
 
 - A sea cell takes the liquid of `surface.liquid`; a sea cell of a body
   with no liquid code (none known) is 0.
 - A body without a zonal climate stores only the liquid: its sea cells
-  get 1 to 5, its land 0.
+  get 1 to 5, its lakes 21, its land 0.
 - Sand (reserved, [#924](https://github.com/cyboooooorg/map-generator/issues/924))
   follows the soil rules until it is laid.
 - The only number is 0.1, the IGBP threshold. The class codes are those
