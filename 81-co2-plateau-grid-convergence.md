@@ -202,20 +202,30 @@ convergence test), not shared with `PLATEAU_LEVELS_PER_DECADE` (the
 moist plateau's, held by another test), so that neither moves the other
 silently.
 
-The grid is chosen once per planet, from its inputs, when its climate
-body is built: the finer grid when the starting air's CO₂ saturates in
-the column at the planet's grey-body temperature under a zero albedo
-(its light and internal heat, emissivity 1), the hottest the bracket's
-lowest end can reach. Saturation holds at every temperature under the
-plateau's top, so it then holds at every lowest end the solve meets. The
-grid never switches between the albedo's passes nor between the paths
-that compute an OLR for that planet (balance, slope, carbon thermostat,
-maximum greenhouse). The rule misses only planets absorbing more than
-about σ·(370 K)⁴ ≈ 1060 W/m² at zero albedo, whose root lies above the
-plateau where 20 levels err by about 0.1 K; a planet that loses CO₂ in
-the solve keeps the finer grid, a cost without an error. The upper
-profile's RCE keeps its own grid (not measured here). It changes the
-system engine's output.
+The grid follows the climate's path, so that no search, over the
+surface temperature, the CO₂ or the albedo's passes, ever switches grid:
+
+- **CO₂'s collapse** (the frozen branch, its starts and the thaw search,
+  and the carbon thermostat's hand-over to a collapse): always the finer
+  grid. CO₂ condenses at the surface there by construction, so the
+  column sits on the plateau, and the whole collapse search stays on one
+  grid. Study 81's thirteen cases all settle through it.
+- **The carbon thermostat** and the maximum greenhouse it is capped by:
+  20 levels. The thermostat regulates a thin CO₂ air, off the plateau;
+  Earth's outputs do not move by a bit.
+- **A dry body, or a wet one without plates** (balanced on its starting
+  air, with no search over CO₂): decided once per planet, the finer grid
+  when that air's CO₂ saturates in the 20-level column at the planet's
+  grey-body temperature under a zero albedo (its light and internal
+  heat, emissivity 1), the hottest the balance's lowest end can reach.
+
+A first rule, once per planet from the starting air everywhere, was
+dropped: a plates world's starting air holds its whole carbon inventory
+(52 bar on Earth), which saturates, so it would have put Earth and most
+plates worlds on the finer grid. A rule on each balance's air was dropped
+too: the collapse search would switch grid between its steps, a jump of
+about 1.5 K. The maximum greenhouse on 20 levels and the upper profile's
+RCE grid are left to #1310. It changes the system engine's output.
 
 ## Sources
 
