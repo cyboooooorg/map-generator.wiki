@@ -19,7 +19,8 @@ heavy tests, with its albedo and emissivity held:
 
 | Quantity | Value |
 | --- | --- |
-| Air | 0.746 bar N₂, 19.75 bar CO₂, 2.11 bar CH₄, 0.0007 bar H₂O |
+| Air (`Weights`, as the climate holds them) | 0.746 N₂, 19.75 CO₂, 2.11 CH₄, 0.0007 H₂O |
+| Air as partial pressures (`Weights::partial_pressures`) | 0.992 bar N₂, 16.715 bar CO₂, 4.899 bar CH₄, 0.0007 bar H₂O; 22.606 bar in all |
 | Albedo, emissivity | 0.2556, 1 |
 | Light, skin temperature | 146.78 W/m², 189.67 K |
 | Clouds | none (full-sky OLR equals clear-sky) |
