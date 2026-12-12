@@ -27,8 +27,9 @@ heavy tests, with its albedo and emissivity held:
 
 Below about 248 K the surface sits on CO₂'s saturation curve. Above it
 CO₂ first saturates a little above the surface (layers 0 to 2), and the
-OLR lies on a plateau rising about 0.05 W/m² per K: the plateau of a
-thick condensing CO₂ air (Kasting 1991).
+OLR lies on a plateau rising about 0.013 W/m² per K at its foot (an
+earlier version of this page said 0.05; measured in study 81): the
+plateau of a thick condensing CO₂ air (Kasting 1991).
 
 ## 2. The sawtooth against the grid
 
