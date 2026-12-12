@@ -482,6 +482,39 @@ Decided by the user on 2026-12-12 for #408 (track T1, #603):
 
 Study [03-rivers](03-rivers), § B, rejected D-infinity and MFD as the main fix because "they produce diffuse flow bands, not channels: a single path still has to be extracted for drawing". That holds for drawing, not for the routing: the rewrite stores the discharge, a quantity, not a drawn channel. MFD spreads the flow on hillslopes and plateaus, where real overland flow is diffuse; down a valley the shares converge on the lowest neighbours and the discharge concentrates. Extracting a drawn line is left to the viewer (T10), at whatever threshold it chooses. The stripes 03 set out to remove came from single-receiver routing on flats, which section 2 measures and the MFD with resolved flats removes.
 
+## 8. Lakes on the map and the connected sea (#1298)
+
+Written before the code of #1298 (track T1, #603), after the user's decisions of 2026-12-12 on section 6.
+
+### 8.1 Decided
+
+- The sea is the single largest connected set, by area, of cells at or under the waterline. Connectivity uses the drainage's neighbours (8, and 7 at the cube's corners), so a diagonal step joins two water cells, as it carries water in the routing. A tie in area goes to the set holding the lowest cell index (a definition, for determinism). Every other set is not sea: its cells become land for the drainage, whose priority-flood fills them from the sea like any other depression (section 3). Sources: section 6 (HydroSHEDS §3.1.2, HydroLAKES and the Caspian).
+- The closed lake's area stays Huybers, Rupper & Roe (2015)'s steady balance `A_L = Q / (E − P)` (study [50](50-surface-layers); `science::surface::lake_area`). Runoff stays Fu's, with ω = 2.6, and routing stays Freeman's MFD, with p = 1.1 (section 7).
+- No minimum lake area or depth. At 15 km, one cell (about 225 km²) is already far above HydroLAKES' 10 ha floor (section 6). This matches the absence of a river threshold. The legacy generator's `SEA_MIN_AREA_KM2`, `LAKE_MIN_DEPTH` and `LAKE_MIN_FLOW_KM2` (`legacy-final:crates/mapgen/src/hydrology.rs`) were calibrations without a source and are not ported.
+- The climate reads the connected sea only: lake cells are land for the distance to the sea and the seasonal heat capacity. Lakes are found after the climate, because their balance needs its precipitation and evaporation, so reading them would need a second pass. The effect of a lake on its shores is left to a study of its own (follow-up issue).
+- A world without a water cycle (no precipitation field) has no balance to size a lake. Its detached sub-waterline sets stay filled to the waterline and are labelled lakes, as today's mask fills them.
+- The salt of a closed basin keeps its cells as the lake's bed (`surface.material`), with the liquid above it (`surface.liquid`). The biome reads the liquid first.
+- The ocean share the system engine publishes is no longer exactly the connected sea's area. The sea level stays the quantile that leaves that share below it, and the detached sets' water now follows their balance. The gap is measured in tier 3 and left to #773 (ocean share and the world's sea level, after T1).
+
+### 8.2 Where the water stands in a depression
+
+Barnes, Callaghan & Wickert (2021), "Fill–Spill–Merge" (Read, ESurf 9, 105, full text):
+
+- §2.1: "As depressions fill, their water surfaces eventually reach a spill elevation [...] at which they overflow into neighboring depressions"; "When a depression spills, its water passes into the subtree rooted by its sibling."
+- Fig. 1 caption: "Only when both depressions are full do they merge and begin filling depression 6". §2.1: "A parent depression will have a nonzero water volume only if both of its children are completely full".
+- §3.3, the flooded area of a partly filled depression: start at a pit cell and build "a priority queue that will traverse the cells of the depression. The priority queue returns cells ordered from lowest to highest elevation"; neighbours enter the queue only if they belong to the depression being filled; the traversal stops when "the cells visited so far collectively have enough volume to hold the water". The level is then solved from the volume (their Eq. 6).
+- The article routes a given runoff and does not model evaporation (none found in the text read).
+
+The map's rule:
+
+- **Overflowing depression** (`lake_area` returns `None`, or a lake larger than the floor): the water stands at the spill level. Every cell of the depression's floor (the drainage's cells filled above their height) is lake. This is Barnes et al.'s full depression.
+- **Closed depression** (a lake of area `A_L` that fits the floor): Barnes et al.'s traversal, from the floor's lowest cell, lowest neighbour first, staying on the floor. It stops on the area `A_L` instead of a volume, because Huybers et al.'s balance gives an area. The cells it visits are the lake, and the salt takes the same cells (one code path). A traversal through neighbours never wets a sub-pit that the rising water has not reached over its saddle, which a plain sort of the floor's heights would.
+- **Departure.** Barnes et al. fill each sub-depression from the water it receives, and they merge two sub-depressions only when both are full. The map sizes one lake per depression of the priority-flood, from all the water that reaches its floor, and grows it from the floor's single lowest cell. Water that reaches a second sub-pit, behind a saddle the lake does not reach, is counted in the one lake instead of standing in its own pool. A depression hierarchy (Barnes et al. 2020, Part 2) would remove this departure. It is left to a follow-up issue, to be measured first.
+
+### 8.3 A check, not a calibration
+
+HydroLAKES (Messager et al. 2016, Read, abstract): "1.42 million individual polygons of natural lakes with a total surface area of 2.67 × 10^6 km2 (1.8% of global land area)". The full text extrapolates to 2.2 % for lakes of 1 ha and more. These shares are a yardstick for the oracle's earth-like seeds in tier 3: a report, not a target fitted by the engine. The relief has no erosion yet (#635). Erosion removes many of the pits that a noise relief leaves, so the share of land under lakes is expected above Earth's until #635.
+
 ## Sources
 
 1. Barnes, R., Lehman, C., Mulla, D. (2014a). An efficient assignment of drainage direction
@@ -583,3 +616,9 @@ Study [03-rivers](03-rivers), § B, rejected D-infinity and MFD as the main fix 
 32. Budyko-type formula table: HESS 22, 6087–6108 (2018), Table 1
     (hess-22-6087-2018-t01.pdf). Read; it lists Choudhury 1999 with Mezentsev and Yang.
     Full bibliographic entry not checked.
+33. Barnes, R., Callaghan, K. L., Wickert, A. D. (2021). Computing water flow through
+    complex landscapes – Part 3: Fill–Spill–Merge: flow routing in depression hierarchies.
+    *Earth Surface Dynamics* 9, 105–121. doi:10.5194/esurf-9-105-2021. Read (full text).
+34. Huybers, K., Rupper, S., Roe, G. H. (2015). *Climate Dynamics*.
+    [PDF](https://earthweb.ess.washington.edu/roe/GerardWeb/Publications_files/HuybersRupperRoe_Lakes_ClimDyn15.pdf).
+    Read in study [50](50-surface-layers).
