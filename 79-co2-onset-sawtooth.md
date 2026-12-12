@@ -108,6 +108,22 @@ On Titan the departure dips exactly where N₂'s onset crosses a level
 1.6-2.3 W/m² OLR, too little to break monotonicity. Water's onset was
 not measured where it crosses a level.
 
+Measured again on #999's branch, for its tests (main's code, scan by
+0.05 K):
+
+- Titan's surface air of the radiation tests (`TITAN_SURFACE_AIR`,
+  1.467 bar with 5.65 % methane), not the system's reference Titan
+  above: N₂'s onset crosses a level near 88.5 K (the rise per step jumps
+  from 0.00094 to 0.00229 W/m² between 88.45 and 88.55 K) and near
+  90.35 K (0.00132 to 0.00282 between 90.30 and 90.40 K).
+- Water's onset on Earth-like airs (`EARTH_AIR`, water held at 0.002 bar
+  over 262-276 K and at 0.005 bar over 276-290 K, clear and saturated
+  profiles): main and the exact onset give nearly the same largest
+  change of the rise (0.0202 and 0.0202, 0.063 and 0.065, 0.0155 and
+  0.0102, 0.067 and 0.071 W/m² per step), and the OLR never falls. The
+  water onset's error is lost under the column's own variation; no test
+  bounds it.
+
 ## 6. The balance
 
 Sign changes of the balance's excess over 240-260 K by 0.01 K, albedo
