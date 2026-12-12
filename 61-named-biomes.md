@@ -230,8 +230,11 @@ Notes:
 ## 6. The legacy-to-named mapping (oracle, #865)
 
 The legacy biomes of relief and shore (mountain, snow on highland,
-beach, wetland, lake, river) have no named counterpart: the named biome
+beach, wetland, river) have no named counterpart: the named biome
 reads only climate and surface. The oracle reports their share apart.
+The lakes map to 21 lake since #1298 (study
+[80](80-flow-routing-and-runoff) § 8), which holds any liquid, iced
+or not.
 The four forests 15-18 are grouped as "temperate forests" for Forest.
 
 | Legacy | Named |
@@ -251,7 +254,8 @@ The four forests 15-18 are grouped as "temperate forests" for Forest.
 | Forest | 15-18, temperate forests |
 | Taiga | 19 taiga |
 | Tundra | 20 tundra |
-| Beach, Wetland, Mountain, Lake, River, FrozenLake, HydrocarbonLake, AcidSea, DeepAcidSea, CausticLake, AcidRiver, AcidShore, ToxicSwamp, FreshIceFlow, CryovolcanicPlain | unmapped, share reported apart |
+| Lake, FrozenLake, HydrocarbonLake | 21 lake (#1298) |
+| Beach, Wetland, Mountain, River, AcidSea, DeepAcidSea, CausticLake, AcidRiver, AcidShore, ToxicSwamp, FreshIceFlow, CryovolcanicPlain | unmapped, share reported apart |
 | GiantZone, GiantBelt, GiantStorm, GiantPolar | excluded (no surface) |
 
 ## Searched and not found
