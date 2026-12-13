@@ -166,7 +166,7 @@ said here of the Manabe scheme is from the 1964 paper.
 
 ## 7. Decision
 
-The user's, 2026-12-13: **B and D**.
+### First decision: B and D (the user's, 2026-12-13)
 
 - B follows Manabe & Strickler's eqs. (4) and (5a) inside the RCE's
   Λ-iteration: a convective region touching the ground keeps today's
@@ -175,11 +175,44 @@ The user's, 2026-12-13: **B and D**.
 - D: under an upper profile, `first_balance` and `surface_root` report a
   positive excess at their lower bound as a balance that did not
   converge, and the loop ends `Failed(Balance)`.
-- To measure on the branch: whether #850's case then settles, whether
-  the stable layer's excess converges with the grid, and whether any
-  other planet moves (the engine digests). The RCE's grid on condensing
-  plateaus (#1310) is measured after this change, on it; the cold moons
-  of #1321 are checked for a detached region.
+
+### What the probe found against B
+
+B, as defined (a region on the adiabat but separated from the ground by
+any radiative level), also cuts Earth's troposphere off. On the census
+(20 levels per decade), the convective levels separated from the
+ground, and the sum of their gains:
+
+| Planet | Levels cut off | Gains, W/m² | Pressures, bar |
+| --- | --- | --- | --- |
+| Earth, no O₂ | 11 | −96 | 0.56 to 0.18 |
+| Earth | 9 | −94 | |
+| Earth around a 3300 K star | 8 | −70 | |
+| Mars | 0 | | |
+| Titan | 24 | −0.36 | |
+| #850, 52 bar of CO₂ | 3 | −1.0 | |
+
+Earth's cause is a pocket of 0.02 K at its second level, 0.734 bar
+(275.81 K against an adiabat of 275.79 K): a radiative level by the
+1e-6 K margin (`RADIATIVE_MARGIN_K`), and the troposphere above it
+counts as detached. #850's pocket is 58 to 122 K (20 to 160 levels per
+decade). Telling the two apart needs a connection threshold that no
+source read here gives: B would bring a calibration.
+
+### Second decision: D now, then A (the user's, 2026-12-13)
+
+- D first, on its own pull request (#850 `fix/850-balance-lower-bound`):
+  no new number, outputs expected unchanged.
+- Then A, the RCE setting `T_s` with an energy-conserving adjustment
+  (Manabe & Strickler, eq. 4 and 5a; Malik et al. 2019, eqs. 17 to 21):
+  the closest to the literature, and it removes both the loop's flip
+  (no root sought under a profile solved for another surface) and the
+  question of detached regions (the adjustment conserves energy, so the
+  0.02 K pocket needs no threshold). Its own study comes first: the
+  convective scheme, how the ice albedo, the vapour, the carbon
+  thermostat and the collapse wrap around an RCE that sets `T_s`, and
+  the grid (#1310), on which the ground's net infrared now hangs
+  (+13.7 to −24.1 W/m² from 20 to 160 levels per decade, § 2).
 
 ## Sources
 
