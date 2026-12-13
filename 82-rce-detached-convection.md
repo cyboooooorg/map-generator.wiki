@@ -219,7 +219,8 @@ source read here gives: B would bring a calibration.
   the closest to the literature, and it removes both the loop's flip
   (no root sought under a profile solved for another surface) and the
   question of detached regions (the adjustment conserves energy, so the
-  0.02 K pocket needs no threshold). Its own study comes first: the
+  0.02 K pocket needs no threshold). Its own study comes first
+  ([study 83](83-rce-sets-surface-temperature)): the
   convective scheme, how the ice albedo, the vapour, the carbon
   thermostat and the collapse wrap around an RCE that sets `T_s`, and
   the grid (#1310), on which the ground's net infrared now hangs

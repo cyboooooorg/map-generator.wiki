@@ -1,0 +1,313 @@
+# 83. The RCE sets the surface temperature (option A of study 82)
+
+> Proposal of 2026-12-13, track T11 (#757), issue #850. Study 82 § 7
+> decided "D now, then A": D is merged (#1327); this study prepares A,
+> the radiative-convective equilibrium (RCE) giving the surface
+> temperature `T_s` itself (Manabe & Strickler 1964, eqs. 4 and 5a).
+> It reads the code on main ef9e225b and the measures of studies 46,
+> 49, 81 and 82. **Nothing here is measured yet**: § 5 lists the probe
+> to run before any code, and every choice is the user's.
+>
+> Naming: study 46's "option A" is the coupling (the RCE over the
+> settled climate, in passes). This study's A is study 82's: the RCE
+> setting `T_s`.
+
+## 1. What today's loop already is, and what A changes
+
+Each pass of the loop (`crates/system/src/climate/rce_loop.rs`) solves
+the RCE at the pass's `T_s`, held (`solve_rce`,
+`crates/science/src/radiation/rce.rs`): radiative levels balance their
+gains, levels on the adiabat (`T = max(T_radiative, adiabat)`) do not,
+and the ground's budget is free. The balance (`under_light`, then
+`science::balance::surface_temperature`) then moves `T_s` until the top
+of the column sends out what the planet absorbs, under the profile held
+as "the adiabat from the new `T_s` plus the profile's excess in σ"
+(`UpperProfile`, rule C).
+
+When both settle, the radiative levels balance and the top balances, so
+by conservation the ground and the convective levels together balance:
+Manabe & Strickler's eq. (4) for **one** convective region touching the
+ground. Today's loop is that scheme at convergence, provided the RCE and
+the balance read the same column. Three things differ from A:
+
+1. **Detached regions** (study 82 § 2): a convective region cut off from
+   the ground by a stable layer is fed by the `max` rule; eq. (5a) wants
+   its gains to sum to zero. On #850's planet they sum to −1.0 to −39.4
+   W/m² on 20 to 160 levels per decade.
+2. **Who finds `T_s`**: the balance, under a profile solved for another
+   surface, with a cheap model of how the profile follows `T_s` (the
+   excess in σ). Far from the profile's own `T_s` that model is wrong:
+   the false roots of study 82 § 4 (guarded by D), and the flip of § 3.
+3. **The same column?** Not always. On a CO₂ plateau the balance takes
+   80 levels per decade and the RCE 20 (study 81, #1310), and the
+   balance scales the column's outgoing flux by the surface's
+   emissivity while the RCE has no emissivity argument (to check in the
+   probe: how the column's ground emits). Where they differ,
+   conservation at convergence holds only approximately.
+
+A removes all three: the RCE closes the ground's region itself, so its
+`T_s` and its profile are one equilibrium, on one column, and the
+balance under a held profile has no role left in the loop.
+
+## 2. The convective scheme
+
+### S1. Hard adjustment that conserves each region's energy
+
+Manabe & Strickler (1964) § 2b, read in full for study 82: a convective
+layer touching the ground changes by its radiative heating plus the
+ground's net gain (eq. 4; the ground has no heat capacity); one not
+touching it by its radiative heating alone (eq. 5a); a stable layer is
+in radiative equilibrium (eq. 5b). Malik et al. (2019) § 2.2, eqs. (17)
+to (21), apply it region by region: each contiguous convective region
+takes `Θ (P₀/P)^(−κ)`, its `Θ` set by the region's enthalpy.
+
+In this code's Λ-iteration, that becomes:
+
+- **Regions** from the local lapse rate: level `i + 1` belongs to the
+  region of level `i` when it is not warmer than the column's adiabat
+  continued from `T_i`. The criterion is the adiabat already in the code
+  (`column_temperatures`): no new number.
+- **One unknown per region**: the base temperature of its adiabat. The
+  ground's region has `T_s` as its unknown and includes the ground's own
+  net flux (light reaching the ground, infrared down less up).
+- **Closure**: in equilibrium the region's gains sum to zero (eqs. 4,
+  5a). Enthalpy weights (`c_p dp/g`) only shape the path, not the
+  equilibrium. Each step moves the region's base by its summed gains
+  over `Σ λ_i ∂T_i/∂T_base`, each level's Λ diagonal times the adiabat's
+  sensitivity to the base (the ground's own term `4 ε σ T_s³` in the
+  ground's region): one scalar per region, no extra sweep.
+- **Merging**: after a step, a region whose base lapse rate became
+  super-adiabatic joins the region under it (as Malik's regions merge).
+  Study 82's 0.02 K pocket on Earth at 0.734 bar should merge this way:
+  the troposphere above it, closed alone, would cool by its −94 W/m² and
+  become unstable against the pocket at once. **To confirm by the probe**;
+  if region membership flips between steps, Mollière et al. (2015) limit
+  the switches to two layers per iteration, which would be their
+  method's setting, shown to the user before use.
+
+Moist air: the column's adiabat already condenses water and CO₂, so the
+region's shape is the moist adiabat; the latent heat stays inside the
+region's closure (the ground's evaporation and the air's condensation
+are exchanges within the region), as in Manabe & Strickler, whose
+eq. (4) takes the ground's net gain whole, not split into sensible and
+latent heat.
+
+Numbers added: none (definitions). Cost: per step, one sweep as today
+plus scalars.
+
+### S2. Mixing-length convection (AGNI)
+
+Nicholls et al. (2024) § 2.3, read in full: the convective flux is
+`F_cvt = ½ ρ c_p w T (λ/H) (∇ − ∇_ad)` (eq. 2), `w = λ √((g/H)(∇ − ∇_ad))`
+(eq. 3), with the mixing length `λ = k z / (1 + k z/H)` (eq. 6), `k`
+von Kármán's constant (its value is not in the text), and `∇_ad` the
+dry adiabat's `R/(μ c_p)` (eq. 5). The sensible flux
+from the ground is `c_p ρ C_d U (T_s − T)` with `C_d` = 0.001 and
+`U` = 2 m/s (eq. 8, after Pierrehumbert 2010); condensation releases its
+latent heat over a timescale `τ` = 3e4 s (eq. 10, after Trenberth 1992).
+The authors prefer that scheme "over hard moist adjustment": it needs no
+enthalpy-conservation constraint and "is differentiable with respect to
+temperature – a necessary requirement for the nonlinear solution
+method". The solve is Newton-Raphson on the flux
+differences between levels with `T_s` an unknown (eqs. 12 and 13), the
+Jacobian by finite differences, one perturbed level per column (eq. 14),
+partly kept between iterations (eq. 15), with step caps and line
+searches. The JOSS paper (Nicholls et al. 2025) gives about 30 ms per
+radiative transfer and a solve in under a minute from a good first
+guess, about 3 minutes from a poor one.
+
+Against this code:
+
+- Newton lost to the Λ-iteration here (study 46 § 2: full Jacobian 6.2 s
+  against 0.27 s), and AGNI's own runtimes confirm the order.
+- In a Λ-iteration the convective flux is stiff and couples neighbours:
+  the diagonal step would need a tridiagonal block, untested here.
+- It brings four values (`k`, `C_d`, `U`, `τ`), three of them choices
+  of a model, not measures of the planet: declared calibrations.
+- Its troposphere is super-adiabatic by construction (the flux needs
+  `∇ > ∇_ad`, eq. 2), not on the adiabat: every planet's profile moves,
+  Earth's included.
+
+**Recommendation: S1.** It is Manabe & Strickler's own scheme, adds no
+number, fits the solver the code has, and AGNI's main argument for S2
+(differentiability for Newton) does not apply to a Λ-iteration.
+
+## 3. The feedbacks around an RCE that sets `T_s`
+
+Today the climate solves every feedback with the balance as its inner
+function (`T_s` of an air). Under A, `T_s` comes from the RCE, too
+costly for the inner loops (0.025 to 0.078 s per RCE in release, study
+46 § 6, against 0.9 to 1.5 ms per outgoing-flux call on 20 levels,
+study 81 § 5, about a dozen per balance, `first_balance`'s doc; study
+46 § 3 rejected the RCE in
+every column call). Each feedback is either a map of `T_s` or an
+inverse:
+
+| Feedback | Today (inner loop) | Under A |
+| --- | --- | --- |
+| Vapour (wet path) | `wet_balance`: vapour at each `T_s` tried, coldest root | Map: vapour at the pass's `T_s`, held during the RCE (it already lags one pass for the stratosphere, `solve_rce`'s doc) |
+| N₂, CH₄ condensation | `under_light`'s fixed point | Map at the pass's `T_s` |
+| CO₂ collapse | `collapsed_climate`, CO₂ down to its saturation | Map: CO₂ at saturation at the pass's `T_s` |
+| Ice albedo, emissivity | `settle`'s fixed point | Map: derived at the pass's `T_s` (the albedo already comes from the profile's shortwave each pass, `upper_light`) |
+| Carbon thermostat | `thermostat`: CO₂ such that 288 K balances | Inverse (below) |
+| Runaway verdict | saturated column, `boils` under the settled profile | Unchanged physics; see #1326 below |
+
+Coupling options:
+
+- **K1. The RCE inside every balance call.** Rejected by study 46 § 3
+  (hundreds of RCEs per planet).
+- **K2. Passes, `T_s` from the RCE only.** Each pass: the RCE (S1, `T_s`
+  free) at the pass's air, albedo and emissivity; then the maps above at
+  its `T_s`; the profile relaxed as today (`RCE_RELAXATION` 0.7, cap 8,
+  stop of study 49 § 6). The thermostat moves its CO₂ by a secant in
+  `ln CO₂` across passes toward `T_s` = 288 K; its first slope from the
+  skin column's balance (today's code, used as a derivative, never as a
+  value). The climate before the loop stays today's skin climate: it is
+  the loop's start and what a failed loop keeps.
+- **K3. A bracketed root on `T_s` over fixed-`T_s` RCEs.** Each
+  evaluation an RCE at a given `T_s` (S1 for detached regions), whose
+  top imbalance is the ground region's budget; `regula_falsi` brackets
+  it. Robust, keeps the "coldest root" of the wet scan, but every
+  evaluation is an RCE (an estimate, not measured: 5 to 8 per planet
+  from a seeded bracket) and every inverse
+  (thermostat) nests another root.
+
+**Recommendation: K2**, with K3 kept as the fallback if the probe finds
+planets where K2's passes do not settle (vapour gain near one, ice
+bistability).
+
+Risks to measure:
+
+- **Near-runaway vapour**: a feedback gain near one makes plain passes
+  slow. Today's `wet_balance` finds the coldest root by scanning; K2
+  starts from the skin climate's root and moves locally.
+- **Bistable ice**: the branch (warm, frozen) is drawn before the loop
+  (`Solved::frozen_co2`, `bistable`). A pass whose `T_s` leaves its
+  branch would end the loop as failed, keeping the climate before it
+  (a new `LoopEnd`, no number).
+- **#1326**: the runaway verdict is the saturated troposphere's limit
+  (Kasting 1988, Kopparapu et al. 2013 in `wet_balance`'s doc). Under K2
+  it can be read on the skin column (no upper profile), which removes
+  the false root of #1326 rather than patching it. A choice for the user:
+  it may move a planet near the limit.
+- The excess in σ (`UpperProfile` under the tropopause) and the balance
+  under a profile become unused by the loop; whether another caller
+  keeps them is for the code's plan. Deleting them is the expected
+  outcome.
+
+## 4. The grid (#1310)
+
+Study 82 § 2 measured, on #850's planet, the ground's net infrared at
++13.7, −10.5, −21.1 and −24.1 W/m² on 20, 40, 80 and 160 levels per
+decade, but under today's scheme, whose detached region's excess grows
+with the grid (58 to 122 K) for a reason not found. These numbers cannot
+choose a grid for A: the detached region is exactly what S1 changes.
+What they do say: under today's scheme, 20 levels give the ground's flux
+the opposite sign of every finer grid there.
+
+Under A one solver gives `T_s`, so one grid. Options, decided after the
+probe (§ 5) measures `T_s` and the profile on 20, 40, 80 and 160:
+
+- **G1. 20 levels everywhere** (today's RCE), the departure documented.
+- **G2. Per planet, as study 81**: 80 levels where CO₂ saturates at the
+  grey body (study 81's test, its constant), 20 elsewhere: the RCE takes
+  the grid study 81 already gives that planet's balance.
+- **G3. A finer grid everywhere**, if Earth's `T_s` moves by more than
+  the criterion at 20 levels.
+
+Criterion: #1310's own, `T_s` within 0.1 K of 160 levels; a finer grid
+where it fails is a declared calibration, the user's choice.
+
+Cost per sweep against 20 levels (study 81 § 5, per OLR call): ×1.6 to
+1.7 on 40, ×2.8 to 3.3 on 80, ×4.8 to 6.3 on 160. The steps grow too
+(study 82: 61, 83, 158, 340 on #850's planet, today's scheme).
+
+## 5. The probe to run before any code
+
+Throwaway code in a scratch worktree, not committed, on main; the tier-3
+census `the_upper_air_census` plus study 81's thirteen cases; release
+builds; no system or world drawn; run outside the other sessions'
+quiet windows.
+
+1. S1 at fixed `T_s` (eqs. 4 and 5a, with merging): does Earth's 0.02 K
+   pocket merge (study 82 § 7)? Does #850's detached region close, and
+   does its excess still grow with the grid?
+2. S1 with `T_s` free: `T_s` against today's loop on every census
+   planet; steps per RCE; region flips.
+3. K2 on the census and #850: passes, ends, thermostat CO₂ (Earths),
+   Titan's and Mars's `T_s` against today (Titan 96.79 K, study 49).
+4. The grid: `T_s` at 20, 40, 80 and 160 on the census and study 81's
+   cases.
+5. Cost: per RCE and per planet, release and test build, against
+   study 46 § 6.
+6. The surface emissivity in the column (§ 1, point 3).
+
+## 6. Cost
+
+Today (study 46 § 6, study 49): one RCE takes 0.025 to 0.078 s in
+release, 0.05 to 0.14 s in the test build; the loop runs 3 to 5 passes
+(5 for tier 2's seed 7). The user's limit for the loop on tier 1 is
++5 s (study 46 § 6).
+
+Expected under A (to measure, § 5):
+
+- S1 adds scalars per step, no sweep. `T_s` free adds an unknown; the
+  steps per RCE are unknown.
+- K2 keeps one RCE per pass and removes the balance under the profile
+  from each pass; the thermostat's secant may add passes on regulated
+  planets.
+- G2 multiplies the RCE's cost by about 3 to 9 on CO₂-plateau planets
+  only (per-sweep ratio times the step growth above); G3 on every
+  planet, Earth included, which would likely break tier 1's limit.
+
+The generation-time reference is retaken with the system PR, in a
+quiet window announced to the other sessions.
+
+## 7. Pull requests
+
+1. **This study, then the probe** (§ 5), its results added here; the
+   user decides S, K, G and #1326.
+2. **PR 1, `science`**: S1 and the `T_s`-free solve as a new entry
+   beside `solve_rce`, which the loop keeps calling; tier-1 tests on
+   constructed columns, with expected values from sources (a grey
+   radiative-convective column with a known solution, its source read
+   first); `docs/science/radiative-transfer.md` and `fr.po`. The system
+   engine does not call it yet: digests unchanged.
+3. **PR 2, `system`**: the loop rebuilt as K2; the grid chosen (#1310);
+   the runaway verdict (#1326); the old fixed-`T_s` path and the balance
+   under a profile removed where unused; system engine bumped, digests,
+   `mise run test:heavy`, the generation-time reference. Closes #850 and
+   #1310, and #1326 if decided so.
+4. **After**: #1321 (cold moons at the RCE's cap) and #1311 (the
+   thermostat's root on plateaus) measured again under A, closed or kept.
+
+One engine change in all (PR 2). PR 1 alone moves nothing.
+
+## 8. Decisions to take
+
+| Question | Options | Recommended |
+| --- | --- | --- |
+| Convective scheme | S1 hard adjustment per region; S2 mixing length | S1 |
+| Coupling | K1 (rejected); K2 passes; K3 bracketed root | K2, K3 as fallback |
+| Grid | G1; G2; G3 | After the probe; G2 expected |
+| Runaway verdict (#1326) | Skin column; D's rule under the profile | Skin column |
+| Probe | Run § 5 before PR 1 | Yes |
+
+## Sources
+
+- Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
+  atmosphere with a convective adjustment. *Journal of the Atmospheric
+  Sciences*, 21, 361–385.
+  doi:10.1175/1520-0469(1964)021<0361:TEOTAW>2.0.CO;2.
+- Malik, M., et al. (2019). Self-luminous and irradiated exoplanetary
+  atmospheres explored with HELIOS. *The Astronomical Journal*, 157,
+  170. doi:10.3847/1538-3881/ab1084.
+- Mollière, P., et al. (2015). petitCODE. *The Astrophysical Journal*,
+  813, 47. doi:10.1088/0004-637X/813/1/47.
+- Nicholls, H., Pierrehumbert, R. T., Lichtenberg, T., Soucasse, L., &
+  Smeets, S. (2024). Convective shutdown in the atmospheres of lava
+  worlds. arXiv:2412.11987 (§ 2.3, eqs. 2 to 17; read in full).
+- Nicholls, H., et al. (2025). AGNI: A radiative-convective model for
+  lava planet atmospheres. *Journal of Open Source Software*, 10(109),
+  7726. doi:10.21105/joss.07726.
+- Studies 46 (§§ 2, 3, 6), 49 (§ 6, decisions), 81 (§§ 4 to 7) and 82.
