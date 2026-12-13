@@ -485,6 +485,45 @@ under 0.01 K and CO₂ under 1e-4 relative, cap 12 passes.
   ending for them (`Failed`, the skin climate), as C of study 82.
 - **The Titan convention** (§ 9) still has to be chosen.
 
+## 11. Decisions (the user's, 2026-12-13)
+
+1. **Scheme: S1**, the hard adjustment that conserves each convective
+   region's energy (§ 2), as the weighted isotonic fit of § 9. No new
+   number.
+2. **Coupling: a hybrid of K2 and K3** (§§ 3, 10). `T_s` comes from the
+   RCE only, found by a bracketed secant over fixed-`T_s` S1 solves
+   (§ 9). The weak feedbacks (vapour, albedo, thermostat) are followed
+   by passes (K2). A feedback whose gain exceeds one (measured: the CO₂
+   collapse; likely: ice bistability and vapour near the runaway, to be
+   checked in the code's plan) is solved by a bracketed search whose
+   evaluations are RCEs (K3).
+3. **Detached regions over a stable layer (#850): today's end.** A
+   planet whose ground has no convective block while a detached
+   convective block exists ends the loop `Failed` and keeps its skin
+   climate (option C of study 82). The detection is a definition (the
+   block layout of § 9), no number. #850 stays open for these planets.
+4. **Titan's budget: today's balance share.** The light absorbed at the
+   top is `science::balance::absorbed`'s (the light less the methane
+   stratospheric share, McKay, Pollack & Courtin 1991): 97.3 K on 20
+   levels. A documented departure; whether that share overlaps the
+   RCE's methane heating is left to an issue, with #750.
+5. **Stop at the RCE's resolution.** The passes stop when `T_s` moves
+   under `max(TOLERANCE, ε_Ts)`, `ε_Ts` the secant's tolerance over
+   `|dN/dT|` at its root (the surface's analogue of study 49's `ε_i`);
+   the thermostat stops when `|T_s − 288 K| < max(TOLERANCE, ε_Ts)`.
+   No new number.
+6. **Grid: 20 levels** (G1, `Profile::CLIMATE`). The Earths (−0.04 to
+   −0.10 K) and Titan (−0.05 K) meet #1310's 0.1 K against 160 levels;
+   Mars's −0.15 K is a documented departure. #1310 closes with the
+   measure in the system pull request.
+7. **Runaway verdict on the skin column** (#1326, § 3).
+
+Left to the code's plan, measured in its pull requests: study 81's
+other cases, a planet with emissivity under 1 (the column's ground is
+black while the balance scales its whole flux by the emissivity,
+`science::balance` l. 316), tier 2's seed 7, and the 40 s pass of the
+ozone Earth.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
