@@ -5,8 +5,8 @@
 > the radiative-convective equilibrium (RCE) giving the surface
 > temperature `T_s` itself (Manabe & Strickler 1964, eqs. 4 and 5a).
 > It reads the code on main ef9e225b and the measures of studies 46,
-> 49, 81 and 82. **Nothing here is measured yet**: § 5 lists the probe
-> to run before any code, and every choice is the user's.
+> 49, 81 and 82. § 5 lists the probe to run before any code; § 9 gives
+> its first part. Every choice is the user's.
 >
 > Naming: study 46's "option A" is the coupling (the RCE over the
 > settled climate, in passes). This study's A is study 82's: the RCE
@@ -292,6 +292,113 @@ One engine change in all (PR 2). PR 1 alone moves nothing.
 | Grid | G1; G2; G3 | After the probe; G2 expected |
 | Runaway verdict (#1326) | Skin column; D's rule under the profile | Skin column |
 | Probe | Run § 5 before PR 1 | Yes |
+
+## 9. Probe, part 1 (added 2026-12-13)
+
+Throwaway code in a scratch worktree on main ef9e225b (never
+committed): S1 appended to `rce.rs` (`probe_s1`), and an ignored test
+beside `the_upper_air_census` running the census's six planets at their
+settled climate (today's loop's when it settles, the skin climate's
+otherwise), with heating, albedo, vapour and clouds held at that state.
+Release builds; no system or world drawn; run after mapgen2's quiet
+window.
+
+**The scheme.** S1 reads as a weighted isotonic fit: each level's
+"virtual surface temperature" `T_v = T_s + (T − A)/s` (`A` the ground's
+adiabat, `s = ∂A/∂T_s`, both from `column_temperatures` at `T_s ± 0.5`
+K) must not fall upward; adjacent violators are pooled with weights
+`λ_i s_i`, which keeps each block's summed gain (eqs. 4 and 5a). A block
+holding the ground is pinned at `T_s` when `T_s` is held. Merging needs
+no threshold beyond a 1e-9 K rounding margin (the code's
+`RADIATIVE_MARGIN_K` is 1e-6 K).
+
+**`T_s` inside the Λ-iteration failed.** Stepping `T_s` with the levels,
+the block layout changed at almost every step (up to 1988 changes in
+2000 steps) and only Mars and #850 converged, with or without Anderson
+mixing. What works: `T_s` found by a bracketed secant (Illinois) on
+`N(T_s) = absorbed − OLR`, each evaluation a fixed-`T_s` S1 solve
+started from the last profile. By eq. (4), `N` is exactly the ground's
+block budget.
+
+**Earth's 0.02 K pocket merges.** At fixed `T_s` the ground's block runs
+from the ground to 0.14 to 0.26 bar on the three Earths, with no
+detached block in the troposphere: study 82 § 7's objection to B does
+not hold under S1.
+
+### `T_s` under A against today's loop (K, census planets, secant)
+
+Titan read with today's balance convention (§ "Titan" below).
+
+| Planet | Today | 20 | 40 | 80 | 160 | 20 − 160 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Earth, no O₂ | 288.002 | 287.879 | 287.926 | 287.929 | 287.926 | −0.05 |
+| Earth, its O₂ | 288.000 | 287.979 | 288.017 | 288.019 | 288.018 | −0.04 |
+| Earth, 3300 K star | 288.000 | 288.029 | 288.080 | 288.146 | 288.131 | −0.10 |
+| Mars | 216.984 | 216.935 | 217.034 | 217.065 | 217.087 | −0.15 |
+| Titan | 96.111 | 97.317 | 97.350 | 97.384 | 97.367 | −0.05 |
+| #850 | (fails) | 421.66 | 428.12* | 428.91* | 437.09 | −15.4 |
+
+\* The secant did not meet its tolerance (|N| 1.68 and 0.71 W/m²).
+
+- **Earths**: A lands within 0.15 K of today on every grid, as § 1
+  expects for one convective region touching the ground. The Earths are
+  not regulated in this probe (no thermostat): their 288 K is the
+  climate's, held.
+- **Mars** misses #1310's 0.1 K at 20 levels by 0.05 K; the Earths and
+  Titan meet it.
+- **#850**: the ground has no convective block on any grid; it balances
+  radiatively (net infrared up +10.7 to +12.5 W/m² against 12.7 W/m² of
+  light reaching it), the deep convective shutdown Selsis et al. (2023)
+  and Nicholls et al. (2024) find. Today's loop puts the surface at
+  439.23 K; A puts it 2 to 18 K colder depending on the grid.
+
+### #850: more than one equilibrium at one `T_s`
+
+At 40 levels the fixed-`T_s` solves between 428.11 and 428.15 K
+returned `N` = +0.59, −3.35, −0.58, +0.69, +1.32 and +1.68 W/m², each
+from the previous evaluation's profile, in no order with `T_s`: the equilibrium at a held `T_s` depends on where
+it starts (a different block layout each time, eight to twenty blocks).
+`N(T_s)` is then not a function, and no root search on it is sound.
+Whether these are several true equilibria (Manabe & Strickler's scheme
+admits them where a stable layer separates regions) or the solve's
+tolerance accepting unconverged layouts is not settled by this probe.
+
+### Titan
+
+The light the planet absorbs is counted three ways today: the
+balance takes the light less the share the stratosphere's methane
+"takes and radiates to space" (`science::balance::absorbed`, McKay,
+Pollack & Courtin 1991), 1.814 W/m²; the RCE heats the air with 0.278
+W/m² (methane's near infrared spread by mass, no haze slab, study 49
+decision 3); the light after the albedo is 2.709 W/m². A closes the
+budget at the top, so the choice moves `T_s`: 97.32 K with the
+balance's share, 100.93 K with that share plus the air's heating,
+106.31 K with all the light (20 levels). Huygens measured 93.7 K. The
+two today may overlap (methane's light removed from the budget and also
+heating the air). Where the light the RCE does not receive goes is a
+decision for A, tied to #750.
+
+### Cost (release, per planet, the secant)
+
+| Planet | 20 | 40 | 80 | 160 | Today's whole loop |
+| --- | --- | --- | --- | --- | --- |
+| Earths | 0.035–0.067 s | 0.11–0.12 | 0.15–0.25 | 0.34–0.55 | 0.54–0.83 s |
+| Mars | 0.014 | 0.062 | 0.135 | 0.445 | 0.071 |
+| Titan | 0.062 | 0.073 | 0.348 | 0.718 | 0.382 |
+| #850 | 8.5 | 28.5 | 97.9 | 137.5 | 1.2 (fails) |
+
+The secant replaces the RCE and its balance in one pass; K2's passes
+for the feedbacks come on top (not measured yet). #850's cost is the
+search failing to settle on a non-function.
+
+### Left to measure (part 2)
+
+1. #850: whether the equilibria at one `T_s` are several or
+   unconverged (a tighter tolerance, a fixed start).
+2. K2 with the feedbacks (vapour, albedo, thermostat) on the census and
+   tier 2's seed 7.
+3. Study 81's thirteen cases; a planet with emissivity under 1 (none in
+   the census).
 
 ## Sources
 
