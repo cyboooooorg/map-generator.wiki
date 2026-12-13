@@ -202,7 +202,18 @@ source read here gives: B would bring a calibration.
 ### Second decision: D now, then A (the user's, 2026-12-13)
 
 - D first, on its own pull request (#850 `fix/850-balance-lower-bound`):
-  no new number, outputs expected unchanged.
+  no new number. A first version refused any excess at or above zero at
+  the grey body, and moved two reference systems: seven of their bodies'
+  keyframes went from `settled` to `failed`, with temperatures within
+  0.01 K. Their excess at the grey body is 0 or rounding (up to
+  4.4e-16 W/m²): two nearly airless hot planets (1e-24 bar) and a 65 K
+  body whose vapour is 1e-33 bar, negative 0.01 K under it. So the grey
+  body is refused only when the excess is still at or above zero one
+  solver tolerance (0.01 K, study 25) under it, the bracket
+  `regula_falsi` would return; #850's +53 W/m² is refused, the
+  reference systems are unchanged, bit for bit. The boiling point,
+  the other lower bound, is a floor of the vapour's phase, not of the
+  radiation, and is kept.
 - Then A, the RCE setting `T_s` with an energy-conserving adjustment
   (Manabe & Strickler, eq. 4 and 5a; Malik et al. 2019, eqs. 17 to 21):
   the closest to the literature, and it removes both the loop's flip
