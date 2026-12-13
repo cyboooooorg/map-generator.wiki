@@ -516,6 +516,24 @@ The map's rule:
 
 HydroLAKES (Messager et al. 2016, Read, abstract): "1.42 million individual polygons of natural lakes with a total surface area of 2.67 × 10^6 km2 (1.8% of global land area)". The full text extrapolates to 2.2 % for lakes of 1 ha and more. These shares are a yardstick for the oracle's earth-like seeds in tier 3: a report, not a target fitted by the engine. The relief has no erosion yet (#635). Erosion removes many of the pits that a noise relief leaves, so the share of land under lakes is expected above Earth's until #635.
 
+### 8.4 The closed lake's balance on its own cells (#1302)
+
+Written for #1302 (track T1, #603), decided by the user on 2026-12-13 after a measurement on the oracle's seeds ([issue comment](https://github.com/cyboooooorg/map-generator/issues/1302#issuecomment-7671886584)).
+
+**The balance.** Huybers, Rupper & Roe (2015) write the steady lake as `α P (A_B − A_L) + P A_L = E A_L` (study [50](50-surface-layers)): the inflow is the runoff of the basin *outside* the lake, and `P` and `E` are those of the lake's surface. Until world engine 22 the map took as inflow the routed runoff of the whole floor, the cells under the lake included, and the floor's mean `P` and `E`. The lake's own rain then entered twice, as runoff and as `P A_L`.
+
+On cells, with `L` the lake's cells, `R_k` the Fu runoff of cell `k` (depth per year) and `a_k` its area, `Q` the water that reaches the floor (the routed runoff of the catchment, the floor's own cells and the overflow of the depressions above included):
+
+`Q − Σ_L R_k a_k = Σ_L (E_k − P_k) a_k`
+
+the left side being the inflow from outside the lake, the right side the lake's net evaporation. This is `lake_area` with `Q_in = Q − Σ_L R_k a_k` and the lake cells' area means of `P` and `E`: no new law.
+
+**The rule (world engine 23).** The flood of § 8.2 sizes the lake as it lays it. It takes the floor's cells from its lowest one, lowest neighbour first, and a cell joins while `lake_area(Q_in, P̄_L, Ē_L)` of the cells taken so far (it included) is at least their area, or `E ≤ P` over them (the lake must still grow). The flood stops at the first cell refused; the floor holds its water when the flood stops before covering it whole, and overflows otherwise. Each cell taken lowers the supply by its runoff and adds its own `E − P`, so the balance is evaluated once per cell. A wetter cell further up that would let the balance close again is not reached: a lake is one connected spread from its pit.
+
+**Late inflow.** In `Drainage::accumulate` a floor already decided to hold keeps the water a later overflow sends it, without resizing its lake. Such a pair can only share one flat, because the pass runs by filled level, highest first. On the oracle's 26 worlds with lakes (earth-like seeds 1-16, super-earth's 10 accepted seeds, world engine 22) no water ever reached a floor after its decision. The `shortcut:` stays, with this count. A re-decision (a floor can only flip from holding to overflowing, since its inflow only grows, so it ends) is the fix if a change of the routing or the flats (#1303, #1313, #635) makes such pairs appear.
+
+**Measured effect, first order** (no cascade of a floor that changes its choice onto those below). The runoff under the lakes was 3.7-9.6 % of the closed lakes' inflow on earth-like, 0.1-3.4 % on super-earth; per lake, median 0, maximum 17-45 %. Closed lakes, share of land: earth-like 1.84-3.36 % before, 1.85-3.29 % after; super-earth 0.23-5.97 % before, 0.18-7.42 % after. 53-109 floors per earth-like world change from overflowing to holding, none the other way. The lake cells' own `P` and `E`, in place of the floor's means, move the lakes more than the double count does.
+
 ## Sources
 
 1. Barnes, R., Lehman, C., Mulla, D. (2014a). An efficient assignment of drainage direction
