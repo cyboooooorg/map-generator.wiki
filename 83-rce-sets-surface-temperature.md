@@ -5,8 +5,8 @@
 > the radiative-convective equilibrium (RCE) giving the surface
 > temperature `T_s` itself (Manabe & Strickler 1964, eqs. 4 and 5a).
 > It reads the code on main ef9e225b and the measures of studies 46,
-> 49, 81 and 82. § 5 lists the probe to run before any code; § 9 gives
-> its first part. Every choice is the user's.
+> 49, 81 and 82. § 5 lists the probe to run before any code; §§ 9 and
+> 10 give its results. Every choice is the user's.
 >
 > Naming: study 46's "option A" is the coupling (the RCE over the
 > settled climate, in passes). This study's A is study 82's: the RCE
@@ -399,6 +399,91 @@ search failing to settle on a non-function.
    tier 2's seed 7.
 3. Study 81's thirteen cases; a planet with emissivity under 1 (none in
    the census).
+
+## 10. Probe, part 2 (added 2026-12-13)
+
+Same worktree and conventions as § 9 (Titan and the methane airs read
+with today's balance convention). Stopped before its end for mapgen3's
+quiet window: study 81's cases ran on 20 levels only, the first case
+for three passes.
+
+### #850: the equilibria at one `T_s` are real, and the grid's
+
+Five fixed-`T_s` solves at 428.12 K, each started from the S1 solve at
+another `T_s` (439.23, 400, 415, 428.12, 445 K):
+
+| Grid | `N` over the five starts (W/m²) | Spread | Base of the deepest convective block (bar) |
+| --- | --- | --- | --- |
+| 20 | −24.05 to −14.74 | 9.3 | 16.5 or 18.5 |
+| 40 | −6.41 to −1.30 | 5.1 | 20.8, 22.0 or 23.3 |
+| 40, tolerance 1e-6 of the OLR | −6.39 to −1.31 | 5.1 | the same |
+| 160 | +9.16 to +10.58 | 1.4 | 35.9 (a two-level block) |
+
+A tolerance a hundred times tighter returns the same `N` from each
+start: these are converged equilibria, not loose ones. They differ by
+the level on which the detached region's base sits; the spread falls
+as the grid refines (9.3, 5.1, 1.4 W/m², about 3, 1.6 and 0.4 K of
+`T_s` at the slopes measured). `N` at 428.12 K itself changes sign with
+the grid (−17 to +10 W/m²): #850's `T_s` under A is not grid-converged
+at 160 levels.
+
+### K2 with the feedbacks (20 levels)
+
+Each pass: the vapour at the pass's `T_s`, the albedo and heating from
+the current profile (`upper_light`), `T_s` by the secant, then the maps:
+the thermostat's CO₂ by a secant in `ln CO₂` (its first slope from one
+more RCE at 1.25 × CO₂), the CO₂ of a frozen or collapsing air set to
+its saturation at `T_s` (capped by the inventory). Stop: `T_s` moved
+under 0.01 K and CO₂ under 1e-4 relative, cap 12 passes.
+
+| Planet | End | `T_s` over the passes (K) | RCE solves | Time |
+| --- | --- | --- | --- | --- |
+| Earth, no O₂ (regulated) | capped | 287.86 to 288.01 | 48 | 0.94 s |
+| Earth, its O₂ (regulated) | capped | 287.93 to 288.02 | 51 | 40.5 s |
+| Earth, 3300 K star (regulated) | capped | 287.91 to 288.13 | 42 | 0.81 s |
+| Mars | settled, 2 passes | 216.935 | 3 | 0.04 s |
+| Titan | capped | 97.318 to 97.327 | 51 | 0.49 s |
+| #850 | not converged | 439.2, 421.7, 412.2, 412.2 | 31 | 30 s |
+| Study 81 base air, 2 bar CO₂ weight | diverging (stopped) | 241.8, 277.1, 242.1, 331.8 | 30 | — |
+
+- **The Earths and Titan** stay within 0.15 K of 288 K and 0.01 K of
+  97.32 K but never meet a 0.01 K stop: the secant's tolerance (1e-4 of
+  the absorbed light, about 0.02 W/m² on Earth) and the block layout
+  leave `T_s` a noise of 0.01 to 0.2 K, and the thermostat's CO₂
+  wanders by ±5 % (±8 % round the 3300 K star) chasing it. A stop
+  consistent with the RCE's own resolution, or a tighter RCE, is needed
+  (a value to choose, a declared calibration). One pass of the ozone
+  Earth took most of its 40.5 s (not traced).
+- **Mars** settles at 216.935 K (today 216.984 K).
+- **#850**: with the vapour following `T_s`, the albedo falls (0.4665,
+  0.4362, 0.4072) and the secant ends 15 W/m² off its root at 412.2 K:
+  the multiple equilibria of 20 levels (above) leave no root to find.
+  The probe's own stop read it as settled; it was not.
+- **The collapse diverges.** On study 81's base air the CO₂ set to its
+  saturation at each pass's `T_s` swings 1.1, 38.6, 13.8, 48 bar and
+  `T_s` 242, 277, 242, 332 K: the collapse feedback's gain is over one,
+  and plain passes cannot follow it. Today's climate brackets it
+  (`collapse_search`); under A the collapse needs a bracketed search
+  whose every evaluation is an RCE (K3 for that feedback).
+
+### What part 2 changes in the options
+
+- **S1 holds**: Earth's pocket merges, every converged case is an
+  M&S equilibrium, and on Earth, Mars and Titan A stays within 0.15 K
+  (1.2 K for Titan) of today.
+- **K2 alone does not hold**: it follows the vapour, albedo and a
+  thermostat within noise, but not a collapse. A hybrid is needed: K2
+  passes for the weak feedbacks, a bracketed search (K3) wherever a
+  feedback's gain exceeds one (the collapse, likely the ice-albedo
+  bistability and the vapour near the runaway, not probed).
+- **Where a detached region sits over a stable layer (#850), A has
+  several equilibria on any grid the code can afford**, converging only
+  slowly (1.4 W/m² still at 160 levels). Options: accept the spread as a
+  documented departure (the equilibrium the loop reaches from its
+  start); refine the grid only on such planets (G2 by another test, at
+  ×6 or more per sweep and 100 s or more per planet); or keep today's
+  ending for them (`Failed`, the skin climate), as C of study 82.
+- **The Titan convention** (§ 9) still has to be chosen.
 
 ## Sources
 
