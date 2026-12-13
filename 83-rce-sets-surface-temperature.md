@@ -524,6 +524,44 @@ black while the balance scales its whole flux by the emissivity,
 `science::balance` l. 316), tier 2's seed 7, and the 40 s pass of the
 ozone Earth.
 
+## 12. PR 1 (`science`): decisions and measures (added 2026-12-13)
+
+PR 1 (`science::radiation::rce_free`, branch `feat/rce-free-surface`)
+ports § 9's probe as a new entry beside `solve_rce`. The user decided,
+on reading its first version and the end-of-branch reviews:
+
+- **The search's N is the ground's block budget**, the ground's net
+  plus its block's air gains (eq. 4 taken literally), not
+  `absorbed − OLR`. The two are equal only at full convergence:
+  `absorbed − OLR` also sums every other level's leftover gain, up to the
+  held tolerance each, so it grows with the levels. On Robinson &
+  Catling's (2012, § 2.6) grey column it moved `T_s` by −0.07 to +0.34 K
+  across 20 to 800 levels a decade, and found no root at 400.
+- **Only the ground's block is pooled.** The other levels keep today's
+  floor, `T = max(T_radiative, A(T_s))`. Pooling cut-off blocks bent
+  Earth's mesosphere (9.2e-4 bar to the top), where the ground's
+  adiabat has reached CO₂'s frost line, so `T/A` falls upward through a
+  stable layer. Real detached regions, for the fit and for decision 3's
+  verdict, are left to #1333 (PR 2), by § 2's rule (the adiabat
+  continued from the level below). Decision 3's "block layout of § 9" is
+  replaced by that.
+- **Accepted departures from the probe.** The sensitivity is
+  `s = A/T_s` (exact for a dry adiabat), not a ±0.5 K difference that had
+  no source. The step cap is applied after the fit, which removed a stall
+  on Earth. A bracket that closes under 1e-3 K with N unbalanced returns
+  an error, not the last evaluation. The pooling margin is
+  `RADIATIVE_MARGIN_K` (1e-6 K), not the probe's 1e-9.
+- **Search calibrations**, from § 9's probe outputs:
+  - **At most 40 evaluations.** The most a probe search took was 20, on
+    #850 at 80 levels a decade; it ended on the bracket with
+    N = −0.71 W/m². The others took 2 to 6 on the Earths, 2 to 3 on Mars,
+    3 to 8 on Titan, and 5 to 11 on #850 at 20, 40 and 160 levels.
+  - **The march step is capped at `STEP_CAP_K`** (15 K), not the probe's
+    60 K. The largest march step measured was 7.4 K (#850 at 80 levels,
+    439.23 to 431.84 K).
+  - **Bracket width 1e-3 K.** The probe reached it once, in that #850
+    search.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
@@ -541,4 +579,8 @@ ozone Earth.
 - Nicholls, H., et al. (2025). AGNI: A radiative-convective model for
   lava planet atmospheres. *Journal of Open Source Software*, 10(109),
   7726. doi:10.21105/joss.07726.
+- Robinson, T. D., & Catling, D. C. (2012). An analytic
+  radiative-convective model for planetary atmospheres. *The
+  Astrophysical Journal*, 757, 104. doi:10.1088/0004-637X/757/1/104
+  (§§ 2.1 to 2.6, 3.1; read).
 - Studies 46 (§§ 2, 3, 6), 49 (§ 6, decisions), 81 (§§ 4 to 7) and 82.
