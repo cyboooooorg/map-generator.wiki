@@ -269,7 +269,8 @@ An unregulated hot Earth (plates off, 52 bar of CO₂) flipped between
 profile of either state the balance returns the other one at every
 repeat, and 239.75 K is the grey body under its skin (201.58 × 2^¼), the
 same for every profile, which reads as the balance finding no root and
-falling back (not traced to the root finder). Relaxing does not settle
+falling back (traced since: the balance returns its grey body as a
+false root, [study 82 § 4](82-rce-detached-convection)). Relaxing does not settle
 it. The loop therefore stops when the balance fails or the passes
 oscillate, and keeps the skin column's climate for that planet (§ 8);
 why the balance fails under that profile is left to an issue. The steam
