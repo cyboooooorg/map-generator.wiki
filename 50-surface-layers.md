@@ -1013,6 +1013,8 @@ overflows, so it is not closed. As E grows past P the lake's share of
 its basin falls continuously; the equation draws no line between a
 terminal lake and a playa.
 
+> **Superseded in the engine** (#408, #1298, #1302): the inflow is no longer α P (A_B − A_L) but the routed runoff of the catchment, less that of the lake's own cells; P and E are the lake cells' area means, not the basin's; the lake floods from its pit as it is sized (study [80](80-flow-routing-and-runoff) §§ 8.2 and 8.4). The balance itself, Huybers, Rupper & Roe (2015)'s, is unchanged.
+
 Rule (decision 7): a closed basin with $E \le P$ overflows and gets no
 salt (its ground stays soil, or regolith if it never thaws, § 3.4). In
 a closed basin with $E > P$, the lowest
@@ -1721,7 +1723,7 @@ the last column is V/D):
    "playa when E > (1−α)P" was wrong.
 8. **E of a basin** (2026-12-03, PET changed by decision 11): the
    engine's PET (the vegetation's formula), averaged over the basin by
-   area. It has no advection, so fewer salt cells.
+   area. It has no advection, so fewer salt cells. Since #1302, averaged over the lake's cells (study 80 § 8.4).
 9. **SWI window** (2026-12-03): as W4a's warm season (study 48), the
    warmth accumulated over max(P, 365.25 d): a short year repeated over
    one Earth year, a long year counted whole.
