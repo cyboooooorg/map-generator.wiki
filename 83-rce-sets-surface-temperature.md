@@ -720,6 +720,40 @@ surfaces went 293.99 → 285.71 K (no O₂), 288.17 → 287.10 K (its O₂),
 8. **#850's census case** asserts a failed loop keeping its skin
    climate; `Failed(Detached)` applies only to an equilibrium found.
 
+## 16. The thermostat inside each pass (added 2026-12-14)
+
+Decisions 6 and 7 settled the Earth without O₂ (8 passes, on the cap's
+own pass) and the 3300 K Earth (7 passes), not the ozone Earth
+(`Oscillating` at pass 6). Throwaway probes on the three regulated
+Earths (release, PR 2b's branch):
+
+- **The drift at a held CO₂ is a transient.** At main's settled CO₂ the
+  surface stops moving after 3 to 5 passes (the start's water dying
+  out), 0.07 to 0.14 K under 288 K. The secant across passes mixed the
+  CO₂'s effect with that transient, restarted at each CO₂ step.
+- **A bracketed search inside each pass** (the pass's albedo, heating
+  and start profile held; each evaluation one free RCE; Illinois in
+  `ln CO₂` over the whole range to `THERMOSTAT_TOLERANCE`) settles the
+  three Earths in 4 or 5 passes, `T_s(CO₂)` monotonic in every pass,
+  but at 14 to 30 RCEs a pass: 18 to 50 s an Earth, against 0.5 to 0.8
+  s for main's loop. Its tolerance, about 0.003 K of `T_s`, is finer
+  than the RCE resolves (about 0.01 K).
+- **Seeded and stopped at the RCE's resolution** (the first two points
+  the current CO₂ and the skin thermostat retargeted on 288 − δ; a
+  secant extension within the range; Illinois once bracketed; stop at
+  `|T_s − 288| < max(TOLERANCE, ε_Ts)`, decision 5's rule): 1 to 4 RCEs
+  a pass; the Earth without O₂ in 4 passes (2.0 s), its O₂ in 4 (1.9
+  s), the 3300 K star in 4 (1.0 s), at 1.649e-3, 4.504e-4 and
+  7.926e-6 bar (main's 1.555e-3, 4.367e-4, 7.53e-6: the RCE sits 0.07
+  to 0.14 K under 288 K at main's CO₂). The whole census: 18.4 s
+  against main's 20.2 s.
+
+**Decision 9 (the user's, 2026-12-14).** The thermostat is a bracketed
+search inside each pass, as the CO₂ collapse is (decision 2's K3),
+seeded and stopped as above; no new number. It replaces decisions 6
+and 7 (the cross-pass secant, the skin first step after pass 2 and the
+guard's wait); the oscillation guard keeps its rule on every path.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
