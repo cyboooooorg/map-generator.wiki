@@ -691,6 +691,35 @@ levels), one held solve about 96 ms.
    would cost about 40 % more per evaluation, and the loop's passes
    reach the same fixed point. To be checked on PR 2b's census.
 
+## 15. PR 2b's census after the science fix (added 2026-12-14)
+
+PR 2b rebased on main de258137 (#1347's fix, #1338), system engine 76,
+the vapour following `T_s` inside each search. Mars (216.988 K, 3
+passes) and Titan (99.075 K, 4 passes) settle; #850 ends
+`Failed(Rce(NotConverged))` (a held solve reaches its cap before any
+verdict). The three regulated Earths end `Oscillating` at pass 2: their
+surfaces went 293.99 → 285.71 K (no O₂), 288.17 → 287.10 K (its O₂),
+289.88 → 286.58 K (3300 K star). Two causes of about equal size:
+
+- pass 1 starts from the skin profile and keeps its water (decision 4),
+  landing 0.8 to 1.3 K warm; pass 2, from pass 1's profile, loses it;
+- the skin thermostat's slope (1.3 to 2.5 K per `ln CO₂`) is not the
+  RCE's (2.0 to 3.5 K, two RCEs at the CO₂ and at 1.25 times it, a
+  throwaway probe): on the ozone Earth the skin step cut the CO₂ (×0.88)
+  where the RCE from its own profile asks for more (×1.27). From that
+  profile, the RCE's slope points to 4.5e-4, 1.0e-5 and 2.0e-3 bar,
+  near main's settled 4.4e-4, 7.5e-6 and 1.6e-3 bar.
+
+**Decisions (the user's, 2026-12-14).**
+
+6. **Pass 1 makes the water consistent only**: on the thermostat's path
+   the CO₂ first moves after pass 2, by the skin thermostat retargeted
+   on 288 − δ (δ read on pass 2), then by the secant.
+7. **The oscillation guard waits for the secant's two points** before
+   judging the thermostat's moves.
+8. **#850's census case** asserts a failed loop keeping its skin
+   climate; `Failed(Detached)` applies only to an equilibrium found.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
