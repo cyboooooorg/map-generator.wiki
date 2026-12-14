@@ -664,6 +664,33 @@ column's sensitivity to CO₂ is not the RCE's.
    is then rebased on it. The thermostat's first step is measured again
    after it; a change to it is a later decision.
 
+**The science pull request's probe (2026-12-14).** On branch
+`fix/rce-free-vapour-start` (both decisions above), a search started
+under the profile of its own equilibrium landed at 290.18 K on the
+test's Earth, against 290.81 K from the skin profile: 0.63 K, about 60
+times what it resolves. Tightening the held solve's stop (`TOLERANCE_SHARE`
+of the outgoing flux) ten and a hundred times left 0.598 and 0.597 K: not
+a loose stop. The cause is the water: a held solve keeps its start's
+water, and the skin profile's cold trap (214.4 K at 0.230 bar, against
+204.4 K at 0.103 bar settled) lets about 1.8 times the water into the
+stratosphere, which raises `N` by 1.48 W/m² at 290.5 K. Restarting each
+search from the last one's profile converges in two or three searches,
+to 290.189 K (held stop as is) or 290.206 K (a hundred times tighter).
+One `upper_shortwave` call costs 37.5 ms on that column (release, 20
+levels), one held solve about 96 ms.
+
+**Decisions (the user's, 2026-12-14, continued).**
+
+4. **The start's water is kept.** The held solve and the search are not
+   changed; the climate loop's passes, each started from the last
+   one's profile, make the water consistent as the restarts above do.
+   A search from the skin profile alone lands about 0.6 K warm on
+   Earth: a documented limitation.
+5. **The light absorbed and the heating keep a pass's lag** inside the
+   search, as the albedo does: following them at each surface tried
+   would cost about 40 % more per evaluation, and the loop's passes
+   reach the same fixed point. To be checked on PR 2b's census.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
