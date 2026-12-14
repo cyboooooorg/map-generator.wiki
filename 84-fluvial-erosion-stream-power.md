@@ -256,8 +256,11 @@ carries only the hydraulics.
 G is sourced from a field ratio of slopes, not fitted on the hypsometry. With G = 1.6 the net lowering
 of a given relief is 1/(1 + G) ≈ 0.38 of the G = 0 run at equilibrium (eq. 33, Derived).
 
-Here Q_s and Q are routed volumes; the deposition uses the discharge-driven ξ-q form G·Q_s/A of
-FastScape, with A the drained area of the cell.
+Here Q_s and Q are routed volumes. FastScape's A in G·Q_s/A is the precipitation-weighted drained
+area (`StreamPowerLaw.f90`): the transport length grows with the water flux. Since the map's runoff
+varies from cell to cell, A is weighted by runoff, A = Q/p̄, with p̄ the land-mean runoff of the world
+(a definition): D = G·Q_s·p̄/Q, which is G·Q_s/A under uniform runoff. The user chose this form on
+2026-12-14 (#635) over the bare drained area, which would let a large dry basin deposit too little.
 
 ## 7. Solver
 
@@ -441,8 +444,8 @@ Decided by the user on 2026-12-14 for #635 (track T1, #603):
   hypsometry stays far from Earth's, and that gap, with the tier-3 ETOPO assertion planned in #635,
   moves to #1340.
 - **Law.** Detachment-limited stream power on discharge, E = K Q^m S^n, Q from
-  `hydrology.discharge` (study 80), with ξ-q deposition D = G·Qs/A (Davy & Lague 2009; Hergarten
-  2020b; Yuan et al. 2019).
+  `hydrology.discharge` (study 80), with ξ-q deposition D = G·Qs·p̄/Q, A weighted by runoff with p̄ the world's land-mean runoff
+  (Davy & Lague 2009; Hergarten 2020b; Yuan et al. 2019; section 6).
 - **m = 0.5, n = 1.** n = 1 is the FastScape convention, and the implicit step is exact; the
   measured n is a departure (section 12).
 - **τ = 2.5 Myr**, the upper end of the fluvial response time (Whipple 2001). The decay time of
