@@ -90,4 +90,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: flow routing, runoff, rivers and lakes on the cube-sphere grid (T1, issue #408)](80-flow-routing-and-runoff)
 - [Study: the column's grid on condensing-CO₂ plateaus (T11, issue #1299)](81-co2-plateau-grid-convergence)
 - [Study: a convective layer cut off from the ground, and the balance's lower bound (T11, issue #850)](82-rce-detached-convection)
+- [Study: fluvial erosion and sedimentation by the stream-power law (T1, issue #635)](84-fluvial-erosion-stream-power)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
