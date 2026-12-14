@@ -606,6 +606,64 @@ The user decided, on reading the branch (2026-12-14):
   3's verdict (`Failed` when the ground does not convect and a cut-off
   region exists) lands in PR 2b.
 
+## 14. PR 2b's first census: the free search on the Earths (added 2026-12-14)
+
+PR 2b's loop (branch `feat/rce-sets-surface`, on main 9661b795, not
+merged) ran the six planets of `the_upper_air_census` (release, 20
+levels). Mars (216.965 K, 3 passes) and Titan (99.075 K, 3 passes)
+settled; the three Earths did not: the free search of
+`solve_rce_free` ended `NoSurfaceRoot` on the Earth without O₂ (pass 2)
+and the Earth with its O₂ (pass 1), and the 3300 K Earth's thermostat
+wandered by −0.40 to +0.22 K a pass (ε_Ts about 0.008 K) until capped.
+No pass took over 3.1 s: the 40 s pass of § 10 did not recur. Each
+failure left by the bracket's 1e-3 K width, `N` unbalanced by 1.5 to
+11 W/m² against a 0.024 W/m² tolerance. Two causes, measured by
+throwaway probes (never committed):
+
+- **The held solve depends on its start.** The search starts each held
+  solve from the last one's profile. From a nearby settled profile it
+  stops in 0 to 3 steps on an `N` about 1.5 W/m² under the one a solve
+  from the skin profile finds (the ozone Earth's pass 1): a false sign
+  change. From one fixed start, `N(T_s)` is smooth (slope −3.0 W/m²/K)
+  with a root at 288.129 K, found in 3 evaluations. This is § 10's
+  start dependence of #850, now on Earth.
+- **The held vapour's dew point.** Each pass sets its vapour once, at
+  the last pass's surface (decision 2, K2), and the search then varies
+  `T_s` under it. Below that vapour's dew point (288.7083 K on the
+  Earth without O₂, located to 8e-8 K) the column takes its surface as
+  saturated (`column.rs`, `saturated`, the case of a boiling surface,
+  Kopparapu et al. 2013): every level saturated, no cold trap, 1.1 to
+  5.5 times the water aloft, 15.4 W/m² less sent out. `N` jumps by 14
+  to 15.5 W/m² at the same `T_s` on 20, 40, 80 and 160 levels, from
+  either start: no root exists there. Before PR 2b the surface and its
+  vapour moved together.
+
+The Earth without O₂'s first pass also moved +4.85 K: at its skin
+climate's 8.9e-3 bar of CO₂ the RCE keeps 14.2 W/m² more than the skin
+column's balance at 288 K (0.39 W/m² on the ozone Earth, at 3.6e-4
+bar); the albedo of `upper_light` accounts for 0.22 W/m².
+
+With a fixed start, the ozone Earth's and the 3300 K Earth's loops end
+`Oscillating` at pass 2: the thermostat's first step (the skin
+thermostat retargeted on 288 − δ) moved the 3300 K Earth's CO₂ from
+1.31e-5 to 4.7e-6 bar and its surface +1.43 K, then −1.79 K. The skin
+column's sensitivity to CO₂ is not the RCE's.
+
+**Decisions (the user's, 2026-12-14).**
+
+1. **The vapour follows `T_s` inside the search**: each held solve
+   radiates the vapour at the surface it tries, as the skin balance's
+   `wet_balance` does. This amends decision 2: the vapour is no longer
+   a feedback followed by passes; the albedo, the N₂ and CH₄
+   condensation and the thermostat still are.
+2. **One start per search**: every held solve of one search starts
+   from the search's start profile (the last pass's, or the skin
+   profile's), not from the last evaluation's. About 2 to 2.5 times the
+   Λ steps of a first pass; no new number.
+3. **A `science` pull request first**, with both, before PR 2b, which
+   is then rebased on it. The thermostat's first step is measured again
+   after it; a change to it is a later decision.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
@@ -627,4 +685,8 @@ The user decided, on reading the branch (2026-12-14):
   radiative-convective model for planetary atmospheres. *The
   Astrophysical Journal*, 757, 104. doi:10.1088/0004-637X/757/1/104
   (§§ 2.1 to 2.6, 3.1; read).
+- Kopparapu, R. K., et al. (2013). Habitable zones around
+  main-sequence stars: new estimates. *The Astrophysical Journal*, 765,
+  131. doi:10.1088/0004-637X/765/2/131 (§§ 2, 3.1; as cited by the
+  column).
 - Studies 46 (§§ 2, 3, 6), 49 (§ 6, decisions), 81 (§§ 4 to 7) and 82.
