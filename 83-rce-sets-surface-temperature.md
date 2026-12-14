@@ -562,6 +562,50 @@ on reading its first version and the end-of-branch reviews:
   - **Bracket width 1e-3 K.** The probe reached it once, in that #850
     search.
 
+## 13. PR 2a (`science`): cut-off regions (added 2026-12-14)
+
+The user split PR 2 (§ 7) in two on 2026-12-13: PR 2a, in `science`,
+detects regions cut off from the ground (#1333) with no engine change;
+PR 2b, in `system`, rebuilds the loop. PR 2a (branch
+`feat/1333-detached-regions`) adds `FreeEquilibrium::detached`, read on
+the equilibrium the search ends on, by § 2's rule: level `i + 1` belongs
+to level `i`'s region when it is no warmer than the column's adiabat
+continued from `T_i`, within `RADIATIVE_MARGIN_K`. The adiabat continued
+from a level is the column's own step (`column::continued_adiabat`):
+from a level of the ground's adiabat it lands on the next level to the
+bit, on Earth, Mars, a CO₂-rich air, Titan and a saturated N₂ air.
+
+The user decided, on reading the branch (2026-12-14):
+
+- **Saturation of the continued parcel.** A parcel no warmer than the
+  ground's adiabat keeps that adiabat's condensation; a warmer one has it
+  decided afresh by the step's onsets, so it rises dry until it
+  saturates. Deciding afresh everywhere missed the column's own adiabat
+  by up to 0.011 K on Titan (levels 22 to 27, 62.5 to 59.8 K), where
+  N₂'s frost curve sits 0.27 % over its liquid's at the triple point
+  (the branch's probe).
+- **The ground's region.** The levels linked upward from the top of the
+  ground's block continue the ground's region; a region is cut off only
+  above them.
+- **Only a region the floor feeds counts.** A region above the ground's
+  region is cut off only when one of its levels sits on the floor, the
+  ground's adiabat `A(T_s)` within `RADIATIVE_MARGIN_K`: the floor
+  `max(T_radiative, A)` then feeds it with heat convection cannot carry
+  across the stable layer under it, study 82's defect. Measured on
+  Earth's free equilibrium (main a10a9bdd, 20 levels a decade): every
+  mesospheric level is 1 to 6 K warmer than the adiabat continued from
+  the level under it, but the top level, over the grid's last, short
+  step (1.027e-4 to 1e-4 bar), is 16.9 K colder (202.67 K against
+  219.57 K), a run of two levels about 160 K over their floor (40.2 K).
+  By § 2's bare rule Earth would be flagged; by this one it is not.
+  #1333's other option (a region counted where its gains are not
+  negligible against the tolerance) was not taken.
+- **Detection only.** No cut-off region is refitted (eq. 5a). The fit
+  stays with #1333, decided after PR 2b's census measures whether any
+  planet whose ground convects holds a region the floor feeds; decision
+  3's verdict (`Failed` when the ground does not convect and a cut-off
+  region exists) lands in PR 2b.
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
