@@ -754,6 +754,442 @@ seeded and stopped as above; no new number. It replaces decisions 6
 and 7 (the cross-pass secant, the skin first step after pass 2 and the
 guard's wait); the oscillation guard keeps its rule on every path.
 
+## 17. The floor's energy: the steps in `N` (added 2026-12-15)
+
+PR 2b's study-81 cases (branch `feat/rce-sets-surface` 04f0bb5f,
+80 levels a decade on the CO₂ plateaus) end `NoSurfaceRoot`, or settle
+far from the skin climate, on steps in the ground's budget `N(T_s)`:
+12 to 28 W/m² within 0.005 K, with the same water and condensation on
+both sides. The probes were throwaway and never committed (scratchpad
+`probe-njump.diff`).
+
+| Case | `T_s` (K) | Block top, below → above | `N` (W/m²) | Floored levels over the block, summed gain (W/m²) | `N` + that sum |
+| --- | --- | --- | --- | --- | --- |
+| CO₂ 2 bar | 275.4935 / 275.4984 | 1 → 29 | +2.62 → −9.82 | −12.78 (levels 7–13, 18–29) → 0 | −10.15 → −9.82 |
+| Base (19.75 bar) | 276.9901 / 276.9938 | 37 → 0 | +3.10 → +31.04 | 0 → −28.50 (levels 19–37) | +3.10 → +2.53 |
+| 2 bar at 0.38 g | 205.3299 / 205.3336 | 34 → 0 | +1.48 → +23.31 | 0 → −21.91 (levels 11–34) | +1.48 → +1.39 |
+| Earth with its O₂, 160 levels | 287.5055 / 287.5064 | 89 → 90 | +0.048 → −0.165 | none | unchanged |
+
+### The cause: the floor feeds a region the ground's block does not hold
+
+At a held `T_s` the fit (`adjust`, `pav`) puts only the ground's block
+on the adiabat. Every level above it keeps `solve_rce`'s floor,
+`T = max(T_radiative, A)`. The stop (`off_ground_residual`) counts a
+floored level only by a gain that would warm it, and `N`
+(`ground_budget`) sums only the block's own levels. A run of floored
+levels over a radiative layer is then cooled by radiation and fed by the
+floor, and that heat is counted nowhere. When the block's top jumps over
+the run, the run's deficit enters `N` at once. This is study 82's
+defect (§ 2), now inside the free search.
+
+In the three plateau cases, the two states at one surface are two
+layouts:
+
+- **A**: the ground convects up through the run;
+- **B**: a radiative layer sits over the ground, warmer than the ground's
+  adiabat by up to 1.8 K (2 bar), 7.2 K (0.38 g) or 27.1 K (base), and a
+  floored run sits above it.
+
+In layout B the run is cut off from the ground: the level above the
+ground's block is warmer than the adiabat continued from it. Since
+study 83 § 13, `detached` flags this state. The sum `N` + the floored
+gains is `F_abs − OLR` less the radiative levels' leftover gains (0.03
+to 0.17 W/m²), so the steps are the floor's energy.
+
+On Earth at 160 levels, no level over the block is floored. The step is
+the held solve's resolution: it stops after 6 or 7 Λ steps, and its
+radiative levels over the tropopause differ by 0.2 to 0.4 K between the
+two ends. The upper troposphere's gains differ with them by 0.007 to
+0.017 W/m² a level. `N` steps by 0.21 W/m² against a tolerance of
+0.024 W/m², while the levels over the block hold −1.10 and −0.82 W/m²
+of leftover gain.
+
+### The literature
+
+- **Manabe & Strickler (1964)**, § 2b, p. 363: in equilibrium, a
+  convective layer touching the ground satisfies eq. (4) (the ground
+  "gives away as much heat as it receives"). A convective layer not
+  touching it satisfies eq. (5a), "because in this case there is no
+  convective heat exchange with the earth's surface". A non-convective
+  layer satisfies eq. (5b). The layers are "scanned repeatedly until
+  these conditions are satisfied". Requirement 1 (the top's balance)
+  and requirement 2 (the ground's balance) frame them, and § 1 (p. 362)
+  says the surface temperature is "essentially determined" by the top's
+  balance, the critical lapse rate and no heat storage at the ground.
+  Their scheme has no floor: a level is warmed to the adiabat only by
+  the energy of its own convective layer.
+- **Akmaev (1991)**, as `climlab` implements it
+  (`climlab/convection/akmaev_adjustment.py`; the paper itself was not
+  read). The adjustment is a weighted pool-adjacent-violators fit of the
+  potential temperature `θ = T/Π`. `Π` is built level by level from the
+  local critical lapse rate (eq. 14's recurrence), and the weights are
+  the heat capacities times `Π`. Every neutral layer is pooled, merging
+  downward while it is colder than the layer under it. The surface,
+  when adjusted, is a level of the column with its own heat capacity
+  ("this implicitly accounts for turbulent surface fluxes").
+  `rce_free`'s `pav` is this algorithm on `T_v` for the ground's block
+  only.
+- **Malik et al. (2019)**, § 2.2, eqs. (17) to (21), p. 5: each
+  contiguous convective region conserves its enthalpy, `Θ` set by its
+  own integral. Appendix D (pp. 29–30): "global energy balance is not
+  automatically achieved when using the vanilla convective adjustment
+  scheme"; the model "deceptively converges ... but wrongly exhibits a
+  TOA net flux lower than the BOA net flux". They correct it with a
+  factor on the convective temperatures, with γ ≈ 10⁻² "found through
+  tweaking". For a planet without internal heat the factor is
+  `(F↓/F↑)^γ` at the top: the top's balance is imposed.
+- **konrad** (Kluft et al. 2019; Dacie et al. 2019; read in its code,
+  `konrad/convection.py`, `HardAdjustment`; the papers were not reached).
+  The convective profile is the adiabat from `T_s` up to `contop`, the
+  highest level where the adiabat is warmer than the radiative
+  temperature. Every level under `contop` is set on the adiabat, warmer
+  radiative levels included. The surface temperature is found so that
+  the column's enthalpy change plus the surface's (`eff_Cp_s · ΔT_s`)
+  is zero. "With a fixed surface temperature ... energy is not
+  conserved": the held solve's floor is that case. konrad has one
+  convective region, from the ground; it has no cut-off regions.
+- Not reached: Manabe & Wetherald (1967) beyond what `docs/science` already
+  reads (requirement 4, p. 242), Ramanathan & Coakley (1978), and
+  Kasting's convective adjustment. Nothing is said of them here.
+
+### Variants
+
+| Variant | Source | Code | Number added |
+| --- | --- | --- | --- |
+| (a) The ground's block reaches the highest floored level | konrad's `contop` | `Held::ground_top`, `rce_free.rs` ~216 | None |
+| (b) The floored levels' gains enter `N` | MS64 requirement 1; Malik et al. App. D | `Held::settle`, the `ground_w_m2` sum, ~281–286 | None |
+| (c) Every convective region conserves its energy; the floor is removed | MS64 eqs. (4), (5a), (5b) and § 2b procedure 3; Akmaev 1991; Malik et al. eqs. (17)–(21) | `adjust` ~223, `virtual_k`/`sensitivity` ~201–213, `off_ground_residual` ~332, `detached` ~391 | None |
+
+- **(a)** removes the three plateau steps by choosing layout A
+  everywhere. It also forces every stable layer under a floored level
+  onto the ground's adiabat. A #850-like column, with a deep radiative
+  layer under a convective region (Selsis et al. 2023; Nicholls et al.
+  2024), would then never be found, and decision 3 would never fire.
+  Whether Mars, Titan or the Earths hold a floored level high in their
+  columns is not measured. Not recommended.
+- **(b)** keeps layout B but bills its run to the ground: `N` becomes
+  `F_abs − OLR` less the radiative leftovers only. This is § 1's
+  description of today's loop at convergence. Measured on the dumps
+  above, the steps fall from 12.44, 27.94 and 21.83 W/m² to 0.34, 0.57
+  and 0.08 W/m², still 10 to 85 times the search's tolerance. The two
+  layouts' outgoing fluxes differ (B's radiative layer is warmer). It
+  is energy-conserving over the column but not region by region (eq. 5a
+  fails). Three lines.
+- **(c)** is Manabe & Strickler's scheme as Akmaev solves it, the option
+  B that #850 meant. Every block of the fit is set on its own adiabat,
+  and no level is floored on the ground's. The fit reads a local
+  potential temperature, `Π₀ = 1`, `Π_{i+1} = Π_i · C_i(T_i)/T_i` (`C_i`
+  the column's adiabat continued from level `i`, `continued_adiabat`).
+  Level `i+1` then pools with level `i` exactly when § 2's lapse-rate
+  rule links them, and the virtual temperature of § 9 is its dry case
+  (`Π = A/T_s`). Earth's mesosphere is not pooled, since each level is
+  warmer than the adiabat continued from the one under it: § 12's
+  objection does not apply.
+  - The stop asks every block above the ground's to balance (eq. 5a),
+    and `F_abs − OLR = N + Σ` of the blocks' gains, each under the
+    tolerance.
+  - Layout B either cools until it merges with the ground (most likely
+    on 2 bar, whose radiative layer is 1.8 K warm at most), or it
+    survives as a cut-off region whose gains sum to zero. In that case,
+    two genuine equilibria remain at one surface (as § 10 found on
+    #850). The step between them is then physical, and decision 3's
+    verdict reads it.
+  - Earth's top two levels, over the grid's last, short step (18.1 K
+    colder than the adiabat continued), would be pooled, and `detached`
+    would need redefining: there is no floor left to test.
+
+None of the three removes the step on fine grids, which is the held
+solve's resolution, not the floor. That needs its own fix (issue drafted
+alongside): the search accepts a bracket closed on a step no larger than
+what the held solve leaves unplaced. By conservation, that is the
+leftover gain of the levels over the block, `F_abs − OLR − N`, at
+either end, a definition. Alternatively, it tightens the held stop at
+the bracket's ends, which would be a calibration.
+
+### Measured (2026-12-15)
+
+Throwaway probes on PR 2b's branch (04f0bb5f), release, never
+committed (scratchpad `probe-all-applied.diff`).
+
+**Both layouts are fixed points of the held solve.** Each end of each
+step was restarted from its own converged profile and from the other
+end's:
+
+- From the other end's profile, a held solve stays in that end's layout
+  at the other surface temperature: CO₂ 2 bar, `N` −9.67 against +2.63
+  W/m²; base, +31.05 against +2.85; 0.38 g, +23.31 against +1.69.
+- Four times the steps do not move either layout.
+
+`N(T_s)` is therefore not a function: the start chooses the layout.
+
+Earth at 160 levels is a different case. Restarted from either end, both
+land on block top 94, with `N` at −2.50 and −2.64 W/m²: the start's water
+of § 14 plus 0.13 W/m² of path. There is no second layout there.
+
+**The 5772 K steps have the same cause.** On the branch as it is, the
+two cases' steps sit at 379.907 K (16.7 bar of CO₂: +13.98 → −19.88
+W/m², with floored runs −34.96 W/m² on the high side) and at 311.252 K
+(5 bar: +15.49 → −4.15 W/m², floored runs −19.89 W/m²). With the floored
+gains counted, `N` differs by 0.25 W/m² across each step. The earlier
+log's 339.3 and 325.3 K came from an older version of the branch.
+
+**The variants** (`PROBE_VARIANT`). The census is tier 2's seed 7 plus
+the oracle's seeds 1 to 16: 805 loops and 668 bodies.
+
+| | Study 81's 13 cases | Census loop ends (Settled / Failed(Detached) / Rce failures / Oscillating / Capped) | Bodies moved by more than 1 K | Upper-air census |
+| --- | --- | --- | --- | --- |
+| Branch | 1 settles (2 bar at 0.38 g, at 293.2 K, +92 K) | 504 / 15 / 13 / 4 / 3 | | Earths 287.99–288.00 K, Mars 216.988 K, Titan 99.075 K, #850 not converged |
+| (a) | 10 settle, 36 to 120 K over the skin; 2 not converged; 1 `Light` | 513 / 0 / 14 / 4 / 8 | 12 (up to +128 K) | Titan 97.25 K, #850 settles at 445.7 K |
+| (b) | 4 settle, 0.8 to 19.7 K colder than (a), on layout B; 8 `Detached`; 1 not converged | 505 / 16 / 12 / 3 / 3 | 2 | Titan 96.06 K |
+| (c) | 5 settle, within 0.15 K of (a); 8 held solves not converged | 491 / 16 / 23 / 6 / 3 | 7 | Earths and Mars within 0.003 K; Titan 97.42 K, then a step at its 1.8e-4 W/m² tolerance |
+
+In every variant the Earths and Mars move under 0.003 K. Titan moves
+from −1.7 to −3.0 K: the floor feeds Titan's column today.
+
+**What (c) does.**
+
+- *Layout B merges, or survives as a near-neutral cut-off region.* On 2
+  and 5 bar and on 2 bar at 0.38 g, the ground's block reaches levels 30
+  to 35. On 10 bar and at 2.5 g, a cut-off block (levels 2 to 32–34)
+  survives, 0.24 to 0.69 K warmer in θ than the ground, its gains summing
+  to under 0.01 W/m². In every case `T_s` is within 0.15 K of (a)'s.
+- *Its prototype does not always converge.* A held solve fails in two
+  ways:
+  - a radiative level next to a block flips in and out of it, so the
+    residual swings between 2 and 26 W/m² for 60 steps (base, 20 bar,
+    0.38 g, 50 bar, #850);
+  - the top level (λ about 0.015 W/m²/K) creeps, with a residual near
+    0.06 to 0.1 W/m².
+
+  These are the region flips study 83 § 2 foresaw. "The flip rule"
+  below tries Mollière et al.'s limit on them.
+- *Cost.* A held solve takes 56.3 ms against 45.7 ms (+23 %; +8 % a
+  step, +14 % steps) over the census, whose total grows from 365 to
+  420 s.
+- *Earth's top two levels* are stable on this branch's grid in most
+  roots. Where they pool (levels 77–78 or 78–79), the pair is nearly
+  isothermal, with gains summing to −0.001 to +0.014 W/m². A block at the
+  column's top (the last three or four levels, `Π` tiny) is found in 620
+  of 1745 census roots, and in every plateau root, with gains summing to
+  about 0.
+
+**`detached` under (c) (proposed, a definition).** A block of two levels
+or more above the ground's block that does not reach the column's top
+level. A block at the top is the grid's last step's overturning, not a
+region cut off by a stable layer below it. Decision 3 reads it only
+where the ground does not convect. On the census, 45 roots hold such an
+inner block, 22 of them with a radiative ground.
+
+### The flip rule (added 2026-12-15)
+
+**Mollière et al. (2015)**, read on arXiv:1509.07523, Appendix C,
+"Treatment of convection", p. 29:
+
+- Convection is switched on once the radiative structure has converged.
+- Each layer is tested with the Schwarzschild criterion (eq. C39). A
+  convective layer is set on the adiabat from the layer above it (eq. C41).
+- "As in Marley et al. (1996); Burrows et al. (1997) we only allow a
+  limited number atmospheric layers to be changed to convective energy
+  transport every iteration. This is done to allow the atmospheric
+  structure to adapt to the introduction of convective layers. In Marley
+  et al. (1996); Burrows et al. (1997) only 1 layer per iteration is
+  allowed to change. We allowed for the change of 2 layers per
+  iteration, because sometimes a layer on the brink to being
+  convectively unstable will switch back and forth between being
+  radiative or convective, preventing the overall convergence."
+
+In § 4.3.1 (pp. 11–12), layers high in hot atmospheres (10⁻² to 10⁻⁶ bar)
+still switch back and forth, "which cannot be resolved by the binary
+Schwarzschild criterion". The authors rerun those models with convection
+forbidden in that pressure range, flag them, and plan mixing-length
+theory.
+
+What the rule is, and is not:
+
+- It caps the number of layers that turn convective in one iteration
+  (2; 1 in Marley et al. 1996 and Burrows et al. 1997, as Mollière et al.
+  cite them).
+- The text names no cap on layers turning back to radiative.
+- The order is not stated; their scan runs from the top down.
+- It is a rate limit, not a cure: the authors say a layer on the brink
+  still flips, and they raised the cap from 1 to 2 so that such a layer
+  does not hold up the others.
+- Their remaining flips were not solved: the pressure band where
+  convection is forbidden is a choice for hot Jupiters and has no
+  equivalent here (using it would be a calibration).
+
+Ported as it stands, the cap is 2 levels joining a block per Λ step,
+taken from the top down. Its source is Mollière et al. (2015, App. C), so
+it adds no calibration.
+
+The second rule tested is a definition with no number: the Anderson
+mixing restarts when the block layout changes, because it otherwise mixes
+steps taken under different layouts. The code already restarts it when
+the residual grows (`RESTART_GROWTH`).
+
+#### Measured on study 81's 13 cases (2026-12-15)
+
+The first held solve of each case, from the skin start (60 steps):
+
+| Rule | Held solves failing | How they fail |
+| --- | --- | --- |
+| (c) alone | 8 of 13 | 18 to 30 levels join and leave a block between steps; residual 0.06 to 26 W/m² |
+| Cap 2 (Mollière et al.) | 13 of 13 | a two-step cycle of 3 to 4 levels, residual 0.01 to 0.17 W/m² (50 bar: 4.2) |
+| Cap 1 (Marley et al., Burrows et al.) | 13 of 13 | a clean two-step cycle: the column's top three levels (106–108 at 1.13e-4 to 1.0e-4 bar on the base case) pool, then split; residual 0.02 to 0.47 W/m² (50 bar and 50 bar at 2.5 g: 6.8 to 12.7, still mass flips) |
+| Mixing restarted on a layout change | 8 of 13 | as (c) alone; 2 bar, 5 bar and 2.5 g settle within 0.1 K of (c) |
+| Cap 2 and restart | 13 of 13 | as cap 2 (50 bar: 6.0, 5 bar at 5772 K: 2.2 W/m²) |
+
+The cap does what Mollière et al. say: it stops the mass flips and
+leaves the levels "on the brink", which flip for ever. Here the brink is
+mostly the column's top: its last three levels pool when radiative (the
+top level cools, `θ` drops under the level below) and split once pooled
+(the top level's own gain is positive inside the block, so the next step
+warms it out).
+
+#### Why the binary criterion has no fixed point there
+
+A pooled block where the top level's own radiative gain is positive
+needs a convective flux carrying heat downward into it, which convection
+does not do: MS64's convective layer (eq. 5a) only redistributes heat
+upward. The radiative state is superadiabatic. Neither state is a fixed
+point: the radiative-convective boundary sits between two levels.
+Robinson & Catling (2012, p. 4 and pp. 16–17) state the condition the
+boundary must meet: temperature and upwelling flux continuous across
+it, which they solve for as a continuous optical depth `τ_rc`. They note
+that the numerical convective adjustment reaches it by shifting the
+boundary "in numerical iterations until the temperature and upwelling
+flux are continuous (Manabe & Strickler 1964; Manabe & Wetherald 1967)".
+On a grid of levels the boundary can only move by whole levels, so a
+hard adjustment cycles between the two levels around it. Mollière et
+al. (§ 4.3.1) name the same thing: the flips "cannot be resolved by the
+binary Schwarzschild criterion".
+
+#### A lock on returning pairs (a proposal, not a source)
+
+The nearest rule that stops a brink cycle without a number: a pair of
+adjacent levels that was pooled, split and pools again stays pooled for
+the rest of the held solve (`PROBE_LOCK`). It keeps the hard
+adjustment's lapse-rate bound (MS64, requirement 2: the lapse rate never
+exceeds the critical one) at the cost of the flux sign at that one
+interface, an error of one level's spacing in the boundary's place. It
+is my definition, not Mollière et al.'s; "once" is the smallest return
+that a cycle needs, not a tuned count.
+
+| Rule | Study 81: settled | Failing held solves | Mode |
+| --- | --- | --- | --- |
+| Lock alone | 5 (2, 5, 10 bar, 2.5 g, 5 bar at 5772 K) | 6 cases | layout frozen, residual stagnates (0.01 to 1.2 W/m²; 50 bar: 12) |
+| Cap 2 and lock | 7 (adds 5772 K and 2 bar at 0.38 g) | 6 cases (base, 20 bar, 50 bar, 0.38 g, 4500 K, 50 bar at 2.5 g) | as the lock alone |
+
+Every settled case is within 0.23 K of (a). With the layout frozen, the
+failures stagnate instead of cycling: the lock can freeze a transient
+layout (a one-level ground block under a pooled region, base and 20
+bar), whose Λ steps then do not null the residual.
+
+#### The censuses (2026-12-15)
+
+Census: tier 2's seed 7 plus the oracle's seeds 1 to 16, 805 loops, 668
+bodies. Ends: Settled / Failed(Detached) / Rce failures (not converged +
+no surface root) / Oscillating / Capped.
+
+| Rule | Loop ends | Bodies moved by more than 1 K against the branch | Held solve |
+| --- | --- | --- | --- |
+| Branch | 504 / 15 / 13 / 4 / 3 | | 46 ms, 5.2 steps |
+| (a) | 513 / 0 / 14 / 4 / 8 | 12 (up to +128 K) | |
+| (c) | 491 / 16 / 23 / 6 / 3 | 7 | 56 ms, 5.9 steps |
+| (c), cap 2 | 458 / 14 / 50 / 15 / 2 | 19, every one a failed or oscillating end | 56 ms, 6.3 steps |
+| (c), cap 2 and lock | not measured: the run was stopped at 496 loops | | 34 ms, 4.7 steps on the part run |
+
+Upper-air census: the Earths and Mars stay within 0.01 K under every
+rule (Mars 216.985 to 216.987 K). Titan settles at 99.075 K on the branch
+and 97.252 K under (a); under (c) it ends `NoSurfaceRoot`, under cap 2
+`NotConverged` (0.023 W/m²), under cap 2 and lock `NoSurfaceRoot`.
+#850 does not converge under any (c) rule (9.3 to 43.9 W/m²).
+
+### Decisions (the user's, 2026-12-15)
+
+1. **Variant (a) is chosen**: the ground's block reaches the highest
+   level at or under the ground's adiabat, konrad's `contop` (Kluft et
+   al. 2019; `konrad/convection.py`, `HardAdjustment`). Every level up
+   to it is set on the adiabat, a warmer radiative level under it too;
+   every level above it is radiative and balances alone (eq. 5b). No
+   level is floored over a radiative layer, so no heat is counted
+   nowhere. Shipped in `rce_free` (`floored_top`), Refs #850, #757.
+2. **Variant (c) was tried and dropped**: pooling every block on its own
+   adiabat without a floor (Akmaev 1991; Malik et al. 2019) agreed with
+   (a) within 0.15 to 0.23 K wherever it converged, but its held solve
+   does not converge on a level grid. Mollière et al.'s (2015, App. C)
+   limit of two layers an iteration, one in Marley et al. (1996) and
+   Burrows et al. (1997), turns the mass flips into brink cycles and
+   fails more solves (census: 458 settled loops against 491 without
+   it, 504 on the branch); the lock on returning pairs, a proposal,
+   settled 7 of study 81's 13 cases and froze bad layouts on the others.
+   Both rules are dropped.
+3. **Titan's drop of 1.7 to 3 K is accepted** as a correction: the floor
+   fed Titan's column (99.075 K on the branch, 97.252 K under (a)).
+4. **`detached`**: defined for (c) as a block of two levels or more above
+   the ground's block that does not reach the column's top level. Under
+   (a) no level above the ground's block sits on its floor, so the flag
+   `FreeEquilibrium::detached` is never set; it is kept for the climate's
+   loop (PR 2b), which reads it.
+5. **The limit, kept**: (a) erases #850's stable layer, setting it on the
+   adiabat with the convective region above it (#850 settles at 445.7 K
+   on the upper-air census). The boundary placed between two levels,
+   where temperature and upwelling flux are continuous (Robinson &
+   Catling 2012, p. 4, eqs. 27 and 28), which would keep it: #1365.
+6. **The search's acceptance of a bracket closed on a step within the
+   held solve's resolution**: #1353.
+
+### Sources (added)
+
+- konrad (Kluft et al. 2019; Dacie et al. 2019), `konrad/convection.py`,
+  `HardAdjustment.convective_profile` and its energy closure, read at
+  <https://github.com/atmtools/konrad>.
+
+- Mollière, P., van Boekel, R., Dullemond, C., Henning, Th., &
+  Mordasini, C. (2015). Model atmospheres of irradiated exoplanets: the
+  influence of stellar parameters, metallicity, and the C/O ratio.
+  *The Astrophysical Journal*, 813, 47. doi:10.1088/0004-637X/813/1/47
+  (arXiv:1509.07523, read: § 4.3.1 pp. 11–12, Appendix C p. 29).
+- Robinson, T. D., & Catling, D. C. (2012). An analytic
+  radiative-convective model for planetary atmospheres. *The
+  Astrophysical Journal*, 757, 104. doi:10.1088/0004-637X/757/1/104
+  (arXiv:1209.1833, read: p. 4, pp. 16–17, pp. 21–22).
+- Marley et al. (1996) and Burrows et al. (1997), cited by Mollière et
+  al. for one layer an iteration (not reached).
+
+- Akmaev, R. A. (1991). A direct algorithm for convective adjustment of
+  the vertical temperature profile for an arbitrary critical lapse rate.
+  *Monthly Weather Review*, 119, 2499–2504.
+  doi:10.1175/1520-0493(1991)119<2499:ADAFCA>2.0.CO;2 (read through
+  climlab's implementation, `climlab/convection/akmaev_adjustment.py`).
+- Kluft, L., Dacie, S., Buehler, S. A., Schmidt, H., & Stevens, B.
+  (2019). Re-examining the first climate models: climate sensitivity of
+  a modern radiative–convective equilibrium model. *Journal of
+  Climate*, 32, 8111–8125. doi:10.1175/JCLI-D-18-0774.1 (not reached;
+  konrad's `convection.py` read).
+- Dacie, S., et al. (2019). A 1D RCE study of factors affecting the
+  tropical tropopause layer and surface climate. *Journal of Climate*,
+  32, 6769–6782. doi:10.1175/JCLI-D-18-0778.1 (not reached).
+- Malik, M., et al. (2019), § 2.2 and Appendix D (arXiv:1903.06794,
+  read).
+- Manabe & Strickler (1964), § 1 p. 362 and § 2b p. 363 (GFDL scan,
+  read by optical character recognition).
+
+### Shipped and confirmed (2026-12-16)
+
+`rce_free`'s `floored_top` (fix/rce-free-energy, on main b1fd6b97).
+Applied to PR 2b's branch (04f0bb5f), it reproduces the probe's (a) to
+the printed digit: study 81's 13 cases (10 settle, 36 to 120 K over
+the skin; 50 bar and 50 bar at 2.5 g not converged; 4500 K `Light`),
+and the upper-air census (the Earths 287.990 to 288.000 K and Mars
+216.988 K unchanged, Titan 97.252 K, #850 settles at 445.725 K). On
+the tests' grey column and Earth nothing moves (290.885 K and
+290.814 K). A deep grey column whose light warms its lowest air,
+held at 365.586 K, conserves energy under the rule (`absorbed − OLR`
+−23.838 W/m², `N` −23.842 W/m²); under the floor its block was the
+ground alone and 41.65 W/m² were counted nowhere (−27.30 against
++14.35 W/m²).
+
 ## Sources
 
 - Manabe, S., & Strickler, R. F. (1964). Thermal equilibrium of the
@@ -779,4 +1215,11 @@ guard's wait); the oscillation guard keeps its rule on every path.
   main-sequence stars: new estimates. *The Astrophysical Journal*, 765,
   131. doi:10.1088/0004-637X/765/2/131 (§§ 2, 3.1; as cited by the
   column).
+- Akmaev, R. A. (1991). A direct algorithm for convective adjustment of
+  the vertical temperature profile for an arbitrary critical lapse rate.
+  *Monthly Weather Review*, 119, 2499–2504 (§ 17; algorithm read in
+  climlab).
+- Kluft, L., Dacie, S., Buehler, S. A., Schmidt, H., & Stevens, B.
+  (2019). Re-examining the first climate models. *Journal of Climate*,
+  32, 8111–8125. doi:10.1175/JCLI-D-18-0774.1 (§ 17; konrad's code read).
 - Studies 46 (§§ 2, 3, 6), 49 (§ 6, decisions), 81 (§§ 4 to 7) and 82.
