@@ -838,8 +838,9 @@ of leftover gain.
   factor on the convective temperatures, with γ ≈ 10⁻² "found through
   tweaking". For a planet without internal heat the factor is
   `(F↓/F↑)^γ` at the top: the top's balance is imposed.
-- **konrad** (Kluft et al. 2019; Dacie et al. 2019; read in its code,
-  `konrad/convection.py`, `HardAdjustment`; the papers were not reached).
+- **konrad** (Kluft et al. 2019, read for `docs/science` in the
+  MPG.PuRe copy, its source 55; Dacie et al. 2019, not reached; read
+  here in its code, `konrad/convection.py`, `HardAdjustment`).
   The convective profile is the adiabat from `T_s` up to `contop`, the
   highest level where the adiabat is warmer than the radiative
   temperature. Every level under `contop` is set on the adiabat, warmer
@@ -866,7 +867,10 @@ of leftover gain.
   layer under a convective region (Selsis et al. 2023; Nicholls et al.
   2024), would then never be found, and decision 3 would never fire.
   Whether Mars, Titan or the Earths hold a floored level high in their
-  columns is not measured. Not recommended.
+  columns is not measured. Not recommended when written; chosen on
+  2026-12-15 once (c) failed to converge (below): the Earths and Mars
+  move under 0.003 K, Titan by −1.8 K, and #850's stable layer is the
+  limit, left to #1365.
 - **(b)** keeps layout B but bills its run to the ground: `N` becomes
   `F_abs − OLR` less the radiative leftovers only. This is § 1's
   description of today's loop at convergence. Measured on the dumps
@@ -893,7 +897,8 @@ of leftover gain.
     survives as a cut-off region whose gains sum to zero. In that case,
     two genuine equilibria remain at one surface (as § 10 found on
     #850). The step between them is then physical, and decision 3's
-    verdict reads it.
+    verdict reads it (decision 3 is superseded since (a) was chosen,
+    below).
   - Earth's top two levels, over the grid's last, short step (18.1 K
     colder than the adiabat continued), would be pooled, and `detached`
     would need redefining: there is no floor left to test.
@@ -976,8 +981,8 @@ from −1.7 to −3.0 K: the floor feeds Titan's column today.
 **`detached` under (c) (proposed, a definition).** A block of two levels
 or more above the ground's block that does not reach the column's top
 level. A block at the top is the grid's last step's overturning, not a
-region cut off by a stable layer below it. Decision 3 reads it only
-where the ground does not convect. On the census, 45 roots hold such an
+region cut off by a stable layer below it. Decision 3 would read it
+only where the ground does not convect (superseded with (a), below). On the census, 45 roots hold such an
 inner block, 22 of them with a radiative ground.
 
 ### The flip rule (added 2026-12-15)
@@ -1128,15 +1133,21 @@ and 97.252 K under (a); under (c) it ends `NoSurfaceRoot`, under cap 2
    fed Titan's column (99.075 K on the branch, 97.252 K under (a)).
 4. **`detached`**: defined for (c) as a block of two levels or more above
    the ground's block that does not reach the column's top level. Under
-   (a) no level above the ground's block sits on its floor, so the flag
-   `FreeEquilibrium::detached` is never set; it is kept for the climate's
-   loop (PR 2b), which reads it.
-5. **The limit, kept**: (a) erases #850's stable layer, setting it on the
+   (a) no level above the ground's block sits on its floor, so
+   `FreeEquilibrium::detached` is always false: the field stays for the
+   climate's loop (PR 2b), which reads it, and the detector is deleted
+   (its `continued` call could fail a root already found). The
+   continued adiabat (`column::continued_adiabat`) stays, for #1365.
+5. **Decision 3 is superseded** (the user's, accepted with (a)): a
+   radiative ground under a cut-off region ended the loop `Failed`
+   (#850); under konrad's rule no region is cut off, so it cannot fire
+   until #1365 places the boundary between levels.
+6. **The limit, kept**: (a) erases #850's stable layer, setting it on the
    adiabat with the convective region above it (#850 settles at 445.7 K
    on the upper-air census). The boundary placed between two levels,
    where temperature and upwelling flux are continuous (Robinson &
    Catling 2012, p. 4, eqs. 27 and 28), which would keep it: #1365.
-6. **The search's acceptance of a bracket closed on a step within the
+7. **The search's acceptance of a bracket closed on a step within the
    held solve's resolution**: #1353.
 
 ### Sources (added)
@@ -1165,8 +1176,9 @@ and 97.252 K under (a); under (c) it ends `NoSurfaceRoot`, under cap 2
 - Kluft, L., Dacie, S., Buehler, S. A., Schmidt, H., & Stevens, B.
   (2019). Re-examining the first climate models: climate sensitivity of
   a modern radiative–convective equilibrium model. *Journal of
-  Climate*, 32, 8111–8125. doi:10.1175/JCLI-D-18-0774.1 (not reached;
-  konrad's `convection.py` read).
+  Climate*, 32, 8111–8125. doi:10.1175/JCLI-D-18-0774.1 (read for
+  `docs/science`, MPG.PuRe item 3012704, its source 55; konrad's
+  `convection.py` read here).
 - Dacie, S., et al. (2019). A 1D RCE study of factors affecting the
   tropical tropopause layer and surface climate. *Journal of Climate*,
   32, 6769–6782. doi:10.1175/JCLI-D-18-0778.1 (not reached).
@@ -1189,6 +1201,14 @@ held at 365.586 K, conserves energy under the rule (`absorbed − OLR`
 −23.838 W/m², `N` −23.842 W/m²); under the floor its block was the
 ground alone and 41.65 W/m² were counted nowhere (−27.30 against
 +14.35 W/m²).
+
+A held solve no longer stops before its ground's block is on the
+adiabat: a start whose top level sits on the adiabat over warmer levels
+gave `floored_top` = the top, no level above to test, and a stop at the
+first step. The skin's start cannot do it (its levels are
+`max(A, skin)`, and `skin_profile` is refused unless the top is over
+the adiabat); a `previous` profile with a level warmer than its
+adiabat under one on it could, and none was seen in the runs.
 
 ## Sources
 
