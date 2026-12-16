@@ -948,6 +948,8 @@ the oracle's seeds 1 to 16: 805 loops and 668 bodies.
 | (b) | 4 settle, 0.8 to 19.7 K colder than (a), on layout B; 8 `Detached`; 1 not converged | 505 / 16 / 12 / 3 / 3 | 2 | Titan 96.06 K |
 | (c) | 5 settle, within 0.15 K of (a); 8 held solves not converged | 491 / 16 / 23 / 6 / 3 | 7 | Earths and Mars within 0.003 K; Titan 97.42 K, then a step at its 1.8e-4 W/m² tolerance |
 
+The +128 K of (a) is super-earth-8's planet 2: its air held CO₂ above its saturation at the surface, which the loop kept as a gas (Wiki study [85](85-co2-above-saturation-at-the-surface), #1368, fixed before PR 2b).
+
 In every variant the Earths and Mars move under 0.003 K. Titan moves
 from −1.7 to −3.0 K: the floor feeds Titan's column today.
 

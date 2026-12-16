@@ -200,11 +200,11 @@ The user's, 2026-12-16, after § 4:
 
 - The census of study 83 (113 cases, 669 bodies, against main 3f9154a6) found a third path past
   the rule: one super-Earth's carbonate thermostat (super-earth-8, planet 2) asked 67.4 bar of CO₂
-  (by weight) at 288 K where its surface keeps 52.7 bar, and the guard refused its system. The
+  (by weight) at 288 K where its surface keeps 52.7 bar (by weight; 50.7 bar of partial pressure), and the guard refused its system. The
   user's decision, 2026-12-16: the thermostat searches its CO₂ up to what a surface at 288 K keeps,
   and a planet this leaves colder than the thermostat collapses. That planet's climate oscillates
   on main as on the branch; the cap moves where it stops, from 177.9 K under 0.22 bar to 235.1 K
-  under 12.3 bar.
+  under 12.3 bar (weights).
 - The census with every path capped: no system refused; 109 bodies move, 10 by more than 1 K, all
   of them cooling (ocean-world-2's moon −6.5 K, the others −1.1 to −1.8 K) but that super-Earth;
   no temperate or warm body moves. Fifteen moons with a trace air (some 4e-15 bar in all once
