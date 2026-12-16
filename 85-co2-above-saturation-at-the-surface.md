@@ -198,6 +198,20 @@ The user's, 2026-12-16, after § 4:
   the surface): super-earth-8's skin climate stays at 177.91 K with 0.225 bar of CO₂, and study
   83's loop ends `failed-rce` (60 iterations, 0.003 W/m²) on its first pass, keeping it.
 
+- The census of study 83 (113 cases, 669 bodies, against main 3f9154a6) found a third path past
+  the rule: one super-Earth's carbonate thermostat (super-earth-8, planet 2) asked 67.4 bar of CO₂
+  (by weight) at 288 K where its surface keeps 52.7 bar, and the guard refused its system. The
+  user's decision, 2026-12-16: the thermostat searches its CO₂ up to what a surface at 288 K keeps,
+  and a planet this leaves colder than the thermostat collapses. That planet's climate oscillates
+  on main as on the branch; the cap moves where it stops, from 177.9 K under 0.22 bar to 235.1 K
+  under 12.3 bar.
+- The census with every path capped: no system refused; 109 bodies move, 10 by more than 1 K, all
+  of them cooling (ocean-world-2's moon −6.5 K, the others −1.1 to −1.8 K) but that super-Earth;
+  no temperate or warm body moves. Fifteen moons with a trace air (some 4e-15 bar in all once
+  their CO₂ frosts out) end study 83's upper loop `failed` (its column never reaches its skin)
+  instead of `settled`, their temperatures unchanged within 0.01 K. Tier 2's reference systems
+  move (system engine 80), the world digest does not.
+
 ## 5. Left open
 
 - The two moons of super-earth-8 that rise by 34 and 23 K under PR 2b, whose airs are not
