@@ -173,9 +173,30 @@ This is one more reason to keep the column away from the critical region.
 4. **Not proposed**: changing the pseudo-adiabat, whose formula is the published one; a
    supercritical CO₂ ocean model, which needs the study named in § 3.
 
-Recommended: 1, 2(a) and 3, in one science pull request before study 83's PR 2b. Option 1 changes
+Recommended: 1, 2(a) and 3, in one science pull request before study 83's PR 2b (decided, with
+the correction under *Decisions*). Option 1 changes
 `main`'s outputs on the cold bodies of § 2 (their CO₂ frosts out). Option 2(a) needs a measure
 first: whether super-earth-8's collapse, refused above the critical point, finds the cold branch.
+
+## Decisions
+
+The user's, 2026-12-16, after § 4:
+
+- Options 1, 2 and 3 are taken, 2 in form (a), with a correction found while writing the code. A
+  bound at the critical pressure on the surface's CO₂ (option 2 as first written) would have
+  collapsed Venus's 92 bar at 737 K, whose column reaches CO₂'s critical temperature far under the
+  critical pressure (NASA Venus Fact Sheet; Lebonnois & Schubert 2017). The bound is therefore
+  read on the column: from the critical temperature up, a surface keeps the CO₂ whose adiabat
+  cools through the critical temperature at the critical pressure, the surface's CO₂ scaled by the
+  critical pressure over the CO₂ the adiabat holds where it crosses 304.1282 K
+  (`science::radiation::column::co2_kept`). Under the critical temperature it is the saturation.
+  It stays the model's domain, not a law.
+- The guard (option 3) sits in `system`, where the collapse's tolerance lives: each pass's
+  climate fails `system.climate.out-of-range` with `co2-saturation` when its air holds more than
+  its surface keeps past `COLLAPSE_TOLERANCE`, unless its collapse ran out of steps.
+- Measured before the decision, with a first form of 2(a) (the bound at the critical pressure on
+  the surface): super-earth-8's skin climate stays at 177.91 K with 0.225 bar of CO₂, and study
+  83's loop ends `failed-rce` (60 iterations, 0.003 W/m²) on its first pass, keeping it.
 
 ## 5. Left open
 
