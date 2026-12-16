@@ -91,4 +91,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the column's grid on condensing-CO₂ plateaus (T11, issue #1299)](81-co2-plateau-grid-convergence)
 - [Study: a convective layer cut off from the ground, and the balance's lower bound (T11, issue #850)](82-rce-detached-convection)
 - [Study: fluvial erosion and sedimentation by the stream-power law (T1, issue #635)](84-fluvial-erosion-stream-power)
+- [Study: CO₂ above its saturation at the surface (T11, issue #1368)](85-co2-above-saturation-at-the-surface)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
