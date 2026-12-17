@@ -127,7 +127,9 @@ From the issue (the user's decision of 2026-12-16): its own science PR before st
 
 - The skin balance's `ε · OLR` (#1381).
 - A per-band emissivity of the frosts, if a source gives one.
-- The cloud's light down in the tail's scattering part, not reflected (§ 4, option 1).
+- The light scattered back down in the tail's scattering part, the air's and the cloud's, not
+  reflected (§ 4, option 1): that part holds no downward flux; only columns that sum every bin,
+  hot ones, reach it.
 - The upper bound of the test-only `Ground` under `radiate`: the sweep now holds the downward flux,
   so the RFMIP test could reflect the real one; not needed for #1369.
 
