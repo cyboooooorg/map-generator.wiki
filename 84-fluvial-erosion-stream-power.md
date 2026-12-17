@@ -479,7 +479,10 @@ Decided by the user on 2026-12-14 for #635 (track T1, #603):
   interpolation between 15, 60 and 240 km is a calibration.
 - **G above Yuan's proof.** G = 1.6 is past the G ≤ 1 where the fixed point is proven to converge; it
   converges in practice (Yuan et al. 2019 at G = 10; the probe in 2–6 iterations), and the iteration
-  cap bounds it.
+  cap bounds it. *Amended 2026-12-17 (#1351, #1380):* at world engine 24 the Gauss–Seidel sweeps
+  oscillate with a period of 2 past the proof and a step stops on one side of the oscillation; from
+  world engine 25 the deposition is under-relaxed (ω = 1/2, a calibration), see
+  `docs/science/erosion.md`, "Calibrations".
 - **Rate anchor, net or gross.** 54 m/Myr is a measured denudation (net) rate, used for the
   detachment term alone, before deposition.
 - **Gravity.** The (ρg)^a ratio assumes k_e and k_w unchanged on another planet and with another
@@ -489,7 +492,9 @@ Decided by the user on 2026-12-14 for #635 (track T1, #603):
 
 - **Yuan et al. 2019**: the full text (Wiley, HAL hal-02136641 blocked): their convergence proof,
   their treatment of lakes and their G values. Read only through its abstract, X. Yuan's review of
-  Hergarten 2020b and the FastScape code.
+  Hergarten 2020b and the FastScape code. *Amended 2026-12-17 (#1380):* Sect. 2 and Fig. 2 of the
+  submitted manuscript on HAL have since been read (the diagonal-dominance proof, the max-change
+  stopping rule, the iteration counts up to G = 2); their treatment of lakes is still unread.
 - **Guerit et al. 2019**: the table of the 68 natural G values (HAL hal-02397925 blocked). The
   median 1.6 is Hergarten's reading of it.
 - **Davy & Lague 2009**: the exact expression of ξ(q), and its equation number (Wiley, HAL blocked).
