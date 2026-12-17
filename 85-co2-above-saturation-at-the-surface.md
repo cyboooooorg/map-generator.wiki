@@ -221,6 +221,51 @@ The user's, 2026-12-16, after § 4:
 - Real-gas CO₂ in the column: under 2.2 K below 50 bar (Wordsworth et al. 2010b); not proposed
   here.
 
+## 6. super-earth-8's planet 2: a climate at its maximum greenhouse (#1375)
+
+**Measured** (scratch probe on `main` 6a2237e7, super-earth-8 drawn alone, the upper loop's passes
+and the carbonate thermostat's gain printed, never committed). Planet 2 of system 65909: 0.50 S⊕,
+g = 22.5 m/s², plates on. Its skin climate is not regulated: the thermostat finds no CO₂ that
+holds 288 K, so the planet collapses to 235.13 K under 10.8 bar of CO₂, albedo 0.542, state
+`Frozen`. Study 83's loop then moves its surface by +52.9 K (regulated at 288 K), −40.0 K,
+−3.9 K and +14.0 K, and ends `oscillating`. Its CO₂ goes 14.2, 16.7, 14.7, 22.9 bar.
+
+The thermostat's gain at 288 K (what the surface absorbs less what it sends out, W/m²) peaks near
+20 bar of CO₂ and is still under zero at its cap, 50.7 bar (what a surface at 288 K keeps):
+
+| Column | Light absorbed | Gain at ~20 bar | Gain at 50.7 bar | Path |
+| --- | --- | --- | --- | --- |
+| Skin | 77.71 W/m² | −3.3 | −4.7 | collapse |
+| Loop's pass 1 (RCE profile) | 78.04 W/m² | +1.4 | +0.4 | regulated, 288 K |
+| Loop's pass 2 (albedo 0.552) | 76.22 W/m² | −0.9 | −1.4 | collapse |
+
+The best greenhouse this planet can reach holds 288 K within ±3 W/m². A pass that falls short by
+1 W/m² collapses the CO₂, the ice raises the albedo, and the surface drops 40 K, not 1 K. Neither
+the regulated nor the collapsed climate is a fixed point. Not the cause: #1311 (the gain has one
+root in the thermostat's range on every pass) and #689 (the cap is the saturation at 288 K, not
+the maximum-greenhouse pick).
+
+**Read** (Haqq-Misra et al. 2016, ar5iv text of arXiv:1605.07130). Planets near the outer edge
+of the habitable zone can run limit cycles: "oscillations between ice-free and globally glaciated
+states" (§ 1). During a glaciation CO₂ builds up from outgassing until the ice melts; during the
+warm period weathering draws it down until the next glaciation (§ 3). At S/S0 = 0.77 around a G
+star with outgassing at 0.1 V⊕, the warm periods last about 5 Myr and the glaciations about
+60 Myr (§ 3). Cycling needs outgassing under Earth's, and "late K and M star planets can maintain
+stable climates without cycling until the maximum greenhouse limit is reached" (§ 3). Their Fig. 5
+caption: "The classic maximum greenhouse assumes an ice-free surface, which is inconsistent with
+the limit cycle behavior described here." The paper gives no share of time spent in each phase.
+
+**Decision** (the user's, 2026-12-17, option A). The loop's `oscillating` is the right verdict for
+a climate with no fixed point, and the body keeps its skin climate, as on `main`. The model has
+neither outgassing nor weathering rates (its thermostat holds 288 K where it can), so it cannot
+tell a limit-cycling planet from a stable one. A rule that reports the phase where such a planet
+spends most of its time (option B) is #1386, a study first.
+
+The two moons of super-earth-8 (§ 5) are a separate question, measured on PR 2b once `main` is
+merged into it. On `main`, moons 3.2 to 3.4 (N₂ airs of 1.5 to 2.9 bar, 104 to 116 K,
+0.025 S⊕) already end the loop `failed`: the held equilibrium does not converge in 60 steps
+(residual 0.001 to 0.02 W/m²).
+
 ## Sources
 
 - Ding F., Pierrehumbert R.T. 2016, "Convection in condensible-rich atmospheres", ApJ 822, 24,
@@ -232,6 +277,9 @@ The user's, 2026-12-16, after § 4:
   doi:10.3847/PSJ/ac214c, arXiv:2108.12902.
 - Graham R.J., Lichtenberg T., Pierrehumbert R.T. 2022, "CO2 ocean bistability on terrestrial
   exoplanets", JGR Planets 127, e2022JE007456, doi:10.1029/2022JE007456, arXiv:2210.00149.
+- Haqq-Misra J., Kopparapu R.K., Batalha N.E., Harman C.E., Kasting J.F. 2016, "Limit cycles can
+  reduce the width of the habitable zone", ApJ 827, 120, doi:10.3847/0004-637X/827/2/120,
+  arXiv:1605.07130 (read: ar5iv text, § 6).
 - Kasting J.F. 1988, "Runaway and moist greenhouse atmospheres and the evolution of Earth and
   Venus", Icarus 74, 472–494, doi:10.1016/0019-1035(88)90116-9.
 - Kasting J.F. 1991, "CO2 condensation and the climate of early Mars", Icarus 94, 1–13,
