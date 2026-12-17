@@ -92,4 +92,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: a convective layer cut off from the ground, and the balance's lower bound (T11, issue #850)](82-rce-detached-convection)
 - [Study: fluvial erosion and sedimentation by the stream-power law (T1, issue #635)](84-fluvial-erosion-stream-power)
 - [Study: CO₂ above its saturation at the surface (T11, issue #1368)](85-co2-above-saturation-at-the-surface)
+- [Study: a grey ground under the RCE column (T11, issue #1369)](86-rce-grey-ground)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
