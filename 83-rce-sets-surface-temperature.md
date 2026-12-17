@@ -240,7 +240,9 @@ quiet windows.
    cases.
 5. Cost: per RCE and per planet, release and test build, against
    study 46 § 6.
-6. The surface emissivity in the column (§ 1, point 3).
+6. The surface emissivity in the column (§ 1, point 3). Since
+   resolved: a grey ground in the free RCE, Wiki study
+   [86](86-rce-grey-ground), #1369.
 
 ## 6. Cost
 
@@ -522,7 +524,8 @@ Left to the code's plan, measured in its pull requests: study 81's
 other cases, a planet with emissivity under 1 (the column's ground is
 black while the balance scales its whole flux by the emissivity,
 `science::balance` l. 316), tier 2's seed 7, and the 40 s pass of the
-ozone Earth.
+ozone Earth. The emissivity under 1 became study
+[86](86-rce-grey-ground) (#1369): a grey ground in the free RCE.
 
 ## 12. PR 1 (`science`): decisions and measures (added 2026-12-13)
 

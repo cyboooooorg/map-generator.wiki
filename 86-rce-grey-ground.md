@@ -98,7 +98,10 @@ per band when given no more.
 
 1. **A grey ground in the sweep** (taken). `sweep_streams` sweeps down first, then up from
    `ε B(T₀) + (1 − ε) F↓(0)` per stream. `rest` becomes `ε · rest`: the column is transparent in
-   those bins, so nothing comes down to reflect. The tail follows through `sweep_streams`. With
+   those bins, so nothing comes down to reflect. The tail's near infrared follows through
+   `sweep_streams`; its scattering part and the intervals it leaves out, clear, take `ε B` too, and
+   the cloud's light down in the scattering part is not reflected (that part holds no downward
+   flux). With
    ε = 1 the fluxes are bit for bit today's (`1 · B + 0 · F↓`), so the held equilibrium and the
    engines do not move. The Λ diagonal is kept: it is an approximate operator, and it does not count
    the path of a level's own light reflected by the ground and taken back by the level.
@@ -124,6 +127,7 @@ From the issue (the user's decision of 2026-12-16): its own science PR before st
 
 - The skin balance's `ε · OLR` (#1381).
 - A per-band emissivity of the frosts, if a source gives one.
+- The cloud's light down in the tail's scattering part, not reflected (§ 4, option 1).
 - The upper bound of the test-only `Ground` under `radiate`: the sweep now holds the downward flux,
   so the RFMIP test could reflect the real one; not needed for #1369.
 
