@@ -209,6 +209,19 @@ recommended … for 5- and 10-m grids".
   they suffer from it. Also left: whether to run a rotation-invariance test of our own
   (a cone and a tilted plane, rendered on the cube-sphere) as the tier-1 check.
 
+*Amended 2026-12-18 (#1303):* the flow width was measured and not adopted. On a throwaway probe
+(cone and tilted plane of Prescott et al. 2025 at 128 and 256 cells a side, placed at a face
+centre, mid-edge, three quarters to the edge, 8 cells from a cube corner and at the corner),
+weighting each share by the shared edge length (diagonal neighbours, which share only a point,
+weighted 0) or by a Quinn-like width (diagonals 0.354/0.5 of the mean side, a square grid's ratio)
+made the cone's error and the plane's banding worse at every place; at 256, face centre, the cone's
+MAE/mean went from 0.017 to 0.214 (edge) and 0.045 (Quinn-like). Shared edges range from 0.83 to
+1.17 of a cell's mean side. Without a width the routing already misses Prescott's bounds away from
+the face centre (cone MAE/mean 0.093 at mid-edge; over-prediction up to 467 % at a cube corner),
+whatever the weight: that error is followed in #1396. On the earth-like reference world at 60 km,
+the perennial ice (11 % of its land) gives 1.6 % of the water reaching the sea; Fu's runoff keeps
+running off the ice (`docs/science/rivers-and-lakes.md`, "Where it departs from the science").
+
 ## 2. Grid-alignment artefacts (stripes, banding)
 
 Sources that document or measure them:
