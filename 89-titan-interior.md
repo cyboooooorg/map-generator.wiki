@@ -168,3 +168,13 @@ The user followed the recommendation:
    fixes the cause the measurement finds if the shell stays over 230 km.
 4. Partial differentiation of drawn icy moons and Callisto goes to a follow-up issue, waiting
    on #977.
+5. The core takes a constant density of 2591 kg/m³. Petricca et al. 2025's models take
+   uniform layers ("The radial layers are assumed to be uniform, that is, described by average
+   physical properties", Methods, read in the PMC text, PMC12711566): 2591 is a mean
+   density, not a zero-pressure one. A new constant-density law keeps their convention; the
+   core is not compressed (a departure, documented).
+6. The water share of `titan-like` is pinned at 0.329, derived from Petricca et al. 2025's
+   core (radius 2026 km, density 2591 kg/m³) and Titan's mass: $1 - \rho_c \tfrac43\pi
+   r_c^3 / M$. A two-layer check (the core, then water of uniform density) gives a water
+   density of 1207 kg/m³ and $C/MR^2$ = 0.3454. The draw of 0.40 to 0.50 would leave Titan
+   too large under a 2591 core.
