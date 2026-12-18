@@ -214,10 +214,14 @@ recommended … for 5- and 10-m grids".
 centre, mid-edge, three quarters to the edge, 8 cells from a cube corner and at the corner),
 weighting each share by the shared edge length (diagonal neighbours, which share only a point,
 weighted 0) or by a Quinn-like width (diagonals 0.354/0.5 of the mean side, a square grid's ratio)
-made the cone's error and the plane's banding worse at every place; at 256, face centre, the cone's
-MAE/mean went from 0.017 to 0.214 (edge) and 0.045 (Quinn-like). Shared edges range from 0.83 to
+did not help: the shared edge made the cone's error and the plane's banding worse at every place,
+and the Quinn-like width made them worse at the face centre and, elsewhere, lowered some errors
+without reaching Prescott's bounds (mid-edge, 256: cone MAE/mean 0.085 against 0.093, plane 0.103
+against 0.146). At 256, face centre, the cone's MAE/mean went from 0.017 to 0.214 (edge) and 0.045
+(Quinn-like). Shared edges range from 0.83 to
 1.17 of a cell's mean side. Without a width the routing already misses Prescott's bounds away from
-the face centre (cone MAE/mean 0.093 at mid-edge; over-prediction up to 467 % at a cube corner),
+the face centre (at 256: cone MAE/mean 0.093 at mid-edge; over-prediction 467 % at a cube corner and 492 % eight
+cells from it),
 whatever the weight: that error is followed in #1396. On the earth-like reference world at 60 km,
 the perennial ice (11 % of its land) gives 1.6 % of the water reaching the sea; Fu's runoff keeps
 running off the ice (`docs/science/rivers-and-lakes.md`, "Where it departs from the science").
