@@ -111,7 +111,7 @@ The user decided on 2026-12-18 the three points left open, on the recommendation
 2. A full sub-lake that spills into its sibling is an open lake: no salt. Only a lake that does not reach its outlet is closed and salty.
 3. A cell that joins three or more trees makes one parent with as many children (n-ary), not binary merges at equal height.
 
-The code is world engine 27 (#1313). On the earth-like reference world (60 and 15 km) no cell of a parent lacked a neighbour below it, so the bench shortcut (`hierarchy::Floor::leaf`) never ran, and the build time did not move.
+The code is world engine 27 (#1313). On the earth-like reference world (60 and 15 km) no cell of a parent lacked a neighbour below it, so the bench shortcut (`hierarchy::Floor::leaf`) never ran; nor did the outlet fallback of `spill` (an outlet touching an unfull child only at its own height), over 601 and 15 756 spills; and the build time did not move. The late inflows of `Drainage::accumulate`'s `shortcut:` (§ 6) were measured again on the same world, the erosion's steps included: none over 15 367 and 221 885 floor decisions.
 
 ## Sources
 
