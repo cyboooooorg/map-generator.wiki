@@ -103,11 +103,15 @@ FSM moves volumes because it routes a given amount of water once. The map's lake
 - The cost is not measured. The hierarchy is one ascending pass per floor (`O(n log n)` with the sort already done for `floors`), and the traversal is linear in the number of nodes.
 - `Drainage::accumulate`'s `shortcut:` (late inflows between floors of one flat) is not touched: the hierarchy lives inside each floor. It is re-measured with the change, as #1302 asked.
 
-## 7. Left to decide
+## 7. Decided
 
-1. The water to the pits: steepest descent (the sources) or Freeman's partition (the map's routing).
-2. The salt of a full sub-lake that spills into its sibling: none (an open lake), or as a closed lake.
-3. An n-ary parent or binary merges at equal height.
+The user decided on 2026-12-18 the three points left open, on the recommendations above:
+
+1. The water runs down to the pits by Freeman's partition on the floor's heights (`Drainage::descent`, the map's routing law), not by a single steepest descent: one routing law on the map.
+2. A full sub-lake that spills into its sibling is an open lake: no salt. Only a lake that does not reach its outlet is closed and salty.
+3. A cell that joins three or more trees makes one parent with as many children (n-ary), not binary merges at equal height.
+
+The code is world engine 27 (#1313). On the earth-like reference world (60 and 15 km) no cell of a parent lacked a neighbour below it, so the bench shortcut (`hierarchy::Floor::leaf`) never ran, and the build time did not move.
 
 ## Sources
 
