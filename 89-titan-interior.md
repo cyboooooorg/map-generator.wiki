@@ -157,3 +157,14 @@ the recent literature fits.
 
 Decisions left to the user: option A or B; which density pins the core (2591, Petricca et al.
 2025, recommended); whether the shell fix belongs to #534 or to its own issue once measured.
+
+## 7. Decisions (2026-12-18)
+
+The user followed the recommendation:
+
+1. Option B: a hydrated, iron-free core pinned on `titan-like`.
+2. Its density: 2591 kg/m³ (Petricca et al. 2025).
+3. The shell is measured on the asked Titan before and after option B; a second part of #534
+   fixes the cause the measurement finds if the shell stays over 230 km.
+4. Partial differentiation of drawn icy moons and Callisto goes to a follow-up issue, waiting
+   on #977.
