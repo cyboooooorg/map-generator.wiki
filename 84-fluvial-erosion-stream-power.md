@@ -4,7 +4,8 @@ Issue #635 (track T1, #603): a literature study for the erosion of the world's r
 written before the code (CLAUDE.md, No invented data, rule 1). The reader's page is
 `docs/science/erosion.md`. The hypsometry gap this study leaves open is followed in #1340.
 
-The pass erodes the relief of a world that has liquid at its surface, after the climate, on the
+The pass erodes the relief of a world that has liquid at its surface (water only, until the erosion
+by other liquids is studied in #1343), after the climate, on the
 cube-sphere grid (cells of 15 to 60 km), with the discharge of study
 [80](80-flow-routing-and-runoff): Fu's runoff, Freeman's MFD routing with p = 1.1, stored as
 `hydrology.discharge` in m³/s. There is no uplift during the pass.
@@ -26,7 +27,8 @@ Whipple & Tucker 1999 was read in full; its eqs. 8 to 10 and Table 2 were checke
 the scanned page, because the OCR mangled the exponents.
 
 Papers I could not read (paywalled or bot-walled): Braun & Willett 2013 (read through Barnes 2018
-and the FastScape source), Yuan et al. 2019 (abstract only, and quoted by X. Yuan in a review),
+and the FastScape source), Yuan et al. 2019 (abstract only, and quoted by X. Yuan in a review;
+Sect. 2 and Fig. 2 of the submitted manuscript read since, see section 13),
 Guerit et al. 2019 (abstract only), Davy & Lague 2009 (abstract only), Harel, Mudd & Attal 2016
 (conference abstract and secondary citations), Stock & Montgomery 1999 (abstract only), Whipple
 2001 and Baldwin et al. 2003 (abstracts only), Wittmann et al. 2020 (through an EGU22 abstract of
@@ -178,7 +180,11 @@ the grouping of studies introduces bias. The median of the basins and the large-
 54 m/Myr.
 
 **Calibration.** K is fitted so that the Earth reference world's land-mean detachment rate at the
-start of the pass, the area mean of K Q^m S^n over its land, is 54 m/Myr. What was searched and not
+start of the pass, the area mean of K Q^m S^n over its land, is 54 m/Myr. *Amended 2026-12-18 (#1350), after the pass merged (#635 PR 2, #1385, #1388):* the mean runs
+over the land that erodes: perennial ice and the floors of depressions (a lake's, or an overflowing
+one's) are left out, since the pass erodes neither (section 7.3), and the measured rate is one of
+eroding basins (the user's decision, 2026-12-14). The sum is the solver's own, K Σ_k (Q w_k)^m S_k
+over a cell's lower neighbours. What was searched and not
 found: a K measured on discharge with m = 0.5 and n = 1 for a mixed lithology (4.1 holds lithology
 ranges on area, a model's demonstration value and a model fit), and any K or slope correction for
 cells of 15–60 km (4.2). The anchor is a rate, measured; the fitted K is a calibration against it.
@@ -186,7 +192,10 @@ cells of 15–60 km (4.2). The anchor is a rate, measured; the fitted K is a cal
 **Per cell size.** Slopes measured on a grid are gentler the coarser the cells, so one K would erode
 less on a coarse grid than on a fine one. K is therefore fitted once per cell size, at 15, 60 and
 240 km, on the earth-like reference world, and interpolated between them (the user's decision,
-2026-12-14, #635). Each world's own rain and relief then set its rate.
+2026-12-14, #635). Each world's own rain and relief then set its rate. *Amended 2026-12-18 (#1350), after the pass merged (#635 PR 2, #1385, #1388):* ln K is linear in
+the logarithm of the cell size between the three sizes, and the nearest end holds outside them; no
+source gives K against the cell size, so this form is a calibration too (the user's decision,
+2026-12-15).
 
 ## 5. Gravity and the liquid
 
@@ -207,7 +216,9 @@ With stream power, n = a (eq. 10c), so n = 1 gives a = 1. A planet's K is Earth'
 K / K⊕ = (ρ_liquid g / (ρ_water,⊕ g⊕))^a,   a = 1
 ```
 
-with ρ_liquid the density of the surface liquid and g the surface gravity.
+with ρ_liquid the density of the surface liquid and g the surface gravity. *Amended 2026-12-18
+(#1350):* the pass erodes under liquid water only, so ρ_liquid is liquid water's density; other
+liquids wait on their study (#1343).
 
 **Assumption.** The ratio holds only if k_e (the bed's erodibility) and k_w (the width coefficient)
 are the same as on Earth. No source read gives them for another planet or another liquid; the ratio
@@ -241,7 +252,7 @@ carries only the hydraulics.
   is
 
   ```text
-  h^{t+Δt} = h^t + G · Qs_in · Δt / A − K Δt A^m Σ_k w_k ((h − h_k)/L_k)^n
+  h^{t+Δt} = h^t + G · Qs_in · Δt / A − K Δt Σ_k (A w_k)^m ((h − h_k)/L_k)^n
   ```
 
   with deposition per unit area and time G·Qs/A, the same as Hergarten's ψ = G/A. Yuan et al. 2019
@@ -308,6 +319,21 @@ converge even if this condition is not satisfied", with an example at G = 10 (th
 Hergarten 2020b (Read): the convergence rate does not depend on the grid size, slows "down strongly
 for faster deposition", and costs about 2 iterations at G ≈ 0.01 and about 8 at G = 1.6 for n = 1.
 
+*Amended 2026-12-18 (#1350), after the pass merged (#635 PR 2, #1385, #1388):*
+
+- **The deposition's cap.** A cell's deposition over a step, G·Qs·p̄·Δt/Q (section 6), is at most
+  the volume Qs·Δt reaching it over its area. FastScape has none; without it the term
+  grows without bound where Q nears 0 under the mean runoff p̄, and the iteration diverged on desert
+  cells (Q down to 10⁻²¹ m³ s⁻¹, heights past 10³⁸ m, earth-like seed 1 at 15 km). A departure
+  (section 12).
+- **Warm start.** Each of the 10 steps starts from the deposition the previous step converged on.
+- **Under-relaxation.** At G = 1.6 the sweeps fall into a period-2 oscillation (#1351); from the
+  second pass on, the deposition is ω times the new one plus 1 − ω times the last, ω = 1/2, a
+  calibration (#1380, world engine 25; `docs/science/erosion.md`, "Calibrations"). The pass then
+  takes 22 to 33 passes per world over its ten steps on the oracle's worlds at 15 km, against 38 to
+  211 undamped; the 2–6 iterations of the probe (section 10.1) do not hold for the pass.
+- The stopping rule stays FastScape's, on the largest absolute height, ocean depths included.
+
 Hergarten's fully implicit direct scheme is D8 only: transport splitting "destroys the tree-like
 topology of sediment fluxes". The design here (MFD and G) is therefore FastScape's.
 
@@ -333,6 +359,17 @@ An erosion pass is expected to reduce the closed depressions, by cutting their s
 them. Keeping Earth's endorheic share needs the water balance of the lakes (study 80, § 8.4), which
 the erosion pass alone does not give. No source quantifies the share of depressions removed against
 time in a landscape model.
+
+*Amended 2026-12-18 (#1350), after the pass merged (#635 PR 2, #1385, #1388):* what the pass does with them:
+
+- **Depression floors** (a closed lake's, or an overflowing one's) are neither eroded nor raised by
+  the deposition.
+- **Closed lakes** fill with the sediment reaching them in proportion to their depth, up to their
+  spill level, as FastScape fills its lakes; the map's closed lakes have no outlet, so what exceeds a
+  full lake within a step is lost, where FastScape passes it on downstream. A departure (section 12).
+- **Overflowing depressions** pass all their sediment on, without filling.
+- **Perennial ice** receives deposition and is not eroded: the stream-power law is for rivers, and
+  glacial erosion is #1340.
 
 ## 8. Duration τ
 
@@ -409,6 +446,14 @@ ETOPO 2022 (ice surfaces counted, computed on a 0.25° subsample): 56.0 % of the
 20 steps and 10 steps (τ 2.5 Myr, G 1.6) differ by under 0.3 point. The fixed point converged in 2–6
 iterations.
 
+*Amended 2026-12-18 (#1350), after the pass merged (#635 PR 2, #1385, #1388):* the step count of the rows above was not recorded, and the row "τ 2.5 Myr, G 1.6" (68 m,
+lakes 2.6 %) matches neither run below. The probe of #635 (earth-like, oracle seeds 1 to 16, 60 km,
+τ 2.5 Myr, G 1.6; #635's plan comment of 2026-12-14) lowered the land by 63.7 m with lakes on
+2.4 % of the land at 10 steps, against 68.8 m and 2.3 % at 20 steps; 10 steps were kept (the user's
+decision, 2026-12-14; `docs/science/erosion.md`, "Calibrations", "Time steps"). The pass needs
+more iterations than the probe: some 25 per step from a cold start without the under-relaxation
+(world engine 24), and 22 to 33 per world over the ten steps with it (section 7.2).
+
 ### 10.2 15 km (the oracle's grid)
 
 | Archetype | Variant | < 500 m | > 2 km | > 4 km | Lakes | Closed | Cost per world |
@@ -423,7 +468,9 @@ iterations.
 | super-earth | τ 2.5 Myr, G 1.6 | 11.6 % | 56.5 % | 38.2 % | 16.2 % | 69.1 % | 344 s |
 
 The other archetypes have no liquid water or no land, and the pass is skipped for them. ocean-world
-has no land: the real pass must skip it before solving (the probe spent 29 s on nothing there). One
+has no land: the real pass must skip it before solving (the probe spent 29 s on nothing there).
+*Amended 2026-12-18 (#1350):* the pass skips a world without land, or without sea, before reading
+its climate. One
 late-inflow case (#1313) in the whole run (earth-like, 15 km, τ 2.5 Myr, G 0).
 
 ### 10.3 Reading
@@ -458,10 +505,27 @@ Decided by the user on 2026-12-14 for #635 (track T1, #603):
 - **No hillslope diffusion** (section 9).
 - **Solver.** FastScape's implicit step over the MFD receivers in drainage order, inside a
   Gauss–Seidel fixed point on the sediment flux; tolerance 10⁻⁴ relative and 10⁻⁴ absolute, at most
-  100 iterations (section 7.2). Closed lakes receive deposition only and fill in proportion to depth
-  up to their volume (section 7.3).
+  100 iterations (section 7.2). Closed lakes fill in proportion to depth up to their volume (section
+  7.3). *Amended 2026-12-18 (#1350):* depression floors receive no deposition term; closed lakes
+  are raised only by that filling (section 7.3).
 - **Pipeline.** Relief, climate, erosion, the sea level placed back at the ocean share and the sea
   mask, the climate again on the eroded relief, then the surface.
+
+*Amended 2026-12-18 (#1350), after the pass merged (#635 PR 2, #1385, #1388):* decided during the pass's pull requests:
+
+- **The pass runs** on a world with a zonal climate, a surface where water can be liquid
+  (`can_be_liquid`), a water cycle, a sea and land, and whose surface liquid is water (#1343: K is
+  scaled by liquid water's density only); elsewhere the relief stays as drawn.
+- **The deposition's cap**, at most the volume reaching a cell (section 7.2).
+- **Ice and depressions**: perennial ice receives deposition without erosion; depression floors are
+  neither eroded nor raised; closed lakes fill to their spill level, the excess lost (section 7.3).
+- **K per cell size** fitted on the land that erodes (perennial ice and depression floors left out)
+  and interpolated log-log, a calibration (4.3; the user's decisions, 2026-12-14 and 2026-12-15).
+- **10 time steps** of 250 kyr (section 10.1).
+- **ω = 1/2** under-relaxation of the deposition, a calibration (section 7.2, #1380).
+- **One discharge and one first climate.** The pass routes the discharge through the same scale as
+  the stored `hydrology.discharge` (`surface::discharge_scale`), and reads its first climate through
+  the same chain as the stored climate (`build::steps_and_rain`), #1388.
 
 ## 12. Departures
 
@@ -473,16 +537,25 @@ Decided by the user on 2026-12-14 for #635 (track T1, #603):
   over a sourced duration does not explain the gap; it is followed in #1340 (the W2 relief amplitude,
   glacial erosion after Egholm et al. 2009, isostatic response), not calibrated away here.
 - **The probe's mars-like line.** Its base line held lakes on 40 % of the land, from a world with no
-  connected sea. It is probably a probe artifact; the world pass checks it.
+  connected sea. *Amended 2026-12-18 (#1350):* the pass does not run on mars-like (no sea), so it
+  checks nothing there; the line is the probe's.
 - **K and the grid.** No published correction of K or of the slope for the cell size was found (4.2):
   the table per cell size (4.3) fixes the rate on the earth-like reference world only, and the
-  interpolation between 15, 60 and 240 km is a calibration.
+  interpolation between 15, 60 and 240 km is a calibration (the user's decision, 2026-12-15).
 - **G above Yuan's proof.** G = 1.6 is past the G ≤ 1 where the fixed point is proven to converge; it
   converges in practice (Yuan et al. 2019 at G = 10; the probe in 2–6 iterations), and the iteration
   cap bounds it. *Amended 2026-12-17 (#1351, #1380):* at world engine 24 the Gauss–Seidel sweeps
   oscillate with a period of 2 past the proof and a step stops on one side of the oscillation; from
-  world engine 25 the deposition is under-relaxed (ω = 1/2, a calibration), see
+  world engine 25 the deposition is under-relaxed (ω = 1/2, a calibration). *Amended 2026-12-18
+  (#1350):* the 2–6 iterations were the probe's; the pass settles in 22 to 33 passes per world, a
+  few hundred to 1500 cells per step still stopping tens to a few hundred metres from the fixed
+  point, and it converges only with the deposition's cap (section 7.2). See
   `docs/science/erosion.md`, "Calibrations".
+- **The deposition's cap** (section 7.2). FastScape has none; the pass needs it to converge on desert
+  cells. *Added 2026-12-18 (#1350).*
+- **The lakes' sediment** (section 7.3). What exceeds a full closed lake within a step is lost, and
+  overflowing depressions pass all their sediment on without filling. *Added 2026-12-18 (#1350).*
+- **Ice.** Perennial ice is not eroded; glacial erosion is #1340. *Added 2026-12-18 (#1350).*
 - **Rate anchor, net or gross.** 54 m/Myr is a measured denudation (net) rate, used for the
   detachment term alone, before deposition.
 - **Gravity.** The (ρg)^a ratio assumes k_e and k_w unchanged on another planet and with another
