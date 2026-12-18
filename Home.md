@@ -93,6 +93,7 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: fluvial erosion and sedimentation by the stream-power law (T1, issue #635)](84-fluvial-erosion-stream-power)
 - [Study: CO₂ above its saturation at the surface (T11, issue #1368)](85-co2-above-saturation-at-the-surface)
 - [Study: a grey ground under the RCE column (T11, issue #1369)](86-rce-grey-ground)
+- [Study: Titan's haze by height, and the stratosphere's coolers (T11, issue #750)](87-titan-haze-by-height)
 - [Study: a depression hierarchy for the lakes, filled under an evaporation balance (T1, issue #1313)](88-depression-hierarchy-for-lakes)
 - [Study: Titan's interior, its moment of inertia and its shell (T2, issue #534)](89-titan-interior)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
