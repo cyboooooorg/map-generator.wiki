@@ -314,3 +314,9 @@ on the large side (2.11 bar), the sourced one on the empty side.
 
 M2 if one pull request is preferred, M1 otherwise; M3 no. Both need the same #1070 study; M1
 delivers the core first, with a documented and temporary departure on the asked Titan's air.
+
+### 9.5 Decision (2026-12-19)
+
+The user chose M2: #1070 is studied and done inside the #534 branch (a young, episodic
+methane stock bounded by Mandt et al. 2012 and Tobie et al. 2012), then ξ is refitted on the
+sourced fixture; the #534 pull request waits for it.
