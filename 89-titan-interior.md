@@ -178,3 +178,76 @@ The user followed the recommendation:
    r_c^3 / M$. A two-layer check (the core, then water of uniform density) gives a water
    density of 1207 kg/m³ and $C/MR^2$ = 0.3454. The draw of 0.40 to 0.50 would leave Titan
    too large under a 2591 core.
+
+## 8. Titan's nitrogen with the hydrated core (2026-12-19)
+
+The branch's final review found that the asked Titan's air would change; the user asked for this
+study before the pull request.
+
+### 8.1 Measured (temporary probe, never committed; 8 seeds of the system draw, `titan-like`)
+
+| | main 07c26d59 (water drawn 0.40 to 0.50, iron core) | branch (water 0.328, hydrated core) |
+|---|---|---|
+| Surface pressure | 0.17 to 2.08 bar | 0.13 to 0.98 bar |
+| Collapsed (N2 at its frost, 63 to 65 K) | 2 of 8 | 4 of 8 |
+| Near Titan's 1.467 bar, 93.7 K | 4 of 8 (1.01 to 2.08 bar) | none |
+
+### 8.2 Why (code, read on the branch)
+
+- N2 comes from the NH3 of the ice: `inventory` gives `nh3 = ICE_NH3 · ice` (7e-3, Source:
+  Biver et al. 2022), `decomposed` turns a share ξ of it into N2 (`AMMONIA_DECOMPOSED`, 0.120,
+  `crates/science/src/outgassing.rs:127`). Titan's ice carries no N2 (its disc is 49 K, over the
+  30 K trapping gate), and the rock adds `ROCK_N2` · rock, about 0.005 bar.
+- ξ is a **Calibration fitted on the reference Titan**, the `TITAN` fixture
+  (`crates/system/src/planet/tests.rs`): water 0.45, an iron core of 0.20 (not sourced). The
+  docs list it as a departure: "ξ is fitted on one body and absorbs its inputs (its 45 %
+  water)" (`docs/science/planet-atmospheres.md`, *Titan's nitrogen*).
+- The weight of N2 goes as the ice mass times g/(4πR²), so as `w · M² / R⁴`. From the fixture to
+  the asked Titan the ice falls by 0.328/0.45 = 0.73 and the radius rises (about 2480 km to
+  2587 km over the main seeds' mid-range), so about 0.62 times the N2 at the same ξ.
+- The collapse is decided by the climate (`settle.rs`, `under_light`): it starts from the grey
+  body's temperature, caps N2 at its saturation weight and climbs; an inventory under about
+  0.2 bar cannot lift itself off the frost line. The volatile scatter (0.3 dex) spreads the
+  seeds across that edge.
+
+### 8.3 What the literature says (agent search; direct or second-hand as marked)
+
+| Question | Answer | Source |
+|---|---|---|
+| Where Titan's N2 comes from | NH3 accreted with ices dominates; accreted organics could give up to about 50 % | Mandt et al. 2014, *ApJL* 788, L24 (direct); Miller, Glein & Waite 2019, *ApJ* 871, 59, doi:10.3847/1538-4357/aaf561, Abstract (direct) |
+| N held in organics | 1.2e21 kg (about 133 times the air), with 45 wt % organics in the rock at 2.8 wt % N | Miller et al. 2019, § 2 (direct) |
+| N in ices | 8.4 to 9.7e19 kg (67P-like NH3), 2.3e20 kg (Hale-Bopp-like) | Miller et al. 2019 (direct) |
+| Total lost to escape | 0.5 to 16 times today's air (thermal); sputtering about 0.6 times in the first Gyr | Erkaev et al. 2020, arXiv:2010.12342, Abstract; Mandt et al. 2014, § 3 |
+| Decomposed share ξ allowed | 0.18 to 0.36 with Erkaev's loss factors | `planet-atmospheres.md`, *Titan's nitrogen* (from Erkaev et al. 2020, Table 3) |
+| Organic share of a hydrated core | 17 to 23 wt % (Néri et al. 2020), about 22 wt % (Reynard & Sotin 2023, *EPSL* 612, 118172) | second-hand, via a review |
+| Collapse | pressure falls smoothly with albedo (1.14 bar at 0.2 to 0.09 bar at 0.7); freezing needs an albedo over about 0.65 at 4 Ga; no bistability is claimed | Charnay et al. 2014, arXiv:1407.1791, Table 2 and § 4.3 (direct) |
+
+No source gives N per kilogram of Titan's rock outgassed today; the organic route needs an
+organic share (second-hand), an N content (Miller, direct) and a release efficiency (about 2 %,
+Glein 2015, second-hand only). That is #690.
+
+### 8.4 Options
+
+- **A. Refit ξ on the sourced Titan.** Move the `TITAN` fixture to the archetype's sourced
+  composition (water 0.328 by the Definition of § 7, the hydrated core, no iron) and refit
+  `AMMONIA_DECOMPOSED` on Titan's N2 (1.418 bar by weight) as #679 did. Estimate: ξ about 0.19
+  (0.120 / 0.62), inside the 0.18 to 0.36 the escape allows, where 0.120 was under it. One
+  calibration, refitted; no new rule. Effect: every body whose N2 comes from NH3 (drawn icy
+  moons, ice worlds beyond the trapping gate) gets about 1.6 times its N2 from that route; the
+  asked Titan comes back to the reference fit (its seeds spread by the 0.3 dex scatter, as on
+  main). The climate tests on the reference Titan (`settled_tests.rs`, 1.467 bar, 94 K) keep
+  their targets but the fixture's radius and gravity move: mapgen1's #750 must be told.
+- **B. Add the organic nitrogen of the core.** A rock term from Miller et al. 2019 (2.8 wt % N
+  in organics) times an organic share (17 to 23 wt %, second-hand) times a release efficiency
+  (second-hand only), then refit ξ on what remains. More sourced in spirit, but two of its
+  three numbers are second-hand or missing: it is #690's study, not this branch's.
+- **C. Keep the fixture, accept the asked Titan's thinner air** (documented departure). The user
+  rejected shipping that.
+
+### 8.5 Recommendation
+
+A on this branch: it removes an unsourced input (the fixture's iron core of 0.20 and 0.45 of
+water) from the calibration, puts ξ inside the range the escape literature allows, and brings
+the asked Titan back to its target. B stays in #690, which will refit ξ again on what the
+organics leave. To decide: A (ξ refitted, the census of drawn icy moons' N2 measured before and
+after in tier 3) or B now.
