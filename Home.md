@@ -96,4 +96,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: Titan's haze by height, and the stratosphere's coolers (T11, issue #750)](87-titan-haze-by-height)
 - [Study: a depression hierarchy for the lakes, filled under an evaporation balance (T1, issue #1313)](88-depression-hierarchy-for-lakes)
 - [Study: Titan's interior, its moment of inertia and its shell (T2, issue #534)](89-titan-interior)
+- [Study: open lakes, the relief's depressions and the lakes' sediment (T1, issue #1415)](90-open-lakes-and-the-reliefs-depressions)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
