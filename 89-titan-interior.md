@@ -320,3 +320,45 @@ delivers the core first, with a documented and temporary departure on the asked 
 The user chose M2: #1070 is studied and done inside the #534 branch (a young, episodic
 methane stock bounded by Mandt et al. 2012 and Tobie et al. 2012), then ξ is refitted on the
 sourced fixture; the #534 pull request waits for it.
+
+## 10. A young methane stock (#1070, inside #534)
+
+### 10.1 What is known (agent search; see the marks)
+
+| Fact | Value | Source |
+|---|---|---|
+| Episodes | three: after accretion; about 2 Gyr ago (silicate core convects); within the last 500 Myr (ocean crystallises), declining now | Tobie, Lunine & Sotin 2006, *Nature* 440, 61: abstract direct, timing from ESA's 2006 release (second-hand); masses per episode **not found** (paywalled) |
+| Methane's age | at most 470 Myr (940 Myr with resupply); up to 11 times the present inventory released since | Mandt et al. 2012, *ApJ* 749, 160, Abstract (direct) |
+| Other age bounds | at most 630 Myr (Sotin 2012), 730 Myr (Rodriguez 2011), from surface hydrocarbons | arXiv:2501.00971 (second-hand) |
+| Present loss | about 300 kg/s; the air's 2e17 kg lasts about 20 Myr | Wakita 2025, arXiv:2503.19118, § 1 (direct) |
+| Crustal reservoir | 4 to 6e19 kg (6.5 to 10 bar) | Tobie, Gautier & Hersant 2012, *ApJ* 752, 125 (direct) |
+| Balance | no source states supply equal to loss | Hörst 2017, arXiv:1702.08611 (direct) |
+
+In the model's own numbers the sourced Titan's steady supply, about 1.7 bar/Gyr, equals the
+present destruction (Y on Yung et al. 1984: about 1.7 bar/Gyr at g = 1.34): a steady supply
+sits on the knife's edge, a pulse does not.
+
+### 10.2 Designs
+
+- **E1. The last episode.** The CH4 the body outgasses over its life is released evenly, except
+  a share `f` of it, released over the last `τ` (the last episode), on top. The stock today is
+  `methane_left` over that window (the steady part as now, the pulse over `τ`). `τ` = 470 Myr,
+  Mandt et al. 2012's bound (Source). `f`: a **Calibration** fitted on Titan's methane seen,
+  0.057 bar by weight (air plus seas, the `TITAN_METHANE_SEEN` of the tests), on the sourced
+  fixture; estimate about 0.1. Every icy body gets its own pulse from its own inventory;
+  Callisto-like bodies, far under the photolysis, keep nothing. It replaces #692's kept 2.11 bar
+  (the "subsurface reservoir" departure) by the seen stock.
+- **E2. A steady supply, `ICE_CH4` fitted on Titan.** Keep the model, fit the comets' CH4
+  (sourced 0.8 %, range 0.15 to 2.7 %) on Titan's 0.057 bar. Rejected by #692's own text ("fitting
+  the comets' `ICE_CH4` ... against their own sources"), and the knife's edge makes the fit
+  unstable: a few % on the supply swings the stock between 0 and bars.
+- **E3. A floor.** Titan-like bodies keep at least the present-day steady balance (supply
+  rate times the present lifetime). No source states the balance (Hörst 2017): an invented
+  rule. Rejected.
+
+### 10.3 Recommendation
+
+E1, with ξ refitted after it (0.224 on the sourced fixture, Task 6). One calibration (`f`)
+replaces the hidden one (the 2.11 bar "reservoir"), with a sourced target (0.057 bar) and a
+sourced window (470 Myr). To decide: E1, and whether `τ` takes Mandt's 470 Myr or the
+episode's "within the last 500 Myr" of Tobie et al. 2006 (second-hand).
