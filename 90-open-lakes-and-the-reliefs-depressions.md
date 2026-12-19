@@ -16,7 +16,7 @@ Three questions:
 
 - **No published share at 15 km.** No source found gives the share of land inside the filled depressions of a real DEM at about 15 km, or how that share changes with resolution.
 - **Lindsay (2016)**, "The practice of DEM stream burning and depression filling", *Hydrological Processes* 30, 846–857 (full text read). Table I counts pits and flats on 6.3 to 10.9 % of the valid cells of 1" and 3" DEMs over six regions (Alps, Quebec, British Isles, Amazon, Iberia, Nile). This is a count of cells, not the area the fill raises. He writes that "most depressions within DEMs are artifacts". The paper gives no comparison across resolutions.
-- **HydroSHEDS** (Lehner, technical documentation v1.4, § 3.3, read). At 3": "Sinks deeper than 10 meters and larger than 10 km2 were highlighted as 'potential' natural sinks", then checked by hand against lake atlases. More than 16 000 natural sinks were kept worldwide.
+- **HydroSHEDS** (Lehner 2022, technical documentation v1.4, § 3.3, read). At 3": "Sinks deeper than 10 meters and larger than 10 km2 were highlighted as 'potential' natural sinks", then checked by hand against lake atlases. More than 16 000 natural sinks were kept worldwide.
 - **MERIT Hydro** (Yamazaki et al. 2019, *Water Resources Research* 55, 5053–5073, § 3, read). It keeps 9 703 inland basins at 3" (HydroSHEDS had 16 604), with a fill threshold: "we decided to adopt 2,500,000 m3 as the threshold modification volume ... (equivalent to 2.5-m constant depth depression with 1-km2 area)".
 - **Fine-scale studies.** In prairie-pothole terrain, depressions cover 20 % of the area on 1 m lidar (Wu et al. 2019, *JAWRA*, § 4.2), with a median ponding depth of 0.16 m. This is shallow terrain, the opposite of what the map shows (section 3).
 - **Earth's lakes.** HydroLAKES: 1.8 % of the land under lakes of 10 ha and more, holding 181.9 × 10³ km³ (Messager et al. 2016). That is about 1.2 m of water over Earth's land. Divided by the lakes' area, it is an area-weighted mean depth of about 68 m (this study's arithmetic). Verpoorter et al. (2014, *GRL*, abstract) count 3.7 % of the non-glaciated land under lakes down to 0.002 km².
@@ -70,7 +70,8 @@ A prototype on the same worlds filled the overflowing floors but lost the sedime
 
 - On `earth-like` worlds the open lakes halve on every seed.
 - On `super-earth` worlds the pass erodes only about 11 m (`docs/science/erosion.md`), far too little sediment to fill half the land. On seed 7 the open lakes grow, from 28.6 % to 42.9 %. A filled lake no longer holds its water, which then overflows a larger basin downstream (the same effect as "Lakes that fill up close their basins", the other way round).
-- The measured numbers of the code itself (world engine 28) go into `docs/science/erosion.md` and `rivers-and-lakes.md` with the change.
+- The code itself (world engine 28, #1415), measured by `the_erosion_census` (seeds 1 to 16, 15 km, all lakes, open and closed, shares of the land, medians): `earth-like` 9.4 % before the pass, 7.5 % after it at world engine 27, 5.6 % at engine 28; `super-earth` 18.5 %, 15.0 %, 14.1 %. The oracle's lake biome (shares of the sphere, medians): `earth-like` 2.3 % to 1.8 %, `super-earth` 12.6 % to 11.9 %.
+- On `super-earth` seed 16 the sediment kept in the overflowing lakes raises low ground; the sea level, placed back at the ocean share after the pass, rises with it, and the land falls from 89 % to 69 % of the sphere. The other seeds keep their land within a point.
 
 ## 7. Departures and limits
 
@@ -91,7 +92,7 @@ The user decided on 2026-12-19, on the measurement above:
 1. Cordonnier, G., Bovy, B., Braun, J. (2019). A versatile, linear complexity algorithm for flow routing in topographies with depressions. *Earth Surface Dynamics* 7, 549–562. Read (study 84).
 2. FastScape: fastscapelib-fortran, `StreamPowerLaw.f90`, commit 45f9036b. Read (study 84).
 3. Hergarten, S. (2020b). Transport-limited fluvial erosion – simple formulation and efficient numerical treatment. *Earth Surface Dynamics* 8, 841–854. Read (study 84).
-4. Lehner, B. HydroSHEDS technical documentation, version 1.4, § 3.3. Read.
+4. Lehner, B. (2022). HydroSHEDS technical documentation, version 1.4, § 3.3. Read.
 5. Lindsay, J. B. (2016). The practice of DEM stream burning and depression filling. *Hydrological Processes* 30, 846–857. Read, Table I.
 6. Messager, M. L., Lehner, B., Grill, G., Nedeva, I., Schmitt, O. (2016). Estimating the volume and age of water stored in global lakes using a geo-statistical approach. *Nature Communications* 7, 13603. Read, abstract.
 7. Verpoorter, C., Kutser, T., Seekell, D. A., Tranvik, L. J. (2014). A global inventory of lakes based on high-resolution satellite imagery. *Geophysical Research Letters* 41, 6396–6402. Abstract.
