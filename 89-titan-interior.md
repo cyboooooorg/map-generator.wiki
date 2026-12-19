@@ -362,3 +362,8 @@ E1, with ξ refitted after it (0.224 on the sourced fixture, Task 6). One calibr
 replaces the hidden one (the 2.11 bar "reservoir"), with a sourced target (0.057 bar) and a
 sourced window (470 Myr). To decide: E1, and whether `τ` takes Mandt's 470 Myr or the
 episode's "within the last 500 Myr" of Tobie et al. 2006 (second-hand).
+
+### 10.4 Decision (2026-12-19)
+
+The user chose E1 with τ = 470 Myr (Mandt et al. 2012). `f` is fitted on Titan's 0.057 bar
+on the sourced fixture; then ξ is refitted (Task 6).
