@@ -257,3 +257,60 @@ after in tier 3) or B now.
 The user chose A: the `TITAN` fixture takes the sourced composition and ξ is refitted on
 Titan's N2 on the #534 branch; the drawn icy moons' N2 is measured before and after in tier 3.
 B stays in #690.
+
+## 9. Titan's methane on the sourced interior (2026-12-19)
+
+Option A of § 8 was started (Task 6, uncommitted): with the `TITAN` fixture moved to water
+0.328 and the hydrated core, ξ refits to **0.224** (6.297 bar of N2 at ξ = 1, rock 0.0045 bar;
+bare N2 1.415 bar, inside Erkaev et al. 2020's 0.18 to 0.36). But the reference Titan then
+keeps **no methane**: it outgasses about 7.7 bar of CH4 over 4.5 Gyr where the photolysis
+destroys about 11 bar (before: 14.4 bar outgassed, 2.11 bar left, 37 times the 0.057 bar
+seen, #692). Its air is no longer reducing and it has no seas: `titan_keeps_its_methane`,
+`titan_outgasses_no_co2`, `a_held_back_air_differs_only_by_its_co2` and `titan_has_its_seas`
+fail. Study 28 had seen it: "below 0.25 the methane is gone" (its § on the water share).
+
+### 9.1 Why both gases cannot be fitted at once (code)
+
+N2 from NH3 and CH4 share one term, `LID_SHARE` × release × `ICE_x` × ice mass
+(`crates/system/src/planet/air.rs:475-496`): with the N2 pinned at 1.418 bar the CH4 supply is
+1.418 / (0.8224 ξ) bar. Keeping methane over the photolysis needs ξ ≤ about 0.15 and
+`LID_SHARE` about 0.3: ξ under the escape range, and a lid share further above every published
+outgassing efficiency. `LID_SHARE` has no numeric fit (study 21 part 5: "no number"; Mars's
+only pin is `mars_keeps_a_trace`, 2 to 50 mbar). Y (`CH4_PER_LYMAN_ALPHA_PHOTON`, 14.1) is fitted
+on Titan's present loss rate (Yung et al. 1984, Table 5B), not on its composition.
+
+### 9.2 What the literature says (agent search; direct or second-hand as marked)
+
+| Question | Answer | Source |
+|---|---|---|
+| Present net loss | about 300 kg/s, 2e17 kg in the air: about 20 Myr | Wakita 2025, arXiv:2503.19118, § 1 (direct, citing Tobie 2012, Wilson & Atreya 2009) |
+| Methane's age | at most 470 Myr, 940 Myr with enough resupply, no lower bound; up to 11 times the present inventory released | Mandt et al. 2012, *ApJ* 749, 160, Abstract (direct) |
+| Supply | episodic outgassing from clathrates, three episodes (no mass per episode found) | Tobie, Lunine & Sotin 2006, *Nature* 440, 61 (second-hand) |
+| Crustal CH4 reservoir | 4 to 6e19 kg (about 6.5 to 10 bar); bulk CH4 at most 0.3 to 0.4 wt % of the water; most stays inside | Tobie, Gautier & Hersant 2012, *ApJ* 752, 125, Table 3 (direct) |
+| Outgassing efficiency | 1 to 6 % (Ar, Miller et al. 2019, second-hand), 7.5 to 9 % (40Ar, Tobie et al. 2012), about 2 % (N2, Glein 2015, second-hand) | as cited |
+| Comets' CH4/H2O | 0.15 to 2.7 mole % (IR), 0.4 % for 67P, "typical" 0.8 % | Biver et al. 2022, arXiv:2207.04800, Table 3 (direct) |
+
+So the model's steady supply over 4.5 Gyr against a photolysis that destroys it is the
+departure (#692, #1070): Titan's methane is a young stock, resupplied in episodes. A steady
+supply gives either nothing or a large stock, never the 0.057 bar seen; the old fixture landed
+on the large side (2.11 bar), the sourced one on the empty side.
+
+### 9.3 Options
+
+- **M1. Ship the core, keep the old fixture and ξ.** Drop Task 6; open the #534 pull request
+  with the hydrated core, documenting that the asked Titan's air is thinner (0.13 to 0.98 bar,
+  4 of 8 seeds collapsed) because the volatile calibrations still rest on the 45 % fixture;
+  widen #1070 to "Titan's volatiles on the sourced interior" (a young, episodic methane supply
+  bounded by Mandt et al. 2012, and ξ refitted with it) and take it next. Fast; the departure
+  is on the asked Titan only (drawn icy moons and the reference Titan unchanged).
+- **M2. Do #1070 inside this branch.** A study and a plan for a young methane stock (Mandt's
+  age as the window, Tobie 2012's reservoir as the bound), then ξ refitted on the sourced
+  fixture. One coherent change; the #534 pull request waits for it.
+- **M3. Refit `LID_SHARE` and ξ together on Titan.** About 0.3 and 0.15: both move away from
+  their sources (ξ under the escape range, the lid share further above the efficiencies),
+  and Mars and every stagnant lid move. Not recommended.
+
+### 9.4 Recommendation
+
+M2 if one pull request is preferred, M1 otherwise; M3 no. Both need the same #1070 study; M1
+delivers the core first, with a documented and temporary departure on the asked Titan's air.
