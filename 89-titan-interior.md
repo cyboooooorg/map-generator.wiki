@@ -251,3 +251,9 @@ water) from the calibration, puts ξ inside the range the escape literature allo
 the asked Titan back to its target. B stays in #690, which will refit ξ again on what the
 organics leave. To decide: A (ξ refitted, the census of drawn icy moons' N2 measured before and
 after in tier 3) or B now.
+
+### 8.6 Decision (2026-12-19)
+
+The user chose A: the `TITAN` fixture takes the sourced composition and ξ is refitted on
+Titan's N2 on the #534 branch; the drawn icy moons' N2 is measured before and after in tier 3.
+B stays in #690.
