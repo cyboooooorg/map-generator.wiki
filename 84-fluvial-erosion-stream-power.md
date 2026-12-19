@@ -367,7 +367,7 @@ time in a landscape model.
 - **Closed lakes** fill with the sediment reaching them in proportion to their depth, up to their
   spill level, as FastScape fills its lakes; the map's closed lakes have no outlet, so what exceeds a
   full lake within a step is lost, where FastScape passes it on downstream. A departure (section 12).
-- **Overflowing depressions** pass all their sediment on, without filling.
+- **Overflowing depressions** pass all their sediment on, without filling. *Amended 2026-12-19 (#1415, world engine 28): they now fill with the sediment reaching them, up to their spill level, and pass the rest on, as FastScape's lakes do; see [study 90](90-open-lakes-and-the-reliefs-depressions).*
 - **Perennial ice** receives deposition and is not eroded: the stream-power law is for rivers, and
   glacial erosion is #1340.
 
@@ -554,7 +554,7 @@ Decided by the user on 2026-12-14 for #635 (track T1, #603):
 - **The deposition's cap** (section 7.2). FastScape has none; the pass needs it to converge on desert
   cells. *Added 2026-12-18 (#1350).*
 - **The lakes' sediment** (section 7.3). What exceeds a full closed lake within a step is lost, and
-  overflowing depressions pass all their sediment on without filling. *Added 2026-12-18 (#1350).*
+  overflowing depressions pass all their sediment on without filling. *Added 2026-12-18 (#1350).* *Amended 2026-12-19 (#1415): overflowing depressions now fill up to their spill level and pass the rest on (study 90).*
 - **Ice.** Perennial ice is not eroded; glacial erosion is #1340. *Added 2026-12-18 (#1350).*
 - **Rate anchor, net or gross.** 54 m/Myr is a measured denudation (net) rate, used for the
   detachment term alone, before deposition.

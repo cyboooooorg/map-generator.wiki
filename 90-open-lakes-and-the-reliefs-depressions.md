@@ -69,7 +69,7 @@ A prototype on the same worlds filled the overflowing floors but lost the sedime
 | `super-earth`, 10 worlds, median | 15.5 % | 13.5 % |
 
 - On `earth-like` worlds the open lakes halve on every seed.
-- On `super-earth` worlds the pass erodes only about 11 m (`docs/science/erosion.md`), far too little sediment to fill half the land. On seed 7 the open lakes grow, from 28.6 % to 42.9 %. A filled lake no longer holds its water, which then overflows a larger basin downstream (the same effect as "Lakes that fill up close their basins", the other way round).
+- On `super-earth` worlds the pass eroded only about 11 m at world engine 27 (`docs/science/erosion.md`), far too little sediment to fill half the land. On seed 7 the open lakes grow, from 28.6 % to 42.9 %. A filled lake no longer holds its water, which then overflows a larger basin downstream (the same effect as "Lakes that fill up close their basins", the other way round).
 - The code itself (world engine 28, #1415), measured by `the_erosion_census` (seeds 1 to 16, 15 km, all lakes, open and closed, shares of the land, medians): `earth-like` 9.4 % before the pass, 7.5 % after it at world engine 27, 5.6 % at engine 28; `super-earth` 18.5 %, 15.0 %, 14.1 %. The oracle's lake biome (shares of the sphere, medians): `earth-like` 2.3 % to 1.8 %, `super-earth` 12.6 % to 11.9 %.
 - On `super-earth` seed 16 the sediment kept in the overflowing lakes raises low ground; the sea level, placed back at the ocean share after the pass, rises with it, and the land falls from 89 % to 69 % of the sphere. The other seeds keep their land within a point.
 
