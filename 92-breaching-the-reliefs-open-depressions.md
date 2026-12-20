@@ -4,7 +4,7 @@ Issue #1420 (track T1, #603): a study written before the code (CLAUDE.md, No inv
 
 ## 1. The question
 
-Before erosion, the priority-flood fill (Barnes, Lehman & Mulla 2014b) raises 19 % of an `earth-like` world's land at 15 km and 12 % at 60 km. It raises 52 % of a `super-earth` world's land at 15 km. The filled floors average about 450 m deep at 15 km (study 90 § 3). After #1415, open and closed lakes still cover 5.6 % of `earth-like` land at 15 km and 14.1 % of `super-earth` land, against 1.8 % under Earth's lakes (HydroLAKES, Messager et al. 2016).
+Before erosion, the priority-flood fill (Barnes, Lehman & Mulla 2014b) raises 19 % of an `earth-like` world's land at 15 km and 12 % at 60 km. It raises 53 % of a `super-earth` world's land at 15 km. The filled floors average about 450 m deep at 15 km (study 90 § 3). After #1415, open and closed lakes still cover 5.6 % of `earth-like` land at 15 km and 14.1 % of `super-earth` land, against 1.8 % under Earth's lakes (HydroLAKES, Messager et al. 2016).
 
 Three questions:
 
@@ -57,12 +57,13 @@ The two ends are filling (sediment overfill) and cutting (outlet erosion). The s
 
 Before the erosion's steps, the erosion pass ends each depression whose lake overflows. For each such floor:
 
-1. The **path** is the chain of back-links of a priority-flood from the sea, followed from the floor's lowest cell (the pit). It stops at the sea, or at the first cell off the floor that is lower than the pit.
+1. The **path** is the chain of back-links of a priority-flood from the sea, followed from the floor's lowest cell (the pit). It stops at the sea, on another depression's floor, or at the first cell off the floor that is lower than the pit.
 2. The **level** is the one between the pit and the spill level that minimises the volume filled under it plus the volume cut above it along the path (Soille 2004a). Filling to the spill (no cut) and cutting to the pit (no fill) are the two ends. Between two heights of the path the cut falls at a fixed rate, so the optimum is at a path height or at the floor height where the area under the level reaches that rate.
 3. The floor's cells under the level rise to it. The path's cells above it are cut down to it, up to the first cell off the floor already under it. The flat left there drains as any flat does (Barnes, Lehman & Mulla 2014a).
-4. A path that reaches the sea ends on a sea cell. The breach never lowers the sea floor, so no level goes under that cell's height. This happens on the cube grid, where a land cell below sea level can touch the sea only through a corner.
+4. A path that reaches the sea ends on a sea cell, and one that reaches another depression ends on its floor. The breach lowers neither, so no level goes under that cell's height. The sea floor bounds it on the cube grid, where a land cell below sea level can touch the sea only through a corner. The other floor bounds it so that a closed depression downstream keeps its floor and its rim: a first version cut through them when the pit upstream was deeper (found in review, now a tier-1 test). An open depression downstream ends by its own breach, in the same pass or the next.
+5. The change is counted as a volume: each cell's change of height times its area, the cube grid's cells differing in area, where Soille sums over pixels of one size. It is counted over the whole floor under the level, where Soille floods from the pit: a nested pit that a rim above the level cuts off from the path rises with the rest, still a pit, and a later pass ends it.
 
-Ending one floor may set water running into another, which then overflows. The pass repeats, at most 8 times (`BREACH_PASSES`, a definition: on the oracle's worlds the open floors reach zero within 5). A depression that holds its lake keeps its floor: the water balance closes it (García-Castellanos 2006). With no erodibility nothing is breached, since neither the fill nor the cut happens without erosion.
+Ending one floor may set water running into another, which then overflows. The pass repeats until no height changes, at most 8 times (`BREACH_PASSES`, a calibration: on the erosion census, oracle seeds 1 to 16, `earth-like` and `super-earth` at 15 km, the 26 worlds that erode stopped changing after 3 to 6 passes). A depression that holds its lake keeps its floor: the water balance closes it (García-Castellanos 2006). With no erodibility nothing is breached, since neither the fill nor the cut happens without erosion.
 
 ## 6. The measured effect
 
@@ -71,14 +72,14 @@ The oracle's seeds 1 to 16, medians, filled area and area-weighted mean depth af
 | | Before (world engine 28) | After | ETOPO 2022 |
 | --- | --- | --- | --- |
 | `earth-like` 60 km | 11.1 %, 244 m | 10.6 %, 238 m | 9.6 %, 41 m |
-| `earth-like` 15 km | 15.2 %, 331 m | 13.4 %, 274 m | 12.1 %, 46 m |
-| `super-earth` 60 km | — | 33.5 %, 797 m | |
-| `super-earth` 15 km | 47.0 %, 779 m | 32.5 %, 739 m | |
+| `earth-like` 15 km | 15.2 %, 331 m | 13.6 %, 275 m | 12.1 %, 46 m |
+| `super-earth` 60 km | — | 34.9 %, 714 m | |
+| `super-earth` 15 km | 47.0 %, 779 m | 42.9 %, 627 m | |
 
-- The open floors fall from 5 to 8 % of the land to zero, on every seed traced.
-- What remains are the closed basins. On `earth-like` worlds their area is near ETOPO's: 10.6 % against 9.6 % at 60 km, 13.4 % against 12.1 % at 15 km. Their mean depth stays about 6 times ETOPO's at both grids. On the two seeds traced at 15 km, the closed floors alone were 660 to 1060 m deep. The depth comes from the continents' fBm (section 3), and #1433 follows it.
-- On `super-earth` worlds the filled area falls from 47 % to 32.5 % of the land at 15 km. Most of what remains is closed basins, kept closed by their water balance.
-- The lakes follow (`the_erosion_census`, 15 km, medians of the eroded seeds): 3.7 % of `earth-like` land against 5.6 % at world engine 28, and 5.1 % of `super-earth` land against 14.1 %. HydroLAKES gives 1.8 %. The closed basins' catchment does not shrink: 41.4 % of `earth-like` land, as before, because the breach opens floors, not basins.
+- The open floors fall from 5 to 8 % of the land to zero on the two `earth-like` seeds traced at 15 km; on every eroded world of the census the passes stop when no height changes, before the cap (section 5).
+- What remains are the closed basins. On `earth-like` worlds their area is near ETOPO's: 10.6 % against 9.6 % at 60 km, 13.6 % against 12.1 % at 15 km. Their mean depth stays about 6 times ETOPO's at both grids. On the two seeds traced at 15 km, the closed floors alone were 660 to 1060 m deep. The depth comes from the continents' fBm (section 3), and #1433 follows it.
+- On `super-earth` worlds the filled area falls from 47 % to 42.9 % of the land at 15 km. Most of what remains is closed basins, kept closed by their water balance. The first version of the rule, whose paths could cut through a closed basin downstream, left 32.5 %: the 10 points between the two are basins it opened through a closed one downstream, which the decision keeps closed.
+- The lakes follow (`the_erosion_census`, 15 km, medians): 3.7 % of `earth-like` land against 5.6 % at world engine 28, and 8.1 % of `super-earth` land against 14.1 %. HydroLAKES gives 1.8 %. The closed basins' catchment barely moves, 41.2 % of `earth-like` land against 41.4 %: the breach opens floors, not basins.
 
 ## 7. Departures and limits
 
