@@ -254,7 +254,7 @@ All **measured** in the code on 2026-12-19/20 unless marked **derived**.
 | Settled tier-1 Titan | 88.133 K | 92.259 K (`b4d2df8b`); Huygens 93.65 ± 0.25 K |
 | Gap to the measurement | 5.517 K | 1.391 K |
 | `TITAN_MISSING_WARMING_K` | 5.6 K (floor 87.80 K, margin 0.333 K) | 1.4 K (floor 92.00 K) |
-| `titan_has_its_seas`, ground and pressure | 87.338 K, 1.4357 bar (after merging #534, system engine 95; 89.898 K, 1.4522 bar before) | 92.966 K, 1.4606 bar (`main` at `21068279`, engine 94; 92.731 K, 1.4661 bar at `b4d2df8b`) |
+| `titan_has_its_seas`, ground and pressure | 87.338 K, 1.4357 bar, the RCE loop's (after merging #534, system engine 95; the albedo fixed point's 90.14 K, 1.4465 bar; 89.898 K, also the fixed point's, before the merge) | 92.966 K, 1.4606 bar, the fixed point's (`main` at `21068279`, engine 94; 92.731 K, 1.4661 bar at `b4d2df8b`; the loop fails at pass 1 on both) |
 | Methane's onset | 1.0386 bar, 85.790 K | Source: 1.0 bar, about 7 km (Niemann et al. 2010, § 4.1; HASI) |
 | N₂'s saturation | at most 0.691 (93.65 K ground), about 0.88 (settled ground); never saturates | – |
 | Titan's Bond albedo (shortwave columns condense methane too) | 0.2726 | 0.2512; Source: 0.265 ± 0.03 (Li et al. 2011) |
@@ -324,9 +324,17 @@ The trap's blend in ln p is a definition (§ 6), not a calibration.
 - **#534 (mapgen3, PR #1425) moves the reference Titan**: 92.966 K / 1.4606 bar on `main` at
   `21068279` (engine 94), against 92.731 K / 1.4661 bar before it. Re-measured after merging it
   (system engine 95, **measured** 2026-12-20): `titan_has_its_seas` settles at 87.338 K and
-  1.4357 bar (89.898 K and 1.4522 bar before the merge), 1.34 K above the test's 86 K floor (94 ±
-  8 K); the two changes do not add (#534 alone +0.24 K, this change alone -2.83 K, both -5.63 K
-  against `main`). The tier-1 column (88.133 K), the onset, the Bond albedo, the trap and every
+  1.4357 bar, 1.34 K above the test's 86 K floor (94 ± 8 K). That is the RCE upper loop's climate
+  (`crates/system/src/climate/rce_loop.rs`), kept only when it ends Settled, else the albedo fixed
+  point's (AFP) stands. Instrumented: `main` before #534 (`c174f4fb`), AFP 92.73 K, the loop fails
+  at pass 1 (balance unbalanced); `main` with #534, AFP 92.97 K / 1.4606 bar, same failure; this
+  branch before the merge, AFP 89.90 K, the loop runs but `oscillates()` fires at pass 3 (a
+  misfire: the sequence converges toward about 87.2 K), so 89.90 K is the AFP's; merged, AFP
+  90.14 K / 1.4465 bar and the loop settles at pass 8 of 8 (`RCE_PASS_CAP`) at 87.338 K /
+  1.4357 bar. At the AFP level the two changes add within 0.01 K (#534 +0.24 K, the adiabat
+  -2.83 K); the adiabat moves Titan by about -5.6 K in all, about 2.8 K of it because the loop now
+  balances for Titan. The loop's end conditions are fragile (the oscillation check reads surface
+  moves while the profile still relaxes; the 8-pass cap is tight for Titan): #1431. The tier-1 column (88.133 K), the onset, the Bond albedo, the trap and every
   calibration's measure are unchanged: the science crate's code they read is the same.
 
 ## 10. Sources
