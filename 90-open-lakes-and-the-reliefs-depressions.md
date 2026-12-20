@@ -15,7 +15,7 @@ Three questions:
 ## 2. What the sources say
 
 - **No published share at 15 km.** No source found gives the share of land inside the filled depressions of a real DEM at about 15 km, or how that share changes with resolution.
-- **Lindsay (2016)**, "The practice of DEM stream burning and depression filling", *Hydrological Processes* 30, 846–857 (full text read). Table I counts pits and flats on 6.3 to 10.9 % of the valid cells of 1" and 3" DEMs over six regions (Alps, Quebec, British Isles, Amazon, Iberia, Nile). This is a count of cells, not the area the fill raises. He writes that "most depressions within DEMs are artifacts". The paper gives no comparison across resolutions.
+- **Lindsay (2016)**, "Efficient hybrid breaching-filling sink removal methods for flow path enforcement in digital elevation models", *Hydrological Processes* 30, 846–857 (full text read). Table I counts pits and flats on 6.3 to 10.9 % of the valid cells of 1" and 3" DEMs over six regions (Alps, Quebec, British Isles, Amazon, Iberia, Nile). This is a count of cells, not the area the fill raises. He writes that "most depressions within DEMs are artifacts". The paper gives no comparison across resolutions.
 - **HydroSHEDS** (Lehner 2022, technical documentation v1.4, § 3.3, read). At 3": "Sinks deeper than 10 meters and larger than 10 km2 were highlighted as 'potential' natural sinks", then checked by hand against lake atlases. More than 16 000 natural sinks were kept worldwide.
 - **MERIT Hydro** (Yamazaki et al. 2019, *Water Resources Research* 55, 5053–5073, § 3, read). It keeps 9 703 inland basins at 3" (HydroSHEDS had 16 604), with a fill threshold: "we decided to adopt 2,500,000 m3 as the threshold modification volume ... (equivalent to 2.5-m constant depth depression with 1-km2 area)".
 - **Fine-scale studies.** In prairie-pothole terrain, depressions cover 20 % of the area on 1 m lidar (Wu et al. 2019, *JAWRA*, § 4.2), with a median ponding depth of 0.16 m. This is shallow terrain, the opposite of what the map shows (section 3).
@@ -93,7 +93,7 @@ The user decided on 2026-12-19, on the measurement above:
 2. FastScape: fastscapelib-fortran, `StreamPowerLaw.f90`, commit 45f9036b. Read (study 84).
 3. Hergarten, S. (2020b). Transport-limited fluvial erosion – simple formulation and efficient numerical treatment. *Earth Surface Dynamics* 8, 841–854. Read (study 84).
 4. Lehner, B. (2022). HydroSHEDS technical documentation, version 1.4, § 3.3. Read.
-5. Lindsay, J. B. (2016). The practice of DEM stream burning and depression filling. *Hydrological Processes* 30, 846–857. Read, Table I.
+5. Lindsay, J. B. (2016). Efficient hybrid breaching-filling sink removal methods for flow path enforcement in digital elevation models. *Hydrological Processes* 30, 846–857. Read, Table I.
 6. Messager, M. L., Lehner, B., Grill, G., Nedeva, I., Schmitt, O. (2016). Estimating the volume and age of water stored in global lakes using a geo-statistical approach. *Nature Communications* 7, 13603. Read, abstract.
 7. Verpoorter, C., Kutser, T., Seekell, D. A., Tranvik, L. J. (2014). A global inventory of lakes based on high-resolution satellite imagery. *Geophysical Research Letters* 41, 6396–6402. Abstract.
 8. Wu, Q., Lane, C. R., Wang, L., Vanderhoof, M. K., Christensen, J. R., Liu, H. (2019). Efficient delineation of nested depression hierarchy in digital elevation models for hydrological analysis using level-set method. *Journal of the American Water Resources Association* 55, 354–368. Read, § 4.2.
