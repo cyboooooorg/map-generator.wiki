@@ -140,7 +140,8 @@ system engine's version goes up, and the generation-time reference is taken agai
 
 ## Decisions
 
-None yet.
+The user's, 2026-12-22, after § 4: option 1. The deck reads the air's H₂O, and an air without
+water has none. No threshold, no new number.
 
 ## Sources
 
