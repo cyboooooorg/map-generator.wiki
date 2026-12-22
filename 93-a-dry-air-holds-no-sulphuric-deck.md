@@ -160,8 +160,14 @@ The user's, 2026-12-22, after § 4: option 1. The deck reads the air's H₂O, an
 water has none. No threshold, no new number.
 
 The user's, 2026-12-22, after § 5: option 1 withdrawn. #1421 is solved in the solver instead
-(option 3, second bullet: the collapse search near CO₂'s critical point), physics unchanged. The
+(option 3, second bullet: the collapse search near CO₂'s critical point). The
 trace water of a dry runaway, and the deck reading it, wait on #1442.
+
+The user's, 2026-12-22, after the solver's diagnosis (#1421): the collapse is erratic because
+`co2_kept` (study 85's rule above CO₂'s critical point) interpolates `ln p_CO₂` across the level
+where the column has already condensed its CO₂. The fix interpolates the grid's total pressure and
+takes the CO₂ share of the level above the critical temperature. The rule stays study 85's, but
+its outputs change. The column's condensing level filling with the other gases is #1445.
 
 ## Sources
 
