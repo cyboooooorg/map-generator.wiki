@@ -138,6 +138,22 @@ experiment of § 2 gives these planets the hot climates the literature gives.
 every dry steam run that held SO₂ over a surface above 273 K, so the system engine's outputs. The
 system engine's version goes up, and the generation-time reference is taken again.
 
+## 5. What option 1 met on the branch
+
+**Measured** (2026-12-22, branch `fix/no-dry-sulphuric-deck-1421` on main ab984ddb, tier 1): the
+model's own Venus loses its deck. `system::planet::settled_tests::venus_is_bright_and_has_no_liquid`
+fails: Bond albedo 0.616 against Venus's 0.76, surface 605 K, air H₂O 0 bar.
+
+The cause: the model's air holds only the water inventory a runaway still has
+(`water_and_oxygen`, `crates/system/src/planet/air.rs`), and Venus's inventory is all gone. The real
+Venus keeps about 20 ppm (NASA Venus Fact Sheet), a trace that outgassing resupplies against escape.
+The model carries no such trace, so it cannot tell Venus from the dry steam runs of § 2: both have
+0 bar of H₂O. Option 1 is right about the chemistry. But in this model "no water" means "no
+residual source modelled", not "no water", and the rule strips Venus too.
+
+Option 1 is withdrawn until the model holds a dry planet's trace water. The ways forward go to the
+user (Decisions).
+
 ## Decisions
 
 The user's, 2026-12-22, after § 4: option 1. The deck reads the air's H₂O, and an air without
