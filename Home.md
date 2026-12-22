@@ -99,4 +99,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: open lakes, the relief's depressions and the lakes' sediment (T1, issue #1415)](90-open-lakes-and-the-reliefs-depressions)
 - [Study: methane's moist adiabat, and the methane of Titan's lower troposphere (T11, issues #744 and #750)](91-methane-moist-adiabat)
 - [Study: breaching the relief's open depressions (T1, issue #1420)](92-breaching-the-reliefs-open-depressions)
+- [Study: a dry air holds no sulphuric deck (T11, issue #1421)](93-a-dry-air-holds-no-sulphuric-deck)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
