@@ -159,6 +159,10 @@ user (Decisions).
 The user's, 2026-12-22, after § 4: option 1. The deck reads the air's H₂O, and an air without
 water has none. No threshold, no new number.
 
+The user's, 2026-12-22, after § 5: option 1 withdrawn. #1421 is solved in the solver instead
+(option 3, second bullet: the collapse search near CO₂'s critical point), physics unchanged. The
+trace water of a dry runaway, and the deck reading it, wait on #1442.
+
 ## Sources
 
 - Bullock M.A., Grinspoon D.H. 2001, "The recent evolution of climate on Venus", Icarus 150, 19–37,
