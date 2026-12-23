@@ -974,7 +974,10 @@ warmer.
 | Only when seen twice in a row | 30 | 1 | 2081 |
 
 Every form of the oscillation stop drops loops that settle, and saves at
-most 4 % of the passes at a cap of 30. The slowest loops settle in 23,
+most 4 % of the passes at a cap of 30. A detector of exact two-cycles
+(the surface back within 0.01 K of where it stood two passes before,
+twice in a row, its move not shrinking) drops none, but it catches one
+loop of the 959 and saves 1 % of the passes: not kept. The slowest loops settle in 23,
 19, 18, 17, 16 and 13 passes. Seeds 1 to 8 give 23 at most; seeds 9 to
 16, run as a check once those had shown the problem, 19.
 
