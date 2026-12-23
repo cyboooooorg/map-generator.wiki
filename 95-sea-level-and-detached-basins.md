@@ -15,7 +15,7 @@ The system gives a planet an ocean share. The world lays it on the relief: `reli
 
 ## 3. What the literature says
 
-- **Landais, Schmidt & Lovejoy (2019)** (full text) set the sea level of synthetic planets as a quantile of the topography, which is today's rule. On their multifractal relief the largest ocean holds nearly all the flooded area at Earth's share, but the flooded area splits into several oceans at small shares.
+- **Landais, Schmidt & Lovejoy (2019)** (full text) set the sea level of synthetic planets as a quantile of the topography, which is today's rule. On their multifractal relief the largest ocean is on average close to the whole flooded area (near 90 %). Extreme cases are more frequent at small shares: at a flooded share of 0.1 the largest ocean can hold only 25 % of the flooded area.
 - **Fan, Meng & Saberi (2019)** (full text) raise the sea on Earth's relief. The largest ocean's area jumps when a sill drowns, at a flooded share of about 0.379 (−3621 m); they call the transition "most likely discontinuous". Some connected areas are therefore reached by no level.
 - **Gauvain et al. (2026)** (full text) fill Mars's depressions by storage and overflow. The steady state depends on the total volume and the topography; one contiguous northern ocean appears between 1 and 10 m of global equivalent layer (GEL).
 - **Guimond et al. (2022, 2025)** (full text) compare a water volume with the basins' capacity, and do not treat detached basins.
