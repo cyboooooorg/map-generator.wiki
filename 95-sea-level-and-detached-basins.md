@@ -1,6 +1,6 @@
 # 95. The sea level, the detached basins and the liquids other than water
 
-Issue #773 (track T1, #603): a study written before the code (CLAUDE.md, No invented data, rule 1). The reader's pages are `docs/science/erosion.md` ("The sea level after the pass"), `docs/science/rivers-and-lakes.md` and `docs/science/planet-atmospheres.md`. **The recommendation of § 7 awaits the user's decision.**
+Issue #773 (track T1, #603): a study written before the code (CLAUDE.md, No invented data, rule 1). The reader's pages are `docs/science/erosion.md` ("The sea level after the pass"), `docs/science/rivers-and-lakes.md` and `docs/science/planet-atmospheres.md`. § 7 was decided on 2026-12-23.
 
 ## 1. The question
 
@@ -94,7 +94,7 @@ One larger companion body (R 2848 km) holds 8.2 km GEL, and its sea covers 99.6 
 
 **Triton** has no liquid on its surface, and most `triton-like` bodies of the model have none either: no liquid, no sea. The two cases above are warmer bodies. **Lava** has an imposed inventory of 0, so no sea.
 
-## 7. Recommendation (awaiting the user's decision)
+## 7. Decided (2026-12-23)
 
 1. **Water: option B**, before and after the erosion, with the nearest reachable area at a jump. The change is in `relief::sea_level`, which every caller reads.
 2. **Other liquids: option D**, solved by the world from the published inventory and the liquid's density, with no ocean share. The world never feeds back into the system. It is a second pull request, after three points are settled: the timeline contract (an imposed share of 0 means "not solved here", not "no sea"), the dry or wet path of the relief (#846), and how the world's climate passes treat a sea that is not water.
@@ -103,8 +103,9 @@ The two rules differ on purpose. For water the system has already chosen a share
 
 ## 8. Departures and limits
 
-- The erosion of the probe ran with today's level. B applied inside the erosion moves the base level, and its effect is not measured here: it is to be measured with the code.
-- Under B at a jump the sea can hold more area than the climate read, by 8.6 points at most at 15 km (seed 1).
+- The erosion of the probe of § 5 ran with engine 30's level. Measured again with B in the code (world engine 31), before and inside the erosion, at 15 km: the miss is 0.00 / 0.02 points on `earth-like` worlds and 0.00 / 10.15 on `super-earth` worlds (median / max), 3 of the 15 over a point; the `super-earth` sea holds 0.73 of the inventory at the median.
+- That measure showed that the erosion's breach fills large overflowing basins with rock taken from nowhere, up to 589 m averaged over a `super-earth` (seed 11, 60 km). It does the same under rule A (585 m), whose rising level hid it: #1468.
+- Under B at a jump the sea can hold more area than the climate read, by 10.2 points at most at 15 km (seed 1, engine 31).
 - B still does not conserve water: a `super-earth` sea holds 0.68 of the inventory at the median at 15 km.
 - The perched lakes of Titan need a methane balance, which this study does not cover.
 - One density per liquid: the mixing of methane, ethane and nitrogen is ignored.
