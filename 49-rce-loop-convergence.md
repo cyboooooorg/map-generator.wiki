@@ -2,13 +2,13 @@
 
 > Study 49, 2026-12-02 to 2026-12-03, for issue #852 part 2 (the loop of
 > the radiative-convective equilibrium over the settled climate, track
-> T11 #757, roadmap #427). It follows study 46
-> (`46-column-upper-atmosphere`), §§ 2, 3, 6 and 9, whose § 9 points
-> here. The question is the loop's numerics, not the column's physics.
-> The user's decisions are in "Decisions"; §§ 1 to 6 are the
-> measurements behind them, in the order they were made.
+> T11 #757, roadmap #427); § 8 added 2026-12-24 for issue #1431. It
+> follows study 46 (`46-column-upper-atmosphere`), §§ 2, 3, 6 and 9,
+> whose § 9 points here. The question is the loop's numerics, not the
+> column's physics. The user's decisions are in "Decisions"; §§ 1 to 6
+> and 8 are the measurements behind them, in the order they were made.
 
-## Decisions (user, 2026-12-02 and 2026-12-03)
+## Decisions (user, 2026-12-02, 2026-12-03 and 2026-12-24)
 
 1. **The water under rule C's switch** (§§ 1, 3): option A. The floor
    r_min applies under the switch too, `min(saturation, max(law,
@@ -34,9 +34,12 @@
    what they checked on both paths is asserted on the shared reference
    7's earth-like in tier 2 (first moved whole to tier 2, then split,
    since tier 2 asserts only on the shared references).
+6. **The pass cap and the oscillation stop** (§ 8, user, 2026-12-24, issue
+   #1431): the cap goes from 8 to 30 passes and the oscillation stop is
+   removed. This replaces the cap of decision 4.
 
-With these, every planet of the census settles in 3 to 5 passes (Titan
-96.79 K), seed 7 in 5, the hot Earths of § 5 in 5 to 6; #850's case
+With decisions 1 to 5, every planet of the census settled in 3 to 5
+passes (Titan 96.79 K), seed 7 in 5, the hot Earths of § 5 in 5 to 6; #850's case
 fails on its first RCE and keeps its climate (#850).
 
 ## Purpose and method
@@ -906,6 +909,107 @@ derived above.
 - Tier-1 wall time at opt-level 0 of each option (only release
   measured; the 5.6 s is the coordinator's).
 
+## 8. The pass cap and the oscillation stop (added 2026-12-24)
+
+For issue #1431, on `main` 9e00e44f (system engine 105). The loop kept its
+result only when it settled within 8 passes and never made two
+successive surface moves of opposite sign, the second no smaller. Both
+rules were chosen on a few planets that settled in 3 to 6 passes.
+
+### Method
+
+Where the passes go does not depend on when the loop stops. Each loop was
+therefore run once, in a throwaway build, up to 30 passes and without
+the oscillation stop, printing each pass's surface move and whether the
+profile had settled; every candidate rule was then replayed on these
+prints. The replay of the present rules gives the logged ends (787
+settled of 787). The bodies are every loop of the systems drawn for the
+14 archetypes, seeds 1 to 16. A body drawn under several archetypes
+counts once: 959 distinct loops.
+
+### What the present rules drop
+
+| How the loop ends with 30 passes and no oscillation stop | Loops |
+| --- | --- |
+| Settled | 807 |
+| Still moving at 30 | 4 |
+| Failed, no light or no skin on the first pass | 91 |
+| Failed, the balance does not converge | 34 |
+| Failed, the equilibrium does not converge | 23 |
+
+Of the 807 that settle, the present rules give up on 20: 14 at the cap
+and 6 on the oscillation stop. For 10 of them the surface kept is more
+than 1 K from the one the loop settles on. The largest:
+
+| System drawn | Surface kept (K) | Settled (K) | Passes |
+| --- | --- | --- | --- |
+| mars-like, seed 2 | 105.81 | 79.44 | 17 |
+| super-earth, seed 6 | 612.62 | 636.21 | 9 |
+| jupiter-like, seed 10 | 97.97 | 81.11 | 18 |
+| uranus-like, seed 9 | 84.24 | 70.50 | 19 |
+| neptune-like, seed 9 | 81.94 | 69.23 | 16 |
+
+The loops that settle under the present rules move the surface by up to
+20.8 K themselves (median 0.00 K, 90th percentile 1.16 K), so these moves
+are not of another kind. Whether the settled climates are right was not
+checked in any other way.
+
+The reference Titan settles on pass 8 of 8, at 87.35 K from 90.15 K, its
+surface moving by −4.328, +1.061, +0.787, −0.220, −0.068, −0.026, −0.011
+and −0.0004 K. One pass more and it would have been published 2.8 K
+warmer.
+
+### The rules compared
+
+| Oscillation stop | Cap | Loops that settle but are dropped | Passes, all loops |
+| --- | --- | --- | --- |
+| Present | 8 | 20 | 1952 |
+| Present | 30 | 7 | 2014 |
+| None | 8 | 17 | 1999 |
+| None | 12 | 6 | 2059 |
+| None | 16 | 4 | 2096 |
+| None | 24 | 0 | 2141 |
+| None | 30 | 0 | 2165 |
+| Only once the profile has settled | 30 | 2 | 2094 |
+| Only when seen twice in a row | 30 | 1 | 2081 |
+
+Every form of the oscillation stop drops loops that settle, and saves at
+most 4 % of the passes at a cap of 30. The slowest loops settle in 23,
+19, 18, 17, 16 and 13 passes. Seeds 1 to 8 give 23 at most; seeds 9 to
+16, run as a check once those had shown the problem, 19.
+
+The four loops still moving at 30 passes: a two-cycle of 46 K
+(hot-jupiter, seed 1), a cycle of three passes near 0.5 K (mars-like,
+seed 5), and two that wander by up to 0.05 K (saturn-like, seed 8) and
+24 K (hot-jupiter, seed 9). They keep the climate from before the loop, as
+before. Two loops that ended on the oscillation stop now fail, on the
+balance and on the equilibrium: the climate kept is the same.
+
+**The cost.** 11 % more passes in all: 17 % for the bodies under 150 K, 5 %
+for the others.
+
+### The literature
+
+- PICASO 3.0 (Mukherjee et al. 2023, § 2.2.1) stops on a tolerance: the
+  net flux within 5 × 10⁻³ of σT_eff⁴ in every radiative layer, or the
+  largest fractional temperature correction under the same number. The
+  section names no cap on the iterations and no stop on oscillation.
+- CLIMA as Windsor et al. (2023) use it is converged when the net thermal
+  and solar fluxes at the top "fall within 0.001% of each other" (§ 2.1).
+  They recommend "100+ iterative timesteps" (§ 2.5) and run 450 (§ 3).
+  Those are time steps, not passes of an outer loop: not a value to take.
+
+No source was found for a cap on such a loop: it stays a calibration.
+
+### What this does not show
+
+- Why the loops move so slowly. The relaxation, 0.7, was fitted on study
+  46's Titan, which settled in 4 passes; today's takes 8. It was not
+  fitted again.
+- Why the balance or the equilibrium fails on 57 loops. A body whose
+  first pass sits near such a failure can still flip between the two
+  climates.
+
 ## Sources
 
 1. Dacie, S., Kluft, L., Schmidt, H., Stevens, B., Buehler, S. A.,
@@ -928,7 +1032,16 @@ derived above.
 5. Walker, H. F. & Ni, P. 2011, "Anderson acceleration for fixed-point
    iterations", *SIAM J. Numer. Anal.* 49, 1715–1735,
    doi:10.1137/10078356X. Not read: citation checked only.
-6. Study 46 (`46-column-upper-atmosphere`), §§ 2, 3, 5, 6, 9, and the
+6. Mukherjee, S., Batalha, N. E., Fortney, J. J. & Marley, M. S. 2023,
+   "PICASO 3.0: A One-dimensional Climate Model for Giant Planets and
+   Brown Dwarfs", *Astrophys. J.* 942, 71, doi:10.3847/1538-4357/ac9f48.
+   Read as arXiv:2208.07836v1: § 2.2.1.
+7. Windsor, J. D., Robinson, T. D., Kopparapu, R. K., Trilling, D. E.,
+   LLama, J. & Young, A. 2023, "A Radiative-convective Model for
+   Terrestrial Planets with Self-consistent Patchy Clouds", *Planet. Sci.
+   J.* 4, 94, doi:10.3847/PSJ/acbf2d. Read as arXiv:2210.10004v1: §§ 2.1,
+   2.5 and the start of § 3.
+8. Study 46 (`46-column-upper-atmosphere`), §§ 2, 3, 5, 6, 9, and the
    design `docs/superpowers/specs/2026-12-01-t11-rce-loop-design.md`
    ("System", "Amendments").
 
