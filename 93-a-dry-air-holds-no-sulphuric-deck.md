@@ -154,6 +154,63 @@ residual source modelled", not "no water", and the rule strips Venus too.
 Option 1 is withdrawn until the model holds a dry planet's trace water. The ways forward go to the
 user (Decisions).
 
+## 6. The cycle left after #1421: folds on the grid (#1447)
+
+**Measured** (2026-12-23, main 70c8d50c, system engine 100, uncommitted probes): `super-earth` seed
+103 still ends four albedo fixed points in a cycle. Three are the dry steam runs of § 1. The fourth
+is a planet its thermostat holds at 288.00 K, whose derived albedo jumps (0.1912 against 0.2081): it
+never reads the rule below, and belongs to #1440.
+
+**The probe.** Where a steam run's bracket closes, the starlight is held and the CO₂ `c` is swept
+from the inventory down to 74 bar in steps of 0.2 %. Each air is balanced on the search's own grid
+(80 levels per decade). The CO₂ that one state keeps, `kept(c)`, is then read on 20, 80 and 160
+levels per decade. The collapse stops where `g(c) = c − kept(c)` crosses zero. A *fold* is a stretch
+where `g` falls as `c` grows, that is where `kept` grows faster than `c`: near zero, it gives two
+balances for one starlight.
+
+| Steam run (inventory) | Folds at 20 / 80 / 160 levels per decade | Changes of crossing level |
+| --- | --- | --- |
+| 287 bar | 11 / 43 / 86 | 10 / 42 / 85 |
+| 136 bar | 6 / 22 / 39 | 9 / 26 / 50 |
+| 514 bar | 16 / 59 / 115 | 22 / 73 / 144 |
+
+**The folds are the grid's.** There is about one per level, just before the crossing of the critical
+temperature changes level, on every grid. A finer grid makes them smaller and more numerous, but
+does not flatten them: in the 287 bar run `d ln kept / d ln c` peaks at 1.45, 1.41 and 1.37. In the 136 bar run the 80-level grid gives three roots, at 309.86, 310.26 and 311.46 K.
+The cycle's cold end is the first (309.90 K).
+
+**The cause.** `co2_kept` takes `ln p` linear in `T` between the two levels around the crossing. The
+upper one has already been warmed by CO₂'s latent heat (the column condenses from the critical
+temperature up), so the line is too flat and the crossing is read too high. The error is zero when
+the crossing sits on a level and grows as it moves away from it: a sawtooth. #1421 removed the jump
+in the CO₂ read there, not the one in the temperature.
+
+**The reading proposed.** Lift the last level that condenses no CO₂ along the column's own step, with
+CO₂'s condensation left out, and read the crossing on that path. This is what study 85's rule already
+says (the CO₂ where the adiabat reaches the critical temperature, before any condenses). It adds no
+constant. **Measured** on the same logged states, by a separate probe (these airs hold no water, so
+the step is the dry adiabat's):
+
+| Steam run | Folds at 20 / 80 / 160 | Root, present rule, 80 levels | Root, proposed |
+| --- | --- | --- | --- |
+| 287 bar | 0 / 0 / 0 | 79.6 bar, 305.8 K | 78.9 bar, 305.2 K |
+| 136 bar | 2 / 2 / 2 | 82.3 to 84.3 bar, 309.9 to 311.5 K | 81.1 bar, 308.9 K |
+| 514 bar | 1 / 1 / 1 | 89.2 bar, 312.2 K | 88.8 bar, 312.2 K |
+
+The kept CO₂ then depends on the grid by at most 0.03 bar at 20 levels per decade against 160 (4.8
+bar with the present rule), and by under 0.01 bar at 80 (1.3 bar).
+
+**What this does not show.**
+
+- The folds left do not come from the rule. The balanced temperature itself hops there by 1 to 30 K
+  between neighbouring airs, below the warmest root. In the 514 bar run the first hop is under
+  0.5 % of CO₂ below the root. Its cause was not looked for.
+- The sweep holds the albedo. Whether the fixed point then settles is to be measured with the fix in
+  place. `kept` follows `c` closely (a median slope of 0.90 to 0.94), so the search's tolerance
+  (`COLLAPSE_TOLERANCE`, 1e-4) still leaves about 0.1 K on the surface, by estimate, and a smaller
+  cycle may remain.
+- The proposed step was not measured in an air that holds water.
+
 ## Decisions
 
 The user's, 2026-12-22, after § 4: option 1. The deck reads the air's H₂O, and an air without
@@ -168,6 +225,10 @@ The user's, 2026-12-22, after the solver's diagnosis (#1421): the collapse is er
 where the column has already condensed its CO₂. The fix interpolates the grid's total pressure and
 takes the CO₂ share of the level above the critical temperature. The rule stays study 85's, but
 its outputs change. The column's condensing level filling with the other gases is #1445.
+
+The user's, 2026-12-23, after § 6 (#1447): the crossing is read on the last level that condenses no
+CO₂, lifted along the column's own step with CO₂'s condensation left out. Study 85's rule is kept,
+with no new constant.
 
 ## Sources
 
