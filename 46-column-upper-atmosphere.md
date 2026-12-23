@@ -272,7 +272,8 @@ same for every profile, which reads as the balance finding no root and
 falling back (traced since: the balance returns its grey body as a
 false root, [study 82 § 4](82-rce-detached-convection)). Relaxing does not settle
 it. The loop therefore stops when the balance fails or the passes
-oscillate, and keeps the skin column's climate for that planet (§ 8);
+oscillate (since 2026-12-24 it no longer stops on an oscillation: study
+49 § 8, #1431), and keeps the skin column's climate for that planet (§ 8);
 why the balance fails under that profile is left to an issue. The steam
 runaways were skipped (a first try moved one from 3345 to 1509 K):
 their column is study 41's and issue #781's, not this loop's.
