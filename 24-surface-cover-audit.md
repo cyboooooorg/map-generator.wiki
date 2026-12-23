@@ -299,6 +299,10 @@ transport not modelled).
   a water inventory to the sea-covered share (it follows a hypsometry the
   planet model does not draw; Cowan & Abbot 2014 belong to 2d-4's
   study). **Final: `Calibration:` (kept)** on Earth's one ocean.
+  *Note of 2026-12-23 (#774, PR #1450, system engine 101):* the fit now
+  reads the water against the basins' capacity (study 27, section 4):
+  `1 − exp(−k x)` with `x = oceans · 3.7 / capacity`. `k` and Earth's
+  share are unchanged; another body's share follows its size and gravity.
 - `OCEAN_LAYER_KM` is not ported: the rewrite derives it from
   `science::habitable::OCEAN_MASS`.
 

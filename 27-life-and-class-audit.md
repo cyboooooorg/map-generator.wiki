@@ -308,6 +308,11 @@ plate motion). The rewrite's calibrated `ocean_fraction`
 (`1 − exp(−k oceans)`, 71 % at one ocean) gives 99 % of ocean at 3.7
 oceans, so the class and the map agree.
 
+*Note of 2026-12-23 (#774, PR #1450, system engine 101):* that agreement
+held only at Earth's size and gravity. `ocean_fraction` now reads the
+water against the capacity above, so it gives 99 % at the capacity of any
+body.
+
 ### 5. The climate solved again after oxygenation
 
 Decided on 2026-11-24 in 2d-3a (spec 2d, commit f12e89df): the chain
@@ -486,7 +491,8 @@ Two of the decisions above changed while planet PR 2d-4 was built:
   none (#717).
 - **§4, the class and the map.** The ocean world reads the basin
   capacity, but the map's sea share reads `ocean_fraction`, and the two
-  laws disagree on a low-gravity planet: issue #774.
+  laws disagree on a low-gravity planet: issue #774. Fixed on 2026-12-23
+  (PR #1450): `ocean_fraction` reads the same capacity.
 
 ## Searched and not found
 
