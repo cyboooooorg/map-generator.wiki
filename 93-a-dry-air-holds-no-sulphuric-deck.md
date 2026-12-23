@@ -211,6 +211,37 @@ bar with the present rule), and by under 0.01 bar at 80 (1.3 bar).
   cycle may remain.
 - The proposed step was not measured in an air that holds water.
 
+§ 7 measures the last two on the fix.
+
+## 7. The fix measured (#1447)
+
+**Measured** (2026-12-23, main b526540c, system engine 101, against the same commit with the reading
+of § 6): `super-earth` seeds 101 to 160, 60 systems, 497 albedo fixed points.
+
+| | Before | After |
+| --- | --- | --- |
+| Fixed points that end in a cycle | 6 | 2 |
+| Climates that move, of 193 | | 7, all above 303 K under 86 to 133 bar with no liquid, by 1.5 K at most |
+| Planets, their classes and their number | | the same in the 60 systems |
+| CPU time (loaded machine, indicative) | 1855 s | 1501 s |
+
+Seed 103's three steam runs now settle:
+
+| Steam run | Before | After |
+| --- | --- | --- |
+| 287 bar | cycle, 21 steps, 305.88 K | settled, 13 steps, 306.14 K |
+| 136 bar | cycle, 26 steps, 309.90 K | settled, 19 steps, 311.38 K |
+| 514 bar | cycle, 20 steps, 312.22 K | settled, 18 steps, 312.74 K |
+
+The fourth cycle gone is another planet with no liquid (87 bar, 303.78 K before; 89 bar, 304.67 K
+after). No smaller cycle was left in this census, so `COLLAPSE_TOLERANCE` is unchanged. The two
+cycles left are on surfaces under the critical temperature, which this rule does not reach: they
+belong to #1440.
+
+**In airs that hold water** (constructed airs, 137 to 450 bar of CO₂ under 0.1 or 5 bar of H₂O), the
+kept CO₂ read on 80 levels per decade is within 2.3e-5 of the one read on 160, and within 1.7e-4 on
+20 levels.
+
 ## Decisions
 
 The user's, 2026-12-22, after § 4: option 1. The deck reads the air's H₂O, and an air without
