@@ -411,8 +411,8 @@ that changed nothing.
 **The user's decision, 2026-11-30 (tests, not planets, are the
 constraint):** the loop adds at most 5 s to tier 1, measured in the
 code's pull request, by: stopping when the surface moves under 0.01 K;
-stopping when the passes oscillate or the balance fails, the planet
-keeping its skin-column climate; relaxing the profile between passes
+stopping when the passes oscillate (dropped on 2026-12-24: study 49 § 8,
+#1431) or the balance fails, the planet keeping its skin-column climate; relaxing the profile between passes
 (`w` = 0.7, § 3); and running the RCE on the settled climate only,
 never on trial climates. No existing test is removed. If the target is
 missed, the slowest tests move to tier 2, with the user's agreement.
@@ -420,7 +420,8 @@ missed, the slowest tests move to tier 2, with the user's agreement.
 **Layout.** The RCE and the per-level sunlight live in `science`,
 tested in tier 1 on constructed columns; the outer loop lives in the
 system engine, so `science`'s balance tests never run it; the stop on
-oscillation gets one small tier-1 test on a constructed case. Earth's
+oscillation gets one small tier-1 test on a constructed case (both gone
+since #1431). Earth's
 moist plateau constant (`EARTH_MOIST_PLATEAU`, #840) is solved in
 `science` on the skin column and does not move unless `with_column`'s
 own skin path changes.
@@ -492,8 +493,8 @@ own skin path changes.
 5. **The outer loop** (`system`, on the settled climate only): the
    balance re-solved under the settled albedo and emissivity, the
    profile relaxed between passes (`w` = 0.7), passes until the surface
-   moves under 0.01 K, a cap, a stop when the passes oscillate or the
-   balance fails (the planet keeps its skin-column climate), runaways
+   moves under 0.01 K, a cap, a stop when the passes oscillate (gone
+   since #1431) or the balance fails (the planet keeps its skin-column climate), runaways
    and airless bodies skipped; at most 5 s more on tier 1 (§ 6).
    `system::ENGINE_VERSION` bumps; the pull request pastes `mise run
    test:heavy`.

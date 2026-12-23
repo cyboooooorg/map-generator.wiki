@@ -938,7 +938,8 @@ counts once: 959 distinct loops.
 | Failed, the equilibrium does not converge | 23 |
 
 Of the 807 that settle, the present rules give up on 20: 14 at the cap
-and 6 on the oscillation stop. For 10 of them the surface kept is more
+and 6 on the oscillation stop, which settle in 6, 6, 8, 11, 17 and 18
+passes. For 10 of them the surface kept is more
 than 1 K from the one the loop settles on. The largest:
 
 | System drawn | Surface kept (K) | Settled (K) | Passes |
@@ -954,7 +955,8 @@ The loops that settle under the present rules move the surface by up to
 are not of another kind. Whether the settled climates are right was not
 checked in any other way.
 
-The reference Titan settles on pass 8 of 8, at 87.35 K from 90.15 K, its
+The Titan of the chain's own air (`titan_has_its_seas`) settles on pass 8
+of 8, at 87.35 K from 90.15 K, its
 surface moving by −4.328, +1.061, +0.787, −0.220, −0.068, −0.026, −0.011
 and −0.0004 K. One pass more and it would have been published 2.8 K
 warmer.
@@ -973,8 +975,9 @@ warmer.
 | Only once the profile has settled | 30 | 2 | 2094 |
 | Only when seen twice in a row | 30 | 1 | 2081 |
 
-Every form of the oscillation stop drops loops that settle, and saves at
-most 4 % of the passes at a cap of 30. A detector of exact two-cycles
+At a cap of 30, the present oscillation stop saves 7 % of the passes and
+drops 7 loops that settle; the two milder forms save 3 and 4 % and drop 2
+and 1. A detector of exact two-cycles
 (the surface back within 0.01 K of where it stood two passes before,
 twice in a row, its move not shrinking) drops none, but it catches one
 loop of the 959 and saves 1 % of the passes: not kept. The slowest loops settle in 23,
@@ -983,13 +986,15 @@ loop of the 959 and saves 1 % of the passes: not kept. The slowest loops settle 
 
 The four loops still moving at 30 passes: a two-cycle of 46 K
 (hot-jupiter, seed 1), a cycle of three passes near 0.5 K (mars-like,
-seed 5), and two that wander by up to 0.05 K (saturn-like, seed 8) and
+seed 5), and two that wander, in their last passes, by up to 0.05 K (saturn-like, seed 8) and
 24 K (hot-jupiter, seed 9). They keep the climate from before the loop, as
 before. Two loops that ended on the oscillation stop now fail, on the
 balance and on the equilibrium: the climate kept is the same.
 
 **The cost.** 11 % more passes in all: 17 % for the bodies under 150 K, 5 %
-for the others.
+for the others. A body that never settles pays the whole cap: a dry rock of
+5 Earth masses at 1.5 au (`classify_tests.rs`), outside the census, cycles
+by 14.5 K and its test went from 0.9 to 5.7 s.
 
 ### The literature
 

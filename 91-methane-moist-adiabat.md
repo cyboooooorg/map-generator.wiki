@@ -334,7 +334,7 @@ The trap's blend in ln p is a definition (§ 6), not a calibration.
   1.4357 bar. At the AFP level the two changes add within 0.01 K (#534 +0.24 K, the adiabat
   -2.83 K); the adiabat moves Titan by about -5.6 K in all, about 2.8 K of it because the loop now
   balances for Titan. The loop's end conditions are fragile (the oscillation check reads surface
-  moves while the profile still relaxes; the 8-pass cap is tight for Titan): #1431. The tier-1 column (88.133 K), the onset, the Bond albedo, the trap and every
+  moves while the profile still relaxes; the 8-pass cap is tight for Titan): #1431, settled by study 49 § 8. The tier-1 column (88.133 K), the onset, the Bond albedo, the trap and every
   calibration's measure are unchanged: the science crate's code they read is the same.
 
 ## 10. Sources
