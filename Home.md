@@ -100,4 +100,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: methane's moist adiabat, and the methane of Titan's lower troposphere (T11, issues #744 and #750)](91-methane-moist-adiabat)
 - [Study: breaching the relief's open depressions (T1, issue #1420)](92-breaching-the-reliefs-open-depressions)
 - [Study: a dry air holds no sulphuric deck (T11, issue #1421)](93-a-dry-air-holds-no-sulphuric-deck)
+- [Study: U, Th and K of the moons' chondritic rock (T2, issue #1354)](94-chondritic-rock-of-moons)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)
