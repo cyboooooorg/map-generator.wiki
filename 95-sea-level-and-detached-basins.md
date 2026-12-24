@@ -64,7 +64,7 @@ The `super-earth` worlds B does not satisfy at 15 km sit on a jump. "Reachable" 
 - **B meets the share** except at a jump, where no level can.
 - **C keeps A's miss**, and adds the erosion's.
 - **D contradicts the climate**: the sea would differ by 5 points on `earth-like` worlds from the share the climate was solved with.
-- **B's cost**: more ground of the detached basins lies under the sea level, 2.0 points of the sphere at the median and 18.1 at most on `super-earth` worlds at 15 km (A: 1.5 and 25.6). At 60 km the most is 30.6 (A: 23.8). Their water still follows their own balance; only their height relative to the sea changes.
+- **B's cost**: more ground of the detached basins lies under the sea level, 2.0 points of the sphere at the median and 18.1 at most on `super-earth` worlds at 15 km (A: 1.5 and 25.6). At 60 km the most is 30.6 (A: 23.8). Their water still follows their own balance, where the world has one (§ 7, point 3); only their height relative to the sea changes.
 
 ## 6. Liquids other than water
 
@@ -98,6 +98,7 @@ One larger companion body (R 2848 km) holds 8.2 km GEL, and its sea covers 99.6 
 
 1. **Water: option B**, before and after the erosion, with the nearest reachable area at a jump. The change is in `relief::sea_level`, which every caller reads.
 2. **Other liquids: option D**, solved by the world from the published inventory and the liquid's density, with no ocean share. The world never feeds back into the system. It is a second pull request, after three points are settled: the timeline contract (an imposed share of 0 means "not solved here", not "no sea"), the dry or wet path of the relief (#846), and how the world's climate passes treat a sea that is not water.
+3. **Basins without a water balance: dry** (decided 2026-12-24). Where a world has no water cycle, or no liquid water, no balance sizes its lakes, and study [80](80-flow-routing-and-runoff) § 8.1 filled every pit up to the sea level. That was right while those pits counted in the ocean share. Under B the sea already takes the whole share, and the fill came on top of it: 13.9 % of `super-earth` seed 2 under liquid for a share of 4.3 %, 30.7 % of seed 3 for 22.8 % (15 km). They now stay dry.
 
 The two rules differ on purpose. For water the system has already chosen a share, calibrated on Earth, and the climate has read it. For the other liquids there is only a volume.
 
