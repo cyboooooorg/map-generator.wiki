@@ -1,5 +1,10 @@
 # 89. Titan's interior: its moment of inertia and its shell
 
+> Corrected 2026-12-24 by [study 96](96-titan-organic-nitrogen) § 6: the
+> shoreline now takes 22 % of what Titan outgasses, not 0.4 %, and the `ξ`
+> that Erkaev et al. 2020's losses allow is 0.26 to 0.53 on the sourced
+> Titan, not 0.18 to 0.36.
+
 Issue #534 (track T2, #604): a study written before the code (CLAUDE.md, No invented data,
 rule 1). What is left of #534 is Titan: the planets' self-compression was done in #617 (Earth's
 $C/MR^2$ 0.3299 against 0.3307), Ganymede comes out within 2 %, and Titan does not. Its

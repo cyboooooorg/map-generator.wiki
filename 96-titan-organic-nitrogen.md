@@ -58,12 +58,12 @@ might be "dominated by the NH₃ reservoir" once escape is counted.
 Reference Titan, from a temporary probe in a tier 1 test, never committed:
 9.02e22 kg of rock, 4.41e22 kg of water, 0.1998 of the volatiles released,
 0.7787 of the air kept by the shoreline. At `ξ` = 1 its ice gives 6.297 bar
-of N₂; the target less the rock's N₂ is 1.4105 bar.
+of N₂; the target less the rock's N₂ is 1.4135 bar.
 
 Organic N goes with the rock, is released as NH₃ and shares the outgassing
 and `ξ`. At 8e-3 kg of N per kg of organics (derived):
 
-| Organics in the rock | N₂ at `ξ` = 1 | `ξ` refitted | Share of Titan's N₂ |
+| Organics in the rock | N₂ at `ξ` = 1 | `ξ` refitted | Share of the N₂ made from NH₃ |
 | --- | --- | --- | --- |
 | none (today) | 0 | 0.224 | 0 % |
 | 17 % | 3.04 bar | 0.151 | 33 % |

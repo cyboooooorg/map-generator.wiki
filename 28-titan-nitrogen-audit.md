@@ -1,5 +1,10 @@
 # Study: Titan's nitrogen, audit for issue #679
 
+> Corrected 2026-12-24 by [study 96](96-titan-organic-nitrogen) § 6: the
+> shoreline now takes 22 % of what Titan outgasses, not 0.4 %, and the `ξ`
+> that Erkaev et al. 2020's losses allow is 0.26 to 0.53 on the sourced
+> Titan, not 0.18 to 0.36.
+
 > Written 2026-11-24 for issue #679 (branch
 > `fix/titan-nitrogen-inventory`, track #602, before planet PR 2d-4).
 > The reference Titan of the rewrite held 2.876 bar of N₂ against the
