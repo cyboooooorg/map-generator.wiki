@@ -1009,6 +1009,17 @@ by 14.5 K and its test went from 0.9 to 5.7 s.
 
 No source was found for a cap on such a loop: it stays a calibration.
 
+### Under the light a hazy disc intercepts (added 2026-12-24)
+
+The census above predates #1402 (study 87 § 10.7, system engine 106). On its light the reference
+Titan's first passes move the surface by +1.64 and −3.73 K, so the old rules gave the loop up and kept
+the albedo fixed point's 90.61 K. Without the oscillation stop it settles in 9 passes, past the old cap,
+at 89.14 K and 1.442 bar (93.65 K and 1.467 bar measured by Huygens).
+
+The probe's 62 loops of systems with an asked Titan, run again with the factor 1.134 on bodies of Titan's
+gravity: 55 settle, the slowest in 12 passes, none reaches the cap of 30 and 7 fail. The old rules give
+up 7 of the 55. The other archetypes were not run again: without haze their light does not change.
+
 ### What this does not show
 
 - Why the loops move so slowly. The relaxation, 0.7, was fitted on study
