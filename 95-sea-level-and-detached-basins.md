@@ -104,9 +104,9 @@ The two rules differ on purpose. For water the system has already chosen a share
 ## 8. Departures and limits
 
 - The erosion of the probe of § 5 ran with engine 30's level. Measured again with B in the code (world engine 31), before and inside the erosion, at 15 km: the miss is 0.00 / 0.02 points on `earth-like` worlds and 0.00 / 10.15 on `super-earth` worlds (median / max), 3 of the 15 over a point; the `super-earth` sea holds 0.73 of the inventory at the median.
-- That measure showed that the erosion's breach fills large overflowing basins with rock taken from nowhere, up to 589 m averaged over a `super-earth` (seed 11, 60 km). It does the same under rule A (585 m), whose rising level hid it: #1468.
+- That measure showed that the erosion's breach fills large overflowing basins with rock taken from nowhere, 605 m averaged over the sphere on `super-earth` seed 11 at 15 km, 589 m at 60 km. It does the same under rule A (585 m at 60 km), whose rising level hid it: #1468.
 - Under B at a jump the sea can hold more area than the climate read, by 10.2 points at most at 15 km (seed 1, engine 31).
-- B still does not conserve water: a `super-earth` sea holds 0.68 of the inventory at the median at 15 km.
+- B still does not conserve water: see the first bullet (0.68 with engine 30's level in the probe of § 5).
 - The perched lakes of Titan need a methane balance, which this study does not cover.
 - One density per liquid: the mixing of methane, ethane and nitrogen is ignored.
 
