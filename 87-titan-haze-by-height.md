@@ -209,6 +209,8 @@ find.
 - **C10.** The ice's depth, 0.0054 at 15°S, taken for Titan's global mean (§ 10.4).
 - **C11.** The ice scales linearly with the haze's strength. Searched: Anderson & Samuelson 2011,
   Bézard et al. 2018; neither ties the ice to the methane (§ 10.4).
+- **C12, C13, C14.** Titan's limb, 2825 km; the height its column radiates from, 78 km; both on
+  another hazy world (§ 10.7).
 
 ## 8. Results with the coolers
 
@@ -313,7 +315,7 @@ A study round, then the user's decisions of 2026-12-18:
 - **The nitrile ice (§ 10.4) is in this PR**, with C9 (the shape cut past 323 cm⁻¹), C10 (the depth
   0.0054, 15°S's, for a global mean) and C11 (linear in the haze's strength).
 - **The light a hazy disc intercepts (§§ 10.1-10.3) is deferred** to its own study, issue #1402:
-  its findings stay here, no law is in the code.
+  its findings stay here, no law is in the code. **Taken up on 2026-12-24: § 10.7.**
 - **Titan's loop ending failed is a declared departure** of this PR, issue #1403 (§ 10.5).
 - The coarse and fine columns' albedos, 0.016 apart on hazy airs (§ 4, § 9), are issue #1404.
 
@@ -416,8 +418,8 @@ Li's uncertainty on the absorbed power is ±3.9 %: Li's radius, Smith's radii an
 radius all close the HASI column's books within it; way 1 and tangent τ = 1 at 0.48 µm do not.
 
 **Where it would go.** `science`: the limb height from the haze's extinction (the column holds the DISR
-laws; the tangent depth from the vertical one, τ_tan ≈ τ(z) √(2π (R + z) / H), Robinson et al.'s
-Eq. 3 in its large-argument limit) and the factor; the column needs the body's radius, which it
+laws; the tangent depth from the vertical one, τ_tan ≈ τ(z) √(2π (R + z) / H), Fortney 2005's
+Eq. 6 and Robinson et al.'s Eq. 8, their Eq. 3 in its large-argument limit) and the factor; the column needs the body's radius, which it
 does not hold today. `system`: `ClimateBody::starlight`, the one place the balance and the RCE take
 their light from, so the settle, the loop's surface balance and the RCE's heating move together.
 The EBM takes the global factor as is (the limb light reaches the terminator; no latitude law is
@@ -517,6 +519,36 @@ equilibrium (the troposphere's radiative time is long against Titan's year); Li'
 scales with I_s, so a comparison takes it at 14.861 / 15.2 = 0.978 of Li's (3.29 W/m² per solid
 surface), and Li's emitted power as measured, with a 2 % epoch uncertainty between them.
 
+### 10.7 The law adopted (#1402, 2026-12-24)
+
+**Remeasured** on main c5909514 (the coolers, the ice, the cold trap and methane's moist adiabat
+in): with Huygens's temperatures the column sends out 3.142 W/m² (3.160 on the climate's coarser
+grid) from a mean area at 78.3 km (79.4 km); it absorbs 2.678 W/m² (albedo 0.279 of 3.715).
+
+| Limb | Factor | Absorbed against emitted | Against Li et al.'s absorbed power |
+| --- | --- | --- | --- |
+| Li et al. 2011, 2825 km | 1.134 | −3.3 to −3.9 % | −1.9 % |
+| Smith 1980's radii | 1.173 | 0 to −0.5 % | +1.5 % |
+| Transit radius | 1.200 | +1.7 to +2.3 % | +3.8 % |
+| Tangent τ = 1 at 0.48 µm | 1.229 | past ±3.9 % | past ±3.9 % |
+
+**Chosen** (the user's, 2026-12-24), three calibrations:
+
+- **C12.** Titan's limb is Li et al.'s 2825 km: the one source that takes a limb for this very
+  budget. Smith's radii and the transits also close the books, and no source ties the photometric
+  limb to an optical depth.
+- **C13.** The column radiates from 78 km on Titan.
+- **C14.** On another hazy world the limb is where the grazing line has the optical depth it has
+  at Titan's (about 6.5 at 0.48 µm), so a thinner haze has a lower limb; each height is Titan's
+  times (T / T_Titan)(g_Titan / g)(M_Titan / M), T the equilibrium temperature without albedo (free
+  of the climate being solved), M the dry air's molar mass, counted from the ground's pressure in
+  Titan's profile. Searched: no source gives another hazy world's limb.
+
+**In the code**, `science::radiation::limb::hazy_disc`, read by the ground's balance, the air's
+heating and the zonal balance with its seasons, all on the dry air. The Bond albedo and the
+equilibrium temperature stay on the solid disc. Titan's column (`titans_pairs_hold_its_column_just_under_its_measured_surface`) settles at 88.654 K, from 88.133 K, against 93.65 K measured. The
+factor is exactly 1 without haze.
+
 ## Sources
 
 - Anderson, C. M., Samuelson, R. E. 2011, *Icarus* 212, 762, doi:10.1016/j.icarus.2010.12.020
@@ -532,6 +564,8 @@ surface), and Li's emitted power as measured, with a 2 % epoch uncertainty betwe
 - Coustenis, A. et al. 2013, *ApJ* 779, 177, doi:10.1088/0004-637X/779/2/177 (NASA NTRS copy).
 - ECMWF ecRad, <https://github.com/ecmwf-ifs/ecrad>: `radiation_two_stream.F90`,
   `radiation_delta_eddington.h`, `radiation_aerosol_optics.F90` (read 2026-12-18).
+- Fortney, J. J. 2005, *MNRAS* 364, 649, doi:10.1111/j.1365-2966.2005.09587.x
+  (arXiv:astro-ph/0509292, § 2 read).
 - Fray, N., Schmitt, B. 2009, *Planet. Space Sci.* 57, 2053, doi:10.1016/j.pss.2009.09.011 (fits
   `C2H6-1`, `C2H2-1`, through Lisse et al. 2021).
 - Fulchignoni, M. et al. 2005, *Nature* 438, 785, doi:10.1038/nature04314; PDS data set
