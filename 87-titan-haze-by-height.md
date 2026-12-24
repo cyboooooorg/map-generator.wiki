@@ -551,6 +551,8 @@ factor is exactly 1 without haze. `ClimateBody::starlight` stays the solid disc'
 multiplies it on its own air (`ClimateBody::intercepted`), since the haze follows the air's methane.
 The reference Titan settles at 90.61 K and 1.449 bar (87.34 K and 1.436 bar on engine 105): its
 upper loop now oscillates and the albedo fixed point's climate is kept (#1431).
+The light itself moves the fixed point by 0.47 K only, from 90.14 K to 90.61 K: the 87.34 K was the
+loop's climate, when it settled. The rest of the 3.27 K is that change of outcome.
 
 ## Sources
 
