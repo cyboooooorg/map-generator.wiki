@@ -304,7 +304,7 @@ cm⁻¹ just above 80 km, 7.45e-10 at 20 km.
 - Titan's loop ends failed at its first pass (issue #1403, §§ 8, 10.5): with the cold trap of § 6
   its stratosphere is within 4 K of Huygens's from 0.2 to 15 hPa, but 13 K warmer at 30 hPa, and
   the column absorbs less than Huygens's own temperatures emit (2.711 against 3.160 W/m²); the
-  light a hazy disc intercepts is deferred (issue #1402, §§ 10.1-10.3).
+  light a hazy disc intercepts was deferred (issue #1402, §§ 10.1-10.3), then adopted (§ 10.7).
 - Under the tropopause the trap's ethane and acetylene exceed the local saturation by up to 3.2
   times where the model's troposphere is colder than Huygens's (§ 6; issue #1412).
 
@@ -322,7 +322,7 @@ A study round, then the user's decisions of 2026-12-18:
 The numbers of §§ 10.1-10.3 and 10.5 come from throwaway probe hooks on the branch's working tree
 (never committed): they are estimates of what a law would do, not results of the engine.
 
-### 10.1 Deferred (#1402). Why: the column absorbs 15 % less than Titan emits
+### 10.1 Deferred, then adopted in § 10.7 (#1402). Why: the column absorbs 15 % less than Titan emits
 
 **Measured.** With Huygens's HASI temperatures in the whole column the branch's longwave matches
 CIRS within about 2 K below 1000 cm⁻¹ (§ 5) and emits 3.118 W/m² (3.145 with the nitrile ice of
@@ -344,7 +344,7 @@ no root, and the loop stops at pass 1 (`Failed(Balance)`).
 The absorbed side takes the light a disc of the limb's radius intercepts, 250 km above the
 surface, not the solid disc: (2825 / 2575)² = 1.20.
 
-### 10.2 Deferred (#1402). What a 1D column's flux stands for
+### 10.2 Deferred, then adopted in § 10.7 (#1402). What a 1D column's flux stands for
 
 **Derived.** A plane-parallel column's fluxes are per unit area of no stated radius. Per unit area
 of a shell at radius r, a parallel beam brings S/4 at every r, so a layer's heating per unit area
@@ -375,7 +375,7 @@ the absorption misses Li's 3.36 by 12 %. Way 1 is excluded by the observation: i
 annulus (R < b < R_L) through the plane-parallel column's grazing incidence, not through the
 sphere's chord.
 
-### 10.3 Deferred (#1402). A law, and its criterion
+### 10.3 Deferred, then adopted in § 10.7 (#1402). A law, and its criterion
 
 The law found for issue #1402 to weigh: the light a hazy body absorbs per unit area of its column
 is
@@ -547,7 +547,10 @@ grid) from a mean area at 78.3 km (79.4 km); it absorbs 2.678 W/m² (albedo 0.27
 **In the code**, `science::radiation::limb::hazy_disc`, read by the ground's balance, the air's
 heating and the zonal balance with its seasons, all on the dry air. The Bond albedo and the
 equilibrium temperature stay on the solid disc. Titan's column (`titans_pairs_hold_its_column_just_under_its_measured_surface`) settles at 88.654 K, from 88.133 K, against 93.65 K measured. The
-factor is exactly 1 without haze.
+factor is exactly 1 without haze. `ClimateBody::starlight` stays the solid disc's; each balance
+multiplies it on its own air (`ClimateBody::intercepted`), since the haze follows the air's methane.
+The reference Titan settles at 90.61 K and 1.449 bar (87.34 K and 1.436 bar on engine 105): its
+upper loop now oscillates and the albedo fixed point's climate is kept (#1431).
 
 ## Sources
 

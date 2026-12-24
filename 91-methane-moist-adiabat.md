@@ -302,7 +302,8 @@ The trap's blend in ln p is a definition (§ 6), not a calibration.
   N₂ does not saturate.
 - **B's rising mixing ratio** between the column's trap (about 0.23 bar) and 0.1 bar (§ 5): an
   artefact of the missing radiative upper troposphere; it goes when that lands (#750, cause 1).
-- **The remaining Titan gap, 5.6 K.** Three missing pieces: the N₂-H₂ pairs (#720), the starlight a
+- **The remaining Titan gap, 5.6 K** (5.0 K since #1402, 2026-12-24, study 87 § 10.7: two pieces
+  left). Three missing pieces: the N₂-H₂ pairs (#720), the starlight a
   hazy disc intercepts beyond the solid disc (#1402; study 87, § 10: 2.71 against 3.36 ± 0.13 W/m²),
   and a radiative upper troposphere (#750, cause 1), whose sign is not settled. The column's
   troposphere is still too cold above about 0.6 bar.
