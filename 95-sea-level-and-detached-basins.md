@@ -1,6 +1,6 @@
 # 95. The sea level, the detached basins and the liquids other than water
 
-Issue #773 (track T1, #603): a study written before the code (CLAUDE.md, No invented data, rule 1). The reader's pages are `docs/science/erosion.md` ("The sea level after the pass"), `docs/science/rivers-and-lakes.md` and `docs/science/planet-atmospheres.md`. § 7 was decided on 2026-12-23.
+Issue #773 (track T1, #603): a study written before the code (CLAUDE.md, No invented data, rule 1). The reader's pages are `docs/science/erosion.md` ("The sea level after the pass"), `docs/science/rivers-and-lakes.md`, `docs/science/planet-atmospheres.md` and, for the other liquids, `docs/science/mountains-and-gravity.md` and `docs/science/surface-temperature.md`. § 7 was decided on 2026-12-23.
 
 ## 1. The question
 
@@ -121,7 +121,7 @@ Measured on system engine 106, for the 16 `titan-like` moons with Titan's radius
 | Dry path, 15 km (the code) | 0.82 % | 0.48 to 1.22 % |
 | Titan, observed | 0.83 % | |
 
-At 15 km the volume is held exactly on 13 of the 16 moons. On the other three it is missed by 4 to 11 %, where a sill drowns. The map's mean temperature equals the system's on every one.
+At 15 km the volume is held exactly on 13 of the 16 moons. On the other three it is missed by 4 to 11 %, where a sill drowns. The volume of the largest set can also fall, when a broad shallow set overtakes a deep one: the code keeps the fullest level met before. That changes none of the 22 bodies measured at 15 km (`titan-like` and `triton-like`, seeds 1 to 16). The map's mean temperature equals the system's on every one.
 
 ## 8. Departures and limits
 
