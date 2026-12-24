@@ -102,6 +102,27 @@ One larger companion body (R 2848 km) holds 8.2 km GEL, and its sea covers 99.6 
 
 The two rules differ on purpose. For water the system has already chosen a share, calibrated on Earth, and the climate has read it. For the other liquids there is only a volume.
 
+## 7 bis. Option D in the code (2026-12-24, world engine 32)
+
+The three points point 2 of § 7 left open, settled with the user before the code.
+
+- **The contract** keeps its type and values. The imposed share of 0 is documented as "not solved here"; the world reads the kind and the inventory.
+- **The relief** (#846) is that of a dry world for every liquid but water. Only water makes granite and continents (Campbell & Taylor 1983, abstract at second hand), and Titan's hypsogram is "unimodal and strikingly narrow compared with the terrestrial planets" (Lorenz et al. 2011, abstract).
+- **The climate** was solved without the sea. Two things change in the world. The ice edge is that of water, so the sea of another liquid gets no sea ice. The temperatures are measured from the mean height of the surface, not from the sea: the sea of the `titan-like` moons lies about 1.8 to 3.6 km below that mean, and measured from it the lapse rate would cool the whole body (by about 1.8 K, estimated by hand for Titan's air). The seasonal swing needs nothing: on the 28 bodies with such a sea found in seeds 1 to 16 of `titan-like`, `triton-like` and `lava-world` and seeds 1 to 10 of `super-earth`, the ice edge is global, and land and sea swing alike.
+
+Densities: 451.48 kg/m³ (methane) and 867.22 kg/m³ (nitrogen), at their triple points (NIST Chemistry WebBook).
+
+Measured on system engine 106, for the 16 `titan-like` moons with Titan's radius:
+
+| Relief, grid | Sea, median | Range |
+| --- | --- | --- |
+| Wet path, 60 km (probe) | 0.78 % | 0.46 to 1.47 % |
+| Dry path, 60 km (probe) | 0.89 % | 0.51 to 1.53 % |
+| Dry path, 15 km (the code) | 0.82 % | 0.48 to 1.22 % |
+| Titan, observed | 0.83 % | |
+
+At 15 km the volume is held exactly on 13 of the 16 moons. On the other three it is missed by 4 to 11 %, where a sill drowns. The map's mean temperature equals the system's on every one.
+
 ## 8. Departures and limits
 
 - The erosion of the probe of § 5 ran with engine 30's level. Measured again with B in the code (world engine 31), before and inside the erosion, at 15 km: the miss is 0.00 / 0.02 points on `earth-like` worlds and 0.00 / 10.15 on `super-earth` worlds (median / max), 3 of the 15 over a point; the `super-earth` sea holds 0.73 of the inventory at the median.
@@ -120,6 +141,7 @@ The two rules differ on purpose. For water the system has already chosen a share
 ## Sources
 
 - Birch, Hayes & Perron (2025), arXiv:2502.02556. Full text.
+- Campbell & Taylor (1983), "No water, no granites - no oceans, no continents", *Geophysical Research Letters* 10, 1061, doi:10.1029/GL010i011p01061. Abstract, at second hand.
 - Charette & Smith (2010), "The volume of Earth's ocean", *Oceanography* 23(2), 112–114. Cited through `docs/science`, not read again.
 - Fan, Meng & Saberi (2019), arXiv:1809.00256. Full text.
 - Gauvain et al. (2026), arXiv:2603.04206. Full text.
@@ -127,4 +149,5 @@ The two rules differ on purpose. For water the system has already chosen a share
 - Hayes (2016), "The lakes and seas of Titan", *Annual Review of Earth and Planetary Sciences* 44, 57, doi:10.1146/annurev-earth-060115-012247. Full text.
 - Hayes et al. (2017), *Geophysical Research Letters* 44, 11745. Abstract only.
 - Landais, Schmidt & Lovejoy (2019), arXiv:1902.00047. Full text.
-- NIST Chemistry WebBook, liquid methane at the triple point.
+- Lorenz et al. (2011), "Hypsometry of Titan", *Icarus* 211, 699, doi:10.1016/j.icarus.2010.10.002. Abstract only.
+- NIST Chemistry WebBook, liquid methane and liquid nitrogen at their triple points.
