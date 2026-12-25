@@ -166,7 +166,8 @@ liquid up to 190.564 K (Setzmann & Wagner 1991).
   (§ 8).
 - **D3, #744 is folded in**: each level holds its parcel's methane, the ground's up to the onset,
   saturation above it, with no supersaturation (Firanescu et al. 2011: 100 ± 6 %; Tokano et al.
-  2006 argue against supercooling), and above the cold trap the 0.1 bar rule's mixing ratio. No
+  2006 argue against supercooling), and above the cold trap the 0.1 bar rule's mixing ratio
+  (replaced on 2026-12-26, § 10). No
   separate #744 pull request.
 - **Precedence**: N₂ before methane before CO₂. Where N₂ and methane both saturate, N₂'s
   pseudo-adiabat sets the temperature and methane's share follows its own saturation with no latent
@@ -208,7 +209,7 @@ its 93.65 K ground), where saturation at the skin leaves 0.85 % of methane; the 
 2.03 % (2.026 %), and Niemann et al. 2010 measured 1.48 % in the stratosphere (**measured**
 2026-12-20 on the climate's column).
 
-- **E1 = B**: above the trap the share is `radiating_methane_bar`, methane's saturation at the skin
+- **E1 = B** (replaced on 2026-12-26, § 10): above the trap the share is `radiating_methane_bar`, methane's saturation at the skin
   over 0.1 bar (Robinson & Catling 2014), the one function the anti-greenhouse
   (`stratospheric_methane_bar`) reads too. Titan's column has no radiative upper troposphere
   (#750, cause 1), so its trap sits deeper than 0.1 bar, near 0.23 bar. **Artefact**: between that
@@ -220,6 +221,8 @@ its 93.65 K ground), where saturation at the skin leaves 0.85 % of methane; the 
   (`TITAN_MISSING_WARMING_K`, § 8), in one change, not a separate PR.
 
 ## 6. The trap's step and its blend (2026-12-20)
+
+The blend and the first and third kinks below are gone since § 10.
 
 **Measured.** Under B the outgoing radiation stepped by about 0.009 to 0.015 W/m² (0.3 to 0.5 K of
 ground) each time the trap crossed a level of the grid, at grounds of 87.45, 88.25, 91.25 and
@@ -301,13 +304,13 @@ The trap's blend in ln p is a definition (§ 6), not a calibration.
 - **N₂ first** where both saturate, methane first over CO₂: declared (§ 3). On Titan's sourced column
   N₂ does not saturate.
 - **B's rising mixing ratio** between the column's trap (about 0.23 bar) and 0.1 bar (§ 5): an
-  artefact of the missing radiative upper troposphere; it goes when that lands (#750, cause 1).
+  artefact of the missing radiative upper troposphere; gone since § 10.
 - **The remaining Titan gap, 5.6 K** (5.0 K since #1402, 2026-12-24, study 87 § 10.7: two pieces
-  left). Three missing pieces: the N₂-H₂ pairs (#720), the starlight a
+  left; 6.9 K since § 10). Three missing pieces: the N₂-H₂ pairs (#720), the starlight a
   hazy disc intercepts beyond the solid disc (#1402; study 87, § 10: 2.71 against 3.36 ± 0.13 W/m²),
   and a radiative upper troposphere (#750, cause 1), whose sign is not settled. The column's
   troposphere is still too cold above about 0.6 bar.
-- **Kinks left**: 87.0 K (#1427), 87.5 K and 88.35 K (§ 6), and the RCE's switch (#1426). N₂'s
+- **Kinks left** (before § 10): 87.0 K (#1427), 87.5 K and 88.35 K (§ 6), and the RCE's switch (#1426). N₂'s
   onset aloft in Titan's mixed air, where methane saturates from the ground (grounds of about 80
   to 87 K): scanned from 60 to 93 K by 0.05 K (**measured** 2026-12-20), its crossings of levels 9
   to 12 (84.6 to 87 K) change a rise by 7.96 % at most, under `SMOOTH_RISE_CHANGE` (tier 1,
@@ -338,7 +341,57 @@ The trap's blend in ln p is a definition (§ 6), not a calibration.
   moves while the profile still relaxes; the 8-pass cap is tight for Titan): #1431, settled by study 49 § 8. The tier-1 column (88.133 K), the onset, the Bond albedo, the trap and every
   calibration's measure are unchanged: the science crate's code they read is the same.
 
-## 10. Sources
+## 10. Above the trap, the parcel's share (#1451, 2026-12-26)
+
+**The problem.** B took effect only where it took methane off the ground's share. On a Titan-like
+air (1.39 bar of N₂, a 90.5 K ground, a 71.97 K skin) the threshold sits at 0.0597 bar of methane:
+from 0.0596 bar on, the share above the trap went from what the parcel leaves to the rule's, and the
+outgoing radiation fell from 1.98496 to 1.88694 W/m², 4.9 %, at once (**measured**). Upper airs that
+crossed the threshold from one pass to the next did not settle.
+
+**Decided** (the user, 2026-12-26; replaces E1 = B and the blend of § 6): every level above the cold
+trap keeps the share the parcel has there, as the CO₂ and the N₂ do. Only the anti-greenhouse still
+reads the 0.1 bar rule, on which its constant is fitted (#1493).
+
+| **Measured** | 0.1 bar rule | Parcel's share |
+| --- | --- | --- |
+| Outgoing radiation, 0.0596 to 0.0597 bar of CH₄ | -4.9 % | under 0.01 % |
+| Titan's stratosphere, on the measured air (1.48 %, Niemann et al. 2010) | 2.03 % | 0.85 % |
+| The same, in the model's settled Titan | 0.92 % | 0.98 % |
+| Titan's column alone | 88.654 K | 86.756 K |
+| The model's settled Titan | 89.14 K, 9 passes | 89.21 K, 6 passes |
+| The height Titan's column radiates from (fine grid) | 78.3 km | 76.7 km |
+
+In the settled Titan the old rule already trapped nothing: its ground holds less methane than the
+threshold. So the model's Titan barely moves, while the column alone, on the measured air, loses
+1.9 K. `TITAN_MISSING_WARMING_K` is refitted by its rule: 93.65 - 86.756 = 6.894 K, rounded up to
+6.9 K, a floor of 86.50 K. Both rules miss the measured stratosphere, on either side: the column's
+trap sits near 0.23 bar, where the real one is near 0.1 bar (#750, cause 1).
+
+**Census** (**measured**: 15 archetypes, Titan's among them, seeds 1 to 16, 1044 bodies with a
+surface, 153 with methane): 50 bodies move, 5 by more than 1 K (-8.6 K at most), no class nor liquid
+changes. The two that move most had an upper air that failed on its balance and now settles.
+Loops that settle: 832 before, 837 after.
+
+**N₂'s onset.** The search of N₂'s onset in a step held methane's share at the level below, while
+the saturated methane leaves the air along the step and N₂'s share rises. The onset came late, and
+the air above jumped by 0.015 K wherever it crossed a level. With methane following its saturation in
+that search, a rise of Titan's outgoing radiation changes by 7.3 % at most between 81.75 and 88.25 K
+(44 % at 87.0 K before). Left: 41 % at 88.35 K, where the ground's own methane saturates, and up to
+17 % between 78.3 and 81.1 K, a cause not isolated (#1427).
+
+**Left open.**
+
+- Between grounds of 91 and 114 K, under about 17 bar of N₂ and 2 bar of methane, the outgoing
+  radiation falls as the ground warms, by up to 5 % of the absorbed light, under both rules (#1451).
+  A finer grid does not remove it, an air without methane does not have it, and it ends within about
+  3 K of the ground where that N₂ saturates (112.6 K for 16.97 bar): colder, the column holds more N₂
+  than can stay a gas. **Hypothesis**, not shown: only states the search crosses on its way to its
+  balance are concerned.
+- The emission height (study 87, C13) stays 78 km: 77 km would move the factor on Titan's light from
+  1.134 to 1.135 (the user, 2026-12-26).
+
+## 11. Sources
 
 Marked **direct** (text or table read from the page or PDF fetched) or **second-hand** (quoted by
 another source, or a search snippet).

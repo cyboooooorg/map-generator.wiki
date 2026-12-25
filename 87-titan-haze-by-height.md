@@ -537,7 +537,8 @@ grid) from a mean area at 78.3 km (79.4 km); it absorbs 2.678 W/m² (albedo 0.27
 - **C12.** Titan's limb is Li et al.'s 2825 km: the one source that takes a limb for this very
   budget. Smith's radii and the transits also close the books, and no source ties the photometric
   limb to an optical depth.
-- **C13.** The column radiates from 78 km on Titan.
+- **C13.** The column radiates from 78 km on Titan. (Since #1451 the same measure gives 76.7 km, a
+  factor of 1.135 instead of 1.134; 78 km kept, the user, 2026-12-26; study 91 § 10.)
 - **C14.** On another hazy world the limb is where the grazing line has the optical depth it has
   at Titan's (about 6.5 at 0.48 µm), so a thinner haze has a lower limb; each height is Titan's
   times (T / T_Titan)(g_Titan / g)(M_Titan / M), T the equilibrium temperature without albedo (free
