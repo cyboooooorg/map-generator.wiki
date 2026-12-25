@@ -112,16 +112,17 @@ The three points point 2 of § 7 left open, settled with the user before the cod
 
 Densities: 451.48 kg/m³ (methane) and 867.22 kg/m³ (nitrogen), at their triple points (NIST Chemistry WebBook).
 
-Measured on system engine 106, for the 16 `titan-like` moons with Titan's radius:
+Measured on system engine 106 unless the row says otherwise, for the 16 `titan-like` moons with Titan's radius:
 
 | Relief, grid | Sea, median | Range |
 | --- | --- | --- |
 | Wet path, 60 km (probe) | 0.78 % | 0.46 to 1.47 % |
 | Dry path, 60 km (probe) | 0.89 % | 0.51 to 1.53 % |
 | Dry path, 15 km (the code) | 0.82 % | 0.48 to 1.22 % |
+| Dry path, 15 km, system engine 107 (#1431) | 0.86 % | 0.61 to 1.22 % |
 | Titan, observed | 0.83 % | |
 
-At 15 km the volume is held exactly on 13 of the 16 moons. On the other three it is missed by 4 to 11 %, where a sill drowns. The volume of the largest set can also fall, when a broad shallow set overtakes a deep one: the code keeps the fullest level met before. That changes none of the 22 bodies measured at 15 km (`titan-like` and `triton-like`, seeds 1 to 16). The map's mean temperature equals the system's on every one.
+At 15 km, on engine 106, the volume is held exactly on 13 of the 16 moons. On the other three it is missed by 4 to 11 % (on engine 107, three moons, by 0.6 to 11 %, and `triton-like` seed 8 by 16 %), where a sill drowns. The volume of the largest set can also fall, when a broad shallow set overtakes a deep one: the code keeps the fullest level met before. That changes none of the 22 bodies measured at 15 km (`titan-like` and `triton-like`, seeds 1 to 16). The map's mean temperature equals the system's on every one.
 
 ## 8. Departures and limits
 
