@@ -104,4 +104,5 @@ here; the science reference stays in the repository (`docs/science/`).
 - [Study: the sea level, the detached basins and the liquids other than water (T1, issue #773)](95-sea-level-and-detached-basins)
 - [Study: Titan's organic nitrogen (T2, issue #690)](96-titan-organic-nitrogen)
 - [Study: the water layer of an asked Europa (T2, issue #1462)](97-europas-water-layer)
+- [Study: the ice shell of an asked Europa (T2, issue #1394)](98-europas-ice-shell)
 - [Study: envelope escape of giants and Neptunes, and naked cores (issue #497)](69-escape-of-giants-and-naked-cores)

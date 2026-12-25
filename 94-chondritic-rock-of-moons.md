@@ -116,7 +116,8 @@ share degassed is itself a model's, so this does not choose between them.
 - **Ice shells** conduct their heat, so their thickness goes roughly as the
   inverse of the flux: thinner for Ganymede, Callisto and Triton, most where
   the drawn core is large. Titan's flux rises 7 %. Europa and Enceladus
-  follow their tides; Europa's 22 km (#1394) gains a little.
+  follow their tides; Europa's 22 km
+  (#1394) falls to 18.6 km (measured since, study 98).
 - **Surface ages.** `ICE_LID_HALF_FLUX` is fitted with Callisto at 2 to 5
   mW/m²; L/LL gives 3.6 to 4.4 over its water range, inside, so the
   calibration stands. Young moons move more: a 1 Gyr Callisto (`cmf` 0.2)

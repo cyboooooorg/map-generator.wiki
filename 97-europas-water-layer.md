@@ -72,7 +72,8 @@ Seed 1 has 12.9 TW in both, its 2:1 pair's heat, hence its 1.7 km. With Io
 and Ganymede it has 1.10 TW and 14.9 km.
 
 **For #1394**: in the systems, 11 of 16 shells are within 10 to 20 km and the
-5 others are thinner. The 22 km of that issue is the unit fixture's.
+5 others are thinner. The 22 km of that issue is the unit fixture's
+(18.6 km since #1354: study 98).
 
 ## 5. The options
 
