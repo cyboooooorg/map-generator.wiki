@@ -86,7 +86,7 @@ The system already publishes the mass of liquid on the ground. Its volume, at li
 | `triton-like` seed 8 (hydrocarbons) | 209 m GEL | 25.6 % |
 | Titan, observed | at least 0.84 m GEL | 0.83 % |
 
-**The agreement on Titan is partly a compensation.** The model holds 3 to 8 times the observed lower limit of liquid. With the observed volume its sea would cover 0.2 to 0.4 of the area of Titan's seas: the model's relief does not have Titan's broad, shallow polar basins. The area has the right order of magnitude; it does not validate the inventory or the relief.
+**The agreement on Titan is partly a compensation.** The model holds 3 to 8 times the observed lower limit of liquid (4 to 8 times since system engine 107, over seeds 1 to 16). With the observed volume its sea would cover 0.2 to 0.4 of the area of Titan's seas: the model's relief does not have Titan's broad, shallow polar basins. The area has the right order of magnitude; it does not validate the inventory or the relief.
 
 `ocean_fraction` cannot serve: with Titan's inventory it gives about 5 × 10⁻⁵, some 150 times too little. Its `k` describes Earth's oceans in Earth's basins.
 

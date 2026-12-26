@@ -222,7 +222,7 @@ against 0.146). At 256, face centre, the cone's MAE/mean went from 0.017 to 0.21
 1.17 of a cell's mean side. Without a width the routing already misses Prescott's bounds away from
 the face centre (at 256: cone MAE/mean 0.093 at mid-edge; over-prediction 467 % at a cube corner and 492 % eight
 cells from it),
-whatever the weight: that error is followed in #1396. On the earth-like reference world at 60 km,
+whatever the weight: that error is followed in #1396 (*amended 2026-12-26:* its cause is the cells' shape, measured in [the issue's comments](https://github.com/cyboooooorg/map-generator/issues/1396); no remedy is chosen yet). On the earth-like reference world at 60 km,
 the perennial ice (11 % of its land) gives 1.6 % of the water reaching the sea; Fu's runoff keeps
 running off the ice (`docs/science/rivers-and-lakes.md`, "Where it departs from the science").
 
@@ -529,7 +529,7 @@ The map's rule:
 - **Closed depression** (a lake of area `A_L` that fits the floor): Barnes et al.'s traversal, from the floor's lowest cell, lowest neighbour first, staying on the floor. It stops on the area `A_L` instead of a volume, because Huybers et al.'s balance gives an area. The cells it visits are the lake, and the salt takes the same cells (one code path). A traversal through neighbours never wets a sub-pit that the rising water has not reached over its saddle, which a plain sort of the floor's heights would.
 - **Departure.** Barnes et al. fill each sub-depression from the water it receives, and they merge two sub-depressions only when both are full. The map sizes one lake per depression of the priority-flood, from all the water that reaches its floor, and grows it from the floor's single lowest cell. Water that reaches a second sub-pit, behind a saddle the lake does not reach, is counted in the one lake instead of standing in its own pool. A depression hierarchy (Barnes et al. 2020, Part 2) would remove this departure. It is left to a follow-up issue, to be measured first. Removed by study [88](88-depression-hierarchy-for-lakes) (#1313, world engine 27): each hollow of a floor now holds its own lake, and full hollows spill and merge.
 
-Since #1302 (world engine 23) the flood sizes the lake as it lays it, from the lake cells' own balance: § 8.4 replaces the two rules above on that point; the traversal is unchanged.
+Since #1302 (world engine 23) the flood sizes the lake as it lays it, from the lake cells' own balance: § 8.4 replaces the two rules above on that point; the traversal is unchanged. Since #1408 (world engine 33) an overflowing depression passes on what its lake's net evaporation leaves: study [88](88-depression-hierarchy-for-lakes), § 7 bis.
 
 ### 8.3 A check, not a calibration
 

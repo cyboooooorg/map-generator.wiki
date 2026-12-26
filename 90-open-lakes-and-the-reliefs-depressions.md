@@ -56,7 +56,7 @@ So the excess is not a set of shallow artefacts that a lake map could hide. It i
 
 At each step of the erosion pass, each overflowing floor keeps the sediment that reaches it, up to its free volume over the step: the volume between its cells and its spill level. It passes the rest on by the floor's shares, like its water. After the iteration, the floor rises by what it kept, each cell in proportion to its depth under the spill level (FastScape, study 84 § 7.3). A closed lake fills as before; what exceeds it within a step is still lost, since it has no outlet.
 
-In `Drainage::accumulate` a floor's decision becomes the share it passes on, from 0 (it keeps everything) to 1 (it passes everything). The lakes keep 0 or 1, so their water is unchanged. The erosion's sediment uses the fraction. #1408 (the open lake's net evaporation, Gauvain et al. 2026, Eq. 11) will use the same fraction for the water.
+In `Drainage::accumulate` a floor's decision becomes the share it passes on, from 0 (it keeps everything) to 1 (it passes everything). The lakes keep 0 or 1, so their water is unchanged. The erosion's sediment uses the fraction. #1408 (the open lake's net evaporation, Gauvain et al. 2026, Eq. 11) will use the same fraction for the water. *Amended 2026-12-26: it does since world engine 33 (study [88](88-depression-hierarchy-for-lakes), § 7 bis).*
 
 ## 6. The measured effect
 

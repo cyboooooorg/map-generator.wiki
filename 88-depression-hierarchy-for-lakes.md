@@ -128,7 +128,7 @@ Measured at 15 km on `main` at dc63ed21 (world engine 32), oracle seeds 1 to 16,
 | Land whose discharge falls by 10 % or more, relief unchanged | 1.8 % | 2.8 % |
 | The same with the erosion on the reduced water too | 2.6 % | 9.5 % |
 
-A few rivers lose most of their water: on `earth-like` worlds, the discharge at the largest river's mouth falls by 32 % in the median, 97 % at most (seed 2). The erodibility, fitted to Earth's rate, rises by 1.2 % at 15 km and 0.7 % at 60 km, since the rivers carry less water ([erosion](https://github.com/cyboooooorg/map-generator/blob/main/docs/science/erosion.md)).
+A few rivers lose most of their water: on `earth-like` worlds, the relief unchanged, the discharge at the cell that carries the most falls by 32 % in the median, 97 % at most (seed 2). The erodibility, fitted to Earth's rate, rises by 1.2 % at 15 km and 0.7 % at 60 km, since the rivers carry less water ([erosion](https://github.com/cyboooooorg/map-generator/blob/main/docs/science/erosion.md)).
 
 ## Sources
 
