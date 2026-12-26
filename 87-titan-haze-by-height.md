@@ -547,14 +547,15 @@ grid) from a mean area at 78.3 km (79.4 km); it absorbs 2.678 W/m² (albedo 0.27
 
 **In the code**, `science::radiation::limb::hazy_disc`, read by the ground's balance, the air's
 heating and the zonal balance with its seasons, all on the dry air. The Bond albedo and the
-equilibrium temperature stay on the solid disc. Titan's column (`titans_pairs_hold_its_column_just_under_its_measured_surface`) settles at 88.654 K, from 88.133 K, against 93.65 K measured. The
+equilibrium temperature stay on the solid disc. Titan's column (`titans_pairs_hold_its_column_just_under_its_measured_surface`) settles at 88.654 K, from 88.133 K, against 93.65 K measured (86.756 K since #1451, study 91 § 10). The
 factor is exactly 1 without haze. `ClimateBody::starlight` stays the solid disc's; each balance
 multiplies it on its own air (`ClimateBody::intercepted`), since the haze follows the air's methane.
 The reference Titan settles at 90.61 K and 1.449 bar (87.34 K and 1.436 bar on engine 105): its
 upper loop now oscillates and the albedo fixed point's climate is kept (#1431).
 The light itself moves the fixed point by 0.47 K only, from 90.14 K to 90.61 K: the 87.34 K was the
 loop's climate, when it settled. The rest of the 3.27 K is that change of outcome.
-Run until it settles (#1431, study 49 § 8), the loop gives 89.14 K and 1.442 bar.
+Run until it settles (#1431, study 49 § 8), the loop gives 89.14 K and 1.442 bar (89.21 K and
+1.443 bar since #1451).
 
 ## Sources
 
