@@ -8,7 +8,7 @@
 > column's physics. The user's decisions are in "Decisions"; §§ 1 to 6
 > and 8 are the measurements behind them, in the order they were made.
 
-## Decisions (user, 2026-12-02, 2026-12-03 and 2026-12-24)
+## Decisions (user, 2026-12-02, 2026-12-03, 2026-12-24 and 2026-12-26)
 
 1. **The water under rule C's switch** (§§ 1, 3): option A. The floor
    r_min applies under the switch too, `min(saturation, max(law,
@@ -37,6 +37,10 @@
 6. **The pass cap and the oscillation stop** (§ 8, user, 2026-12-24, issue
    #1431): the cap goes from 8 to 30 passes and the oscillation stop is
    removed. This replaces the cap of decision 4.
+7. **A level that crosses the tropopause, and methane on both sides of
+   it** (§ 9, user, 2026-12-26, issue #1496): the relaxation reads the
+   level's own temperature, and methane follows one rule, as the water
+   since decision 1.
 
 With decisions 1 to 5, every planet of the census settled in 3 to 5
 passes (Titan 96.79 K), seed 7 in 5, the hot Earths of § 5 in 5 to 6; #850's case
@@ -1028,6 +1032,47 @@ up 7 of the 55. The other archetypes were not run again: without haze their ligh
 - Why the balance or the equilibrium fails on 57 loops. A body whose
   first pass sits near such a failure can still flip between the two
   climates.
+
+## 9. A tropopause that jumps (added 2026-12-26)
+
+Issue #1496, found while measuring #720. The reference Titan (system engine 109) had its light multiplied
+by 0.90 to 1.19 in steps of 0.01, on the ground and on the air aloft, its loop run up to 60 passes, by a
+throwaway probe on the engine's own functions.
+
+| Air | Loops that settle |
+| --- | --- |
+| `main` | up to × 1.09; from × 1.10 all cycle, the tropopause going between σ 0.79 and 0.32 or 0.25, the ground by ± 0.8 to 1.1 K |
+| `main` and Titan's H₂ (#720) | up to × 1.03; from × 1.04 all cycle but × 1.19, whose balance fails |
+
+The cycle starts at a ground of about 91.5 K, which H₂ only brings closer. A loop that cycles keeps the
+climate from before it, 1.1 to 2.5 K colder than the one it reaches once corrected.
+
+### The two causes
+
+1. **The relaxation read the wrong temperature.** A level under the last tropopause and above the new one
+   was blended with the last *tropopause's* temperature, about 12 K colder at σ 0.79, not with the level's
+   own. Without any relaxation (w = 1) the loops still cycled.
+2. **Methane followed two rules.** Above the tropopause it saturated at the level's temperature, under it at
+   the adiabat's, without the excess (1 to 2.6 K here). Where the tropopause moved, temperatures equal within
+   0.2 K held another methane, and the outgoing radiation stepped by about 0.01 W/m². With H₂ at × 1.1, the
+   ground the balance returns falls from 93.4 to 92.5 K between held grounds of 92.4 and 92.6 K: no fixed
+   point exists there, whatever the relaxation. It is the water's jump of § 1, on another gas.
+
+### What was corrected (user, 2026-12-26)
+
+A level that crosses the tropopause is relaxed and compared with its own last temperature, and methane takes
+one rule on both sides: the least share its saturation at the level's own temperature leaves on the way up.
+No number was added. All 30 loops of the sweep then settle on `main`'s air and 29 of 30 with H₂, in 5 to 13
+passes; each correction alone leaves cycles. The reference Titan (89.21 K), Mars (216.98 K) and three Earths
+(288.00 K) keep their temperatures.
+
+### What this does not show
+
+- Why the balance fails at × 1.19 with H₂.
+- Whether CO₂ and N₂, which still saturate on the adiabat under the switch, step the same way.
+- Where the excesses alternating from one level to the next come from (89.5, 86.6, 86.4, 83.3, 83.0 K). A
+  mode of the grid is likely: `gains` (`rce.rs`) gives a level the mean of the two layers round it, which
+  such an error cancels. Read in the code, not tested.
 
 ## Sources
 
