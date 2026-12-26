@@ -84,6 +84,9 @@ shell law of the model):
 | 1.5e-3 | 0.64 TW, 21 mW/m² | 23 km |
 | 1.0e-3 | 0.42 TW, 14 mW/m² | 30 km |
 
+Juno's range, 39 to 19 km, takes 0.6e-3 to 2.0e-3, for 17 to 36 mW/m² in all:
+Juno's own 15 to 35 mW/m². The model's 2.5e-3 is just past it.
+
 So the model lies between the two groups of section 3, and is too warm
 against Juno: the opposite of what the issue asked.
 
