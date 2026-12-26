@@ -84,7 +84,7 @@ FSM moves volumes because it routes a given amount of water once. The map's lake
 
 ### 4.3 What stays unchanged
 
-- The floors, the filled levels and the routing outside the floors (`Drainage`) are unchanged. The hierarchy is built inside each floor only; the floor is the root of its tree. The sea plays the ocean's part, and the overflow of one floor to another runs as today through `Drainage::accumulate`.
+- The floors, the filled levels and the routing outside the floors (`Drainage`) are unchanged. The hierarchy is built inside each floor only; the floor is the root of its tree. The sea plays the ocean's part, and the overflow of one floor to another runs as today through `Drainage::accumulate`. (Since world engine 33 an overflowing floor first pays its net evaporation: § 7 bis.)
 - A floor overflows when all its nodes are full, so when the balance pooled over all its cells holds. The current flood gives the same pooled balance. The probe found no floor that changes from holding to overflowing (§ 2). A floor that overflows today has every node full, so it overflows under FSM too. Hence `holds`, the discharge (`through`), the closed catchments and the erosion (`erosion::Routing::holds`, `fill_lakes`) are unchanged.
 
 ## 5. The rule proposed for the map
@@ -114,6 +114,21 @@ The user decided on 2026-12-18 the three points left open, on the recommendation
 The code is world engine 27 (#1313). On the earth-like reference world (60 and 15 km) no cell of a parent lacked a neighbour below it, so the bench shortcut (`hierarchy::Floor::leaf`) never ran; nor did the outlet fallback of `spill` (an outlet touching an unfull child only at its own height), over 601 and 15 756 spills; and the build time did not move. The late inflows of `Drainage::accumulate`'s `shortcut:` (§ 6) were measured again on the same world, the erosion's steps included: none over 15 367 and 221 885 floor decisions.
 
 A full hollow's spill first ran by Freeman's partition from the outlet down the whole subtree of each unfull sibling. On the oracle's super-earths (15 km, one floor of 1.6 million cells with 43 000 hollows and a hierarchy 13 000 deep, another of 245 000 cells and 6 700 hollows) the surplus split over hundreds of pits, each filling and spilling again: up to 6.8 million spills and 113 million cell visits for one floor, 8 to 11 s a floor, two such floors at every erosion step, so `test:heavy`'s oracle and erosion census ran past 8 500 s against about 2 900 s. With the user's agreement (2026-12-18) the spill now follows Barnes et al. (2021, § 2.1)'s geolink: the outlet still shares the surplus among the unfull children by its partition (point 1 above holds for the floor's water), and each child's share runs down its steepest descent to one pit. Those floors now take 0.85 s and 0.09 s (8 000 and 1 500 spills). The lakes of the earth-like reference world did not change (lake share of the land 0.0348 at 60 km and 0.0806 at 15 km, closed catchments 0.3445 and 0.3929, before and after), and neither fallback ran.
+
+## 7 bis. The overflowing floors' net evaporation (2026-12-26, #1408)
+
+§ 4.3 left the overflow of a whole floor unchanged: it passed on all the water it received, where a full depression inside a floor passes only its surplus (§ 4.1). Gauvain et al. (2026, Eq. 11) take the net evaporation off at every level. Since world engine 33 the root of a floor does too: it passes on $Q_{in} - (E - P) A_L$, its supply less the net evaporation of its whole area, in the discharge and in the erosion. The floors that hold, the closed catchments' rule and the sediment an overflowing lake passes on keep their rules.
+
+Measured at 15 km on `main` at dc63ed21 (world engine 32), oracle seeds 1 to 16, medians, before the erodibility was refitted:
+
+| | `earth-like` (16 seeds) | `super-earth` (10 seeds with rivers) |
+| --- | --- | --- |
+| Net evaporation of the overflowing floors, of the land's runoff | 4.0 % | 3.0 % |
+| Overflowing floors, of the land | 1.5 % | 5.6 % |
+| Land whose discharge falls by 10 % or more, relief unchanged | 1.8 % | 2.8 % |
+| The same with the erosion on the reduced water too | 2.6 % | 9.5 % |
+
+A few rivers lose most of their water: on `earth-like` worlds, the discharge at the largest river's mouth falls by 32 % in the median, 97 % at most (seed 2). The erodibility, fitted to Earth's rate, rises by 1.2 % at 15 km and 0.7 % at 60 km, since the rivers carry less water ([erosion](https://github.com/cyboooooorg/map-generator/blob/main/docs/science/erosion.md)).
 
 ## Sources
 
