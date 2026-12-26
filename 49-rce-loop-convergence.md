@@ -2,11 +2,12 @@
 
 > Study 49, 2026-12-02 to 2026-12-03, for issue #852 part 2 (the loop of
 > the radiative-convective equilibrium over the settled climate, track
-> T11 #757, roadmap #427); § 8 added 2026-12-24 for issue #1431. It
+> T11 #757, roadmap #427); § 8 added 2026-12-24 for issue #1431,
+> § 9 added 2026-12-26 for issue #1496. It
 > follows study 46 (`46-column-upper-atmosphere`), §§ 2, 3, 6 and 9,
 > whose § 9 points here. The question is the loop's numerics, not the
-> column's physics. The user's decisions are in "Decisions"; §§ 1 to 6
-> and 8 are the measurements behind them, in the order they were made.
+> column's physics. The user's decisions are in "Decisions"; §§ 1 to 6,
+> 8 and 9 are the measurements behind them, in the order they were made.
 
 ## Decisions (user, 2026-12-02, 2026-12-03, 2026-12-24 and 2026-12-26)
 
@@ -166,6 +167,8 @@ Readings:
   profile holds the same kind of value (`within`): a level above the
   new tropopause but under the old one keeps the new temperature
   whole, and the water follows the side. Any w gives the same flip.
+  (Later the level was blended with the old tropopause's temperature;
+  since § 9 with its own.)
 - **The tolerance is not the cause**: a ten-times tighter RCE flips the
   same way.
 - **The discrete grid matters only through which level straddles**:
@@ -1045,13 +1048,14 @@ throwaway probe on the engine's own functions.
 | `main` and Titan's H₂ (#720) | up to × 1.03; from × 1.04 all cycle but × 1.19, whose balance fails |
 
 The cycle starts at a ground of about 91.5 K, which H₂ only brings closer. A loop that cycles keeps the
-climate from before it, 1.1 to 2.5 K colder than the one it reaches once corrected.
+climate from before it, 1.1 to 2.5 K colder than the one it reaches once corrected (1.5 to 2.4 K on `main`'s
+air).
 
 ### The two causes
 
 1. **The relaxation read the wrong temperature.** A level under the last tropopause and above the new one
    was blended with the last *tropopause's* temperature, about 12 K colder at σ 0.79, not with the level's
-   own. Without any relaxation (w = 1) the loops still cycled.
+   own. Without any relaxation (w = 1) loops still cycled: with H₂, and on `main`'s air from × 1.12.
 2. **Methane followed two rules.** Above the tropopause it saturated at the level's temperature, under it at
    the adiabat's, without the excess (1 to 2.6 K here). Where the tropopause moved, temperatures equal within
    0.2 K held another methane, and the outgoing radiation stepped by about 0.01 W/m². With H₂ at × 1.1, the
@@ -1063,12 +1067,15 @@ climate from before it, 1.1 to 2.5 K colder than the one it reaches once correct
 A level that crosses the tropopause is relaxed and compared with its own last temperature, and methane takes
 one rule on both sides: the least share its saturation at the level's own temperature leaves on the way up.
 No number was added. All 30 loops of the sweep then settle on `main`'s air and 29 of 30 with H₂, in 5 to 13
-passes; each correction alone leaves cycles. The reference Titan (89.21 K), Mars (216.98 K) and three Earths
+passes (on `main`'s air 6 at × 1.00, 11, 10, 8 and 8 at × 1.10, 1.13, 1.16 and 1.19). Each correction alone
+leaves cycles, with H₂ and on `main`'s air: the relaxation's alone from × 1.13 up, the methane's alone from
+× 1.10 to 1.13. The reference Titan (89.21 K), Mars (216.98 K) and three Earths
 (288.00 K) keep their temperatures.
 
 ### What this does not show
 
 - Why the balance fails at × 1.19 with H₂.
+- What the height Titan's column radiates from (study 87, C13) becomes: 76.7 km was measured before this change.
 - Whether CO₂ and N₂, which still saturate on the adiabat under the switch, step the same way.
 - Where the excesses alternating from one level to the next come from (89.5, 86.6, 86.4, 83.3, 83.0 K). A
   mode of the grid is likely: `gains` (`rce.rs`) gives a level the mean of the two layers round it, which

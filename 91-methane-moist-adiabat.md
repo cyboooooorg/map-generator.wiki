@@ -246,7 +246,8 @@ kinks, left open:
 | 87.0 K | 44 % | N₂ stops saturating at the trap | issue #1427 |
 
 Separately, the RCE's switch between the column's profile and the upper profile did not blend
-methane: it switched level by level there (issue #1426), until § 10 removed that switch.
+methane: it switched level by level there (issue #1426), until § 10 removed the rule above it (the
+saturation still read the adiabat under the switch and the profile above it, until study 49 § 9).
 
 ## 7. Final measures (branch `ecd90ba5`)
 
@@ -354,7 +355,8 @@ crossed the threshold from one pass to the next did not settle.
 **Decided** (the user, 2026-12-26; replaces E1 = B and the blend of § 6): every level above the cold
 trap keeps the share the parcel has there, as the CO₂ and the N₂ do. Under an upper profile nothing
 freezes at the switch: each level keeps the least share its saturation left on the way up, the cold
-point's above it. The level-by-level switch of #1426 goes with the rule. Only the anti-greenhouse still
+point's above it. The level-by-level switch of #1426 goes with the rule. (One more jump was left there, the saturation read
+at the adiabat's temperature under the switch: study 49 § 9, #1496.) Only the anti-greenhouse still
 reads the 0.1 bar rule, on which its constant is fitted (#1493).
 
 | **Measured** | 0.1 bar rule | Parcel's share |
